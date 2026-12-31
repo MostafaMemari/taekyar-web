@@ -42,7 +42,7 @@ export const POSTS_TABLE_LABELS = {
 
 export const POST_FORM_LABELS = {
   newTitle: "مقاله جدید",
-  newDescription: "مقاله‌ای برای وبلاگ تک‌یار بنویسید.",
+  newDescription: "مقاله‌ای برای وبلاگ تک یار بنویسید.",
   editTitle: "ویرایش مقاله",
   editDescription: "محتوای مقاله را به‌روزرسانی کنید.",
   titleLabel: "عنوان",

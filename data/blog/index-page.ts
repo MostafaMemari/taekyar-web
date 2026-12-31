@@ -20,7 +20,7 @@ export function getCategoryStyle(category: string | null): CategoryStyle {
 }
 
 export const BLOG_INDEX_INTRO = {
-  eyebrow: "وبلاگ تک‌یار",
+  eyebrow: "وبلاگ تک یار",
   title: "مقالات و آموزش‌های تکواندو",
   description:
     "تحلیل فن‌ها، اخبار دنیای تکواندو و نکته‌های تغذیه و تناسب؛ هر هفته مطالبی که مستقیم از تشک تمرین به کارت می‌آید.",

@@ -29,31 +29,31 @@ export async function buildLlmsTxt(): Promise<string> {
   const appUrl = settings.appDownloadUrl ?? absolute("/#download");
   const lines: string[] = [];
 
-  lines.push("# تک‌یار (TaekYar)");
+  lines.push("# تک یار (TaekYar)");
   lines.push("");
   lines.push(
     "> Smart Taekwondo training assistant for students and coaches — personal training plans, step-by-step technique learning, and belt-progress tracking from white to black belt.",
   );
   lines.push("");
   lines.push(
-    "تک‌یار اپلیکیشن همراه تمرین تکواندوست؛ برنامه تمرین شخصی، آموزش گام‌به‌گام فن‌ها و پیگیری ارتقای کمربند. This is the web presence of TaekYar: a Persian-language (fa, RTL) product site and blog. Educational content covers Taekwondo techniques, poomsae, training tips, and nutrition and fitness.",
+    "تک یار اپلیکیشن همراه تمرین تکواندوست؛ برنامه تمرین شخصی، آموزش گام‌به‌گام فن‌ها و پیگیری ارتقای کمربند. This is the web presence of TaekYar: a Persian-language (fa, RTL) product site and blog. Educational content covers Taekwondo techniques, poomsae, training tips, and nutrition and fitness.",
   );
   lines.push("");
 
   lines.push("## Main pages");
   lines.push("");
-  lines.push(linkEntry("Homepage", absolute("/"), "محصول، امکانات و داستان تک‌یار."));
-  lines.push(linkEntry("App download", appUrl, "دریافت اپلیکیشن موبایل تک‌یار."));
+  lines.push(linkEntry("Homepage", absolute("/"), "محصول، امکانات و داستان تک یار."));
+  lines.push(linkEntry("App download", appUrl, "دریافت اپلیکیشن موبایل تک یار."));
   lines.push(linkEntry("Features", absolute("/#features"), "امکانات کلیدی اپلیکیشن تمرینی."));
-  lines.push(linkEntry("About", absolute("/about"), "درباره تیم تک‌یار."));
-  lines.push(linkEntry("Contact", absolute("/contact"), "ارتباط با تیم پشتیبانی تک‌یار."));
+  lines.push(linkEntry("About", absolute("/about"), "درباره تیم تک یار."));
+  lines.push(linkEntry("Contact", absolute("/contact"), "ارتباط با تیم پشتیبانی تک یار."));
   lines.push("");
 
   lines.push("## Blog");
   lines.push("");
   lines.push(
     linkEntry(
-      "وبلاگ تک‌یار",
+      "وبلاگ تک یار",
       absolute("/blog"),
       "مقالات و آموزش‌های تکواندو؛ تحلیل فن‌ها، پومسه، اخبار مسابقات و نکته‌های تغذیه و تناسب.",
     ),

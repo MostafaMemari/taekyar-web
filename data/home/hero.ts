@@ -2,7 +2,7 @@ import { ClipboardList, Play, ShieldCheck, Tag, type LucideIcon } from "lucide-r
 
 export const HERO_CONTENT = {
   title: {
-    line1: "تک‌یار، کامل‌ترین",
+    line1: "تک یار، کامل‌ترین",
     line2: "همراه تمرین",
     line3: "تکواندو",
   },
@@ -44,11 +44,11 @@ export const HERO_SECONDARY_CTA: HeroCta = {
 export const HERO_MASCOT = {
   training: {
     src: "/hero/01.webp",
-    alt: "شخصیت تک‌یار با لباس تمرین و کمربند سفید",
+    alt: "شخصیت تک یار با لباس تمرین و کمربند سفید",
   },
   sparring: {
     src: "/hero/02.webp",
-    alt: "شخصیت تک‌یار با تجهیزات مسابقه، کلاه و محافظ سینه",
+    alt: "شخصیت تک یار با تجهیزات مسابقه، کلاه و محافظ سینه",
   },
 };
 

@@ -55,7 +55,7 @@ export function Hero({ appDownloadUrl }: HeroProps) {
               <Button asChild size="lg" variant="outline" className="h-12 rounded-xl border-slate-300 bg-white px-6 font-bold text-slate-900">
                 <a href={appDownloadUrl} target="_blank" rel="noopener noreferrer">
                   <Download aria-hidden="true" />
-                  دانلود اپ تک‌یار
+                  دانلود اپ تک یار
                 </a>
               </Button>
             ) : (

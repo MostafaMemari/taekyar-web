@@ -9,7 +9,7 @@ export interface PostComment {
 }
 
 export const COMMENTS_LABELS = {
-  eyebrow: "گفت‌وگو با جامعه تک‌یار",
+  eyebrow: "گفت‌وگو با جامعه تک یار",
   title: "دیدگاه‌ها",
   countSuffix: "دیدگاه",
   formTitle: "دیدگاه‌ات را بنویس",

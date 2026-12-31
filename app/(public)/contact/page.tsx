@@ -11,7 +11,7 @@ import { Section } from "@/components/shared/section";
 export const metadata: Metadata = {
   title: "تماس با ما",
   description:
-    "راه‌های ارتباط با تیم تک‌یار؛ فرم پیام مستقیم، ایمیل، تلفن پشتیبانی و شبکه‌های اجتماعی برای سوال، پیشنهاد یا گزارش اشکال.",
+    "راه‌های ارتباط با تیم تک یار؛ فرم پیام مستقیم، ایمیل، تلفن پشتیبانی و شبکه‌های اجتماعی برای سوال، پیشنهاد یا گزارش اشکال.",
 };
 
 export default function ContactPage() {

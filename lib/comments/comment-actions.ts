@@ -108,7 +108,7 @@ export async function submitComment(
     data: {
       postId: post.id,
       author: name,
-      role: "عضو تک‌یار",
+      role: "عضو تک یار",
       isTeamAuthor: false,
       date: toFaDate(new Date()),
       message,

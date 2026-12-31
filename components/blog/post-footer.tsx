@@ -57,10 +57,10 @@ export function PostFooter({ slug, title }: { slug: string; title: string }) {
             <PenLine className="size-6" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-medium text-black/45">نوشتهٔ این مقاله</p>
+            <p className="text-[12px] font-medium text-black/45">نوشته این مقاله</p>
             <p className="mt-1 font-heading text-xl text-[#A61E2B]">{POST_LABELS.author}</p>
             <p className="mt-2 max-w-lg text-[13px] leading-7 text-black/55">
-              نکته‌های تمرینی تکواندو را تیم تحریریه تک‌یار با کمک مربی‌ها آماده می‌کند؛ ساده، درست و قابل استفاده در باشگاه و خانه.
+              نکته‌های تمرینی تکواندو را تیم تحریریه تک یار با کمک مربی‌ها آماده می‌کند؛ ساده، درست و قابل استفاده در باشگاه و خانه.
             </p>
           </div>
           <Link

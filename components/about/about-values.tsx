@@ -15,7 +15,7 @@ const ABOUT_ICONS: Record<AboutIconName, typeof Target> = {
 export function AboutValues() {
   return (
     <div>
-      <SectionHeader eyebrow="ارزش‌های ما" title="چه چیزی تک‌یار را می‌سازد" />
+      <SectionHeader eyebrow="ارزش‌های ما" title="چه چیزی تک یار را می‌سازد" />
       <ul className="mt-6 grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:mt-8 lg:grid-cols-4">
         {ABOUT_VALUES.map(({ id, title, description, iconName, chipClassName }) => {
           const Icon = ABOUT_ICONS[iconName];

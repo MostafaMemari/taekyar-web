@@ -9,9 +9,9 @@ import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { toFaDigits } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "همکاری با تک‌یار",
+  title: "همکاری با تک یار",
   description:
-    "مربی هستی، برند ورزشی داری یا محتوای تکواندو تولید می‌کنی؟ راه‌های همکاری با تک‌یار را ببین و شروع کن.",
+    "مربی هستی، برند ورزشی داری یا محتوای تکواندو تولید می‌کنی؟ راه‌های همکاری با تک یار را ببین و شروع کن.",
   alternates: { canonical: "/collab" },
 };
 
@@ -20,7 +20,7 @@ const COOP_PATHS = [
     Icon: PenLine,
     title: "مربی‌ها و مدرس‌ها",
     description:
-      "برنامه تمرینی، نکته فنی یا تجربه باشگاهی داری؟ با نام خودت در بلاگ تک‌یار منتشرش می‌کند و خواننده‌هایت را از سراسر ایران می‌گیری.",
+      "برنامه تمرینی، نکته فنی یا تجربه باشگاهی داری؟ با نام خودت در بلاگ تک یار منتشرش می‌کند و خواننده‌هایت را از سراسر ایران می‌گیری.",
     points: ["نوشته آموزشی یا ویدیوی اجرای فن", "بازخورد فنی روی محتوا", "معرفی مربی با لینک صفحه تو"],
   },
   {
@@ -34,7 +34,7 @@ const COOP_PATHS = [
     Icon: Handshake,
     title: "باشگاه‌ها و آکادمی‌ها",
     description:
-      "باشگاه تو از اپلیکیشن تک‌یار برای شاگردهایش استفاده می‌کند و ما هم باشگاه را معرفی می‌کنیم؛ همکاری دوطرفه با قرارداد شفاف.",
+      "باشگاه تو از اپلیکیشن تک یار برای شاگردهایش استفاده می‌کند و ما هم باشگاه را معرفی می‌کنیم؛ همکاری دوطرفه با قرارداد شفاف.",
     points: ["صفحه معرفی باشگاه", "دعوت شاگردها به اپلیکیشن", "رویداد و آزمون مشترک"],
   },
 ];
@@ -58,7 +58,7 @@ export default function CollabPage() {
         <Section spacing="none" containerClassName="pb-10 pt-8 sm:pt-10 lg:pt-12" id="archive-top">
           <Reveal>
             <h1 className="text-center text-balance font-heading text-[2rem] leading-[1.4] text-[#B42332] sm:text-[2.75rem] sm:leading-[1.3] lg:text-[3.25rem] lg:leading-[1.25]">
-              همکاری با تک‌یار
+              همکاری با تک یار
             </h1>
             <div aria-hidden="true" className="mx-auto mt-5 flex w-56 items-center gap-2">
               <span className="h-px flex-1 bg-gradient-to-l from-[#CD2E3A] to-transparent" />
@@ -66,7 +66,7 @@ export default function CollabPage() {
               <span className="h-px flex-1 bg-gradient-to-r from-[#CD2E3A] to-transparent" />
             </div>
             <p className="mx-auto mt-6 max-w-2xl text-center text-pretty text-[15px] leading-8 text-black/55">
-              تک‌یار با آدم‌های واقعی دنیای تکواندو بزرگ می‌شود؛ مربی‌هایی که تجربه دارند، برندهایی که محصول درست می‌سازند و باشگاه‌هایی که حرفه‌ای کار می‌کنند. اگر یکی از این‌هایی، جای تو اینجاست.
+              تک یار با آدم‌های واقعی دنیای تکواندو بزرگ می‌شود؛ مربی‌هایی که تجربه دارند، برندهایی که محصول درست می‌سازند و باشگاه‌هایی که حرفه‌ای کار می‌کنند. اگر یکی از این‌هایی، جای تو اینجاست.
             </p>
           </Reveal>
         </Section>

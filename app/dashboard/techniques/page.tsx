@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/table";
 import { TECHNIQUE_LABELS } from "@/data/dashboard/ui";
 import { prisma } from "@/lib/prisma";
+import { getTechniqueFamilyOptions } from "@/lib/techniques/families";
 import { toFaDigits } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -56,10 +57,7 @@ export default async function TechniquesPage({ searchParams }: TechniquesPagePro
 
   try {
     [families, rows] = await Promise.all([
-      prisma.techniqueFamily.findMany({
-        orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-        select: { id: true, name: true, slug: true },
-      }),
+getTechniqueFamilyOptions(),
       prisma.technique.findMany({
         where: {
           ...(query
@@ -90,7 +88,8 @@ export default async function TechniquesPage({ searchParams }: TechniquesPagePro
         },
       }),
     ]);
-  } catch {
+  } catch (error) {
+    console.error("Failed to load techniques dashboard", error);
     dbError = true;
   }
 

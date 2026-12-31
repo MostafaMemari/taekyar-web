@@ -3,7 +3,7 @@ import { DashboardPageHeader } from "@/components/dashboard/shared/dashboard-pag
 import { TechniqueForm } from "@/components/dashboard/techniques/technique-form";
 import { TECHNIQUE_LABELS } from "@/data/dashboard/ui";
 import type { TechniqueInput } from "@/lib/admin/types";
-import { prisma } from "@/lib/prisma";
+import { getTechniqueFamilyOptions } from "@/lib/techniques/families";
 
 export const dynamic = "force-dynamic";
 
@@ -13,11 +13,9 @@ export default async function NewTechniquePage() {
   let families: { id: number; name: string; slug: string }[] = [];
   let dbError = false;
   try {
-    families = await prisma.techniqueFamily.findMany({
-      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-      select: { id: true, name: true, slug: true },
-    });
-  } catch {
+    families = await getTechniqueFamilyOptions();
+  } catch (error) {
+    console.error("Failed to load technique families", error);
     dbError = true;
   }
 
@@ -53,7 +51,7 @@ export default async function NewTechniquePage() {
         title={TECHNIQUE_LABELS.createTitle}
         description={TECHNIQUE_LABELS.createDescription}
       />
-      {dbError || families.length === 0 ? (
+      {dbError ? (
         <DashboardEmptyState
           variant="error"
           title={TECHNIQUE_LABELS.dbError}

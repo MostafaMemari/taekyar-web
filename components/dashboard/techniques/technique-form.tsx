@@ -176,7 +176,7 @@ export function TechniqueForm({ mode, currentId, families, initial }: TechniqueF
   const textField = (
     key: keyof typeof fields,
     label: string,
-    options?: { dir?: "ltr"; type?: string; hint?: string; error?: string },
+    options?: { dir?: "ltr"; type?: string; hint?: string; error?: string; onChange?: (value: string) => void },
   ) => (
     <div className="space-y-1.5">
       <Label htmlFor={`technique-${key}`} className="text-[13px] font-bold">
@@ -189,7 +189,7 @@ export function TechniqueForm({ mode, currentId, families, initial }: TechniqueF
         value={fields[key]}
         aria-invalid={Boolean(options?.error)}
         className="h-10 rounded-xl"
-        onChange={(event) => setField(key, event.target.value)}
+        onChange={(event) => { setField(key, event.target.value); options?.onChange?.(event.target.value); }}
       />
       {options?.hint ? <p className="text-xs leading-5 text-muted-foreground">{options.hint}</p> : null}
       <FieldError errorId={`technique-${key}-error`} message={options?.error} />
@@ -311,7 +311,15 @@ export function TechniqueForm({ mode, currentId, families, initial }: TechniqueF
               <CardTitle className="text-sm font-bold">{TECHNIQUE_LABELS.sections.media}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {textField("imageUrl", TECHNIQUE_LABELS.fields.imageUrl, { dir: "ltr" })}
+              {textField("imageUrl", TECHNIQUE_LABELS.fields.imageUrl, {
+                dir: "ltr",
+                onChange: (value) =>
+                  setCoverImage((previous) => ({
+                    key: value.trim() || null,
+                    url: value.trim() || null,
+                    alt: previous.alt,
+                  })),
+              })}
               {textField("videoUrl", TECHNIQUE_LABELS.fields.videoUrl, { dir: "ltr" })}
             </CardContent>
           </Card>

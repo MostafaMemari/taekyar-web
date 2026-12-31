@@ -23,7 +23,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
       if (!list.includes(item.name)) list.push(item.name);
       localStorage.setItem("taekyar-today", JSON.stringify(list));
     } catch {}
-    toast(`${item.name} به تمرین امروزت در اپ تک‌یار اضافه شد.`);
+    toast(`${item.name} به تمرین امروزت در اپ تک یار اضافه شد.`);
   }
 
   return (
@@ -34,7 +34,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     </div>
     <div className="tech-head">
       <div>
-        <span className="eyebrow">خانوادهٔ {family.name} · ضربهٔ چرخشی پا</span>
+        <span className="eyebrow">خانواده {family.name} · ضربه چرخشی پا</span>
         <h1>{item.name}</h1>
         <div className="names"><span className="kr">{item.korean}</span> · {item.latin} · Roundhouse Kick</div>
       </div>
@@ -45,8 +45,8 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
       </div>
     </div>
 
-    <button className="media-panel" id="videoPanel" onClick={() => { if (item.videoUrl) window.open(item.videoUrl, "_blank", "noopener"); else toast(`در نسخهٔ نهایی، اینجا ویدیوی آموزش چندزاویهٔ ${item.name} پخش می‌شود.`); }} style={{border: "0", padding: "0", width: "100%", cursor: "pointer"}} aria-label={`جای ویدیوی آموزش ${item.name}`}>
-      <Image src={item.image ?? SPACE_IMAGE_6} alt={item.imageAlt ?? "اجرای ضربهٔ چرخشی پا در مسابقهٔ تکواندو"} width={960} height={640} unoptimized={Boolean(item.image)} />
+    <button className="media-panel" id="videoPanel" onClick={() => { if (item.videoUrl) window.open(item.videoUrl, "_blank", "noopener"); else toast(`در نسخه نهایی، اینجا ویدیوی آموزش چندزاویه ${item.name} پخش می‌شود.`); }} style={{border: "0", padding: "0", width: "100%", cursor: "pointer"}} aria-label={`جای ویدیوی آموزش ${item.name}`}>
+      <Image src={item.image ?? SPACE_IMAGE_6} alt={item.imageAlt ?? "اجرای ضربه چرخشی پا در مسابقه تکواندو"} width={960} height={640} unoptimized={Boolean(item.image)} />
       <span className="play"><i>▶</i><b>ویدیوی آموزش چندزاویه</b><span>نمای روبه‌رو و کنار · اجرای آهسته · روی میت و در کیوروگی</span></span>
     </button>
 
@@ -128,7 +128,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     </div>
 
     <div className="sticky-cta">
-      <div><b>{item.name} را امروز تمرین کن</b><span>به تمرین امروز در اپ تک‌یار اضافه‌اش کن تا مربی‌ات هم ببیند.</span></div>
+      <div><b>{item.name} را امروز تمرین کن</b><span>به تمرین امروز در اپ تک یار اضافه‌اش کن تا مربی‌ات هم ببیند.</span></div>
       <button className="btn btn-red" id="addToday" onClick={addToday}>{added ? "به تمرین امروز اضافه شد ✓" : "به تمرین امروز اضافه کن"}</button>
     </div>
   </div>

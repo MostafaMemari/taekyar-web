@@ -70,7 +70,7 @@ export async function generateMetadata({ params, searchParams }: CategoryPagePro
   const seo = resolveSeo(category.seo, {
     title: currentPage > 1 ? `${category.name} · صفحه ${toFaDigits(currentPage)}` : category.name,
     description: plainDescription,
-    defaultDescription: `مقالات دسته‌بندی «${category.name}» در وبلاگ تک‌یار.`,
+    defaultDescription: `مقالات دسته‌بندی «${category.name}» در وبلاگ تک یار.`,
     canonicalPath: basePath,
   });
 

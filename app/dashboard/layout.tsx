@@ -16,7 +16,10 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
   const [session, settings, pendingCount] = await Promise.all([
     requireAdmin(),
     getSiteSettings(),
-    prisma.comment.count({ where: { status: "PENDING" } }),
+    prisma.comment.count({ where: { status: "PENDING" } }).catch((error: unknown) => {
+      console.error("Failed to load pending comment count", error);
+      return 0;
+    }),
   ]);
 
   const brand = {

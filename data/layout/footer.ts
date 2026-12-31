@@ -1,7 +1,7 @@
 export const FOOTER_BLURB =
   "همراه تمرینی تکواندوکاران؛ از اولین ضربه تا کمربند مشکی، تمرین هدفمند و پیشرفت واقعی را برایت ساده‌تر می‌کنیم.";
 
-export const FOOTER_COPYRIGHT = "© تمامی حقوق برای تک‌یار محفوظ است.";
+export const FOOTER_COPYRIGHT = "© تمامی حقوق برای تک یار محفوظ است.";
 
 export interface FooterSuggestedPhrase {
   label: string;

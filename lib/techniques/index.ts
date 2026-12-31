@@ -210,7 +210,8 @@ const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
       itemsByFamily.set(row.family.slug, list);
     }
     return rows.map((row: DbTechniqueRow) => mapRow(row, itemsByFamily.get(row.family.slug) ?? []));
-  } catch {
+  } catch (error) {
+    console.error("Failed to load techniques from database; using fallback data", error);
     return null;
   }
 });

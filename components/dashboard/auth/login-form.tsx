@@ -93,7 +93,7 @@ export function LoginForm() {
       </Button>
 
       <p className="text-center font-sans text-[11px] leading-5 text-muted-foreground">
-        دسترسی فقط برای مدیران تک‌یار — در صورت فراموشی گذرواژه با پشتیبانی تماس بگیرید.
+        دسترسی فقط برای مدیران تک یار — در صورت فراموشی گذرواژه با پشتیبانی تماس بگیرید.
       </p>
     </form>
   );

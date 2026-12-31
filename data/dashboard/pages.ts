@@ -27,7 +27,7 @@ export const PAGES_TABLE_LABELS = {
 
 export const PAGES_FORM_LABELS = {
   newTitle: "برگه جدید",
-  newDescription: "یک برگه ثابت برای سایت تک‌یار بسازید.",
+  newDescription: "یک برگه ثابت برای سایت تک یار بسازید.",
   editTitle: "ویرایش برگه",
   editDescription: "محتوای برگه را به‌روزرسانی کنید.",
   titleLabel: "عنوان",

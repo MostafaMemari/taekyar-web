@@ -6,6 +6,7 @@ import { TechniqueForm } from "@/components/dashboard/techniques/technique-form"
 import { TECHNIQUE_LABELS } from "@/data/dashboard/ui";
 import type { TechniqueInput } from "@/lib/admin/types";
 import { prisma } from "@/lib/prisma";
+import { getTechniqueFamilyOptions } from "@/lib/techniques/families";
 
 export const dynamic = "force-dynamic";
 
@@ -39,13 +40,11 @@ export default async function EditTechniquePage({ params }: EditTechniquePagePro
   let dbError = false;
   try {
     [families, technique] = await Promise.all([
-      prisma.techniqueFamily.findMany({
-        orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-        select: { id: true, name: true, slug: true },
-      }),
+getTechniqueFamilyOptions(),
       prisma.technique.findUnique({ where: { id: techniqueId } }),
     ]);
-  } catch {
+  } catch (error) {
+    console.error("Failed to load technique editor", error);
     dbError = true;
   }
 

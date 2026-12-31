@@ -169,8 +169,8 @@
 .theme-admin {
   color-scheme: light;
 
-  --background: #f7f8fa;
-  --foreground: #0f1419;
+  --background: #fbfbfc;
+  --foreground: #101114;
 
   --card: #ffffff;
   --card-foreground: #0f1419;
@@ -185,14 +185,14 @@
   --secondary-foreground: #0f1419;
 
   --muted: #f4f5f7;
-  --muted-foreground: #5c6672;
+  --muted-foreground: #5b5f6a;
 
   --accent: color-mix(in srgb, var(--brand) 15%, #ffffff);
   --accent-foreground: color-mix(in srgb, var(--brand) 40%, #241a00);
 
   --destructive: #c81e24;
 
-  --border: #e4e7ec;
+  --border: #e4e6ec;
   --input: #d5dae0;
   --ring: var(--brand);
 
@@ -207,12 +207,12 @@
   --warning-foreground: #ffffff;
   --warning-subtle: #fdf4e5;
 
-  --info: #1d5fa8;
+  --info: #0047a0;
   --info-foreground: #ffffff;
   --info-subtle: #eaf2fb;
 
   --chart-1: var(--brand);
-  --chart-2: #0e7490;
+  --chart-2: #0047a0;
   --chart-3: #1c7a4b;
   --chart-4: #8a5400;
   --chart-5: #5c6672;

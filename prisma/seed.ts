@@ -7,7 +7,7 @@ import { blogPosts } from "./seed-data/posts.ts";
 import { getPostBlocks } from "./seed-data/post-content.ts";
 import { TAG_DESCRIPTIONS } from "./seed-data/taxonomy.ts";
 import { MOCK_COMMENTS } from "./seed-data/comments.ts";
-import { TECHNIQUE_SEED } from "./seed-data/techniques.ts";
+import { seedTechniques } from "./technique-seed.ts";
 
 const { PrismaClient } = prismaPackage;
 
@@ -73,14 +73,14 @@ const EXTRA_COMMENTS: Record<string, Array<{ author: string; role?: string; isTe
   "poomsae-taeguk-one-guide": [
     {
       author: "رضا قاسمی",
-      role: "عضو تک‌یار",
+      role: "عضو تک یار",
       date: "۲۱ مرداد ۱۴۰۵",
       message:
         "دقت کنید که جهت نگاه واقعاً مهم است؛ من تا وقتی مربی‌ام نگفت اول چشم بچرخ بعد بدن، مدام مسیر را اشتباه می‌رفتم. مقاله کامل و خوبی بود.",
       replies: [
         {
-          author: "تیم تحریریه تک‌یار",
-          role: "تیم تک‌یار",
+          author: "تیم تحریریه تک یار",
+          role: "تیم تک یار",
           isTeamAuthor: true,
           date: "۲۲ مرداد ۱۴۰۵",
           message: "کاملاً درست است رضا جان؛ نگاه پیش‌رو، نیمی از مسیر درست است. ممنون که تجربه‌ات را نوشتی.",
@@ -89,7 +89,7 @@ const EXTRA_COMMENTS: Record<string, Array<{ author: string; role?: string; isTe
     },
     {
       author: "مینا شریفی",
-      role: "عضو تک‌یار",
+      role: "عضو تک یار",
       date: "۲۳ مرداد ۱۴۰۵",
       message: "برای آزمون زرد همین هفته تمرین ایل جانگ را شروع کردم؛ بخش ریتم و تنفس خیلی کمکم کرد. دست شما درد نکند.",
     },
@@ -97,7 +97,7 @@ const EXTRA_COMMENTS: Record<string, Array<{ author: string; role?: string; isTe
   "home-flexibility-routine": [
     {
       author: "الهام نوری",
-      role: "عضو تک‌یار",
+      role: "عضو تک یار",
       date: "۱ مرداد ۱۴۰۵",
       message:
         "سه هفته است هر شب این روتین را انجام می‌دهم؛ ضربه دولیوم واقعاً بلندتر شده. مخصوصاً لانژ پایین برای فلکسور لگن عالی بود.",
@@ -106,14 +106,14 @@ const EXTRA_COMMENTS: Record<string, Array<{ author: string; role?: string; isTe
   "olympic-rules-2026-changes": [
     {
       author: "حسین یزدانی",
-      role: "عضو تک‌یار",
+      role: "عضو تک یار",
       date: "۵ مرداد ۱۴۰۵",
       message:
         "پس ضربات چرخشی این‌قدر تعیین‌کننده شده‌اند؛ به نظر می‌رسد تمرین بوت چاگی را باید جدی‌تر از قبل شروع کنیم. مرسی از مرور کاملش.",
     },
     {
       author: "کاربر مهمان",
-      role: "عضو تک‌یار",
+      role: "عضو تک یار",
       date: "۱۲ مرداد ۱۴۰۵",
       message: "لطفاً درباره تغییرات رپید اسکور و حساسیت جوراب الکترونیکی هم توضیح بدهید؛ کمی سوال دارم.",
       status: "PENDING",
@@ -123,14 +123,14 @@ const EXTRA_COMMENTS: Record<string, Array<{ author: string; role?: string; isTe
 
 const HOMEPAGE_FAQS = [
   {
-    question: "تک‌یار برای چه کسانی مناسب است؟",
+    question: "تک یار برای چه کسانی مناسب است؟",
     answer:
       "برای هر علاقه‌مندی به تکواندو؛ از مبتدی‌ای که اولین ضربه‌اش را یاد می‌گیرد تا ورزشکاری که خودش را برای آزمون کمربند یا مسابقه آماده می‌کند.",
   },
   {
     question: "برنامه تمرینی چطور شخصی‌سازی می‌شود؟",
     answer:
-      "کافی است سطح، هدفت و روزهای تمرینت را مشخص کنی؛ تک‌یار بر همان اساس برنامه هفتگی می‌سازد و با پیشرفت تو آن را به‌روز نگه می‌دارد.",
+      "کافی است سطح، هدفت و روزهای تمرینت را مشخص کنی؛ تک یار بر همان اساس برنامه هفتگی می‌سازد و با پیشرفت تو آن را به‌روز نگه می‌دارد.",
   },
   {
     question: "آیا می‌توانم مسیر ارتقای کمربندم را دنبال کنم؟",
@@ -143,9 +143,9 @@ const HOMEPAGE_FAQS = [
       "بله؛ سوالاتت را از مربی بپرس، ویدیوی اجرایت را برایش بفرست و روی فن‌هایت بازخورد مستقیم بگیر تا با اطمینان جلو بروی.",
   },
   {
-    question: "آیا استفاده از تک‌یار رایگان است؟",
+    question: "آیا استفاده از تک یار رایگان است؟",
     answer:
-      "دانلود و شروع استفاده از تک‌یار رایگان است؛ امکانات تکمیلی داخل اپلیکیشن معرفی می‌شوند تا هر زمان که خواستی مسیرت را گسترش بدهی.",
+      "دانلود و شروع استفاده از تک یار رایگان است؛ امکانات تکمیلی داخل اپلیکیشن معرفی می‌شوند تا هر زمان که خواستی مسیرت را گسترش بدهی.",
   },
 ];
 
@@ -198,7 +198,7 @@ const MENU_SEED: Array<{
   { location: "FOOTER_BLOG", title: "تغذیه و تناسب اندام", type: "CATEGORY", categoryName: "تغذیه و تناسب اندام" },
 ];
 
-const PRIVACY_CONTENT = `<p>حریم خصوصی شما برای تیم تک‌یار مهم است. در این سند توضیح می‌دهیم چه اطلاعاتی جمع‌آوری می‌کنیم، چرا جمع‌آوری می‌کنیم و چگونه از آن محافظت می‌کنیم.</p>
+const PRIVACY_CONTENT = `<p>حریم خصوصی شما برای تیم تک یار مهم است. در این سند توضیح می‌دهیم چه اطلاعاتی جمع‌آوری می‌کنیم، چرا جمع‌آوری می‌کنیم و چگونه از آن محافظت می‌کنیم.</p>
 <h2>اطلاعاتی که جمع‌آوری می‌کنیم</h2>
 <ul>
 <li>اطلاعات حساب کاربری مانند نام، ایمیل و شماره تماس که هنگام ثبت‌نام در اپلیکیشن وارد می‌کنید.</li>
@@ -214,17 +214,17 @@ const PRIVACY_CONTENT = `<p>حریم خصوصی شما برای تیم تک‌ی
 <h2>تماس با ما</h2>
 <p>برای هر سوال درباره این سند از صفحه تماس با ما استفاده کنید؛ تیم پشتیبانی پاسخگوی شماست.</p>`;
 
-const TERMS_CONTENT = `<p>استفاده از وب‌سایت و اپلیکیشن تک‌یار به معنای پذیرش شرایط زیر است. لطفاً پیش از شروع استفاده، این قوانین را با دقت بخوانید.</p>
+const TERMS_CONTENT = `<p>استفاده از وب‌سایت و اپلیکیشن تک یار به معنای پذیرش شرایط زیر است. لطفاً پیش از شروع استفاده، این قوانین را با دقت بخوانید.</p>
 <h2>شرایط استفاده از محتوا</h2>
-<p>تمامی مقالات، برنامه‌های تمرینی و ویدیوهای آموزشی تک‌یار برای استفاده شخصی کاربران تهیه شده‌اند. بازنشر تجاری، کپی یا استفاده از محتوا بدون ذکر منبع و کسب اجازه کتبی مجاز نیست.</p>
+<p>تمامی مقالات، برنامه‌های تمرینی و ویدیوهای آموزشی تک یار برای استفاده شخصی کاربران تهیه شده‌اند. بازنشر تجاری، کپی یا استفاده از محتوا بدون ذکر منبع و کسب اجازه کتبی مجاز نیست.</p>
 <h2>برنامه‌های تمرینی</h2>
-<p>برنامه‌های ارائه‌شده در تک‌یار جنبه پیشنهادی دارند. اگر بیماری خاص، آسیب قبلی یا محدودیت جسمانی دارید، پیش از شروع هر برنامه با پزشک یا مربی خود مشورت کنید و مسئولیت اجرای تمرین‌ها بر عهده خودتان است.</p>
+<p>برنامه‌های ارائه‌شده در تک یار جنبه پیشنهادی دارند. اگر بیماری خاص، آسیب قبلی یا محدودیت جسمانی دارید، پیش از شروع هر برنامه با پزشک یا مربی خود مشورت کنید و مسئولیت اجرای تمرین‌ها بر عهده خودتان است.</p>
 <h2>دیدگاه‌های کاربران</h2>
 <p>دیدگاه‌های ثبت‌شده در وبلاگ پس از بررسی تیم moderator منتشر می‌شوند. انتشار نظرهای توهین‌آمیز، تبلیغاتی یا بی‌ارتباط با موضوع، بدون اطلاع قبلی رد می‌شود.</p>
 <h2>اشتراک و پرداخت</h2>
 <p>در صورت فعال‌سازی امکانات تکمیلی، جزئیات قیمت و شرایط تمدید پیش از پرداخت نمایش داده می‌شود و پرداخت‌ها از طریق درگاه‌های بانکی معتبر انجام می‌شود.</p>
 <h2>تغییرات قوانین</h2>
-<p>تک‌یار می‌تواند این قوانین را به‌روزرسانی کند؛ نسخه جدید از همین صفحه منتشر خواهد شد و ادامه استفاده از سرویس به معنای پذیرش تغییرات است.</p>`;
+<p>تک یار می‌تواند این قوانین را به‌روزرسانی کند؛ نسخه جدید از همین صفحه منتشر خواهد شد و ادامه استفاده از سرویس به معنای پذیرش تغییرات است.</p>`;
 
 async function seedAdmin() {
   const { ADMIN_USERNAME, ADMIN_PASSWORD } = process.env;
@@ -260,10 +260,10 @@ async function seedSiteSettings() {
   await prisma.siteSettings.upsert({
     where: { id: 1 },
     update: {
-      siteName: "تک‌یار",
-      siteTitle: "تک‌یار | همراه تمرینی تکواندو",
+      siteName: "تک یار",
+      siteTitle: "تک یار | همراه تمرینی تکواندو",
       siteDescription:
-        "تک‌یار اپلیکیشن همراه تمرین تکواندوست؛ برنامه تمرین شخصی، آموزش گام‌به‌گام فن‌ها و پیگیری ارتقای کمربند، از کمربند سفید تا مشکی",
+        "تک یار اپلیکیشن همراه تمرین تکواندوست؛ برنامه تمرین شخصی، آموزش گام‌به‌گام فن‌ها و پیگیری ارتقای کمربند، از کمربند سفید تا مشکی",
       telegramUrl: "https://t.me/taekyar",
       instagramUrl: "https://instagram.com/taekyar",
       youtubeUrl: "https://youtube.com/@taekyar",
@@ -272,10 +272,10 @@ async function seedSiteSettings() {
     },
     create: {
       id: 1,
-      siteName: "تک‌یار",
-      siteTitle: "تک‌یار | همراه تمرینی تکواندو",
+      siteName: "تک یار",
+      siteTitle: "تک یار | همراه تمرینی تکواندو",
       siteDescription:
-        "تک‌یار اپلیکیشن همراه تمرین تکواندوست؛ برنامه تمرین شخصی، آموزش گام‌به‌گام فن‌ها و پیگیری ارتقای کمربند، از کمربند سفید تا مشکی",
+        "تک یار اپلیکیشن همراه تمرین تکواندوست؛ برنامه تمرین شخصی، آموزش گام‌به‌گام فن‌ها و پیگیری ارتقای کمربند، از کمربند سفید تا مشکی",
       telegramUrl: "https://t.me/taekyar",
       instagramUrl: "https://instagram.com/taekyar",
       youtubeUrl: "https://youtube.com/@taekyar",
@@ -381,7 +381,7 @@ async function seedComments(postIdBySlug: Map<string, number>) {
         data: {
           postId,
           author: comment.author,
-          role: comment.role ?? "عضو تک‌یار",
+          role: comment.role ?? "عضو تک یار",
           isTeamAuthor: comment.isTeamAuthor ?? false,
           date: comment.date,
           message: comment.message,
@@ -395,7 +395,7 @@ async function seedComments(postIdBySlug: Map<string, number>) {
             postId,
             parentId: parent.id,
             author: reply.author,
-            role: reply.role ?? "عضو تک‌یار",
+            role: reply.role ?? "عضو تک یار",
             isTeamAuthor: reply.isTeamAuthor ?? false,
             date: reply.date,
             message: reply.message,
@@ -467,70 +467,12 @@ async function seedPages() {
   });
 }
 
-async function seedTechniques() {
-  const familyIdBySlug = new Map<string, number>();
-
-  const familyOrder = new Map<string, number>();
-  for (const seed of TECHNIQUE_SEED) {
-    if (!familyOrder.has(seed.family.slug)) familyOrder.set(seed.family.slug, familyOrder.size);
-    let familyId = familyIdBySlug.get(seed.family.slug);
-    if (!familyId) {
-      const family = await prisma.techniqueFamily.upsert({
-        where: { slug: seed.family.slug },
-        update: {},
-        create: {
-          slug: seed.family.slug,
-          name: seed.family.name,
-          korean: seed.family.korean,
-          group: seed.family.group,
-          description: seed.family.description,
-          sortOrder: familyOrder.get(seed.family.slug) ?? 0,
-        },
-      });
-      familyId = family.id;
-      familyIdBySlug.set(seed.family.slug, familyId);
-    }
-
-    await prisma.technique.upsert({
-      where: { familyId_slug: { familyId, slug: seed.item.slug } },
-      update: {},
-      create: {
-        slug: seed.item.slug,
-        familyId,
-        name: seed.item.name,
-        korean: seed.item.korean,
-        latin: seed.item.latin,
-        belt: seed.item.belt,
-        level: seed.item.level,
-        uses: seed.item.uses,
-        hint: seed.item.hint,
-        summary: seed.detail.summary,
-        phases: seed.detail.phases,
-        steps: seed.detail.steps,
-        coachPoints: seed.detail.coachPoints,
-        mistakes: seed.detail.mistakes,
-        dose: seed.detail.dose,
-        combinations: seed.detail.combinations,
-        mastery: seed.detail.mastery,
-        extras: {
-          doseMetrics: seed.detail.doseMetrics ?? [],
-          doseNote: seed.detail.doseNote ?? null,
-          combinationsNote: seed.detail.combinationsNote ?? null,
-          related: seed.detail.related ?? [],
-        },
-        sortOrder: seed.sortOrder,
-        status: "PUBLISHED",
-      },
-    });
-  }
-}
-
 
 async function main() {
   await seedAdmin();
   await wipeAll();
   await seedSiteSettings();
-  await seedTechniques();
+  await seedTechniques(prisma);
 
   const categoryIdByName = await seedCategories();
   const tagIdByName = await seedTags();

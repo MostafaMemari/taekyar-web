@@ -33,7 +33,7 @@ export default function LoginPage() {
                   ت
                 </span>
                 <div className="leading-none">
-                  <p className="font-sans text-[18px] font-black tracking-tight text-card-foreground">تک‌یار</p>
+                  <p className="font-sans text-[18px] font-black tracking-tight text-card-foreground">تک یار</p>
                   <p lang="ko" className="mt-1 font-sans text-[10px] font-bold tracking-[0.2em] text-muted-foreground">
                     태권도
                   </p>
@@ -51,7 +51,7 @@ export default function LoginPage() {
                   مدیریت محتوا
                 </h2>
                 <p className="mt-3 max-w-xs font-sans text-[13px] leading-6 text-muted-foreground">
-                  انتشار مقاله، مدیریت دسته‌بندی و بررسی دیدگاه‌ها — همه در یک پیشخوان یکپارچه با هویت تک‌یار.
+                  انتشار مقاله، مدیریت دسته‌بندی و بررسی دیدگاه‌ها — همه در یک پیشخوان یکپارچه با هویت تک یار.
                 </p>
               </div>
             </div>
@@ -74,7 +74,7 @@ export default function LoginPage() {
                 <span className="flex size-9 items-center justify-center rounded-lg bg-primary font-sans text-base font-black text-primary-foreground shadow-sm">
                   ت
                 </span>
-                <span className="font-sans text-[16px] font-black text-card-foreground">تک‌یار</span>
+                <span className="font-sans text-[16px] font-black text-card-foreground">تک یار</span>
               </div>
             </div>
 

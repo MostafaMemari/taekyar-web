@@ -13,7 +13,7 @@ export const TRAINING_GUIDE_SLUGS = [
 export const POST_CONTACT_CTA = {
   title: "سوالی دارید؟ با ما در ارتباط باشید",
   description:
-    "تیم پشتیبانی تک‌یار پاسخگوی سوالات شما درباره تمرین، آزمون کمربند و مسابقات است.",
+    "تیم پشتیبانی تک یار پاسخگوی سوالات شما درباره تمرین، آزمون کمربند و مسابقات است.",
   actionLabel: "تماس با ما",
   actionHref: "/contact",
 } as const;
@@ -25,7 +25,7 @@ export const POST_FAQ_COPY = {
 
 export const POST_LABELS = {
   backToBlog: "بازگشت به وبلاگ",
-  author: "تیم تحریریه تک‌یار",
+  author: "تیم تحریریه تک یار",
   tocTitle: "سرفصل‌ها",
   tocMobileTitle: "سرفصل‌های این مقاله",
   coachTipLabel: "نکته مربی",
@@ -39,6 +39,6 @@ export const POST_LABELS = {
   postsCountSuffix: "مقاله",
   appCtaTitle: "تمرین منظم، پیشرفت سریع‌تر",
   appCtaDescription:
-    "با اپ تک‌یار برنامه تمرین شخصی داشته باش، مسیر کمربندت را پیگیری کن و فن‌ها را گام‌به‌گام یاد بگیر.",
-  appCtaActionLabel: "آشنایی با تک‌یار",
+    "با اپ تک یار برنامه تمرین شخصی داشته باش، مسیر کمربندت را پیگیری کن و فن‌ها را گام‌به‌گام یاد بگیر.",
+  appCtaActionLabel: "آشنایی با تک یار",
 } as const;

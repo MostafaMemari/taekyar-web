@@ -48,7 +48,7 @@ export function SpaceShell({
           <div className="wrap hbar">
             <Link className="logo" href="/">
               <span className="mark"><i></i><i></i><i></i></span>
-              <span>تک‌یار<small>مرجع تکواندو</small></span>
+              <span>تک یار<small>مرجع تکواندو</small></span>
             </Link>
             <button className="burger" aria-label="باز کردن منو" onClick={() => setMenuOpen((v) => !v)}>☰</button>
             <nav className={`main${menuOpen ? " open" : ""}`} id="mainNav">
@@ -56,7 +56,7 @@ export function SpaceShell({
               <Link href="/#belts" onClick={() => setMenuOpen(false)}>کمربندها</Link>
               <Link href="/#tools" onClick={() => setMenuOpen(false)}>تمرین و ابزار</Link>
               <Link href="/#articles" onClick={() => setMenuOpen(false)}>مجله</Link>
-              <Link href="/#app" onClick={() => setMenuOpen(false)}>اپ تک‌یار</Link>
+              <Link href="/#app" onClick={() => setMenuOpen(false)}>اپ تک یار</Link>
             </nav>
             <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
             <a className="btn btn-red" href={appDownloadUrl} target="_blank" rel="noopener">دانلود اپ</a>
@@ -68,7 +68,7 @@ export function SpaceShell({
             <div>
               <Link className="logo" href="/">
                 <span className="mark"><i></i><i></i><i></i></span>
-                <span>تک‌یار<small>مرجع تکواندو</small></span>
+                <span>تک یار<small>مرجع تکواندو</small></span>
               </Link>
               <p>مرجع فارسی فن‌ها، پومسه و کمربندهای تکواندو؛ برای هنرجو، مربی و عاشقان این ورزش.</p>
             </div>
@@ -77,7 +77,7 @@ export function SpaceShell({
               <Link href="/#belts">کمربندها</Link>
               <Link href="/#tools">ابزارها</Link>
               <Link href="/#articles">مجله</Link>
-              <a href={appDownloadUrl} target="_blank" rel="noopener">اپ تک‌یار</a>
+              <a href={appDownloadUrl} target="_blank" rel="noopener">اپ تک یار</a>
             </div>
           </div>
         </footer>
