@@ -37,13 +37,13 @@ export default async function FaqPage() {
       <div className="bg-warm-dots">
         <Section spacing="none" containerClassName="pb-10 pt-8 sm:pt-10 lg:pt-12" id="archive-top">
           <Reveal>
-            <h1 className="text-center text-balance font-heading text-[2rem] leading-[1.4] text-[#c79500] sm:text-[2.75rem] sm:leading-[1.3] lg:text-[3.25rem] lg:leading-[1.25]">
+            <h1 className="text-center text-balance font-heading text-[2rem] leading-[1.4] text-[#B42332] sm:text-[2.75rem] sm:leading-[1.3] lg:text-[3.25rem] lg:leading-[1.25]">
               {FAQ_INTRO.title}
             </h1>
             <div aria-hidden="true" className="mx-auto mt-5 flex w-56 items-center gap-2">
-              <span className="h-px flex-1 bg-gradient-to-l from-[#E0A800] to-transparent" />
-              <span className="size-1.5 rotate-45 bg-[#E0A800]" />
-              <span className="h-px flex-1 bg-gradient-to-r from-[#E0A800] to-transparent" />
+              <span className="h-px flex-1 bg-gradient-to-l from-[#CD2E3A] to-transparent" />
+              <span className="size-1.5 rotate-45 bg-[#CD2E3A]" />
+              <span className="h-px flex-1 bg-gradient-to-r from-[#CD2E3A] to-transparent" />
             </div>
             <p className="mx-auto mt-6 max-w-2xl text-center text-pretty text-[15px] leading-8 text-black/55">
               {FAQ_INTRO.description}
@@ -67,9 +67,9 @@ export default async function FaqPage() {
             </Accordion>
           ) : null}
 
-          <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#E0A800]/25 bg-gradient-to-bl from-[#FDF6E1] to-[#F9EDCB] p-6 sm:p-8">
+          <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#CD2E3A]/25 bg-gradient-to-bl from-[#FFF1F2] to-[#FFE4E6] p-6 sm:p-8">
             <div className="flex items-start gap-4">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#EFC94C] to-[#D99E00] text-[#2A1F00] shadow-[0_8px_18px_-8px_rgba(154,109,0,0.7)]">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#F2A7AD] to-[#CD2E3A] text-[#FFFFFF] shadow-[0_8px_18px_-8px_rgba(154,109,0,0.7)]">
                 <MessageCircleQuestion className="size-5" />
               </span>
               <div>
@@ -77,7 +77,7 @@ export default async function FaqPage() {
                 <p className="mt-2 text-[13px] leading-7 text-black/55">{CONTACT_CARD.description}</p>
                 <Link
                   href={CONTACT_CARD.href}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E0A800]/35 bg-white/80 px-4 py-2 text-[13px] font-bold text-[#8a6a00] transition-colors duration-200 hover:border-[#E0A800]/60"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#CD2E3A]/35 bg-white/80 px-4 py-2 text-[13px] font-bold text-[#A61E2B] transition-colors duration-200 hover:border-[#CD2E3A]/60"
                 >
                   {CONTACT_CARD.cta}
                   <ArrowLeft className="size-3.5" />

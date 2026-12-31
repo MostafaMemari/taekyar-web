@@ -18,9 +18,9 @@ export interface HeroBullet {
 
 export const HERO_BULLETS: HeroBullet[] = [
   { Icon: Tag, label: "رایگان و بدون عضویت" },
-  { Icon: Play, label: "فن‌ها با آموزش ویدیویی" },
+  { Icon: Play, label: "صفحه اختصاصی هر فن" },
   { Icon: ClipboardList, label: "۶ کمربند، دسته‌بندی‌شده" },
-  { Icon: ShieldCheck, label: "بازخورد مستقیم مربی" },
+  { Icon: ShieldCheck, label: "مسیر روشن تا کمربند مشکی" },
 ];
 
 export interface HeroCta {

@@ -39,7 +39,7 @@ export function PostFooter({ slug, title }: { slug: string; title: string }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`اشتراک‌گذاری در ${label}`}
-              className="flex size-10 items-center justify-center rounded-full border border-black/[0.08] bg-white text-black/55 shadow-sm transition-colors duration-200 hover:border-[#E0A800]/50 hover:text-[#a37800]"
+              className="flex size-10 items-center justify-center rounded-full border border-black/[0.08] bg-white text-black/55 shadow-sm transition-colors duration-200 hover:border-[#CD2E3A]/50 hover:text-[#A61E2B]"
             >
               {Icon ? <Icon className="size-4" /> : <span className="text-sm font-black">𝕏</span>}
             </a>
@@ -47,25 +47,25 @@ export function PostFooter({ slug, title }: { slug: string; title: string }) {
         </div>
       </div>
 
-      <div className="relative mt-8 overflow-hidden rounded-[26px] border border-[#E0A800]/25 bg-gradient-to-bl from-[#FDF6E1] via-[#FBF0D2] to-[#F7E9C3] p-6 sm:p-8">
+      <div className="relative mt-8 overflow-hidden rounded-[26px] border border-[#CD2E3A]/25 bg-gradient-to-bl from-[#FFF1F2] via-[#FBF0D2] to-[#F7E9C3] p-6 sm:p-8">
         <span
           aria-hidden="true"
-          className="absolute inset-y-0 start-0 w-1.5 bg-gradient-to-b from-[#EFC94C] via-[#E0A800] to-[#9A6D00]"
+          className="absolute inset-y-0 start-0 w-1.5 bg-gradient-to-b from-[#F2A7AD] via-[#CD2E3A] to-[#8F1D2C]"
         />
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#EFC94C] to-[#D99E00] text-white shadow-[0_10px_20px_-8px_rgba(154,109,0,0.7)]">
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#F2A7AD] to-[#CD2E3A] text-white shadow-[0_10px_20px_-8px_rgba(154,109,0,0.7)]">
             <PenLine className="size-6" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[12px] font-medium text-black/45">نوشتهٔ این مقاله</p>
-            <p className="mt-1 font-heading text-xl text-[#a37800]">{POST_LABELS.author}</p>
+            <p className="mt-1 font-heading text-xl text-[#A61E2B]">{POST_LABELS.author}</p>
             <p className="mt-2 max-w-lg text-[13px] leading-7 text-black/55">
               نکته‌های تمرینی تکواندو را تیم تحریریه تک‌یار با کمک مربی‌ها آماده می‌کند؛ ساده، درست و قابل استفاده در باشگاه و خانه.
             </p>
           </div>
           <Link
             href="/blog"
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-[#E0A800]/40 bg-white/80 px-5 text-sm font-bold text-[#a37800] transition-colors duration-200 hover:border-[#E0A800] hover:bg-white"
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-[#CD2E3A]/40 bg-white/80 px-5 text-sm font-bold text-[#A61E2B] transition-colors duration-200 hover:border-[#CD2E3A] hover:bg-white"
           >
             مقالات بیشتر
             <ArrowLeft className="size-4" />

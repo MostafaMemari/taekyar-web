@@ -2,6 +2,7 @@ import { cache } from "react";
 
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_POST_WHERE } from "./posts";
+import { TECHNIQUE_FAMILIES } from "@/data/techniques";
 
 export const SITEMAP_URLS_PER_FILE = 50_000;
 
@@ -124,6 +125,15 @@ export const getTagSitemapEntries = cache(async (chunk: number): Promise<Sitemap
 
 export const SITEMAP_PAGES = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/techniques", changeFrequency: "weekly", priority: 0.9 },
+  ...TECHNIQUE_FAMILIES.flatMap((family) => [
+    { path: `/techniques/${family.slug}`, changeFrequency: "weekly", priority: 0.8 },
+    ...family.items.map((item) => ({
+      path: `/techniques/${family.slug}/${item.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    })),
+  ]),
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },

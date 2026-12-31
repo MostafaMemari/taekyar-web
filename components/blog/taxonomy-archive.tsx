@@ -41,9 +41,9 @@ interface TaxonomyArchiveProps {
 }
 
 const CHIP_IDLE =
-  "inline-flex items-center rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-bold text-[#1b2330] shadow-[0_2px_10px_-6px_rgba(15,23,42,0.25)] transition-all duration-200 hover:border-[#E0A800]/50 hover:text-[#8a6a00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
+  "inline-flex items-center rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-bold text-[#1b2330] shadow-[0_2px_10px_-6px_rgba(15,23,42,0.25)] transition-all duration-200 hover:border-[#CD2E3A]/50 hover:text-[#A61E2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
 const CHIP_ACTIVE =
-  "inline-flex items-center rounded-full border border-transparent bg-gradient-to-bl from-[#E0A800] via-[#C99416] to-[#9A6D00] px-4 py-2 text-[13px] font-extrabold text-[#2A1F00] shadow-[0_8px_18px_-8px_rgba(154,109,0,0.7)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
+  "inline-flex items-center rounded-full border border-transparent bg-gradient-to-bl from-[#CD2E3A] via-[#B42332] to-[#8F1D2C] px-4 py-2 text-[13px] font-extrabold text-[#FFFFFF] shadow-[0_8px_18px_-8px_rgba(154,109,0,0.7)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
 
 export function TaxonomyArchive({
   title,
@@ -83,7 +83,7 @@ export function TaxonomyArchive({
                   ) : (
                     <Link
                       href={crumb.path}
-                      className="rounded-sm transition-colors hover:text-[#a37800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                      className="rounded-sm transition-colors hover:text-[#A61E2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     >
                       {crumb.name}
                     </Link>
@@ -93,14 +93,14 @@ export function TaxonomyArchive({
             })}
           </nav>
 
-          <h1 className="mt-4 text-center text-balance font-heading text-[2rem] leading-[1.4] text-[#c79500] sm:text-[2.75rem] sm:leading-[1.3] lg:text-[3.25rem] lg:leading-[1.25]">
+          <h1 className="mt-4 text-center text-balance font-heading text-[2rem] leading-[1.4] text-[#B42332] sm:text-[2.75rem] sm:leading-[1.3] lg:text-[3.25rem] lg:leading-[1.25]">
             {heading}
           </h1>
 
           <div aria-hidden="true" className="mx-auto mt-5 flex w-56 items-center gap-2">
-            <span className="h-px flex-1 bg-gradient-to-l from-[#E0A800] to-transparent" />
-            <span className="size-1.5 rotate-45 bg-[#E0A800]" />
-            <span className="h-px flex-1 bg-gradient-to-r from-[#E0A800] to-transparent" />
+            <span className="h-px flex-1 bg-gradient-to-l from-[#CD2E3A] to-transparent" />
+            <span className="size-1.5 rotate-45 bg-[#CD2E3A]" />
+            <span className="h-px flex-1 bg-gradient-to-r from-[#CD2E3A] to-transparent" />
           </div>
 
           {allChip || (chips && chips.length > 0) ? (

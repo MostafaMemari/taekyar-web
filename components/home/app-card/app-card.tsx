@@ -7,9 +7,9 @@ export function AppCard({ appDownloadUrl }: { appDownloadUrl?: string | null }) 
   const href = appDownloadUrl ?? "#download";
 
   return (
-    <Section tone="default" className="bg-[#f5f1ea]">
+    <Section tone="default" className="bg-[#F3F5F8]">
       
-        <div className="relative overflow-hidden rounded-[28px] border border-[#E0A800]/20 bg-gradient-to-bl from-[#FDF6E1] via-[#FBF0D2] to-[#F7E9C3] p-5 shadow-[0_30px_60px_-40px_rgba(154,109,0,0.4)] sm:p-8 lg:p-12">
+        <div className="relative overflow-hidden rounded-[28px] border border-[#CD2E3A]/20 bg-gradient-to-bl from-[#FFF1F2] via-[#FBF0D2] to-[#F7E9C3] p-5 shadow-[0_30px_60px_-40px_rgba(154,109,0,0.4)] sm:p-8 lg:p-12">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 start-1/4 size-72 rounded-full bg-[radial-gradient(circle,rgba(224,168,0,0.25),transparent_65%)]"
@@ -28,7 +28,7 @@ export function AppCard({ appDownloadUrl }: { appDownloadUrl?: string | null }) 
                 {APP_CARD.chips.map((chip) => (
                   <li
                     key={chip}
-                    className="rounded-full border border-[#E0A800]/35 bg-white/70 px-4 py-1.5 text-[12px] font-bold text-[#8a6a00]"
+                    className="rounded-full border border-[#CD2E3A]/35 bg-white/70 px-4 py-1.5 text-[12px] font-bold text-[#A61E2B]"
                   >
                     {chip}
                   </li>
@@ -38,7 +38,7 @@ export function AppCard({ appDownloadUrl }: { appDownloadUrl?: string | null }) 
               <a
                 href={href}
                 {...(appDownloadUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="mt-7 inline-flex h-[52px] items-center gap-2.5 rounded-2xl bg-gradient-to-bl from-[#E0A800] via-[#C99416] to-[#9A6D00] px-7 text-[15px] font-extrabold text-[#2A1F00] shadow-[0_12px_26px_-10px_rgba(154,109,0,0.6)] transition-transform duration-200 hover:-translate-y-0.5"
+                className="mt-7 inline-flex h-[52px] items-center gap-2.5 rounded-2xl bg-gradient-to-bl from-[#CD2E3A] via-[#B42332] to-[#8F1D2C] px-7 text-[15px] font-extrabold text-[#FFFFFF] shadow-[0_12px_26px_-10px_rgba(154,109,0,0.6)] transition-transform duration-200 hover:-translate-y-0.5"
               >
                 <Download className="!size-[18px]" />
                 {APP_CARD.cta}
@@ -52,7 +52,7 @@ export function AppCard({ appDownloadUrl }: { appDownloadUrl?: string | null }) 
                   <span className="flex items-center gap-1" aria-hidden="true">
                     <span className="size-1.5 rounded-full bg-black/15" />
                     <span className="size-1.5 rounded-full bg-black/15" />
-                    <span className="size-1.5 rounded-full bg-[#E0A800]" />
+                    <span className="size-1.5 rounded-full bg-[#CD2E3A]" />
                   </span>
                 </div>
 
@@ -64,8 +64,8 @@ export function AppCard({ appDownloadUrl }: { appDownloadUrl?: string | null }) 
                         key={day}
                         className={
                           active
-                            ? "flex size-8 items-center justify-center rounded-lg bg-gradient-to-b from-[#EFC94C] to-[#D99E00] text-[12px] font-black text-[#2A1F00] shadow-[0_6px_12px_-6px_rgba(154,109,0,0.7)]"
-                            : "flex size-8 items-center justify-center rounded-lg bg-[#FBF9F4] text-[12px] font-bold text-black/45"
+                            ? "flex size-8 items-center justify-center rounded-lg bg-gradient-to-b from-[#F2A7AD] to-[#CD2E3A] text-[12px] font-black text-[#FFFFFF] shadow-[0_6px_12px_-6px_rgba(154,109,0,0.7)]"
+                            : "flex size-8 items-center justify-center rounded-lg bg-[#F8FAFC] text-[12px] font-bold text-black/45"
                         }
                       >
                         {day}
@@ -78,22 +78,22 @@ export function AppCard({ appDownloadUrl }: { appDownloadUrl?: string | null }) 
                   {APP_CARD.mockup.rows.map((row) => (
                     <li
                       key={row.title}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-black/[0.06] bg-[#FBF9F4] px-3.5 py-3"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-black/[0.06] bg-[#F8FAFC] px-3.5 py-3"
                     >
                       <span className="flex items-center gap-2 text-[13px] font-bold text-[#1b2330]">
-                        <span className="flex size-5 items-center justify-center rounded-md bg-[#E0A800]/15 text-[10px] font-black text-[#a37800]">
+                        <span className="flex size-5 items-center justify-center rounded-md bg-[#CD2E3A]/15 text-[10px] font-black text-[#A61E2B]">
                           ✦
                         </span>
                         {row.title}
                       </span>
-                      <span className="rounded-md bg-[#E0A800]/12 px-2 py-0.5 text-[11px] font-black tabular-nums text-[#8a6a00]">
+                      <span className="rounded-md bg-[#CD2E3A]/12 px-2 py-0.5 text-[11px] font-black tabular-nums text-[#A61E2B]">
                         {row.badge}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <p className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-[#FBF5E4] px-3 py-2.5 text-center text-[11px] font-bold text-[#8a6a00]">
+                <p className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-[#FFF1F2] px-3 py-2.5 text-center text-[11px] font-bold text-[#A61E2B]">
                   <Sparkles className="!size-3.5" />
                   {APP_CARD.mockup.footer}
                 </p>

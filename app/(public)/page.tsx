@@ -1,43 +1,59 @@
+import { AppIntro } from "@/components/home/reference/app-intro";
+import { BeltPath } from "@/components/home/reference/belt-path";
+import { ReferenceFamilies } from "@/components/home/reference/families";
+import { ReferenceTools } from "@/components/home/reference/tools";
 import { Hero } from "@/components/home/hero/hero";
-import { Steps } from "@/components/home/steps/steps";
-import { Belts } from "@/components/home/belts/belts";
-import { SectionCategories } from "@/components/home/categories/section-categories";
-import { TechniquesEncyclopedia } from "@/components/home/techniques/techniques-encyclopedia";
-import { AppCard } from "@/components/home/app-card/app-card";
-import { TechniqueShuffle } from "@/components/home/techniques/technique-shuffle";
 import { BlogPreview } from "@/components/home/blog-preview/blog-preview";
-import { Values } from "@/components/home/values/values";
-import { Roadmap } from "@/components/home/roadmap/roadmap";
-import { Checklist } from "@/components/home/checklist/checklist";
 import { Faq } from "@/components/home/faq/faq";
-import { CtaSection } from "@/components/home/cta/cta";
-import { getCategoryTree } from "@/lib/blog";
+import { Section } from "@/components/shared/section";
+import { FAMILIES_SECTION, TOOLS_SECTION } from "@/data/home/reference";
+import { BELTS_SECTION } from "@/data/home/landing";
 import { getSiteSettings } from "@/lib/site/site-settings";
 
 export default async function Home() {
   const settings = await getSiteSettings();
-  const categories = await getCategoryTree();
-  const techniqueCategoryPath = categories.find((c) => c.name === "تکنیک‌ها")?.path ?? null;
 
   return (
     <>
-      <Hero
-        appDownloadUrl={settings.appDownloadUrl}
-        postsCount={categories.reduce((sum, category) => sum + category.postCount, 0)}
-        categoriesCount={categories.length}
-      />
-      <Steps />
-      <Belts />
-      <SectionCategories categories={categories} />
-      <TechniquesEncyclopedia techniqueCategoryPath={techniqueCategoryPath} />
-      <AppCard appDownloadUrl={settings.appDownloadUrl} />
-      <TechniqueShuffle techniqueCategoryPath={techniqueCategoryPath} />
+      <Hero appDownloadUrl={settings.appDownloadUrl} />
+      <Section id="belts" className="bg-slate-50">
+        <div className="max-w-2xl">
+          <h2 className="text-balance font-heading text-3xl leading-snug text-slate-950 sm:text-4xl sm:leading-snug">
+            {BELTS_SECTION.title}
+          </h2>
+          <p className="mt-4 text-[15px] leading-8 text-slate-600">{BELTS_SECTION.description}</p>
+        </div>
+        <div className="mt-10">
+          <BeltPath />
+        </div>
+      </Section>
+      <Section id="families" className="bg-white">
+        <div className="max-w-2xl">
+          <h2 className="text-balance font-heading text-3xl leading-snug text-slate-950 sm:text-4xl sm:leading-snug">
+            {FAMILIES_SECTION.title}
+          </h2>
+          <p className="mt-4 text-[15px] leading-8 text-slate-600">{FAMILIES_SECTION.description}</p>
+        </div>
+        <div className="mt-10">
+          <ReferenceFamilies />
+        </div>
+      </Section>
+      <Section id="tools" className="bg-slate-50">
+        <div className="max-w-2xl">
+          <h2 className="text-balance font-heading text-3xl leading-snug text-slate-950 sm:text-4xl sm:leading-snug">
+            {TOOLS_SECTION.title}
+          </h2>
+          <p className="mt-4 text-[15px] leading-8 text-slate-600">{TOOLS_SECTION.description}</p>
+        </div>
+        <div className="mt-10">
+          <ReferenceTools />
+        </div>
+      </Section>
       <BlogPreview />
-      <Values />
-      <Roadmap />
-      <Checklist />
+      <Section className="bg-white">
+        <AppIntro appDownloadUrl={settings.appDownloadUrl} />
+      </Section>
       <Faq />
-      <CtaSection appDownloadUrl={settings.appDownloadUrl} />
     </>
   );
 }

@@ -9,6 +9,7 @@ import { r2PublicUrl } from "@/lib/media/r2-url";
 import { postHref } from "@/lib/routes";
 import { formatFaDate } from "@/lib/utils";
 import { BLOG_SECTION } from "@/data/home/landing";
+import { STUDY_PATHS } from "@/data/home/reference";
 
 const COUNT = 4;
 
@@ -17,7 +18,7 @@ export async function BlogPreview() {
   const latest = posts.slice(0, COUNT);
 
   return (
-    <Section id="blog-preview" tone="default" className="bg-[#f5f1ea]">
+    <Section id="blog-preview" tone="default" className="bg-slate-50">
       
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
@@ -30,7 +31,7 @@ export async function BlogPreview() {
           </div>
           <Link
             href="/blog"
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-black/[0.09] bg-white px-5 text-sm font-bold text-[#1b2330] shadow-sm transition-colors duration-200 hover:border-[#E0A800]/50 hover:text-[#a37800]"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-black/[0.09] bg-white px-5 text-sm font-bold text-[#1b2330] shadow-sm transition-colors duration-200 hover:border-[#CD2E3A]/50 hover:text-[#A61E2B]"
           >
             {BLOG_SECTION.actionLabel}
             <ArrowLeft className="!size-4" />
@@ -64,7 +65,7 @@ export async function BlogPreview() {
                   <div className="flex min-w-0 flex-1 flex-col p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       {post.category ? (
-                        <span className="rounded-full bg-[#FDF3D7] px-2.5 py-1 text-[11px] font-bold text-[#8a6a00]">
+                        <span className="rounded-full bg-[#FFE4E6] px-2.5 py-1 text-[11px] font-bold text-[#A61E2B]">
                           {post.category}
                         </span>
                       ) : null}
@@ -74,7 +75,7 @@ export async function BlogPreview() {
                         </span>
                       ) : null}
                     </div>
-                    <h3 className="mt-2.5 text-[15px] font-extrabold leading-7 text-[#1b2330] transition-colors duration-200 group-hover:text-[#a37800]">
+                    <h3 className="mt-2.5 text-[15px] font-extrabold leading-7 text-[#1b2330] transition-colors duration-200 group-hover:text-[#A61E2B]">
                       {post.title}
                     </h3>
                   </div>
@@ -83,7 +84,25 @@ export async function BlogPreview() {
             </li>
           ))}
         </ul>
-      ) : null}
+      ) : (
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {STUDY_PATHS.map((path) => (
+            <li key={path.title}>
+              <Link
+                href={path.href}
+                className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#0047A0]/30"
+              >
+                <h3 className="font-heading text-xl text-slate-950">{path.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-8 text-slate-600">{path.description}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0047A0]">
+                  {path.label}
+                  <ArrowLeft aria-hidden="true" className="size-4 transition-transform group-hover:-translate-x-0.5" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </Section>
   );
 }

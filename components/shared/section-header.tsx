@@ -11,11 +11,11 @@ export function Eyebrow({ children, className }: { children: React.ReactNode; cl
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-[#E0A800]/25 bg-[#E0A800]/[0.08] px-3 py-1 text-xs font-bold text-[#a37800]",
+        "inline-flex items-center gap-2 rounded-full border border-[#CD2E3A]/25 bg-[#CD2E3A]/[0.08] px-3 py-1 text-xs font-bold text-[#A61E2B]",
         className,
       )}
     >
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-[#E0A800]" />
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-[#CD2E3A]" />
       {children}
     </span>
   );

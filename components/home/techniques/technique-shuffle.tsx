@@ -24,7 +24,7 @@ export function TechniqueShuffle({ techniqueCategoryPath }: TechniqueShuffleProp
             {TECHNIQUE_SHUFFLE.description}
           </p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E0A800]/25 bg-[#E0A800]/[0.08] px-3 py-1.5 text-xs font-bold text-[#a37800]">
+        <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#CD2E3A]/25 bg-[#CD2E3A]/[0.08] px-3 py-1.5 text-xs font-bold text-[#A61E2B]">
           <Repeat className="size-3.5" />
           هر بار متفاوت
         </span>
@@ -35,7 +35,7 @@ export function TechniqueShuffle({ techniqueCategoryPath }: TechniqueShuffleProp
       <div className="mt-8 flex justify-center">
         <Link
           href={href}
-          className="inline-flex items-center gap-2 rounded-full border border-[#E0A800]/35 bg-[#FBF5E4] px-5 py-2.5 text-[13px] font-bold text-[#8a6a00] transition-colors duration-200 hover:border-[#E0A800]/60"
+          className="inline-flex items-center gap-2 rounded-full border border-[#CD2E3A]/35 bg-[#FFF1F2] px-5 py-2.5 text-[13px] font-bold text-[#A61E2B] transition-colors duration-200 hover:border-[#CD2E3A]/60"
         >
           {TECHNIQUE_SHUFFLE.actionLabel}
           <ArrowLeft className="size-4" />

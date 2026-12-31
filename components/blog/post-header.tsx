@@ -25,7 +25,7 @@ export function PostHeader({ post, trail }: PostHeaderProps) {
         {crumbs.map((crumb, index) => (
           <span key={crumb.path} className="inline-flex items-center gap-1">
             {index > 0 ? <ChevronLeft aria-hidden="true" className="size-3 text-black/25" /> : null}
-            <Link href={crumb.path} className="transition-colors hover:text-[#a37800]">
+            <Link href={crumb.path} className="transition-colors hover:text-[#A61E2B]">
               {crumb.name}
             </Link>
           </span>
@@ -64,17 +64,17 @@ export function PostHeader({ post, trail }: PostHeaderProps) {
       </h1>
 
       <div aria-hidden="true" className="mx-auto mt-5 flex w-56 items-center gap-2">
-        <span className="h-px flex-1 bg-gradient-to-l from-[#E0A800] to-transparent" />
-        <span className="size-1.5 rotate-45 bg-[#E0A800]" />
-        <span className="h-px flex-1 bg-gradient-to-r from-[#E0A800] to-transparent" />
+        <span className="h-px flex-1 bg-gradient-to-l from-[#CD2E3A] to-transparent" />
+        <span className="size-1.5 rotate-45 bg-[#CD2E3A]" />
+        <span className="h-px flex-1 bg-gradient-to-r from-[#CD2E3A] to-transparent" />
       </div>
 
       <div className="mx-auto mt-6 inline-flex items-center gap-3 rounded-full border border-black/[0.06] bg-white px-5 py-2.5 shadow-[0_10px_26px_-16px_rgba(15,23,42,0.3)]">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#EFC94C] to-[#D99E00] text-white shadow-[0_6px_12px_-6px_rgba(154,109,0,0.6)]">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#F2A7AD] to-[#CD2E3A] text-white shadow-[0_6px_12px_-6px_rgba(154,109,0,0.6)]">
           <PenLine className="size-4" />
         </span>
         <span className="text-[13px]">
-          <span className="font-extrabold text-[#a37800]">{POST_LABELS.author}</span>
+          <span className="font-extrabold text-[#A61E2B]">{POST_LABELS.author}</span>
           {post.date ? (
             <span className="inline-flex items-center gap-1 text-black/50">
               <span aria-hidden="true" className="mx-2 inline-block size-1 rounded-full bg-black/20" />

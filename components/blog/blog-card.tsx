@@ -29,7 +29,7 @@ export function CardCover({ post }: { post: BlogPost }) {
         <ImagePlaceholder icon={Newspaper} iconClassName="group-hover/card:scale-[1.08]" />
       )}
       {post.category ? (
-        <Badge className="absolute start-3 top-3 border-none bg-gradient-to-bl from-[#E0A800] via-[#C99416] to-[#9A6D00] text-[11px] font-extrabold tracking-tight text-[#2A1F00] shadow-[0_6px_16px_-6px_rgba(154,109,0,0.6)] sm:text-xs">
+        <Badge className="absolute start-3 top-3 border-none bg-gradient-to-bl from-[#CD2E3A] via-[#B42332] to-[#8F1D2C] text-[11px] font-extrabold tracking-tight text-[#FFFFFF] shadow-[0_6px_16px_-6px_rgba(154,109,0,0.6)] sm:text-xs">
           {post.category}
         </Badge>
       ) : null}
@@ -91,13 +91,13 @@ export function BlogCard({ post, featured }: { post: BlogPost; featured?: boolea
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-dashed border-black/[0.08] pt-3 text-[11px] font-medium text-black/45 sm:text-xs">
               {post.readTimeMinutes ? (
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="size-3.5 text-[#E0A800]" />
+                  <Clock className="size-3.5 text-[#CD2E3A]" />
                   {toFaDigits(post.readTimeMinutes)} {BLOG_INDEX_LABELS.readTimeSuffix}
                 </span>
               ) : null}
               {post.date ? (
                 <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays className="size-3.5 text-[#E0A800]" />
+                  <CalendarDays className="size-3.5 text-[#CD2E3A]" />
                   {formatFaDate(post.date)}
                 </span>
               ) : null}

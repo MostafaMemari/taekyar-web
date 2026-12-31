@@ -61,8 +61,8 @@
 }
 
 :root {
-  --brand: #c79500;
-  --brand-foreground: #2a1f00;
+  --brand: #cd2e3a;
+  --brand-foreground: #ffffff;
 
   --background: #0b1220;
   --foreground: #f8fafc;
@@ -289,8 +289,8 @@
 }
 
 @utility bg-warm-dots {
-  background-color: #faf3e6;
-  background-image: radial-gradient(rgba(166, 124, 0, 0.13) 1px, transparent 1.4px);
+  background-color: #f8fafc;
+  background-image: radial-gradient(rgba(0, 71, 160, 0.10) 1px, transparent 1.4px);
   background-size: 22px 22px;
 }
 

@@ -28,12 +28,12 @@ export function TechniqueShuffleCards() {
           <div className="flex h-full flex-col rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_14px_30px_-24px_rgba(15,23,42,0.3)]">
             <div className="flex items-center justify-between gap-3">
               <span
-                className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#EFC94C] to-[#D99E00] text-base font-black text-[#2A1F00] shadow-[0_8px_18px_-8px_rgba(154,109,0,0.7)]"
+                className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#F2A7AD] to-[#CD2E3A] text-base font-black text-[#FFFFFF] shadow-[0_8px_18px_-8px_rgba(154,109,0,0.7)]"
                 dir="ltr"
               >
                 {technique.korean}
               </span>
-              <span className="rounded-full bg-[#E0A800]/12 px-2.5 py-1 text-[11px] font-black text-[#8a6a00]">
+              <span className="rounded-full bg-[#CD2E3A]/12 px-2.5 py-1 text-[11px] font-black text-[#A61E2B]">
                 {technique.group}
               </span>
             </div>

@@ -20,7 +20,7 @@ export function Checklist() {
           {CHECKLIST.items.map((item) => (
             <li key={item} className="flex items-center justify-between gap-4">
               <span className="text-[14px] font-medium text-black/60">{item}</span>
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#E0A800]/15 text-[#a37800]">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#CD2E3A]/15 text-[#A61E2B]">
                 <Check className="!size-3.5" />
               </span>
             </li>
@@ -41,25 +41,25 @@ export function Checklist() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
           <Link
             href="/blog"
-            className="rounded-full border border-[#E0A800]/35 bg-[#FBF5E4] px-4 py-2 text-[13px] font-bold text-[#8a6a00] transition-colors duration-200 hover:border-[#E0A800]/60"
+            className="rounded-full border border-[#CD2E3A]/35 bg-[#FFF1F2] px-4 py-2 text-[13px] font-bold text-[#A61E2B] transition-colors duration-200 hover:border-[#CD2E3A]/60"
           >
             مقالات تکواندو
           </Link>
           <Link
             href="#belts"
-            className="rounded-full border border-[#E0A800]/35 bg-[#FBF5E4] px-4 py-2 text-[13px] font-bold text-[#8a6a00] transition-colors duration-200 hover:border-[#E0A800]/60"
+            className="rounded-full border border-[#CD2E3A]/35 bg-[#FFF1F2] px-4 py-2 text-[13px] font-bold text-[#A61E2B] transition-colors duration-200 hover:border-[#CD2E3A]/60"
           >
             کمربندها
           </Link>
           <Link
             href="#download"
-            className="rounded-full border border-[#E0A800]/35 bg-[#FBF5E4] px-4 py-2 text-[13px] font-bold text-[#8a6a00] transition-colors duration-200 hover:border-[#E0A800]/60"
+            className="rounded-full border border-[#CD2E3A]/35 bg-[#FFF1F2] px-4 py-2 text-[13px] font-bold text-[#A61E2B] transition-colors duration-200 hover:border-[#CD2E3A]/60"
           >
             دانلود اپلیکیشن
           </Link>
           <Link
             href="/contact"
-            className="rounded-full border border-[#E0A800]/35 bg-[#FBF5E4] px-4 py-2 text-[13px] font-bold text-[#8a6a00] transition-colors duration-200 hover:border-[#E0A800]/60"
+            className="rounded-full border border-[#CD2E3A]/35 bg-[#FFF1F2] px-4 py-2 text-[13px] font-bold text-[#A61E2B] transition-colors duration-200 hover:border-[#CD2E3A]/60"
           >
             تماس با ما
           </Link>

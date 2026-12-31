@@ -1,124 +1,105 @@
+import Link from "next/link";
+import { ArrowLeft, BookOpenCheck, Download } from "lucide-react";
+
+import { TechniqueSearch } from "@/components/home/reference/technique-search";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { REFERENCE_HERO } from "@/data/home/reference";
+import { BELT_LEVELS } from "@/data/shared/belts";
+import { TECHNIQUE_FAMILIES } from "@/data/techniques";
 import { toFaDigits } from "@/lib/utils";
-import {
-  HERO_BADGE,
-  HERO_BULLETS,
-  HERO_CONTENT,
-  HERO_PRIMARY_CTA,
-  HERO_SECONDARY_CTA,
-} from "@/data/home/hero";
-import { HeroMascot } from "@/components/home/hero/hero-mascot";
 
 interface HeroProps {
   appDownloadUrl?: string | null;
-  postsCount: number;
-  categoriesCount: number;
 }
 
-export function Hero({ appDownloadUrl, postsCount, categoriesCount }: HeroProps) {
-  const downloadHref = appDownloadUrl ?? HERO_PRIMARY_CTA.href;
-  const stats: Array<{ value: string; label: string }> = [
-    { value: toFaDigits(postsCount), label: "مقاله" },
-    { value: toFaDigits(categoriesCount), label: "دسته‌بندی‌ها" },
-    { value: "۶", label: "کمربندها" },
-    { value: "+۵۰۰", label: "ورزشکار" },
-    { value: "+۲۰", label: "مربی" },
+export function Hero({ appDownloadUrl }: HeroProps) {
+  const total = TECHNIQUE_FAMILIES.reduce((sum, family) => sum + family.items.length, 0);
+  const stats = [
+    { value: toFaDigits(total), label: "فن و فرم در دانشنامه" },
+    { value: toFaDigits(TECHNIQUE_FAMILIES.length), label: "خانواده فن" },
+    { value: toFaDigits(BELT_LEVELS.length), label: "کمربند تا مشکی" },
   ];
 
   return (
-    <section className="relative isolate overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[linear-gradient(to_left,rgba(224,168,0,0.09),transparent_55%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_left,rgba(15,23,42,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.045)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
-      />
-
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 pb-10 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-6 lg:px-8 lg:pt-20">
-        <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-start">
-          <h1 className="text-balance text-[2.5rem] font-heading leading-[1.18] text-[#1b2330] sm:text-5xl sm:leading-[1.14] lg:text-[3.25rem] lg:leading-[1.12]">
-            <span className="block">{HERO_CONTENT.title.line1}</span>
-            <span className="block">{HERO_CONTENT.title.line2}</span>
-            <span className="block text-[#d99e00]">{HERO_CONTENT.title.line3}</span>
-          </h1>
-
-          <p className="mt-6 max-w-xl text-pretty text-[15px] leading-8 text-black/55 sm:text-base sm:leading-9">
-            <strong className="font-extrabold text-[#c79500]">
-              {HERO_CONTENT.descriptionLead}
-            </strong>{" "}
-            {HERO_CONTENT.description}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-            <a
-              href={downloadHref}
-              {...(appDownloadUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="inline-flex h-[52px] items-center gap-2.5 rounded-2xl bg-gradient-to-bl from-[#E0A800] via-[#C99416] to-[#9A6D00] px-7 text-[15px] font-extrabold text-[#2A1F00] shadow-[0_10px_24px_-10px_rgba(154,109,0,0.55)] transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <HERO_PRIMARY_CTA.Icon className="!size-[18px]" />
-              {HERO_PRIMARY_CTA.label}
-            </a>
-            <a
-              href={HERO_SECONDARY_CTA.href}
-              className="inline-flex h-[52px] items-center gap-2.5 rounded-2xl bg-[#1b2330] px-6 text-[15px] font-bold text-white transition-colors duration-200 hover:bg-[#26304a]"
-            >
-              <HERO_SECONDARY_CTA.Icon className="!size-[18px]" />
-              {HERO_SECONDARY_CTA.label}
-            </a>
-          </div>
-
-          <ul className="mt-9 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-            {HERO_BULLETS.map(({ Icon, label }) => (
-              <li
-                key={label}
-                className="inline-flex items-center gap-2 text-[13px] font-medium text-black/60"
-              >
-                <Icon aria-hidden="true" className="!size-4 shrink-0 text-[#d99e00]" />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="order-1 lg:order-2">
-          <div className="relative mx-auto w-fit">
-            <div
-              aria-hidden="true"
-              className="absolute left-1/2 top-1/2 size-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(224,168,0,0.18),transparent_62%)]"
-            />
-            <HeroMascot />
-            <div
-              aria-hidden="true"
-              className="mx-auto mt-3 h-5 w-3/5 rounded-[50%] bg-black/10 blur-lg motion-reduce:animate-none animate-[hero-shadow_5s_ease-in-out_infinite]"
-            />
-
-            <div className="absolute -top-6 end-0 z-20 rounded-2xl border border-black/[0.06] bg-white px-5 py-3 text-center shadow-[0_18px_40px_-18px_rgba(15,23,42,0.25)]">
-              <p className="text-2xl font-black leading-none text-[#d99e00]">
-                {HERO_BADGE.value}
-              </p>
-              <p className="mt-1.5 text-[11px] font-bold leading-5 text-black/60">
-                {HERO_BADGE.label}
-              </p>
-            </div>
-          </div>
-        </div>
+    <section className="relative isolate overflow-hidden bg-white">
+      <div aria-hidden="true" className="absolute inset-y-0 end-0 -z-10 w-1/2 bg-[linear-gradient(135deg,rgba(0,71,160,0.07),rgba(205,46,58,0.07))]" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 flex h-1.5">
+        {BELT_LEVELS.map((belt) => (
+          <span key={belt.slug} className="flex-1 border-b border-black/5" style={{ backgroundColor: belt.color }} />
+        ))}
       </div>
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pb-20 lg:pt-20">
+        <div>
+          <Badge variant="outline" className="border-[#0047A0]/25 bg-[#0047A0]/5 px-3 py-1 text-[#0047A0]">
+            <BookOpenCheck aria-hidden="true" />
+            {REFERENCE_HERO.eyebrow}
+          </Badge>
+          <h1 className="mt-5 text-balance font-heading text-5xl leading-[1.2] text-slate-950 sm:text-6xl sm:leading-[1.15]">
+            {REFERENCE_HERO.title}
+          </h1>
+          <p className="mt-5 max-w-2xl text-pretty text-base leading-9 text-slate-600">
+            {REFERENCE_HERO.description}
+          </p>
+          <div className="mt-8 max-w-2xl">
+            <TechniqueSearch />
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="h-12 rounded-xl bg-[#CD2E3A] px-6 font-extrabold text-white hover:bg-[#B42332]">
+              <Link href={REFERENCE_HERO.primaryCta.href}>
+                {REFERENCE_HERO.primaryCta.label}
+                <ArrowLeft aria-hidden="true" />
+              </Link>
+            </Button>
+            {appDownloadUrl ? (
+              <Button asChild size="lg" variant="outline" className="h-12 rounded-xl border-slate-300 bg-white px-6 font-bold text-slate-900">
+                <a href={appDownloadUrl} target="_blank" rel="noopener noreferrer">
+                  <Download aria-hidden="true" />
+                  دانلود اپ تک‌یار
+                </a>
+              </Button>
+            ) : (
+              <Button asChild size="lg" variant="outline" className="h-12 rounded-xl border-slate-300 bg-white px-6 font-bold text-slate-900">
+                <Link href={REFERENCE_HERO.secondaryCta.href}>{REFERENCE_HERO.secondaryCta.label}</Link>
+              </Button>
+            )}
+          </div>
+        </div>
 
-      <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {stats.map((stat) => (
-            <li
-              key={stat.label}
-              className="rounded-[13px] border border-black/[0.09] bg-white px-4 py-4 text-center shadow-[0_10px_24px_-18px_rgba(15,23,42,0.25)]"
-            >
-              <span className="block text-[11px] font-medium text-black/50">{stat.label}</span>
-              <span className="mt-1 block text-xl font-black tabular-nums text-[#1b2330]">
-                {stat.value}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="relative">
+          <div className="overflow-hidden rounded-[2rem] bg-slate-950 p-6 text-white shadow-[0_32px_70px_-36px_rgba(15,23,42,0.65)] sm:p-8">
+            <div aria-hidden="true" className="flex h-2 overflow-hidden rounded-full">
+              <span className="flex-1 bg-[#CD2E3A]" />
+              <span className="flex-1 bg-white" />
+              <span className="flex-1 bg-[#0047A0]" />
+            </div>
+            <p className="mt-8 text-sm font-bold text-slate-300">فن منتخب امروز</p>
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="font-heading text-4xl leading-snug">دولیو چاگی</h2>
+                <p dir="ltr" className="mt-1 text-left text-sm font-semibold tracking-wide text-slate-400">Dollyeo Chagi · 돌려차기</p>
+              </div>
+              <Badge className="bg-white text-slate-950 hover:bg-white">کمربند سبز</Badge>
+            </div>
+            <p className="mt-5 leading-8 text-slate-300">
+              ضربه گردشی اصلی تکواندو؛ چرخش لگن، ضربه با روی پا و بازگشت سریع به گارد را قدم‌به‌قدم یاد بگیر.
+            </p>
+            <Button asChild size="lg" className="mt-7 h-12 rounded-xl bg-white px-6 font-extrabold text-slate-950 hover:bg-slate-200">
+              <Link href="/techniques/chagi/dollyo-chagi">
+                دیدن صفحه فن
+                <ArrowLeft aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+          <dl className="mt-4 grid grid-cols-3 gap-3">
+            {stats.map((stat) => (
+              <div key={stat.label} className="rounded-2xl border border-slate-200 bg-white px-3 py-4 text-center shadow-sm">
+                <dd className="text-2xl font-black text-slate-950">{stat.value}</dd>
+                <dt className="mt-1 text-[11px] font-bold leading-5 text-slate-500">{stat.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

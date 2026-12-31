@@ -46,8 +46,8 @@ function buildCards(categories: PublicCategoryNode[]): SectionCard[] {
       key: "blog",
       href: "/blog",
       Icon: BookOpen,
-      accent: "#E0A800",
-      pillTint: "bg-[#FDF3D7] text-[#8a6a00]",
+      accent: "#CD2E3A",
+      pillTint: "bg-[#FFE4E6] text-[#A61E2B]",
       title: "مقالات آموزشی",
       pill: `${toFaDigits(total)} مقاله`,
       description:
@@ -85,8 +85,8 @@ function buildCards(categories: PublicCategoryNode[]): SectionCard[] {
       key: "download",
       href: "#download",
       Icon: Download,
-      accent: "#E0A800",
-      pillTint: "bg-[#FDF3D7] text-[#8a6a00]",
+      accent: "#CD2E3A",
+      pillTint: "bg-[#FFE4E6] text-[#A61E2B]",
       title: "دانلود اپلیکیشن",
       pill: "رایگان",
       description:
@@ -158,7 +158,7 @@ export function SectionCategories({ categories }: { categories: PublicCategoryNo
 
                 <p className="text-[13px] leading-7 text-black/55">{card.description}</p>
 
-                <span className="mt-auto flex items-center justify-between gap-3 border-t border-black/[0.06] pt-4 text-sm font-extrabold text-[#c79500]">
+                <span className="mt-auto flex items-center justify-between gap-3 border-t border-black/[0.06] pt-4 text-sm font-extrabold text-[#B42332]">
                   ورود به بخش
                   <span
                     className="flex size-7 items-center justify-center rounded-full text-white transition-transform duration-200 group-hover:-translate-x-0.5"

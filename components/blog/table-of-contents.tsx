@@ -18,8 +18,8 @@ export function TableOfContents({ items }: TableOfContentsProps) {
 
   return (
     <div className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-[0_18px_40px_-30px_rgba(15,23,42,0.35)]">
-      <div className="flex items-center justify-between gap-2 border-b border-[#E0A800]/25 pb-3">
-        <span className="inline-flex items-center gap-2 text-sm font-extrabold text-[#a37800]">
+      <div className="flex items-center justify-between gap-2 border-b border-[#CD2E3A]/25 pb-3">
+        <span className="inline-flex items-center gap-2 text-sm font-extrabold text-[#A61E2B]">
           <List className="size-4" />
           {POST_LABELS.tocTitle}
         </span>
@@ -40,14 +40,14 @@ export function TableOfContents({ items }: TableOfContentsProps) {
                   aria-current={active ? "true" : undefined}
                   className={cn(
                     "group flex items-start gap-2.5 rounded-xl px-2 py-2 transition-colors",
-                    active ? "bg-[#E0A800]/[0.08]" : "hover:bg-black/[0.03]",
+                    active ? "bg-[#CD2E3A]/[0.08]" : "hover:bg-black/[0.03]",
                   )}
                 >
                   <span
                     className={cn(
                       "flex size-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-black transition-colors",
                       active
-                        ? "bg-gradient-to-b from-[#EFC94C] to-[#D99E00] text-[#2A1F00] shadow-[0_6px_12px_-6px_rgba(154,109,0,0.6)]"
+                        ? "bg-gradient-to-b from-[#F2A7AD] to-[#CD2E3A] text-[#FFFFFF] shadow-[0_6px_12px_-6px_rgba(154,109,0,0.6)]"
                         : "bg-[#F5F1EA] text-black/45",
                     )}
                   >
@@ -56,7 +56,7 @@ export function TableOfContents({ items }: TableOfContentsProps) {
                   <span
                     className={cn(
                       "text-[13px] leading-6",
-                      active ? "font-extrabold text-[#a37800]" : "font-medium text-black/55 group-hover:text-[#1b2330]",
+                      active ? "font-extrabold text-[#A61E2B]" : "font-medium text-black/55 group-hover:text-[#1b2330]",
                     )}
                   >
                     {item.text}
