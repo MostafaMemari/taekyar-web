@@ -77,7 +77,7 @@ export default async function EditTechniquePage({ params }: EditTechniquePagePro
           technique.extras &&
           typeof technique.extras === "object" &&
           !Array.isArray(technique.extras)
-            ? (technique.extras as Record<string, unknown>)
+            ? (technique.extras as TechniqueInput["extras"])
             : {},
         sortOrder: technique.sortOrder,
         status: technique.status,

@@ -1,3 +1,5 @@
+import type { Prisma } from "@prisma/client";
+
 export type CommentStatus = "PENDING" | "APPROVED" | "REJECTED";
 
 export type PostPublishStatus = "DRAFT" | "PUBLISHED";
@@ -222,7 +224,7 @@ export interface TechniqueInput {
   dose: { level: string; prescription: string }[];
   combinations: (string | string[])[];
   mastery: string[];
-  extras: Record<string, unknown>;
+  extras: Prisma.InputJsonObject;
   sortOrder: number;
   status: TechniquePublishStatus;
 }
