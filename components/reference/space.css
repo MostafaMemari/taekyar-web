@@ -4,8 +4,8 @@
   --line:#e4e6ec; --red:#cd2e3a; --blue:#0047a0; --black-band:#101114; --on-black:#f5f6f8;
   --shadow:0 18px 44px -18px rgba(16,17,20,.28);
 }
-@media (prefers-color-scheme:dark){.space-ref{--bg:#0d0e11;--surface:#16181d;--surface2:#1e2128;--ink:#f2f3f6;--muted:#a6abb8;--line:#262a33;--black-band:#050607;--shadow:0 18px 44px -18px rgba(0,0,0,.7)}
-}
+.space-ref{color-scheme:light}
+.space-ref[data-theme="dark"]{color-scheme:dark;--bg:#0d0e11;--surface:#16181d;--surface2:#1e2128;--ink:#f2f3f6;--muted:#a6abb8;--line:#262a33;--black-band:#050607;--shadow:0 18px 44px -18px rgba(0,0,0,.7)}
 .space-ref *{box-sizing:border-box}
 .space-ref{scroll-behavior:smooth}
 .space-ref{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-vazirmatn),Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.85;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -37,12 +37,17 @@
 .space-ref .btn-ghost:hover{background:var(--surface2)}
 .space-ref .hbar .btn{min-height:44px;padding:8px 18px;flex:none}
 .space-ref .burger{display:none;margin-inline-start:auto;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:12px;font-size:1.15rem}
+.space-ref .theme-toggle{flex:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.space-ref .theme-toggle:hover{color:var(--ink);background:var(--surface2)}
 @media(max-width:920px){.space-ref nav.main{display:none;position:absolute;top:100%;inset-inline:0;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px 16px;gap:2px}
 .space-ref nav.main.open{display:flex}
 .space-ref .burger{display:block}
 .space-ref .hbar{gap:12px}
 .space-ref .hbar .btn{margin-inline-start:0}
 .space-ref .burger{margin-inline-start:auto}
+}
+@media(max-width:480px){.space-ref .hbar{gap:8px}
+.space-ref .hbar .btn{padding:8px 12px}
 }
 .space-ref .hero{padding:56px 0 34px}
 .space-ref .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}

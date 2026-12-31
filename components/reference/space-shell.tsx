@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useCallback, useContext, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import { createContext, useCallback, useContext, useRef, useState, useSyncExternalStore } from "react";
 import "./space.css";
 
 const ToastContext = createContext<(message: string) => void>(() => {});
@@ -18,6 +19,19 @@ export function SpaceShell({
   children: React.ReactNode;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const theme = useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener("taekyar-theme-change", onChange);
+      return () => window.removeEventListener("taekyar-theme-change", onChange);
+    },
+    () => (window.localStorage.getItem("taekyar-theme") === "dark" ? "dark" : "light"),
+    () => "light",
+  );
+
+  const toggleTheme = useCallback(() => {
+    window.localStorage.setItem("taekyar-theme", theme === "dark" ? "light" : "dark");
+    window.dispatchEvent(new Event("taekyar-theme-change"));
+  }, [theme]);
   const [toast, setToast] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -29,7 +43,7 @@ export function SpaceShell({
 
   return (
     <ToastContext.Provider value={showToast}>
-      <div className="space-ref">
+      <div className="space-ref" data-theme={theme}>
         <header>
           <div className="wrap hbar">
             <Link className="logo" href="/">
@@ -44,6 +58,7 @@ export function SpaceShell({
               <Link href="/#articles" onClick={() => setMenuOpen(false)}>مجله</Link>
               <Link href="/#app" onClick={() => setMenuOpen(false)}>اپ تک‌یار</Link>
             </nav>
+            <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
             <a className="btn btn-red" href={appDownloadUrl} target="_blank" rel="noopener">دانلود اپ</a>
           </div>
         </header>
