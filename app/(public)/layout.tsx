@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/header/header";
 import { ScrollReset } from "@/components/layout/scroll-reset";
 import { ReadingProgress } from "@/components/shared/reading-progress";
 import { Toaster } from "@/components/ui/toast";
+import { PublicShell } from "@/components/layout/public-shell";
 import { getMenuTree } from "@/lib/site/menu";
 import { MOBILE_NAV_FALLBACK, navLinks } from "@/data/layout/navigation";
 import { getSiteSettings } from "@/lib/site/site-settings";
@@ -27,22 +28,25 @@ export default async function PublicLayout({ children }: { children: React.React
       <Suspense fallback={null}>
         <ScrollReset />
       </Suspense>
-      <ReadingProgress />
       <Suspense fallback={null}>
         <AdminBar />
       </Suspense>
-      <div className="flex min-h-full flex-1 flex-col">
-        <Header
-          siteName={settings.siteName}
-          logoImage={settings.logo.url}
-          logoImageAlt={settings.logo.alt}
-          appDownloadUrl={settings.appDownloadUrl}
-          navItems={desktopNav}
-          mobileNavItems={mobileNav}
-        />
-        <main className="theme-light flex-1 text-foreground">{children}</main>
-      </div>
-      <Footer />
+      <PublicShell
+        header={
+          <Header
+            siteName={settings.siteName}
+            logoImage={settings.logo.url}
+            logoImageAlt={settings.logo.alt}
+            appDownloadUrl={settings.appDownloadUrl}
+            navItems={desktopNav}
+            mobileNavItems={mobileNav}
+          />
+        }
+        footer={<Footer />}
+        readingProgress={<ReadingProgress />}
+      >
+        {children}
+      </PublicShell>
       <Toaster />
     </>
   );

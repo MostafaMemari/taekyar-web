@@ -14,6 +14,9 @@ import {
 } from "lucide-react";
 
 import { AddToToday } from "@/components/techniques/add-to-today";
+import { SpaceShell } from "@/components/reference/space-shell";
+import { SpaceTechnique } from "@/components/reference/space-technique";
+import { getSiteSettings } from "@/lib/site/site-settings";
 import { JsonLd } from "@/components/shared/json-ld";
 import { Section } from "@/components/shared/section";
 import { Badge } from "@/components/ui/badge";
@@ -48,6 +51,14 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
   if (!record) notFound();
 
   const { family, item } = record;
+  if (familySlug === "chagi" && slug === "dollyo-chagi") {
+    const settings = await getSiteSettings();
+    return (
+      <SpaceShell appDownloadUrl={settings.appDownloadUrl ?? "https://taekyar-web.vercel.app"}>
+        <SpaceTechnique />
+      </SpaceShell>
+    );
+  }
   const detail = getTechniqueDetail(record);
   const related = relatedTechniques(record);
 
