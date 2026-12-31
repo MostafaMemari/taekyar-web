@@ -9,6 +9,7 @@ import {
   MessagesSquare,
   Plus,
   Settings,
+  Swords,
   StickyNote,
   Tag as TagIcon,
 } from "lucide-react";
@@ -39,6 +40,7 @@ export const DASHBOARD_NAV_SECTIONS: DashboardNavSection[] = [
   {
     label: "محتوا",
     items: [
+      { href: "/dashboard/techniques", label: "فن‌ها", Icon: Swords },
       { href: "/dashboard/posts", label: "مقالات", Icon: FileText },
       { href: "/dashboard/pages", label: "برگه‌ها", Icon: StickyNote },
       { href: "/dashboard/menus", label: "منوها", Icon: ListTree },
@@ -71,6 +73,7 @@ export const DASHBOARD_NAV_ITEMS: DashboardNavItem[] = [
 ];
 
 export const DASHBOARD_QUICK_ACTIONS: DashboardNavItem[] = [
+  { href: "/dashboard/techniques/new", label: "فن جدید", Icon: Plus },
   { href: "/dashboard/posts/new", label: "مقاله جدید", Icon: Plus },
   { href: "/dashboard/pages/new", label: "برگه جدید", Icon: Plus },
   { href: "/dashboard/categories/new", label: "دسته‌بندی جدید", Icon: Plus },
@@ -78,6 +81,7 @@ export const DASHBOARD_QUICK_ACTIONS: DashboardNavItem[] = [
 ];
 
 export const DASHBOARD_CREATE_LABELS: Record<string, string> = {
+  techniques: "فن جدید",
   posts: "مقاله جدید",
   pages: "برگه جدید",
   categories: "دسته‌بندی جدید",

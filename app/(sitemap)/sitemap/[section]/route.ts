@@ -1,5 +1,5 @@
 import {
-  SITEMAP_PAGES,
+  getSitemapPages,
   SITEMAP_URLS_PER_FILE,
   buildSitemapSectionIds,
   getBlogSitemapEntries,
@@ -35,13 +35,14 @@ export async function GET(
 
   let entries: SitemapXmlUrl[];
   if (name === "pages") {
-    const staticCount = SITEMAP_PAGES.length;
+    const sitemapPages = await getSitemapPages();
+    const staticCount = sitemapPages.length;
     const dbSkip = Math.max(0, (chunk - 1) * SITEMAP_URLS_PER_FILE - staticCount);
     const dbTake = chunk === 1 ? SITEMAP_URLS_PER_FILE - staticCount : SITEMAP_URLS_PER_FILE;
     const [staticEntries, dbEntries] = await Promise.all([
       chunk === 1
         ? Promise.resolve(
-            SITEMAP_PAGES.map(({ path, changeFrequency, priority }) => ({
+            sitemapPages.map(({ path, changeFrequency, priority }) => ({
               loc: `${SITE_URL}${path}`,
               changeFrequency,
               priority,

@@ -3,6 +3,7 @@ import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_POST_WHERE } from "./posts";
 import { TECHNIQUE_FAMILIES } from "@/data/techniques";
+import { getTechniqueFamilies } from "@/lib/techniques";
 
 export const SITEMAP_URLS_PER_FILE = 50_000;
 
@@ -138,3 +139,22 @@ export const SITEMAP_PAGES = [
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
 ] as const;
+
+export const getSitemapPages = cache(async () => {
+  const families = await getTechniqueFamilies().catch(() => TECHNIQUE_FAMILIES);
+  return [
+    { path: "/", changeFrequency: "weekly" as const, priority: 1 },
+    { path: "/techniques", changeFrequency: "weekly" as const, priority: 0.9 },
+    ...families.flatMap((family) => [
+      { path: `/techniques/${family.slug}`, changeFrequency: "weekly" as const, priority: 0.8 },
+      ...family.items.map((item) => ({
+        path: `/techniques/${family.slug}/${item.slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
+    ]),
+    { path: "/blog", changeFrequency: "weekly" as const, priority: 0.8 },
+    { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/contact", changeFrequency: "monthly" as const, priority: 0.8 },
+  ];
+});

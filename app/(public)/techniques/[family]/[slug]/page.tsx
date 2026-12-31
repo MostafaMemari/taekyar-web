@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -36,7 +37,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: TechniquePageProps): Promise<Metadata> {
   const { family, slug } = await params;
-  const record = getTechnique(family, slug);
+  const record = await getTechnique(family, slug);
   if (!record) return { title: "فن یافت نشد" };
   return {
     title: `${record.item.name} | آموزش فن تکواندو`,
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: TechniquePageProps): Promise<
 
 export default async function TechniquePage({ params }: TechniquePageProps) {
   const { family: familySlug, slug } = await params;
-  const record = getTechnique(familySlug, slug);
+  const record = await getTechnique(familySlug, slug);
   if (!record) notFound();
 
   const { family, item } = record;
@@ -55,12 +56,12 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
     const settings = await getSiteSettings();
     return (
       <SpaceShell appDownloadUrl={settings.appDownloadUrl ?? "https://taekyar-web.vercel.app"}>
-        <SpaceTechnique />
+        <SpaceTechnique record={record} />
       </SpaceShell>
     );
   }
   const detail = getTechniqueDetail(record);
-  const related = relatedTechniques(record);
+  const related = await relatedTechniques(record);
 
   return (
     <>
@@ -101,6 +102,24 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
                 {item.korean}
               </p>
               <p className="mt-6 max-w-3xl text-[15px] leading-9 text-slate-600">{detail.summary}</p>
+              {item.videoUrl ? (
+                <video
+                  className="mt-6 aspect-video w-full max-w-3xl rounded-2xl bg-slate-950 object-cover"
+                  src={item.videoUrl}
+                  poster={item.image ?? undefined}
+                  controls
+                  playsInline
+                />
+              ) : item.image ? (
+                <Image
+                  className="mt-6 aspect-video w-full max-w-3xl rounded-2xl object-cover"
+                  src={item.image}
+                  alt={item.imageAlt ?? item.name}
+                  width={960}
+                  height={540}
+                  unoptimized
+                />
+              ) : null}
             </div>
 
             <Card className="overflow-hidden border-slate-800 bg-slate-950 text-white shadow-xl">
@@ -152,11 +171,14 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
               <CardContent>
                 <ol className="space-y-4">
                   {detail.steps.map((step, index) => (
-                    <li key={step} className="flex gap-3 text-sm leading-8 text-slate-600">
+                    <li key={`${step.title ?? ""}-${index}`} className="flex gap-3 text-sm leading-8 text-slate-600">
                       <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#CD2E3A]/10 text-xs font-black text-[#B42332]">
                         {toFaDigits(index + 1)}
                       </span>
-                      {step}
+                      <span>
+                        {step.title ? <span className="block font-black text-slate-900">{step.title}</span> : null}
+                        {step.description}
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -181,9 +203,12 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
                 </ul>
                 <h3 className="mt-7 text-sm font-black text-slate-950">ترکیب‌های پیشنهادی</h3>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {detail.combinations.map((combination) => (
-                    <Badge key={combination} variant="outline" className="bg-white px-3 py-1">{combination}</Badge>
-                  ))}
+                  {detail.combinations.map((combination) => {
+                    const label = Array.isArray(combination) ? combination.join(" ← ") : combination;
+                    return (
+                      <Badge key={label} variant="outline" className="bg-white px-3 py-1">{label}</Badge>
+                    );
+                  })}
                 </div>
               </CardContent>
             </Card>
@@ -201,10 +226,15 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
                 {detail.mistakes.map((mistake) => (
                   <div key={mistake.title} className="rounded-2xl border border-slate-200 p-5">
                     <h3 className="font-black text-slate-950">{mistake.title}</h3>
+                    {mistake.description ? (
+                      <p className="mt-2 text-sm leading-8 text-slate-600">{mistake.description}</p>
+                    ) : null}
                     <p className="mt-2 text-sm leading-8 text-slate-600">{mistake.fix}</p>
-                    <p className="mt-3 rounded-xl bg-[#0047A0]/5 px-3 py-2 text-[13px] font-bold leading-7 text-[#0047A0]">
-                      تمرین اصلاحی: {mistake.drill}
-                    </p>
+                    {mistake.drill ? (
+                      <p className="mt-3 rounded-xl bg-[#0047A0]/5 px-3 py-2 text-[13px] font-bold leading-7 text-[#0047A0]">
+                        تمرین اصلاحی: {mistake.drill}
+                      </p>
+                    ) : null}
                   </div>
                 ))}
               </div>

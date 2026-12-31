@@ -7,17 +7,47 @@ export interface TechniqueItem {
   level: string;
   uses: string[];
   hint: string;
+  image?: string | null;
+  imageAlt?: string | null;
+  videoUrl?: string | null;
+}
+
+export interface TechniquePhase {
+  title: string;
+  subtitle?: string;
+  description: string;
+}
+
+export interface TechniqueStep {
+  title?: string;
+  description: string;
+}
+
+export interface TechniqueMistake {
+  title: string;
+  description?: string;
+  fix: string;
+  drill?: string;
+}
+
+export interface TechniqueDose {
+  level: string;
+  prescription: string;
 }
 
 export interface TechniqueDetail {
   summary: string;
-  phases: { title: string; description: string }[];
-  steps: string[];
+  phases: TechniquePhase[];
+  steps: TechniqueStep[];
   coachPoints: string[];
-  mistakes: { title: string; fix: string; drill: string }[];
-  dose: { level: string; prescription: string }[];
-  combinations: string[];
+  mistakes: TechniqueMistake[];
+  dose: TechniqueDose[];
+  doseMetrics?: { value: string; label: string }[];
+  doseNote?: string;
+  combinations: (string | string[])[];
+  combinationsNote?: string;
   mastery: string[];
+  related?: { name: string; korean: string; subtitle: string; href: string }[];
 }
 
 export interface TechniqueFamilyData {
@@ -174,12 +204,12 @@ export const TECHNIQUE_DETAILS: Record<string, TechniqueDetail> = {
       { title: "بازگشت", description: "پا را از همان مسیر جمع کن و در گارد فرود بیا؛ بازگشت بخشی از فن است، نه حرکت اضافه." },
     ],
     steps: [
-      "در گارد بایست، وزن را سبک روی پنجه‌ها نگه دار و نگاهت روی هدف باشد.",
-      "زانوی پای ضربه را بالا بیاور؛ ران تقریباً موازی زمین و ساق جمع باشد.",
-      "پای تکیه‌گاه را بچرخان و لگن را به سمت هدف باز کن.",
-      "ساق را شلاقی باز کن و با روی پا ضربه بزن.",
-      "بلافاصله زانو را جمع کن و پا را به جای اول برگردان.",
-      "با گارد کامل و تعادل ثابت، آماده حرکت بعدی باش.",
+      { description: "در گارد بایست، وزن را سبک روی پنجه‌ها نگه دار و نگاهت روی هدف باشد." },
+      { description: "زانوی پای ضربه را بالا بیاور؛ ران تقریباً موازی زمین و ساق جمع باشد." },
+      { description: "پای تکیه‌گاه را بچرخان و لگن را به سمت هدف باز کن." },
+      { description: "ساق را شلاقی باز کن و با روی پا ضربه بزن." },
+      { description: "بلافاصله زانو را جمع کن و پا را به جای اول برگردان." },
+      { description: "با گارد کامل و تعادل ثابت، آماده حرکت بعدی باش." },
     ],
     coachPoints: [
       "چرخش کف پای تکیه‌گاه را قبل از باز شدن ساق کامل کن.",

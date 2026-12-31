@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SPACE_BELTS, SPACE_TECHNIQUES, WEIGHT_LIMITS } from "@/data/reference/space";
+import type { TechniqueSearchItem } from "@/lib/techniques";
 import { SPACE_IMAGE_1, SPACE_IMAGE_2, SPACE_IMAGE_3, SPACE_IMAGE_4, SPACE_IMAGE_5 } from "@/data/reference/space-images";
 import { useSpaceToast } from "./space-shell";
 
@@ -12,7 +13,15 @@ function faNum(n: number) {
   return String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 }
 
-export function SpaceHome({ appDownloadUrl }: { appDownloadUrl: string }) {
+export function SpaceHome({
+  appDownloadUrl,
+  searchItems,
+}: {
+  appDownloadUrl: string;
+  searchItems?: TechniqueSearchItem[] | null;
+}) {
+  const techniques: readonly TechniqueSearchItem[] =
+    searchItems && searchItems.length > 0 ? searchItems : SPACE_TECHNIQUES;
   const router = useRouter();
   const toast = useSpaceToast();
   const [query, setQuery] = useState("");
@@ -29,10 +38,10 @@ export function SpaceHome({ appDownloadUrl }: { appDownloadUrl: string }) {
 
   const q = query.trim();
   const hits = q
-    ? SPACE_TECHNIQUES.filter((t) => t.name.includes(q) || t.kr.includes(q) || t.fam.includes(q))
+    ? techniques.filter((t) => t.name.includes(q) || t.kr.includes(q) || t.fam.includes(q))
     : [];
 
-  function openTechnique(t: (typeof SPACE_TECHNIQUES)[number]) {
+  function openTechnique(t: TechniqueSearchItem) {
     setSearchOpen(false);
     if (t.href) router.push(t.href);
     else toast(`صفحهٔ «${t.name}» در نمونهٔ اولیه هنوز آماده نیست.`);
@@ -40,7 +49,7 @@ export function SpaceHome({ appDownloadUrl }: { appDownloadUrl: string }) {
 
   function submitSearch() {
     if (!q) return;
-    const hit = SPACE_TECHNIQUES.find((t) => t.name.includes(q));
+    const hit = techniques.find((t) => t.name.includes(q));
     if (hit && hit.href) router.push(hit.href);
     else setSearchOpen(true);
   }

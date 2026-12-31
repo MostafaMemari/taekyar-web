@@ -232,3 +232,57 @@ model SiteSettings {
   appDownloadUrl        String?
   updatedAt             DateTime @updatedAt
 }
+
+enum TechniqueStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model TechniqueFamily {
+  id          Int         @id @default(autoincrement())
+  slug        String      @unique
+  name        String
+  korean      String
+  group       String
+  description String
+  sortOrder   Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @default(now()) @updatedAt
+  techniques  Technique[]
+
+  @@index([sortOrder])
+}
+
+model Technique {
+  id           Int             @id @default(autoincrement())
+  slug         String
+  familyId     Int
+  family       TechniqueFamily @relation(fields: [familyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  name         String
+  korean       String
+  latin        String
+  belt         String
+  level        String
+  uses         Json            @default("[]")
+  hint         String
+  summary      String?
+  image        String?
+  imageAlt     String?
+  videoUrl     String?
+  phases       Json            @default("[]")
+  steps        Json            @default("[]")
+  coachPoints  Json            @default("[]")
+  mistakes     Json            @default("[]")
+  dose         Json            @default("[]")
+  combinations Json            @default("[]")
+  mastery      Json            @default("[]")
+  extras       Json            @default("{}")
+  sortOrder    Int             @default(0)
+  status       TechniqueStatus @default(PUBLISHED)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @default(now()) @updatedAt
+
+  @@unique([familyId, slug])
+  @@index([familyId, sortOrder])
+  @@index([status, sortOrder])
+}

@@ -7,6 +7,7 @@ import { blogPosts } from "./seed-data/posts.ts";
 import { getPostBlocks } from "./seed-data/post-content.ts";
 import { TAG_DESCRIPTIONS } from "./seed-data/taxonomy.ts";
 import { MOCK_COMMENTS } from "./seed-data/comments.ts";
+import { TECHNIQUE_SEED } from "./seed-data/techniques.ts";
 
 const { PrismaClient } = prismaPackage;
 
@@ -466,10 +467,70 @@ async function seedPages() {
   });
 }
 
+async function seedTechniques() {
+  const familyIdBySlug = new Map<string, number>();
+
+  const familyOrder = new Map<string, number>();
+  for (const seed of TECHNIQUE_SEED) {
+    if (!familyOrder.has(seed.family.slug)) familyOrder.set(seed.family.slug, familyOrder.size);
+    let familyId = familyIdBySlug.get(seed.family.slug);
+    if (!familyId) {
+      const family = await prisma.techniqueFamily.upsert({
+        where: { slug: seed.family.slug },
+        update: {},
+        create: {
+          slug: seed.family.slug,
+          name: seed.family.name,
+          korean: seed.family.korean,
+          group: seed.family.group,
+          description: seed.family.description,
+          sortOrder: familyOrder.get(seed.family.slug) ?? 0,
+        },
+      });
+      familyId = family.id;
+      familyIdBySlug.set(seed.family.slug, familyId);
+    }
+
+    await prisma.technique.upsert({
+      where: { familyId_slug: { familyId, slug: seed.item.slug } },
+      update: {},
+      create: {
+        slug: seed.item.slug,
+        familyId,
+        name: seed.item.name,
+        korean: seed.item.korean,
+        latin: seed.item.latin,
+        belt: seed.item.belt,
+        level: seed.item.level,
+        uses: seed.item.uses,
+        hint: seed.item.hint,
+        summary: seed.detail.summary,
+        phases: seed.detail.phases,
+        steps: seed.detail.steps,
+        coachPoints: seed.detail.coachPoints,
+        mistakes: seed.detail.mistakes,
+        dose: seed.detail.dose,
+        combinations: seed.detail.combinations,
+        mastery: seed.detail.mastery,
+        extras: {
+          doseMetrics: seed.detail.doseMetrics ?? [],
+          doseNote: seed.detail.doseNote ?? null,
+          combinationsNote: seed.detail.combinationsNote ?? null,
+          related: seed.detail.related ?? [],
+        },
+        sortOrder: seed.sortOrder,
+        status: "PUBLISHED",
+      },
+    });
+  }
+}
+
+
 async function main() {
   await seedAdmin();
   await wipeAll();
   await seedSiteSettings();
+  await seedTechniques();
 
   const categoryIdByName = await seedCategories();
   const tagIdByName = await seedTags();
@@ -479,7 +540,7 @@ async function main() {
   await seedMenus(categoryIdByName);
   await seedPages();
 
-  const [posts, categories, tags, comments, faqs, menus, pages] = await Promise.all([
+  const [posts, categories, tags, comments, faqs, menus, pages, techniques] = await Promise.all([
     prisma.post.count(),
     prisma.category.count(),
     prisma.tag.count(),
@@ -487,10 +548,11 @@ async function main() {
     prisma.faq.count(),
     prisma.menuItem.count(),
     prisma.page.count(),
+    prisma.technique.count(),
   ]);
 
   console.log(
-    `Seed completed: ${posts} posts, ${categories} categories, ${tags} tags, ${comments} comments, ${faqs} faqs, ${menus} menu items, ${pages} pages.`,
+    `Seed completed: ${posts} posts, ${categories} categories, ${tags} tags, ${comments} comments, ${faqs} faqs, ${menus} menu items, ${pages} pages, ${techniques} techniques.`,
   );
 }
 

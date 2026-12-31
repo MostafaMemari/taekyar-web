@@ -6,7 +6,8 @@ import { Section } from "@/components/shared/section";
 import { Reveal } from "@/components/shared/reveal";
 import { JsonLd } from "@/components/shared/json-ld";
 import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
-import { TECHNIQUE_FAMILIES, TECHNIQUES_PAGE } from "@/data/techniques";
+import { TECHNIQUES_PAGE } from "@/data/techniques";
+import { getTechniqueFamilies } from "@/lib/techniques";
 import { toFaDigits } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -15,10 +16,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/techniques" },
 };
 
-export default function TechniquesPage() {
-  const totalItems = TECHNIQUE_FAMILIES.reduce((sum, family) => sum + family.items.length, 0);
+export default async function TechniquesPage() {
+  const families = await getTechniqueFamilies();
+  const totalItems = families.reduce((sum, family) => sum + family.items.length, 0);
   const stats = [
-    { value: toFaDigits(TECHNIQUE_FAMILIES.length), label: TECHNIQUES_PAGE.stats[0].label },
+    { value: toFaDigits(families.length), label: TECHNIQUES_PAGE.stats[0].label },
     { value: toFaDigits(totalItems), label: TECHNIQUES_PAGE.stats[1].label },
     { value: toFaDigits(6), label: TECHNIQUES_PAGE.stats[2].label },
   ];
@@ -58,7 +60,7 @@ export default function TechniquesPage() {
 
         <Section spacing="none" containerClassName="pb-12 sm:pb-14">
           <ul className="grid gap-4 sm:grid-cols-2">
-            {TECHNIQUE_FAMILIES.map((family) => (
+            {families.map((family) => (
               <li key={family.slug}>
                 <Link
                   href={`/techniques/${family.slug}`}

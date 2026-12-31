@@ -198,3 +198,41 @@ export interface FaqFormState {
   fieldErrors?: FaqFieldErrors;
 }
 
+
+export type TechniquePublishStatus = "DRAFT" | "PUBLISHED";
+
+export interface TechniqueInput {
+  familyId: number;
+  name: string;
+  korean: string;
+  latin: string;
+  slug: string;
+  belt: string;
+  level: string;
+  uses: string[];
+  hint: string;
+  summary: string | null;
+  image: string | null;
+  imageAlt: string | null;
+  videoUrl: string | null;
+  phases: { title: string; subtitle?: string; description: string }[];
+  steps: { title?: string; description: string }[];
+  coachPoints: string[];
+  mistakes: { title: string; description?: string; fix: string; drill?: string }[];
+  dose: { level: string; prescription: string }[];
+  combinations: (string | string[])[];
+  mastery: string[];
+  extras: Record<string, unknown>;
+  sortOrder: number;
+  status: TechniquePublishStatus;
+}
+
+export type TechniqueFieldKey = "name" | "slug" | "familyId";
+
+export type TechniqueFieldErrors = Partial<Record<TechniqueFieldKey, string>>;
+
+export interface TechniqueFormState {
+  status: "idle" | "error";
+  message?: string;
+  fieldErrors?: TechniqueFieldErrors;
+}

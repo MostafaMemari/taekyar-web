@@ -1,6 +1,6 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { FAQ_LABELS, POST_FORM_LABELS, PAGES_FORM_LABELS, TAXONOMY_LABELS } from "@/data/dashboard/ui";
+import { FAQ_LABELS, POST_FORM_LABELS, PAGES_FORM_LABELS, TAXONOMY_LABELS, TECHNIQUE_LABELS } from "@/data/dashboard/ui";
 import { getSession } from "@/lib/auth/auth";
 import type {
   FaqFieldErrors,
@@ -12,6 +12,8 @@ import type {
   PostPublishStatus,
   TaxonomyFieldErrors,
   TaxonomyInput,
+  TechniqueFieldErrors,
+  TechniqueInput,
 } from "@/lib/admin/types";
 import { resolveSlug } from "@/lib/blog/slug";
 import { sanitizePostHtml } from "@/lib/blog/post-content";
@@ -339,4 +341,119 @@ export function normalizePostFaqs(value: unknown): FaqInput[] {
     if (result.ok) faqs.push(result.data);
   }
   return faqs.slice(0, 30);
+}
+
+
+export function revalidateTechniquePaths(familySlug?: string, slug?: string) {
+  revalidatePath("/");
+  revalidatePath("/techniques");
+  if (familySlug) revalidatePath(`/techniques/${familySlug}`);
+  if (familySlug && slug) revalidatePath(`/techniques/${familySlug}/${slug}`);
+  revalidatePath("/dashboard/techniques");
+  revalidatePath("/dashboard");
+}
+
+export type TechniqueValidationResult =
+  | { ok: true; data: TechniqueInput }
+  | { ok: false; fieldErrors: TechniqueFieldErrors };
+
+function cleanText(value: unknown, maxLength = 2000): string {
+  return String(value ?? "").trim().slice(0, maxLength);
+}
+
+function cleanStringList(value: unknown, maxItems = 40): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => cleanText(item, 1000))
+    .filter((item) => item.length > 0)
+    .slice(0, maxItems);
+}
+
+export function normalizeTechniqueInput(input: TechniqueInput): TechniqueValidationResult {
+  const fieldErrors: TechniqueFieldErrors = {};
+  const name = cleanText(input.name, 200);
+  if (!name) fieldErrors.name = TECHNIQUE_LABELS.nameRequired;
+
+  const familyId = Number(input.familyId);
+  if (!Number.isInteger(familyId) || familyId <= 0) {
+    fieldErrors.familyId = TECHNIQUE_LABELS.familyRequired;
+  }
+
+  const slug = cleanText(input.slug, 200).toLowerCase();
+  if (!slug) {
+    fieldErrors.slug = TECHNIQUE_LABELS.slugRequired;
+  } else if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    fieldErrors.slug = TECHNIQUE_LABELS.slugInvalid;
+  }
+
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+
+  const sortOrderRaw = Number(input.sortOrder);
+  return {
+    ok: true,
+    data: {
+      familyId,
+      name,
+      korean: cleanText(input.korean, 200),
+      latin: cleanText(input.latin, 200),
+      slug,
+      belt: cleanText(input.belt, 200),
+      level: cleanText(input.level, 200),
+      uses: cleanStringList(input.uses, 12),
+      hint: cleanText(input.hint, 2000),
+      summary: normalizeOptionalText(cleanText(input.summary, 8000)),
+      image: normalizeOptionalText(cleanText(input.image, 2000)),
+      imageAlt: normalizeOptionalText(cleanText(input.imageAlt, 500)),
+      videoUrl: normalizeOptionalText(cleanText(input.videoUrl, 2000)),
+      phases: (Array.isArray(input.phases) ? input.phases : [])
+        .map((phase) => ({
+          title: cleanText(phase?.title, 300),
+          subtitle: cleanText(phase?.subtitle, 300) || undefined,
+          description: cleanText(phase?.description, 3000),
+        }))
+        .filter((phase) => phase.title || phase.description)
+        .slice(0, 12),
+      steps: (Array.isArray(input.steps) ? input.steps : [])
+        .map((step) => ({
+          title: cleanText(step?.title, 300) || undefined,
+          description: cleanText(step?.description, 3000),
+        }))
+        .filter((step) => step.description)
+        .slice(0, 30),
+      coachPoints: cleanStringList(input.coachPoints),
+      mistakes: (Array.isArray(input.mistakes) ? input.mistakes : [])
+        .map((mistake) => ({
+          title: cleanText(mistake?.title, 300),
+          description: cleanText(mistake?.description, 2000) || undefined,
+          fix: cleanText(mistake?.fix, 3000),
+          drill: cleanText(mistake?.drill, 2000) || undefined,
+        }))
+        .filter((mistake) => mistake.title || mistake.fix)
+        .slice(0, 20),
+      dose: (Array.isArray(input.dose) ? input.dose : [])
+        .map((dose) => ({
+          level: cleanText(dose?.level, 200),
+          prescription: cleanText(dose?.prescription, 1000),
+        }))
+        .filter((dose) => dose.level || dose.prescription)
+        .slice(0, 12),
+      combinations: (Array.isArray(input.combinations) ? input.combinations : [])
+        .map((combination) =>
+          Array.isArray(combination)
+            ? cleanStringList(combination, 8)
+            : cleanText(combination, 1000),
+        )
+        .filter((combination) =>
+          Array.isArray(combination) ? combination.length > 0 : combination.length > 0,
+        )
+        .slice(0, 20),
+      mastery: cleanStringList(input.mastery),
+      extras:
+        input.extras && typeof input.extras === "object" && !Array.isArray(input.extras)
+          ? input.extras
+          : {},
+      sortOrder: Number.isInteger(sortOrderRaw) ? sortOrderRaw : 0,
+      status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
+    },
+  };
 }

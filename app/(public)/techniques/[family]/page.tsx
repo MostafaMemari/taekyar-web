@@ -10,6 +10,7 @@ import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { getCategoryTree } from "@/lib/blog";
 import { categoryHref } from "@/lib/routes";
 import { TECHNIQUE_FAMILIES, TECHNIQUE_FAMILY_PAGE } from "@/data/techniques";
+import { getTechniqueFamilies } from "@/lib/techniques";
 import { cn } from "@/lib/utils";
 
 interface TechniqueFamilyPageProps {
@@ -27,7 +28,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: TechniqueFamilyPageProps): Promise<Metadata> {
   const { family: slug } = await params;
-  const family = TECHNIQUE_FAMILIES.find((item) => item.slug === slug);
+  const families = await getTechniqueFamilies();
+  const family = families.find((item) => item.slug === slug);
 
   if (!family) return { title: "خانواده فن یافت نشد" };
 
@@ -40,7 +42,8 @@ export async function generateMetadata({ params }: TechniqueFamilyPageProps): Pr
 
 export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPageProps) {
   const { family: slug } = await params;
-  const family = TECHNIQUE_FAMILIES.find((item) => item.slug === slug);
+  const families = await getTechniqueFamilies();
+  const family = families.find((item) => item.slug === slug);
 
   if (!family) notFound();
 
@@ -86,7 +89,7 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
                   {TECHNIQUE_FAMILY_PAGE.allChip}
                 </Link>
               </li>
-              {TECHNIQUE_FAMILIES.map((item) => {
+              {families.map((item) => {
                 const active = item.slug === family.slug;
 
                 return (

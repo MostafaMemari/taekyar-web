@@ -10,3 +10,4 @@ export * from "./uploads";
 export * from "./media";
 export * from "./menus";
 export * from "./faqs";
+export * from "./techniques";
