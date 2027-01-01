@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { ArchiveChips } from "@/components/blog/archive-chips";
 import { BlogSearch } from "@/components/blog/blog-search";
 import { CategoryCards } from "@/components/blog/category-cards";
-import { FeaturedPost } from "@/components/blog/featured-post";
+import { BlogHeroAside } from "@/components/blog/blog-hero-aside";
 import { BlogIndexSkeleton } from "@/components/blog/loading-skeletons";
 import { BlogPagination } from "@/components/blog/pagination";
 import { PaginationScrollTop } from "@/components/blog/pagination-scroll-top";
@@ -175,6 +175,12 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
         description={BLOG_INDEX_INTRO.description}
         korean="태권도"
         crumbs={[{ name: "خانه", path: "/" }, { name: BLOG_INDEX_INTRO.title }]}
+        aside={
+          <BlogHeroAside
+            featuredPost={showFeatured ? featuredPost : null}
+            categories={rootCategories}
+          />
+        }
         stats={[
           ...(totalArticles > 0
             ? [{ value: toFaDigits(totalArticles), label: BLOG_INDEX_LABELS.articlesStat }]
@@ -207,12 +213,6 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
           </Link>
         </div>
       </ReferenceHero>
-
-      {showFeatured && featuredPost ? (
-        <div className="mb-10">
-          <FeaturedPost post={featuredPost} />
-        </div>
-      ) : null}
 
       <div id="articles" className="scroll-mt-24">
         <ReferenceSectionHead

@@ -96,9 +96,8 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
             { name: family.name },
           ]}
           stats={stats}
-        />
-
-        <nav aria-label={TECHNIQUE_FAMILY_PAGE.chipsLabel} className="ref-chips mb-8">
+        >
+          <nav aria-label={TECHNIQUE_FAMILY_PAGE.chipsLabel} className="ref-chips mt-6">
           <ReferenceChip href="/techniques">{TECHNIQUE_FAMILY_PAGE.allChip}</ReferenceChip>
           {families.map((item) => (
             <ReferenceChip
@@ -108,8 +107,9 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
             >
               {item.name}
             </ReferenceChip>
-          ))}
-        </nav>
+            ))}
+          </nav>
+        </ReferenceHero>
 
         <section aria-label={`${TECHNIQUE_FAMILY_PAGE.listHead.titlePrefix} ${family.name}`}>
           <ReferenceSectionHead

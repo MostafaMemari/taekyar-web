@@ -31,6 +31,7 @@ export function ReferenceHero({
   korean,
   crumbs,
   stats,
+  aside,
   children,
 }: {
   eyebrow: string;
@@ -39,26 +40,30 @@ export function ReferenceHero({
   korean?: string;
   crumbs?: ReferenceCrumb[];
   stats?: Array<{ value: string; label: string }>;
+  aside?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <header className="ref-hero">
-      {korean ? <span aria-hidden="true" className="ref-hero-kr">{korean}</span> : null}
-      {crumbs ? <ReferenceCrumbs items={crumbs} /> : null}
-      <span className="eyebrow">{eyebrow}</span>
-      <h1>{title}</h1>
-      {description ? <p>{description}</p> : null}
-      {stats && stats.length > 0 ? (
-        <dl className="ref-stats">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <dd><b>{stat.value}</b></dd>
-              <dd><span>{stat.label}</span></dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
-      {children}
+    <header className={cn("ref-hero", aside && "ref-hero-split")}>
+      {korean && !aside ? <span aria-hidden="true" className="ref-hero-kr">{korean}</span> : null}
+      <div className="ref-hero-main">
+        {crumbs ? <ReferenceCrumbs items={crumbs} /> : null}
+        <span className="eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
+        {description ? <p>{description}</p> : null}
+        {stats && stats.length > 0 ? (
+          <dl className="ref-stats">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dd><b>{stat.value}</b></dd>
+                <dd><span>{stat.label}</span></dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {children}
+      </div>
+      {aside}
     </header>
   );
 }

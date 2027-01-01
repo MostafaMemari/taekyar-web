@@ -1,11 +1,14 @@
+import {
+  CategoryCardsSkeleton,
+  CtaSkeleton,
+  HeroSkeleton,
+  LoadingLabel,
+  SectionHeadSkeleton,
+} from "@/components/reference/public-skeletons";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function LoadingStatus({ label }: { label: string }) {
-  return (
-    <p role="status" className="sr-only">
-      {label}
-    </p>
-  );
+  return <LoadingLabel label={label} />;
 }
 
 export function PostCardSkeleton() {
@@ -40,30 +43,15 @@ export function PostGridSkeleton({ count = 6 }: { count?: number }) {
   );
 }
 
-function ArchiveSkeleton() {
+function ArchiveToolbarSkeleton() {
   return (
-    <div className="wrap ref-page">
-      <div aria-hidden="true" className="mb-7 rounded-[28px] bg-[var(--black-band)] p-7 sm:p-11">
-        <Skeleton className="h-4 w-28 bg-white/20" />
-        <Skeleton className="mt-4 h-11 w-56 max-w-full bg-white/20" />
-        <Skeleton className="mt-4 h-4 w-full max-w-xl bg-white/15" />
-        <Skeleton className="mt-2.5 h-4 w-2/3 max-w-md bg-white/15" />
-        <div className="mt-7 flex gap-8">
-          <Skeleton className="h-9 w-20 bg-white/20" />
-          <Skeleton className="h-9 w-20 bg-white/20" />
-        </div>
-        <Skeleton className="mt-7 h-14 w-full max-w-xl rounded-2xl bg-white/15" />
+    <div aria-hidden="true" className="ref-toolbar">
+      <div className="flex flex-wrap gap-2">
+        {["w-28", "w-32", "w-36", "w-28", "w-24"].map((width, index) => (
+          <Skeleton key={index} className={`h-[38px] rounded-full ${width}`} />
+        ))}
       </div>
-      <div aria-hidden="true" className="ref-toolbar">
-        <div className="flex flex-wrap gap-2">
-          <Skeleton className="h-9 w-24 rounded-full" />
-          <Skeleton className="h-9 w-28 rounded-full" />
-          <Skeleton className="h-9 w-24 rounded-full" />
-          <Skeleton className="h-9 w-32 rounded-full" />
-        </div>
-        <Skeleton className="h-4 w-32" />
-      </div>
-      <PostGridSkeleton />
+      <Skeleton className="h-4 w-40" />
     </div>
   );
 }
@@ -72,7 +60,17 @@ export function BlogIndexSkeleton() {
   return (
     <>
       <LoadingStatus label="در حال بارگذاری مجله…" />
-      <ArchiveSkeleton />
+      <div className="wrap ref-page">
+        <HeroSkeleton aside search actions stats={2} />
+        <SectionHeadSkeleton />
+        <ArchiveToolbarSkeleton />
+        <PostGridSkeleton />
+        <section className="ref-section">
+          <SectionHeadSkeleton />
+          <CategoryCardsSkeleton />
+        </section>
+        <CtaSkeleton />
+      </div>
     </>
   );
 }
@@ -81,7 +79,16 @@ export function TaxonomyLoadingSkeleton({ label }: { label: string }) {
   return (
     <>
       <LoadingStatus label={label} />
-      <ArchiveSkeleton />
+      <div className="wrap ref-page">
+        <HeroSkeleton aside search stats={1} />
+        <ArchiveToolbarSkeleton />
+        <PostGridSkeleton />
+        <section className="ref-section">
+          <SectionHeadSkeleton />
+          <CategoryCardsSkeleton count={4} />
+        </section>
+        <CtaSkeleton />
+      </div>
     </>
   );
 }

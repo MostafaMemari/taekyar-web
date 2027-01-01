@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 
 import { ArchiveChips } from "@/components/blog/archive-chips";
+import { BlogHeroAside } from "@/components/blog/blog-hero-aside";
 import { BlogPagination } from "@/components/blog/pagination";
 import { BlogSearch } from "@/components/blog/blog-search";
 import { CategoryCards } from "@/components/blog/category-cards";
@@ -128,6 +129,15 @@ export function TaxonomyArchive({
         title={heading}
         description={heroDescription}
         crumbs={breadcrumbs}
+        aside={
+          posts[0] ? (
+            <BlogHeroAside
+              featuredPost={posts[0]}
+              categories={visibleSubcategories}
+              eyebrow="تازه ترین مقاله این بخش"
+            />
+          ) : undefined
+        }
         stats={
           totalCount > 0
             ? [

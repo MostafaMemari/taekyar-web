@@ -21,25 +21,29 @@ export function CategoryCards({ categories, query }: CategoryCardsProps) {
   if (visible.length === 0) return null;
 
   return (
-    <div className="ref-grid">
+    <div className="ref-cat-grid">
       {visible.map((category) => {
         const children = category.children.filter((child) => child.postCount > 0);
         return (
           <article key={category.id} className="ref-cat-card ref-card-hover relative">
-            <span aria-hidden="true" className="ref-cat-icon">
-              <FolderOpen className="size-5" />
-            </span>
-            <h3>
-              <Link
-                href={categoryCardHref(category.path, query)}
-                className="rounded-sm before:absolute before:inset-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--blue)]/50"
-              >
-                {category.name}
-              </Link>
-            </h3>
-            <p>
-              {toFaDigits(category.postCount)} {BLOG_CATEGORIES_SECTION.articlesSuffix}
-            </p>
+            <div className="ref-cat-head">
+              <span aria-hidden="true" className="ref-cat-icon">
+                <FolderOpen className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <h3 title={category.name}>
+                  <Link
+                    href={categoryCardHref(category.path, query)}
+                    className="rounded-sm before:absolute before:inset-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--blue)]/50"
+                  >
+                    {category.name}
+                  </Link>
+                </h3>
+                <p>
+                  {toFaDigits(category.postCount)} {BLOG_CATEGORIES_SECTION.articlesSuffix}
+                </p>
+              </div>
+            </div>
             {children.length > 0 ? (
               <div className="ref-cat-children relative z-10">
                 {children.slice(0, 4).map((child) => (

@@ -1,4 +1,5 @@
-import { LoadingStatus } from "@/components/blog/loading-skeletons";
+import { LoadingStatus, PostGridSkeleton } from "@/components/blog/loading-skeletons";
+import { CtaSkeleton, SectionHeadSkeleton } from "@/components/reference/public-skeletons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { POST_LAYOUT } from "@/data/blog/post-config";
 import { cn } from "@/lib/utils";
@@ -24,7 +25,7 @@ export default function PostLoading() {
         <Skeleton className="ref-cover aspect-[16/8.4] w-full" />
 
         <div className={cn("mt-10 grid gap-8 lg:gap-x-10", POST_LAYOUT.postColumns)}>
-          <div className="ref-card min-w-0">
+          <div className="ref-card grid min-w-0 gap-3">
             <Skeleton className="h-4 w-full" />
             <Skeleton className="h-4 w-full" />
             <Skeleton className="h-4 w-11/12" />
@@ -35,13 +36,20 @@ export default function PostLoading() {
             <Skeleton className="h-4 w-full" />
             <Skeleton className="h-4 w-3/5" />
           </div>
-          <div className="ref-card hidden min-w-0 lg:block">
+          <div className="ref-card ref-toc-card hidden min-w-0 lg:grid">
             <Skeleton className="h-5 w-2/3" />
             <Skeleton className="h-4 w-full" />
             <Skeleton className="h-4 w-5/6" />
             <Skeleton className="h-4 w-4/6" />
           </div>
         </div>
+
+        <section className="ref-section">
+          <SectionHeadSkeleton />
+          <PostGridSkeleton count={3} />
+        </section>
+
+        <CtaSkeleton />
       </div>
     </div>
   );
