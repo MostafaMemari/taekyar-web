@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export const INPUT_CLASSES =
-  "w-full rounded-xl border border-border bg-muted/40 px-4 py-2.5 text-sm leading-7 text-foreground outline-none transition-all placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
+  "min-h-[52px] w-full rounded-[14px] border-[1.5px] border-border bg-muted/40 px-4 py-3 text-base leading-7 text-foreground outline-none transition placeholder:text-muted-foreground hover:border-foreground/30 focus-visible:border-ring focus-visible:bg-card focus-visible:ring-3 focus-visible:ring-ring/25 aria-invalid:border-destructive aria-invalid:bg-destructive/5 aria-invalid:ring-destructive/20";
 
 export interface FieldLabelProps {
   htmlFor: string;
@@ -10,7 +10,7 @@ export interface FieldLabelProps {
 
 export function FieldLabel({ htmlFor, children }: FieldLabelProps) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 block text-[13px] font-bold text-foreground">
+    <label htmlFor={htmlFor} className="mb-2 block text-sm font-extrabold text-foreground">
       {children}
     </label>
   );
@@ -25,7 +25,7 @@ export function FieldError({ errorId, message }: FieldErrorProps) {
   if (!message) return null;
 
   return (
-    <p id={errorId} role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium leading-5 text-destructive">
+    <p id={errorId} role="alert" className="mt-2 flex items-center gap-1.5 text-[13px] font-bold leading-6 text-destructive">
       <span aria-hidden="true" className="size-1 shrink-0 rounded-full bg-destructive" />
       {message}
     </p>

@@ -29,19 +29,25 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   });
   return (
     <div className="wrap ref-page">
-      <ContactHeader />
-      <ul className="ref-grid-4">
-        {channels.map((channel) => (
-          <li key={channel.id} className="h-full">
-            <ChannelCard {...channel} />
-          </li>
-        ))}
-      </ul>
-      <div className="ref-section grid items-start gap-4 lg:grid-cols-5">
-        <div className="h-full lg:col-span-3">
+      <ContactHeader
+        aside={
+          <div className="ref-hero-aside contact-channels">
+            <span className="eyebrow">راه های ارتباطی</span>
+            <ul className="contact-channel-list">
+              {channels.map((channel) => (
+                <li key={channel.id}>
+                  <ChannelCard {...channel} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        }
+      />
+      <div className="contact-layout">
+        <div className="min-w-0">
           <ContactForm initialSubject={subject} />
         </div>
-        <div className="h-full lg:col-span-2">
+        <div className="min-w-0">
           <SupportInfo />
         </div>
       </div>

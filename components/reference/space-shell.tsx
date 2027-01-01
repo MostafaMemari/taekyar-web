@@ -71,8 +71,10 @@ export function SpaceShell({
               <Link href="/blog" onClick={() => setMenuOpen(false)}>مجله</Link>
               <Link href="/#app" onClick={() => setMenuOpen(false)}>اپ تک یار</Link>
             </nav>
-            <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
-            {appDownloadUrl ? <a className="btn btn-red" href={appDownloadUrl} target="_blank" rel="noopener">دانلود اپ</a> : <Link className="btn btn-red" href="/#app">اپ تک یار</Link>}
+            <div className="header-actions">
+              <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
+              {appDownloadUrl ? <a className="btn btn-red" href={appDownloadUrl} target="_blank" rel="noopener">دانلود اپ</a> : <Link className="btn btn-red" href="/#app">اپ تک یار</Link>}
+            </div>
           </div>
         </header>
         {children}

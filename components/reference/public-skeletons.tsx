@@ -357,21 +357,58 @@ export function AboutSkeleton() {
 export function ContactSkeleton() {
   return (
     <div className="wrap ref-page">
-      <HeroSkeleton />
-      <CardGridSkeleton count={4} gridClassName="ref-grid-4" lines={2} />
-      <div className="ref-section grid items-start gap-4 lg:grid-cols-5">
-        <div aria-hidden="true" className="ref-card lg:col-span-3">
-          <Skeleton className="h-7 w-48" />
-          <Skeleton className="h-4 w-3/4" />
-          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+      <div aria-hidden="true" className="ref-hero ref-hero-split">
+        <div className="ref-hero-main">
+          <Skeleton className="h-4 w-36 max-w-full bg-white/20" />
+          <Skeleton className="mt-4 h-4 w-28 bg-white/20" />
+          <Skeleton className="mt-4 h-11 w-72 max-w-full bg-white/20" />
+          <div className="mt-4 grid max-w-xl gap-2.5">
+            <Lines widths={["w-full", "w-2/3"]} dark />
+          </div>
+        </div>
+        <div className="ref-hero-aside contact-channels">
+          <Skeleton className="h-4 w-28 bg-white/20" />
+          <div className="contact-channel-list">
             {Array.from({ length: 4 }).map((_, index) => (
-              <Skeleton key={index} className="h-12 rounded-xl" />
+              <Skeleton key={index} className="h-[76px] rounded-2xl bg-white/15" />
             ))}
           </div>
-          <Skeleton className="h-36 rounded-xl" />
-          <Skeleton className="h-12 w-44 rounded-xl" />
         </div>
-        <CardSkeleton lines={7} className="lg:col-span-2" />
+      </div>
+      <div aria-hidden="true" className="contact-layout">
+        <div className="contact-panel">
+          <div className="contact-panel-head">
+            <Skeleton className="size-12 rounded-2xl" />
+            <div className="grid flex-1 gap-2.5">
+              <Skeleton className="h-7 w-40" />
+              <Skeleton className="h-4 w-3/4" />
+            </div>
+          </div>
+          <div className="contact-form">
+            <div className="contact-form-row">
+              <Skeleton className="h-[52px] rounded-xl" />
+              <Skeleton className="h-[52px] rounded-xl" />
+            </div>
+            <Skeleton className="h-[52px] rounded-xl" />
+            <Skeleton className="h-[150px] rounded-xl" />
+            <Skeleton className="h-[52px] w-48 rounded-xl" />
+          </div>
+        </div>
+        <div className="contact-panel">
+          <Skeleton className="h-7 w-44" />
+          <div className="mt-5 grid gap-5">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <div key={index} className="flex gap-3">
+                <Skeleton className="size-[42px] shrink-0 rounded-xl" />
+                <div className="grid flex-1 gap-2.5">
+                  <Skeleton className="h-5 w-2/3" />
+                  <Skeleton className="h-4 w-full" />
+                </div>
+              </div>
+            ))}
+          </div>
+          <Skeleton className="mt-6 h-[50px] w-full rounded-xl" />
+        </div>
       </div>
     </div>
   );

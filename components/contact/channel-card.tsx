@@ -1,4 +1,4 @@
-import { Mail, Phone, Send } from "lucide-react";
+import { ArrowUpLeft, Mail, Phone, Send } from "lucide-react";
 
 import type { ContactChannel } from "@/data/contact";
 import { InstagramIcon } from "@/components/shared/icons";
@@ -17,16 +17,17 @@ export function ChannelCard({ title, value, hint, href, isExternal, iconName }: 
       href={href}
       {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       aria-label={`${title}: ${value}`}
-      className="ref-card ref-card-hover h-full focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="contact-channel"
     >
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--red)_10%,transparent)] text-[var(--red)]">
-        <Icon className="size-5" aria-hidden="true" />
+      <span className="contact-channel-icon" aria-hidden="true">
+        <Icon className="size-5" />
       </span>
-      <h2>{title}</h2>
-      <span dir="ltr" className="break-all text-end font-bold">
-        {value}
+      <span className="contact-channel-text">
+        <span className="contact-channel-title">{title}</span>
+        <span dir="ltr" className="contact-channel-value">{value}</span>
+        <span className="contact-channel-hint">{hint}</span>
       </span>
-      <p>{hint}</p>
+      <ArrowUpLeft className="contact-channel-arrow size-4" aria-hidden="true" />
     </a>
   );
 }

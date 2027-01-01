@@ -21,32 +21,32 @@ export async function SupportInfo() {
   const settings = await getSiteSettings();
 
   return (
-    <aside aria-label="راهنمای تماس" className="ref-card h-full">
-      <h2>پیش از ارسال پیام</h2>
-      <ul className="mt-2 space-y-4">
+    <aside aria-label="راهنمای تماس" className="contact-panel contact-guide">
+      <h2 className="contact-guide-title">پیش از ارسال پیام</h2>
+      <ul className="contact-tips">
         {PRE_CONTACT_TIPS.map(({ title, description, iconName }) => {
           const Icon = TIP_ICONS[iconName];
           return (
-            <li key={title} className="flex items-start gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--blue)_10%,transparent)] text-[var(--blue)]">
+            <li key={title} className="contact-tip">
+              <span className="contact-tip-icon">
                 <Icon className="size-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <span className="block font-bold">{title}</span>
+                <span className="contact-tip-title">{title}</span>
                 <p>{description}</p>
               </div>
             </li>
           );
         })}
-        <li className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--blue)_10%,transparent)] text-[var(--blue)]">
+        <li className="contact-tip">
+          <span className="contact-tip-icon">
             <MessageCircleQuestion className="size-4" aria-hidden="true" />
           </span>
           <p className="min-w-0">{QUICK_FAQ_LABEL}</p>
         </li>
       </ul>
 
-      <Link href="/faq" className="btn btn-ghost mt-4 w-full">
+      <Link href="/faq" className="btn btn-ghost contact-faq-link">
         مشاهده پرسش های متداول
         <ArrowLeft className="size-4" aria-hidden="true" />
       </Link>
