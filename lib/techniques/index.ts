@@ -8,6 +8,7 @@ import {
 } from "@/data/techniques";
 import { TECHNIQUE_CONTENT } from "@/data/technique-details/index.ts";
 import { prisma } from "@/lib/prisma";
+import { normalizePersianValue } from "@/lib/text/normalize";
 
 export interface TechniqueRecord {
   id?: number;
@@ -111,7 +112,7 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
   const doseMetrics = asArray<{ value: string; label: string }>(extras.doseMetrics);
   const related = asArray<NonNullable<TechniqueDetail["related"]>[number]>(extras.related);
 
-  return {
+  return normalizePersianValue({
     id: row.id,
     family,
     item,
@@ -131,7 +132,7 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
       mastery: mastery.length > 0 ? mastery : (fallback?.mastery ?? []),
       related: related.length > 0 ? related : fallback?.related,
     },
-  };
+  });
 }
 
 const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
@@ -146,7 +147,7 @@ const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
     const itemsByFamily = new Map<string, TechniqueItem[]>();
     for (const row of rows) {
       const list = itemsByFamily.get(row.family.slug) ?? [];
-      list.push({
+      list.push(normalizePersianValue({
         slug: row.slug,
         name: row.name,
         korean: row.korean,
@@ -158,7 +159,7 @@ const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
         image: row.image,
         imageAlt: row.imageAlt,
         videoUrl: row.videoUrl,
-      });
+      }));
       itemsByFamily.set(row.family.slug, list);
     }
     return rows.map((row: DbTechniqueRow) => mapRow(row, itemsByFamily.get(row.family.slug) ?? []));

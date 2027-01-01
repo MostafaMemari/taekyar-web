@@ -4,7 +4,7 @@ import type { PostComment } from "@/data/blog/comments";
 
 const EMPTY_STATE_COPY = {
   title: "هنوز دیدگاهی ثبت نشده",
-  description: "اولین نفری باش که درباره این مقاله نظر می‌دهد و گفتگو را شروع می‌کند.",
+  description: "اولین نفری باش که درباره این مقاله نظر می دهد و گفتگو را شروع می کند.",
 } as const;
 
 interface CommentListProps {

@@ -55,7 +55,7 @@ export function SpaceHome({
       <div>
         <span className="eyebrow">مرجع فارسی تکواندو</span>
         <h1>هر فن تکواندو،<br /><span className="hl">یک صفحه کامل</span> و <span className="hb">یک مسیر روشن</span></h1>
-        <p className="lead">از اولین چاگی تا آزمون دان؛ فن‌ها، پومسه، کمربندها و برنامه تمرین را قدم‌به‌قدم یاد بگیر و تمرین روزانه‌ات را با اپ تک یار ادامه بده.</p>
+        <p className="lead">از اولین چاگی تا آزمون دان؛ فن ها، پومسه، کمربندها و برنامه تمرین را قدم به قدم یاد بگیر و تمرین روزانه ات را با اپ تک یار ادامه بده.</p>
         <form className="searchbox" onSubmit={(e) => { e.preventDefault(); submitSearch(); }} onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }}>
           <div className="field">
             <input id="searchInput" type="search" placeholder="دنبال کدام فنی؟ مثلا دولیو چاگی…" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
@@ -93,7 +93,7 @@ export function SpaceHome({
   <section id="belts">
     <div className="wrap">
       <div className="sec-head">
-        <div><h2>مسیر کمربند تو از کجا می‌گذرد؟</h2><p>هر کمربند، فن‌ها و پومسه خودش را دارد. کمربندت را انتخاب کن تا بدانی روی چه چیزی باید تمرکز کنی.</p></div>
+        <div><h2>مسیر کمربند تو از کجا می گذرد؟</h2><p>هر کمربند، فن ها و پومسه خودش را دارد. کمربندت را انتخاب کن تا بدانی روی چه چیزی باید تمرکز کنی.</p></div>
         <Link className="more" href="/techniques">همه فن ها ←</Link>
       </div>
       <div className="belts" id="beltGrid">
@@ -111,14 +111,14 @@ export function SpaceHome({
   <section id="families" style={{paddingTop: "6px"}}>
     <div className="wrap">
       <div className="sec-head">
-        <div><h2>خانواده‌های فن</h2><p>تکواندو را مثل یک زبان یاد بگیر: اول خانواده‌ها، بعد جمله‌سازی در پومسه و کیوروگی.</p></div>
+        <div><h2>خانواده های فن</h2><p>تکواندو را مثل یک زبان یاد بگیر: اول خانواده ها، بعد جمله سازی در پومسه و کیوروگی.</p></div>
       </div>
       <div className="families">
-        <Link className="family" href="/techniques/chagi"><span className="family-name"><b>چاگی — ضربه‌های پا</b><span className="kr" dir="ltr">차기</span></span><p>از آپ چاگی تا ضربه‌های پرشی و چرخشی.</p><span className="ex">دولیو چاگی · آپ چاگی · یوپ چاگی</span></Link>
-        <Link className="family" href="/techniques/maki"><span className="family-name"><b>ماکی — دفاع‌ها</b><span className="kr" dir="ltr">막기</span></span><p>دفاع پایین، میانی و بالا در پومسه و آزمون.</p><span className="ex">آرائه · مومتونگ · آپ گولوی ماکی</span></Link>
-        <Link className="family" href="/techniques/jirugi"><span className="family-name"><b>جیروگی — ضربه‌های دست</b><span className="kr" dir="ltr">지르기</span></span><p>مشت و تکنیک‌های دست در فرم و مبارزه.</p><span className="ex">مومتونگ جیروگی · اولگول جیروگی</span></Link>
-        <Link className="family" href="/techniques/seogi"><span className="family-name"><b>ایستادن‌ها</b><span className="kr" dir="ltr">서기</span></span><p>تعادل و قدرت از ایستادن درست شروع می‌شود.</p><span className="ex">آپ سوگی · آپ کوبی · تویت کوبی</span></Link>
-        <Link className="family" href="/techniques/poomsae"><span className="family-name"><b>پومسه</b><span className="kr" dir="ltr">품새</span></span><p>فرم‌های تگوک و دان با نقشه اجرا.</p><span className="ex">تگوک ۱ تا ۸ · کوریو · کومگانگ</span></Link>
+        <Link className="family" href="/techniques/chagi"><span className="family-name"><b title="چاگی ضربه های پا">چاگی ضربه های پا</b></span><p title="ضربات پا از آپ چاگی پایه تا پرشی و چرخشی، با تعادل، دقت و بازگشت سریع به گارد.">ضربات پا از آپ چاگی پایه تا پرشی و چرخشی، با تعادل، دقت و بازگشت سریع به گارد.</p><span className="ex">دولیو چاگی · آپ چاگی · یوپ چاگی</span></Link>
+        <Link className="family" href="/techniques/maki"><span className="family-name"><b title="ماکی دفاع ها">ماکی دفاع ها</b></span><p title="دفاع پایین، میانی و بالا با ساعد و لبه دست، برای پومسه، آزمون و دفاع شخصی.">دفاع پایین، میانی و بالا با ساعد و لبه دست، برای پومسه، آزمون و دفاع شخصی.</p><span className="ex">آرائه ماکی · مومتونگ ماکی · آپ گولوی ماکی</span></Link>
+        <Link className="family" href="/techniques/jirugi"><span className="family-name"><b title="جیروگی ضربه های دست">جیروگی ضربه های دست</b></span><p title="مشت، لبه دست و آرنج با قدرت کمر، برای پومسه، آزمون و مبارزه در فاصله نزدیک.">مشت، لبه دست و آرنج با قدرت کمر، برای پومسه، آزمون و مبارزه در فاصله نزدیک.</p><span className="ex">مومتونگ جیروگی · اولگول جیروگی · سونال ته ریگی</span></Link>
+        <Link className="family" href="/techniques/seogi"><span className="family-name"><b title="ایستادن ها">ایستادن ها</b></span><p title="طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل و اجرای امن و سریع همه فن ها.">طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل و اجرای امن و سریع همه فن ها.</p><span className="ex">آپ سوگی · آپ کوبی سوگی · تویت کوبی سوگی</span></Link>
+        <Link className="family" href="/techniques/poomsae"><span className="family-name"><b title="پومسه فرم های تکواندو">پومسه فرم های تکواندو</b></span><p title="فرم های تگوک و دان با مسیر اجرا، ریتم، نفس و نکته های مهم آزمون و داوری.">فرم های تگوک و دان با مسیر اجرا، ریتم، نفس و نکته های مهم آزمون و داوری.</p><span className="ex">تگوک ۱ تا ۸ · کوریو · کومگانگ</span></Link>
       </div>
 
       <div style={{height: "26px"}}></div>
@@ -126,7 +126,7 @@ export function SpaceHome({
         <div className="txt">
           <span className="eyebrow">صفحه فن نمونه</span>
           <h2>دولیو چاگی را مثل مربی ببین</h2>
-          <p>فازهای حرکت، گام‌های اجرا، اشتباه‌های رایج و تمرین اصلاحی، دوز تمرین و ترکیب‌های مسابقه‌ای؛ همه در یک صفحه که در چند دقیقه خوانده می‌شود و در باشگاه به کار می‌آید.</p>
+          <p>فازهای حرکت، گام های اجرا، اشتباه های رایج و تمرین اصلاحی، دوز تمرین و ترکیب های مسابقه ای؛ همه در یک صفحه که در چند دقیقه خوانده می شود و در باشگاه به کار می آید.</p>
           <div className="meta"><span>خانواده: چاگی</span><span>کمربند: زرد به بالا</span><span>کاربرد: کیوروگی و پومسه</span></div>
           <Link className="btn btn-red" href="/techniques/chagi/dollyo-chagi">باز کردن صفحه دولیو چاگی ←</Link>
         </div>
@@ -139,8 +139,8 @@ export function SpaceHome({
   <section id="articles" style={{paddingTop: "6px"}}>
     <div className="wrap">
       <div className="sec-head">
-        <div><h2>از مجله تک یار</h2><p>مقاله‌های تکنیک، آمادگی جسمانی و مسابقه؛ نوشته‌شده برای تمرین واقعی، نه فقط خواندن.</p></div>
-        <Link className="more" href="/blog">همه مقاله‌ها ←</Link>
+        <div><h2>از مجله تک یار</h2><p>مقاله های تکنیک، آمادگی جسمانی و مسابقه؛ نوشته شده برای تمرین واقعی، نه فقط خواندن.</p></div>
+        <Link className="more" href="/blog">همه مقاله ها ←</Link>
       </div>
       {homeArticles.length > 0 ? (
       <div className="articles">
@@ -177,21 +177,21 @@ export function SpaceHome({
       <div className="app-band">
         <div>
           <h2>مرجع برای یادگرفتن، اپ تک یار برای تمرین روزانه</h2>
-          <p>فن را اینجا یاد بگیر، بعد در اپ تک یار به تمرین امروزت اضافه‌اش کن؛ مربی برنامه می‌دهد، هنرجو اجرا می‌کند و پیشرفت هر دو طرف دیده می‌شود.</p>
+          <p>فن را اینجا یاد بگیر، بعد در اپ تک یار به تمرین امروزت اضافه اش کن؛ مربی برنامه می دهد، هنرجو اجرا می کند و پیشرفت هر دو طرف دیده می شود.</p>
           <div className="app-feats">
             <div>تمرین امروز<span>برنامه روزانه بر اساس کمربند و هدف</span></div>
             <div>برای مربی<span>هنرجو، حضور و غیاب و شهریه در یک جا</span></div>
-            <div>مسیر کمربند<span>فن‌های هر مرحله و آمادگی آزمون</span></div>
-            <div>پیگیری پیشرفت<span>تمرین‌های انجام‌شده و رکوردها</span></div>
+            <div>مسیر کمربند<span>فن های هر مرحله و آمادگی آزمون</span></div>
+            <div>پیگیری پیشرفت<span>تمرین های انجام شده و رکوردها</span></div>
           </div>
           {appDownloadUrl ? <a className="btn btn-red" href={appDownloadUrl} target="_blank" rel="noopener">دانلود اپ تک یار</a> : <Link className="btn btn-red" href="/blog">خواندن مجله تک یار</Link>}
         </div>
         <div className="phone" aria-hidden="true">
           <div className="scr">
             <small>تمرین امروز · کمربند آبی</small>
-            <h4>سلام، آماده‌ای؟</h4>
+            <h4>سلام، آماده ای؟</h4>
             <div className="bar"><i></i></div>
-            <div className="task done"><b>گرم‌کردن و کشش لگن</b><span>۱۰ دقیقه · انجام شد</span></div>
+            <div className="task done"><b>گرم کردن و کشش لگن</b><span>۱۰ دقیقه · انجام شد</span></div>
             <div className="task done"><b>آپ چاگی هر دو پا</b><span>۳ ست × ۱۲ تکرار · انجام شد</span></div>
             <div className="task"><b>دولیو چاگی روی میت</b><span>۴ ست × ۱۰ تکرار · هر پا</span></div>
             <div className="task"><b>پومسه تگوک ۵</b><span>۳ اجرای کامل با ریتم مسابقه</span></div>

@@ -31,7 +31,7 @@ const staticQuickLinks: MenuItemNode[] = [
     children: [],
   })),
   { id: -101, title: "درباره ما", href: "/about", children: [] },
-  { id: -103, title: "دانشنامه فن‌ها", href: "/techniques", children: [] },
+  { id: -103, title: "دانشنامه فن ها", href: "/techniques", children: [] },
   { id: -104, title: "سوالات متداول", href: "/faq", children: [] },
   { id: -105, title: "همکاری با ما", href: "/collab", children: [] },
 ].filter((link, index, all) => all.findIndex((item) => item.href === link.href) === index);
@@ -68,7 +68,7 @@ function CategoryLinks({ nodes }: { nodes: PublicCategoryNode[] }) {
   const items = flattenPublicCategoryTree(nodes);
 
   return (
-    <nav aria-label="دسته‌بندی‌های وبلاگ" className="space-y-3">
+    <nav aria-label="دسته بندی های وبلاگ" className="space-y-3">
       <p className="text-sm font-bold text-foreground">موضوعات وبلاگ</p>
       <ul className="space-y-2.5">
         {items.map(({ item, depth }) => (
@@ -156,7 +156,7 @@ export async function Footer() {
           <FooterMenuColumn
             title="موضوعات وبلاگ"
             links={blogLinks}
-            ariaLabel="دسته‌بندی‌های وبلاگ"
+            ariaLabel="دسته بندی های وبلاگ"
             fallback={<CategoryLinks nodes={categoryTree} />}
           />
 

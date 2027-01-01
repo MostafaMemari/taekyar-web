@@ -82,7 +82,7 @@ export async function generateMetadata({
         ? `${category.name} · صفحه ${toFaDigits(currentPage)}`
         : category.name,
     description: plainDescription,
-    defaultDescription: `مقاله‌های دسته بندی «${category.name}» در مجله تک یار.`,
+    defaultDescription: `مقاله های دسته بندی «${category.name}» در مجله تک یار.`,
     canonicalPath: basePath,
   });
 

@@ -1,4 +1,5 @@
 import type { SeoOverrides } from "@/lib/seo/seo";
+import { normalizePersianValue } from "@/lib/text/normalize";
 
 export interface PostCategoryRef {
   id: number;
@@ -60,7 +61,7 @@ export interface BlogPostRow {
 export function toBlogPost(post: BlogPostRow): BlogPost {
   const categories = [...post.categories].sort((a, b) => a.id - b.id);
   const primaryCategory = categories[0] ?? null;
-  return {
+  return normalizePersianValue({
     id: post.id,
     slug: post.slug,
     title: post.title,
@@ -78,7 +79,7 @@ export function toBlogPost(post: BlogPostRow): BlogPost {
     seo: post.seo,
     createdAt: post.createdAt,
     updatedAt: post.updatedAt,
-  };
+  });
 }
 
 export const POST_INCLUDE = {

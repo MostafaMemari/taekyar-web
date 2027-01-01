@@ -1,4 +1,5 @@
 import { r2PublicUrl } from "@/lib/media/r2-url";
+import { normalizePersianText } from "@/lib/text/normalize";
 
 export interface TocItem {
   id: string;
@@ -34,7 +35,7 @@ interface LegacyBlock {
 }
 
 function legacyBlockToHtml(block: LegacyBlock): string {
-  const text = String(block.text ?? "").trim();
+  const text = normalizePersianText(String(block.text ?? "")).trim();
 
   switch (block.type) {
     case "paragraph":
@@ -48,7 +49,7 @@ function legacyBlockToHtml(block: LegacyBlock): string {
     }
     case "list": {
       const items = (Array.isArray(block.items) ? block.items : [])
-        .map((item) => String(item).trim())
+        .map((item) => normalizePersianText(String(item)).trim())
         .filter(Boolean);
       if (items.length === 0) return "";
       const tag = block.ordered ? "ol" : "ul";
@@ -69,8 +70,8 @@ function legacyBlockToHtml(block: LegacyBlock): string {
     case "image": {
       const src = String(block.src ?? "").trim();
       if (!src) return "";
-      const alt = escapeAttr(String(block.alt ?? ""));
-      const caption = String(block.caption ?? "").trim();
+      const alt = escapeAttr(normalizePersianText(String(block.alt ?? "")));
+      const caption = normalizePersianText(String(block.caption ?? "")).trim();
       return `<figure><img src="${escapeAttr(r2PublicUrl(src))}" alt="${alt}" loading="lazy" decoding="async" />${
         caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""
       }</figure>`;
@@ -85,7 +86,7 @@ export function legacyBlocksToHtml(blocks: LegacyBlock[]): string {
 }
 
 export function parsePostHtml(value: unknown): string {
-  if (typeof value === "string") return value;
+  if (typeof value === "string") return normalizePersianText(value);
   if (Array.isArray(value)) return legacyBlocksToHtml(value as LegacyBlock[]);
   return "";
 }
@@ -100,10 +101,10 @@ export function injectHeadingIds(html: string): string {
 }
 
 function decodeHeadingText(value: string): string {
-  return value
+  return normalizePersianText(value)
     .replace(/<[^>]*>/g, "")
     .replace(/&nbsp;/gi, " ")
-    .replace(/&zwnj;/gi, "‌")
+    .replace(/&zwnj;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
@@ -130,19 +131,19 @@ export function getHeadings(html: string): TocItem[] {
 }
 
 export function sanitizePostHtml(html: string): string {
-  return html
+  return normalizePersianText(
+    html
     .replaceAll(/<(script|style|iframe|form|object|embed|link|meta|base)[\s\S]*?<\/\1>/gi, "")
     .replaceAll(/<(script|style|iframe|form|object|embed|link|meta|base|input|button)[^>]*\/?>/gi, "")
     .replaceAll(/\son\w+\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "")
     .replaceAll(/\sstyle\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "")
     .replaceAll(/(href|src)\s*=\s*("|')\s*(javascript|data:text\/html|vbscript):[^"']*\2/gi, '$1="#"')
-    .replaceAll("تک‌یار", "تک یار")
-    .replaceAll("هٔ", "ه")
-    .replaceAll("اً", "ا");
+    .replace(/&zwnj;/gi, " "),
+  );
 }
 
 export function htmlToPlainText(html: string): string {
-  return html
+  return normalizePersianText(html)
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")

@@ -43,7 +43,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
 <main id="viewTech" className="view on">
   <div className="wrap">
     <div className="crumbs">
-      <Link href="/">خانه</Link><span>›</span><Link href="/techniques">فن‌ها و پومسه</Link><span>›</span><Link href={`/techniques/${family.slug}`}>{family.name}</Link><span>›</span><b style={{color: "var(--ink)"}}>{item.name}</b>
+      <Link href="/">خانه</Link><span>›</span><Link href="/techniques">فن ها و پومسه</Link><span>›</span><Link href={`/techniques/${family.slug}`}>{family.name}</Link><span>›</span><b style={{color: "var(--ink)"}}>{item.name}</b>
     </div>
     <div className="tech-head">
       <div>
@@ -80,7 +80,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     <div className="tech-grid">
       <div>
         {detail.steps.length > 0 ? <div className="card">
-          <h3>گام‌های اجرا</h3>
+          <h3>گام های اجرا</h3>
           <ol className="steps">
             {detail.steps.map((step) => (
               <li key={step.title ?? step.description}><div>{step.title ? <b>{step.title}</b> : null}<p>{step.description}</p></div></li>
@@ -89,14 +89,14 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
         </div> : null}
 
         {detail.mistakes.length > 0 ? <div className="card">
-          <h3>اشتباه‌های رایج و تمرین اصلاحی</h3>
+          <h3>اشتباه های رایج و تمرین اصلاحی</h3>
           {detail.mistakes.map((mistake) => (
             <div className="mistake" key={mistake.title}><b>{mistake.title}</b><p>{mistake.description ? `${mistake.description} ` : ""}<b>اصلاح:</b> {mistake.fix}{mistake.drill ? ` ${mistake.drill}` : ""}</p></div>
           ))}
         </div> : null}
 
         {detail.combinations.length > 0 ? <div className="card">
-          <h3>ترکیب‌های کاربردی</h3>
+          <h3>ترکیب های کاربردی</h3>
           {detail.combinations.map((combination) => {
             const parts = Array.isArray(combination) ? combination : [combination];
             return (
@@ -131,13 +131,13 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
           {detail.doseNote ? <p style={{color: "var(--muted-text)", margin: "16px 0 0", fontSize: ".92rem"}}>{detail.doseNote}</p> : null}
         </div> : null}
         {detail.mastery.length > 0 ? <div className="card">
-          <h3>چک‌لیست تسلط</h3>
+          <h3>چک لیست تسلط</h3>
           <ul className="checklist">
             {detail.mastery.map((entry) => <li key={entry}>{entry}</li>)}
           </ul>
         </div> : null}
         {(detail.related?.length ?? 0) > 0 ? <div className="card">
-          <h3>فن‌های مرتبط</h3>
+          <h3>فن های مرتبط</h3>
           <div className="related">
             {(detail.related ?? []).map((related) => (
               <Link key={related.href} href={related.href}><span><span className="related-name"><b>{related.name}</b><span className="kr-faint" dir="ltr">{related.korean}</span></span><br /><span className="kr">{related.subtitle}</span></span><span className="arr">←</span></Link>

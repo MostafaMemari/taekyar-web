@@ -34,7 +34,7 @@ export function AddToToday({ techniqueName }: { techniqueName: string }) {
         {added ? "به تمرین امروز اضافه شد" : "به تمرین امروز اضافه کن"}
       </Button>
       <p className="mt-3 text-center text-xs leading-6 text-slate-500">
-        در این فاز روی همین مرورگر ذخیره می‌شود؛ همگام‌سازی با اپ در فاز بعد وصل می‌شود.
+        در این فاز روی همین مرورگر ذخیره می شود؛ همگام سازی با اپ در فاز بعد وصل می شود.
       </p>
     </div>
   );

@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { TECHNIQUE_FAMILIES } from "@/data/techniques";
+import { TECHNIQUE_FAMILIES, TECHNIQUE_FAMILY_CARD_TITLES } from "@/data/techniques";
 import { toFaDigits } from "@/lib/utils";
 
 const ACCENTS = ["#CD2E3A", "#0047A0", "#0F766E", "#7C3AED", "#111827"];
@@ -18,12 +18,11 @@ export function ReferenceFamilies() {
             <CardHeader>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <CardTitle className="text-xl text-slate-950">{family.name}</CardTitle>
-                  <p className="mt-1 text-xs font-bold text-slate-500">{family.group} · <span className="opacity-55" dir="ltr">{family.korean}</span></p>
+                  <CardTitle className="truncate text-xl text-slate-950">{TECHNIQUE_FAMILY_CARD_TITLES[family.slug] ?? family.name}</CardTitle>
                 </div>
                 <Badge variant="secondary">{toFaDigits(family.items.length)} {family.slug === "poomsae" ? "فرم" : "فن"}</Badge>
               </div>
-              <CardDescription className="leading-7">{family.description}</CardDescription>
+              <CardDescription className="truncate leading-7" title={family.description}>{family.description}</CardDescription>
             </CardHeader>
             <CardContent className="mt-auto">
               <div className="flex flex-wrap gap-1.5">

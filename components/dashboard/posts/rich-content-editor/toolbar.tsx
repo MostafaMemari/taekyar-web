@@ -116,13 +116,13 @@ export function EditorToolbar({ editor, imagePicker }: ToolbarProps) {
 
       <Divider />
 
-      <ToolbarButton label="راست‌چین" active={editor.isActive({ textAlign: "start" })} onClick={() => editor.chain().focus().setTextAlign("start").run()}>
+      <ToolbarButton label="راست چین" active={editor.isActive({ textAlign: "start" })} onClick={() => editor.chain().focus().setTextAlign("start").run()}>
         <AlignRight className="size-4" aria-hidden="true" />
       </ToolbarButton>
-      <ToolbarButton label="وسط‌چین" active={editor.isActive({ textAlign: "center" })} onClick={() => editor.chain().focus().setTextAlign("center").run()}>
+      <ToolbarButton label="وسط چین" active={editor.isActive({ textAlign: "center" })} onClick={() => editor.chain().focus().setTextAlign("center").run()}>
         <AlignCenter className="size-4" aria-hidden="true" />
       </ToolbarButton>
-      <ToolbarButton label="چپ‌چین" active={editor.isActive({ textAlign: "end" })} onClick={() => editor.chain().focus().setTextAlign("end").run()}>
+      <ToolbarButton label="چپ چین" active={editor.isActive({ textAlign: "end" })} onClick={() => editor.chain().focus().setTextAlign("end").run()}>
         <AlignLeft className="size-4" aria-hidden="true" />
       </ToolbarButton>
 

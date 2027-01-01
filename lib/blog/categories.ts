@@ -2,15 +2,18 @@ import { cache } from "react";
 import type { Category, Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { normalizePersianText, normalizePersianValue } from "@/lib/text/normalize";
 
 export type CategoryWithSeo = Prisma.CategoryGetPayload<{ include: { seo: true } }>;
 
 export const getCategories = cache(async () => {
   try {
-    return await prisma.category.findMany({
-      orderBy: { name: "asc" },
-      include: { _count: { select: { posts: true } } },
-    });
+    return normalizePersianValue(
+      await prisma.category.findMany({
+        orderBy: { name: "asc" },
+        include: { _count: { select: { posts: true } } },
+      }),
+    );
   } catch {
     return [];
   }
@@ -72,7 +75,7 @@ export const getCategoryTree = cache(async (): Promise<PublicCategoryNode[]> => 
     for (const row of rows) {
       nodeById.set(row.id, {
         id: row.id,
-        name: row.name,
+        name: normalizePersianText(row.name),
         slug: row.slug,
         path: row.path,
         image: row.image,
@@ -210,10 +213,12 @@ export const getCategoryAncestorsByPath = cache(async (path: string): Promise<Ca
     .map((_, index) => segments.slice(0, index + 1).join("/"));
 
   try {
-    return await prisma.category.findMany({
-      where: { path: { in: prefixes } },
-      orderBy: { path: "asc" },
-    });
+    return normalizePersianValue(
+      await prisma.category.findMany({
+        where: { path: { in: prefixes } },
+        orderBy: { path: "asc" },
+      }),
+    );
   } catch {
     return [];
   }
@@ -232,14 +237,14 @@ export const resolveCategoryPath = cache(async (segments: string[]): Promise<Res
     const category = await prisma.category.findUnique({ where: { path }, include: { seo: true } });
     if (category) {
       const ancestors = await getCategoryAncestorsByPath(category.path);
-      return { status: "found", category, ancestors };
+      return { status: "found", category: normalizePersianValue(category), ancestors };
     }
 
     const bySlug = await prisma.category.findUnique({
       where: { slug: segments[segments.length - 1] },
       include: { seo: true },
     });
-    if (bySlug) return { status: "redirect", category: bySlug };
+    if (bySlug) return { status: "redirect", category: normalizePersianValue(bySlug) };
 
     return { status: "missing" };
   } catch (error) {

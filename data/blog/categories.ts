@@ -1,10 +1,10 @@
 export type BlogCategoryName =
-  | "تکنیک‌ها"
+  | "تکنیک ها"
   | "اخبار و مسابقات"
   | "تغذیه و تناسب اندام";
 
 export const blogCategories: BlogCategoryName[] = [
-  "تکنیک‌ها",
+  "تکنیک ها",
   "اخبار و مسابقات",
   "تغذیه و تناسب اندام",
 ];

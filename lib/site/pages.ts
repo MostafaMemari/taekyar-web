@@ -4,6 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { PostPublishStatus } from "@/lib/admin/types";
 import { parsePostHtml } from "@/lib/blog/post-content";
+import { normalizePersianValue } from "@/lib/text/normalize";
 
 export type PageWithSeo = Prisma.PageGetPayload<{ include: { seo: true } }>;
 
@@ -28,7 +29,7 @@ export interface PageWithContent extends PageData {
 }
 
 function toPageData(page: PageWithSeo): PageData {
-  return {
+  return normalizePersianValue({
     id: page.id,
     slug: page.slug,
     title: page.title,
@@ -38,7 +39,7 @@ function toPageData(page: PageWithSeo): PageData {
     publishedAt: page.publishedAt,
     createdAt: page.createdAt,
     updatedAt: page.updatedAt,
-  };
+  });
 }
 
 export const getPublishedPageBySlug = cache(async (slug: string): Promise<PageWithContent | null> => {

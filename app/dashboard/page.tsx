@@ -176,7 +176,7 @@ export default async function DashboardOverviewPage() {
                       <span className="flex flex-wrap items-center gap-2">
                         <span className="truncate text-[13px] font-bold text-foreground group-hover:text-primary">{technique.name}</span>
                         <Badge variant={technique.status === "PUBLISHED" ? "default" : "secondary"}>
-                          {technique.status === "PUBLISHED" ? "منتشرشده" : "پیش‌نویس"}
+                          {technique.status === "PUBLISHED" ? "منتشرشده" : "پیش نویس"}
                         </Badge>
                       </span>
                       <span className="mt-1 block truncate text-[11px] text-muted-foreground">
@@ -227,7 +227,7 @@ export default async function DashboardOverviewPage() {
                       <span className="flex flex-wrap items-center gap-2">
                         <span title={post.title} className="min-w-0 truncate text-[13px] font-bold leading-5 text-foreground group-hover:text-primary">{post.title}</span>
                         <Badge variant={post.status === "PUBLISHED" ? "default" : "secondary"}>
-                          {post.status === "PUBLISHED" ? "منتشرشده" : "پیش‌نویس"}
+                          {post.status === "PUBLISHED" ? "منتشرشده" : "پیش نویس"}
                         </Badge>
                       </span>
                       <span className="mt-0.5 block text-[11px] leading-4 tabular-nums text-muted-foreground">{formatFaDate(post.createdAt)}</span>

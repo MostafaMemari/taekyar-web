@@ -4,6 +4,7 @@ import { SOCIAL_PLATFORMS, type SocialIconName } from "@/data/socials";
 import { prisma } from "@/lib/prisma";
 import { r2PublicUrl } from "@/lib/media/r2-url";
 import { FALLBACK_SITE_SETTINGS } from "@/lib/site/site";
+import { normalizePersianText } from "@/lib/text/normalize";
 
 export interface SiteSocialLink {
   label: string;
@@ -49,7 +50,7 @@ function buildSocials(row: {
 }
 
 function normalizeSiteName(value: string | null): string | null {
-  return value?.replaceAll("تک\u200cیار", "تک یار") ?? null;
+  return value === null ? null : normalizePersianText(value);
 }
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {

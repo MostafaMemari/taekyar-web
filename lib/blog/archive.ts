@@ -5,16 +5,16 @@ const MAX_QUERY_TERMS = 6;
 
 export function normalizeBlogQuery(value: string | null | undefined): string {
   if (!value) return "";
-  return value.replace(/\s+/g, " ").trim().slice(0, MAX_QUERY_LENGTH).trim();
+  return value.replace(/[\s\u200c]+/g, " ").trim().slice(0, MAX_QUERY_LENGTH).trim();
 }
 
 function termVariants(term: string): string[] {
-  const normalized = term
+  const normalized = term.replaceAll("\u200c", " ")
     .replaceAll("ي", "ی")
     .replaceAll("ك", "ک")
     .replaceAll("ة", "ه")
     .replaceAll("ؤ", "و");
-  return [...new Set([term, normalized, normalized.replaceAll("‌", "")])].filter(Boolean);
+  return [...new Set([term, normalized, normalized.replaceAll(" ", "")])].filter(Boolean);
 }
 
 function termWhere(term: string): Prisma.PostWhereInput {
@@ -31,7 +31,7 @@ function termWhere(term: string): Prisma.PostWhereInput {
 
 export function blogSearchWhere(query: string): Prisma.PostWhereInput | undefined {
   const terms = normalizeBlogQuery(query)
-    .split(/[\s‌]+/)
+    .split(/[\s\u200c]+/)
     .filter(Boolean)
     .slice(0, MAX_QUERY_TERMS);
   if (terms.length === 0) return undefined;

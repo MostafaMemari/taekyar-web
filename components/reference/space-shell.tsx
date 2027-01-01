@@ -66,7 +66,7 @@ export function SpaceShell({
             </Link>
             <button className="burger" aria-label="باز کردن منو" aria-expanded={menuOpen} aria-controls="mainNav" onClick={() => setMenuOpen((v) => !v)} onKeyDown={(e) => { if (e.key === "Escape") setMenuOpen(false); }}>☰</button>
             <nav className={`main${menuOpen ? " open" : ""}`} id="mainNav">
-              <Link href="/techniques" onClick={() => setMenuOpen(false)}>فن‌ها و پومسه</Link>
+              <Link href="/techniques" onClick={() => setMenuOpen(false)}>فن ها و پومسه</Link>
               <Link href="/#belts" onClick={() => setMenuOpen(false)}>کمربندها</Link>
               <Link href="/blog" onClick={() => setMenuOpen(false)}>مجله</Link>
               <Link href="/#app" onClick={() => setMenuOpen(false)}>اپ تک یار</Link>
@@ -87,10 +87,10 @@ export function SpaceShell({
                 )}
                 <span>{siteName}<small>مرجع تکواندو</small></span>
               </Link>
-              <p>مرجع فارسی فن‌ها، پومسه و کمربندهای تکواندو؛ برای هنرجو، مربی و عاشقان این ورزش.</p>
+              <p>مرجع فارسی فن ها، پومسه و کمربندهای تکواندو؛ برای هنرجو، مربی و عاشقان این ورزش.</p>
             </div>
             <div className="foot-links">
-              <Link href="/techniques">فن‌ها و پومسه</Link>
+              <Link href="/techniques">فن ها و پومسه</Link>
               <Link href="/#belts">کمربندها</Link>
               <Link href="/blog">مجله</Link>
               {appDownloadUrl ? <a href={appDownloadUrl} target="_blank" rel="noopener">اپ تک یار</a> : <Link href="/#app">اپ تک یار</Link>}

@@ -9,8 +9,8 @@ export interface PostComment {
 }
 
 export const COMMENTS_LABELS = {
-  eyebrow: "گفتگو با خواننده‌های مجله",
-  title: "دیدگاه‌ها",
+  eyebrow: "گفتگو با خواننده های مجله",
+  title: "دیدگاه ها",
   countSuffix: "دیدگاه",
   formTitle: "دیدگاهت را بنویس",
   addCommentButton: "ثبت دیدگاه",
@@ -18,7 +18,7 @@ export const COMMENTS_LABELS = {
 
 export const COMMENT_REPLY_LABELS = {
   replyButton: "پاسخ به دیدگاه",
-  threadLabel: "پاسخ‌های این دیدگاه",
+  threadLabel: "پاسخ های این دیدگاه",
   replyToPrefix: "در پاسخ به",
   submit: "ارسال پاسخ",
   submitting: "در حال ارسال…",
@@ -34,7 +34,7 @@ export const COMMENT_FORM_LABELS = {
   messagePlaceholder: "نظرت درباره این مقاله چیه؟",
   submit: "ثبت دیدگاه",
   submitting: "در حال ارسال…",
-  formHint: "پیش از انتشار، دیدگاهت توسط تیم تحریریه بررسی می‌شود.",
+  formHint: "پیش از انتشار، دیدگاهت توسط تیم تحریریه بررسی می شود.",
   captchaLabel: "تأیید امنیتی",
   captchaHint: "اعداد داخل تصویر را وارد کنید",
   captchaClickHint: "برای کد جدید روی تصویر کلیک کنید",
@@ -45,13 +45,13 @@ export const COMMENT_FORM_LABELS = {
 export const COMMENT_TOAST_MESSAGES = {
   successTitle: "پیامت ثبت شد!",
   successDescription:
-    "ممنون از دیدگاهت؛ پس از بررسی، در همین بخش منتشر می‌شود.",
+    "ممنون از دیدگاهت؛ پس از بررسی، در همین بخش منتشر می شود.",
   errorTitle: "ثبت انجام نشد",
   errorDescription:
     "یک خطای غیرمنتظره رخ داد؛ چند لحظه بعد دوباره تلاش کن.",
   rateLimitedTitle: "کمی صبر کن",
   rateLimitedDescription:
-    "در مدت کوتاه چند دیدگاه ثبت کرده‌ای؛ چند دقیقه بعد دوباره تلاش کن.",
+    "در مدت کوتاه چند دیدگاه ثبت کرده ای؛ چند دقیقه بعد دوباره تلاش کن.",
   captchaWrongTitle: "کد امنیتی اشتباه است",
   captchaWrongDescription: "کد امنیتی اشتباه است؛ دوباره امتحان کنید.",
   captchaExpiredTitle: "کد امنیتی منقضی شد",

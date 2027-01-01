@@ -38,7 +38,7 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "خانه", path: "/" },
-          { name: "فن‌ها و پومسه", path: "/techniques" },
+          { name: "فن ها و پومسه", path: "/techniques" },
           { name: record.family.name, path: `/techniques/${record.family.slug}` },
           { name: record.item.name, path: record.href },
         ])}

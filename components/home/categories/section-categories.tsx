@@ -66,7 +66,7 @@ function buildCards(categories: PublicCategoryNode[]): SectionCard[] {
       pillTint: meta.pillTint,
       title: category.name,
       pill: `${toFaDigits(category.postCount)} مقاله`,
-      description: "مقاله‌های همین بخش را از اول تا آخر بخوان و تمرینت را کامل کن.",
+      description: "مقاله های همین بخش را از اول تا آخر بخوان و تمرینت را کامل کن.",
     });
   });
 
@@ -79,7 +79,7 @@ function buildCards(categories: PublicCategoryNode[]): SectionCard[] {
       pillTint: "bg-[#EDE7FD] text-[#6d28d9]",
       title: "سوالات متداول",
       pill: "پرتکرارها",
-      description: "هر چیزی که شروع‌کننده‌ها می‌پرسند؛ یک‌جا و کوتاه.",
+      description: "هر چیزی که شروع کننده ها می پرسند؛ یک جا و کوتاه.",
     },
     {
       key: "download",
@@ -90,7 +90,7 @@ function buildCards(categories: PublicCategoryNode[]): SectionCard[] {
       title: "دانلود اپلیکیشن",
       pill: "رایگان",
       description:
-        "تک یار را نصب کن؛ برنامه هفتگی‌ات ساخته می‌شود و مسیر کمربندت همیشه جلوی چشمت است.",
+        "تک یار را نصب کن؛ برنامه هفتگی ات ساخته می شود و مسیر کمربندت همیشه جلوی چشمت است.",
       wide: true,
     },
     {

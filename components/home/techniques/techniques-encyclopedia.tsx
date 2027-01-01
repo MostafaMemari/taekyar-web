@@ -50,12 +50,9 @@ export function TechniquesEncyclopedia({
               </div>
               <h3 className="mt-4 flex items-baseline gap-2 text-[15px] font-extrabold text-[#1b2330]">
                 {family.name}
-                <span className="text-[11px] font-bold text-black/35" dir="ltr">
-                  {family.korean}
-                </span>
               </h3>
               <p className="mt-0.5 text-[11px] font-bold text-[#A61E2B]">{family.group}</p>
-              <p className="mt-2 text-[12.5px] leading-6 text-black/55">{family.description}</p>
+              <p className="mt-2 truncate text-[12.5px] leading-6 text-black/55" title={family.description}>{family.description}</p>
               <div className="mt-4 flex flex-wrap gap-1.5 pt-1">
                 {family.examples.map((example) => (
                   <span

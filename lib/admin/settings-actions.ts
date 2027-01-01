@@ -5,6 +5,7 @@ import { SETTINGS_LABELS } from "@/data/dashboard/settings";
 import type { SiteSettingsFieldErrors, SiteSettingsInput } from "@/lib/admin/types";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "./shared";
+import { normalizePersianText } from "@/lib/text/normalize";
 
 export interface SiteSettingsFormState {
   status: "idle" | "success" | "error";
@@ -13,7 +14,7 @@ export interface SiteSettingsFormState {
 }
 
 function normalizeSiteName(value: unknown): string {
-  return String(value ?? "").trim().replaceAll("تک\u200cیار", "تک یار");
+  return normalizePersianText(String(value ?? "")).trim();
 }
 
 function normalizeUrl(value: unknown): string | null | "invalid" {
@@ -63,6 +64,10 @@ function normalizeSettingsInput(input: SiteSettingsInput): {
     const text = normalizeSiteName(value);
     return text.length > 0 ? text : null;
   };
+  const optionalRaw = (value: unknown) => {
+    const text = String(value ?? "").trim();
+    return text.length > 0 ? text : null;
+  };
 
   return {
     ok: true,
@@ -72,10 +77,10 @@ function normalizeSettingsInput(input: SiteSettingsInput): {
       siteDescription,
       defaultSeoTitle: optionalText(input.defaultSeoTitle),
       defaultSeoDescription: optionalText(input.defaultSeoDescription),
-      logoImage: optionalText(input.logoImage),
+      logoImage: optionalRaw(input.logoImage),
       logoImageAlt: optionalText(input.logoImageAlt),
-      faviconImage: optionalText(input.faviconImage),
-      defaultOgImage: optionalText(input.defaultOgImage),
+      faviconImage: optionalRaw(input.faviconImage),
+      defaultOgImage: optionalRaw(input.defaultOgImage),
       defaultOgImageAlt: optionalText(input.defaultOgImageAlt),
       telegramUrl: socials.telegramUrl === "invalid" ? null : socials.telegramUrl,
       instagramUrl: socials.instagramUrl === "invalid" ? null : socials.instagramUrl,

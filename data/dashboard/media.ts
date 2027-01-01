@@ -1,5 +1,5 @@
 export const MEDIA_LABELS = {
-  title: "رسانه‌ها",
+  title: "رسانه ها",
   description: "تصاویر آپلودشده در فضای ابری را ببینید، جستجو کنید و مدیریت کنید.",
   searchLabel: "جستجوی رسانه",
   searchPlaceholder: "جستجو در نام فایل…",
@@ -10,7 +10,7 @@ export const MEDIA_LABELS = {
   uploadedSuffix: "فایل آپلود شد",
   uploadFailedSuffix: "فایل آپلود نشد",
   clearSearch: "پاک کردن جستجو",
-  empty: "رسانه‌ای یافت نشد.",
+  empty: "رسانه ای یافت نشد.",
   emptyWithoutQuery: "اولین تصویر را آپلود کنید تا اینجا نمایش داده شود.",
   emptyWithQuery: "جستجوی دیگری را امتحان کنید یا فیلتر را پاک کنید.",
   selectPromptTitle: "چیزی انتخاب نشده",
@@ -32,7 +32,7 @@ export const MEDIA_LABELS = {
   confirmDelete: "این فایل برای همیشه از فضای ابری حذف شود؟",
   deleted: "فایل حذف شد.",
   deleteError: "حذف انجام نشد.",
-  loadError: "دریافت فهرست رسانه‌ها انجام نشد.",
+  loadError: "دریافت فهرست رسانه ها انجام نشد.",
   loadErrorHint: "متغیرهای محیطی R2 را بررسی کنید و دوباره تلاش کنید.",
   prevPage: "صفحه قبل",
   nextPage: "صفحه بعد",
@@ -46,6 +46,6 @@ export const MEDIA_LABELS = {
   pickerEmptyHint: "فایل جدیدی آپلود کنید یا جستجوی دیگری را امتحان کنید.",
   pickerBack: "بازگشت به گالری",
   pickerChange: "انتخاب تصویر دیگر",
-  pickerPreview: "پیش‌نمایش تصویر انتخاب‌شده",
+  pickerPreview: "پیش نمایش تصویر انتخاب شده",
   pickerLoadError: "دریافت فهرست تصاویر انجام نشد.",
 } as const;

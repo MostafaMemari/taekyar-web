@@ -17,6 +17,7 @@ import type {
 } from "@/lib/admin/types";
 import { resolveSlug } from "@/lib/blog/slug";
 import { sanitizePostHtml } from "@/lib/blog/post-content";
+import { normalizePersianText, normalizePersianValue } from "@/lib/text/normalize";
 
 export async function requireSession() {
   const session = await getSession();
@@ -77,6 +78,11 @@ export function revalidateFaqPaths(slug?: string) {
 }
 
 export function normalizeOptionalText(value: unknown): string | null {
+  const text = normalizePersianText(String(value ?? "")).trim();
+  return text.length > 0 ? text : null;
+}
+
+function normalizeOptionalRaw(value: unknown): string | null {
   const text = String(value ?? "").trim();
   return text.length > 0 ? text : null;
 }
@@ -110,8 +116,8 @@ export function normalizeSeoInput(input: {
     seoTitle: normalizeOptionalText(input.seoTitle),
     seoDescription: normalizeOptionalText(input.seoDescription),
     keywords: normalizeOptionalText(input.keywords),
-    canonical: normalizeOptionalText(input.canonical),
-    robotsTags: normalizeOptionalText(input.robotsTags),
+    canonical: normalizeOptionalRaw(input.canonical),
+    robotsTags: normalizeOptionalRaw(input.robotsTags),
   };
 }
 
@@ -132,7 +138,7 @@ export type TaxonomyValidationResult =
 export function normalizeTaxonomyInput(input: TaxonomyInput): TaxonomyValidationResult {
   const fieldErrors: TaxonomyFieldErrors = {};
 
-  const name = String(input.name ?? "").trim();
+  const name = normalizePersianText(String(input.name ?? "")).trim();
   if (!name) fieldErrors.name = TAXONOMY_LABELS.nameRequired;
 
   const slugResolution = resolveSlug(String(input.slug ?? ""), name);
@@ -169,7 +175,7 @@ export function normalizeTaxonomyInput(input: TaxonomyInput): TaxonomyValidation
       name,
       slug: slugResolution.ok ? slugResolution.slug : "",
       parentId,
-      image: normalizeOptionalText(input.image),
+      image: normalizeOptionalRaw(input.image),
       imageAlt: normalizeOptionalText(input.imageAlt),
       description: description ? sanitizePostHtml(description) : null,
       seo: normalizeSeoInput(input),
@@ -197,7 +203,7 @@ export type PostValidationResult =
   | { ok: false; fieldErrors: PostFieldErrors };export function normalizePostInput(input: PostInput): PostValidationResult {
   const errors: PostFieldErrors = {};
 
-  const title = String(input.title ?? "").trim();
+  const title = normalizePersianText(String(input.title ?? "")).trim();
   if (!title) errors.title = POST_FORM_LABELS.titleRequired;
 
   const slugResolution = resolveSlug(String(input.slug ?? ""), title);
@@ -233,7 +239,7 @@ export type PostValidationResult =
 
   if (Object.keys(errors).length > 0) return { ok: false, fieldErrors: errors };
 
-  const excerpt = String(input.excerpt ?? "").trim();
+  const excerpt = normalizePersianText(String(input.excerpt ?? "")).trim();
   const rawContent = String(input.content ?? "").trim();
 
   return {
@@ -247,7 +253,7 @@ export type PostValidationResult =
       tagIds,
       readTimeMinutes,
       content: rawContent.length > 0 ? sanitizePostHtml(rawContent) : null,
-      coverImage: normalizeOptionalText(input.coverImage),
+      coverImage: normalizeOptionalRaw(input.coverImage),
       coverImageAlt: normalizeOptionalText(input.coverImageAlt),
       seo: normalizeSeoInput(input),
       status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
@@ -273,7 +279,7 @@ export type PageValidationResult =
 export function normalizePageInput(input: PageInput): PageValidationResult {
   const errors: PageFieldErrors = {};
 
-  const title = String(input.title ?? "").trim();
+  const title = normalizePersianText(String(input.title ?? "")).trim();
   if (!title) errors.title = PAGES_FORM_LABELS.titleRequired;
 
   const slugResolution = resolveSlug(String(input.slug ?? ""), title);
@@ -293,7 +299,7 @@ export function normalizePageInput(input: PageInput): PageValidationResult {
       title,
       slug: slugResolution.ok ? slugResolution.slug : "",
       content: rawContent.length > 0 ? sanitizePostHtml(rawContent) : null,
-      coverImage: normalizeOptionalText(input.coverImage),
+      coverImage: normalizeOptionalRaw(input.coverImage),
       coverImageAlt: normalizeOptionalText(input.coverImageAlt),
       seo: normalizeSeoInput(input),
       status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
@@ -310,8 +316,8 @@ export type FaqValidationResult =
 
 export function normalizeFaqInput(input: FaqInput): FaqValidationResult {
   const fieldErrors: FaqFieldErrors = {};
-  const question = String(input.question ?? "").trim();
-  const answer = String(input.answer ?? "").trim();
+  const question = normalizePersianText(String(input.question ?? "")).trim();
+  const answer = normalizePersianText(String(input.answer ?? "")).trim();
 
   if (!question) {
     fieldErrors.question = FAQ_LABELS.questionRequired;
@@ -358,7 +364,7 @@ export type TechniqueValidationResult =
   | { ok: false; fieldErrors: TechniqueFieldErrors };
 
 function cleanText(value: unknown, maxLength = 2000): string {
-  return String(value ?? "").trim().slice(0, maxLength);
+  return normalizePersianText(String(value ?? "")).trim().slice(0, maxLength);
 }
 
 function cleanStringList(value: unknown, maxItems = 40): string[] {
@@ -402,9 +408,9 @@ export function normalizeTechniqueInput(input: TechniqueInput): TechniqueValidat
       uses: cleanStringList(input.uses, 12),
       hint: cleanText(input.hint, 2000),
       summary: normalizeOptionalText(cleanText(input.summary, 8000)),
-      image: normalizeOptionalText(cleanText(input.image, 2000)),
+      image: normalizeOptionalRaw(String(input.image ?? "").trim().slice(0, 2000)),
       imageAlt: normalizeOptionalText(cleanText(input.imageAlt, 500)),
-      videoUrl: normalizeOptionalText(cleanText(input.videoUrl, 2000)),
+      videoUrl: normalizeOptionalRaw(String(input.videoUrl ?? "").trim().slice(0, 2000)),
       phases: (Array.isArray(input.phases) ? input.phases : [])
         .map((phase) => ({
           title: cleanText(phase?.title, 300),
@@ -450,12 +456,12 @@ export function normalizeTechniqueInput(input: TechniqueInput): TechniqueValidat
       mastery: cleanStringList(input.mastery),
       extras: {
         ...(input.extras && typeof input.extras === "object" && !Array.isArray(input.extras)
-          ? input.extras
+          ? normalizePersianValue(input.extras)
           : {}),
         manualContent: true,
         contentVersion: Math.max(
           typeof input.extras?.contentVersion === "number" ? input.extras.contentVersion : 0,
-          2,
+          4,
         ),
       },
       sortOrder: Number.isInteger(sortOrderRaw) ? sortOrderRaw : 0,

@@ -54,7 +54,7 @@ export function BeltPath() {
         </CardHeader>
         <CardContent className="grid gap-5 md:grid-cols-2">
           <div>
-            <h3 className="text-sm font-black text-slate-900">فن‌های کلیدی این مرحله</h3>
+            <h3 className="text-sm font-black text-slate-900">فن های کلیدی این مرحله</h3>
             <ul className="mt-3 space-y-2">
               {belt.techniques.map((technique) => (
                 <li key={technique} className="flex items-center gap-2 text-sm text-slate-600">
@@ -67,7 +67,7 @@ export function BeltPath() {
           <div className="rounded-2xl bg-slate-50 p-4">
             <h3 className="flex items-center gap-2 text-sm font-black text-slate-900">
               <ClipboardCheck aria-hidden="true" className="size-4 text-[#0047A0]" />
-              در آزمون چه بررسی می‌شود؟
+              در آزمون چه بررسی می شود؟
             </h3>
             <p className="mt-2 text-sm leading-8 text-slate-600">{belt.exam}</p>
           </div>

@@ -36,7 +36,7 @@ export async function buildLlmsTxt(): Promise<string> {
   );
   lines.push("");
   lines.push(
-    "تک یار اپلیکیشن همراه تمرین تکواندوست؛ برنامه تمرین شخصی، آموزش گام‌به‌گام فن‌ها و پیگیری ارتقای کمربند. This is the web presence of TaekYar: a Persian-language (fa, RTL) product site and blog. Educational content covers Taekwondo techniques, poomsae, training tips, and nutrition and fitness.",
+    "تک یار اپلیکیشن همراه تمرین تکواندوست؛ برنامه تمرین شخصی، آموزش گام به گام فن ها و پیگیری ارتقای کمربند. This is the web presence of TaekYar: a Persian-language (fa, RTL) product site and blog. Educational content covers Taekwondo techniques, poomsae, training tips, and nutrition and fitness.",
   );
   lines.push("");
 
@@ -55,7 +55,7 @@ export async function buildLlmsTxt(): Promise<string> {
     linkEntry(
       "وبلاگ تک یار",
       absolute("/blog"),
-      "مقالات و آموزش‌های تکواندو؛ تحلیل فن‌ها، پومسه، اخبار مسابقات و نکته‌های تغذیه و تناسب.",
+      "مقالات و آموزش های تکواندو؛ تحلیل فن ها، پومسه، اخبار مسابقات و نکته های تغذیه و تناسب.",
     ),
   );
   lines.push("");

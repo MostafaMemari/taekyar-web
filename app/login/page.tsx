@@ -65,7 +65,7 @@ export default async function LoginPage({
             <div className="relative space-y-4">
               <BeltDivider variant="pill" width="full" className="h-1 w-20 opacity-80" />
               <p className="font-sans text-[11px] leading-5 text-muted-foreground">
-                هر کمربند با هزار تمرین ساده شروع می‌شود — این پیشخوان همان هزار تمرین را منظم می‌کند.
+                هر کمربند با هزار تمرین ساده شروع می شود — این پیشخوان همان هزار تمرین را منظم می کند.
               </p>
             </div>
           </div>

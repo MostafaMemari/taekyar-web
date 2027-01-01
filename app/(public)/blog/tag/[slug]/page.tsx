@@ -67,7 +67,7 @@ export async function generateMetadata({
         ? `${tag.name} · صفحه ${toFaDigits(currentPage)}`
         : tag.name,
     description: plainDescription,
-    defaultDescription: `مقاله‌های مرتبط با «${tag.name}» در مجله ${SITE_NAME}.`,
+    defaultDescription: `مقاله های مرتبط با «${tag.name}» در مجله ${SITE_NAME}.`,
     canonicalPath: basePath,
   });
 

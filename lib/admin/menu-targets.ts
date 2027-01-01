@@ -36,11 +36,11 @@ export async function getMenuItemTargets(): Promise<MenuLinkTargets> {
     return {
       pages: pages.map((page) => ({
         id: page.id,
-        name: page.status === "DRAFT" ? `${page.title} (پیش‌نویس)` : page.title,
+        name: page.status === "DRAFT" ? `${page.title} (پیش نویس)` : page.title,
       })),
       posts: posts.map((post) => ({
         id: post.id,
-        name: post.status === "DRAFT" ? `${post.title} (پیش‌نویس)` : post.title,
+        name: post.status === "DRAFT" ? `${post.title} (پیش نویس)` : post.title,
       })),
       categories: categories.map((category) => ({
         id: category.id,

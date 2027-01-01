@@ -80,7 +80,7 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
   return {
     title,
     description:
-      "مقاله‌های آموزشی تکواندو در مجله تک یار؛ فن، پومسه، آمادگی جسمانی و مسابقه.",
+      "مقاله های آموزشی تکواندو در مجله تک یار؛ فن، پومسه، آمادگی جسمانی و مسابقه.",
     alternates: {
       canonical:
         !query && activeCategory ? categoryHref(activeCategory.path) : "/blog",

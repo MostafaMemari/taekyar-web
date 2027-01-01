@@ -82,7 +82,7 @@ export function Hero({ appDownloadUrl }: HeroProps) {
               <Badge className="bg-white text-slate-950 hover:bg-white">کمربند سبز</Badge>
             </div>
             <p className="mt-5 leading-8 text-slate-300">
-              ضربه گردشی اصلی تکواندو؛ چرخش لگن، ضربه با روی پا و بازگشت سریع به گارد را قدم‌به‌قدم یاد بگیر.
+              ضربه گردشی اصلی تکواندو؛ چرخش لگن، ضربه با روی پا و بازگشت سریع به گارد را قدم به قدم یاد بگیر.
             </p>
             <Button asChild size="lg" className="mt-7 h-12 rounded-xl bg-white px-6 font-extrabold text-slate-950 hover:bg-slate-200">
               <Link href="/techniques/chagi/dollyo-chagi">

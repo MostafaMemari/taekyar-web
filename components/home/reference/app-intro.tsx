@@ -67,7 +67,7 @@ export function AppIntro({ appDownloadUrl }: { appDownloadUrl?: string | null })
           <div aria-hidden="true" className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
             <div className="h-full w-2/3 rounded-full bg-[linear-gradient(to_left,#CD2E3A,#0047A0)]" />
           </div>
-          <p className="mt-3 text-xs leading-6 text-slate-400">نمونه نمای تمرین روزانه در اپ؛ برنامه واقعی بر اساس کمربند و هدف تو ساخته می‌شود.</p>
+          <p className="mt-3 text-xs leading-6 text-slate-400">نمونه نمای تمرین روزانه در اپ؛ برنامه واقعی بر اساس کمربند و هدف تو ساخته می شود.</p>
         </CardContent>
       </Card>
     </div>
