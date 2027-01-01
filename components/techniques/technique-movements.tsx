@@ -31,7 +31,7 @@ function linkify(text: string, links: MovementLink[]): ReactNode[] {
     }
   }
   if (!best) return [text];
-  const rest = links.filter((link) => link.href !== best.link.href);
+  const rest = links;
   return [
     text.slice(0, best.index),
     <Link key={`${best.link.href}-${best.index}`} href={best.link.href} className="movement-technique-link">

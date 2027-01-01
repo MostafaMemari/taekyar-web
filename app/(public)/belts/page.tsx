@@ -20,12 +20,15 @@ const BELT_TAG_HREFS: Record<string, string> = {
   "تگوک ایی جانگ": "/techniques/poomsae/taegeuk-ee-jang",
   "تگوک سام جانگ": "/techniques/poomsae/taegeuk-sam-jang",
   "تگوک سا جانگ": "/techniques/poomsae/taegeuk-sa-jang",
+  "تگوک او جانگ": "/techniques/poomsae/taegeuk-oh-jang",
+  "تگوک یوک جانگ": "/techniques/poomsae/taegeuk-yuk-jang",
 };
 
 const BELT_POOMSAE_HREFS: Record<string, string> = {
   white: "/techniques/poomsae/taegeuk-il-jang",
   yellow: "/techniques/poomsae/taegeuk-ee-jang",
   green: "/techniques/poomsae/taegeuk-sam-jang",
+  blue: "/techniques/poomsae/taegeuk-oh-jang",
 };
 
 export default function BeltsPage() {
