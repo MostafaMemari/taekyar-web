@@ -41,6 +41,10 @@ function linkify(text: string, links: MovementLink[]): ReactNode[] {
   ];
 }
 
+function movementValue(text: string, label: string): string {
+  return text.startsWith(`${label}:`) ? text.slice(label.length + 1).trim() : text;
+}
+
 export function TechniqueMovements({
   movements,
   source,
@@ -52,20 +56,30 @@ export function TechniqueMovements({
   return (
     <div className="card">
       <h3>حرکت های فرم به ترتیب</h3>
-      <ol className="steps">
-        {movements.map((movement) => (
-          <li key={movement.count}>
-            <div>
-              <b>
-                {linkify(movement.title, movement.links ?? [])}
-                {movement.isNew ? <span className="ref-tag" style={{ marginInlineStart: "8px" }}>جدید</span> : null}
-              </b>
-              <p>{linkify(movement.stance, movement.links ?? [])}</p>
-              {movement.description ? <p>{movement.description}</p> : null}
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className="movement-table-wrap">
+        <table className="movement-table">
+          <thead>
+            <tr>
+              <th scope="col">شماره</th>
+              <th scope="col">حالت پا</th>
+              <th scope="col">حالت دست</th>
+            </tr>
+          </thead>
+          <tbody>
+            {movements.map((movement) => (
+              <tr key={movement.count}>
+                <th scope="row">{movement.count}</th>
+                <td>{linkify(movementValue(movement.stance, "حالت پا"), movement.links ?? [])}</td>
+                <td>
+                  {linkify(movementValue(movement.title, "حالت دست"), movement.links ?? [])}
+                  {movement.isNew ? <span className="movement-new-tag">جدید</span> : null}
+                  {movement.description ? <span className="movement-description">{movement.description}</span> : null}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {source ? <p className="tech-note">{source}</p> : null}
     </div>
   );

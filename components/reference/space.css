@@ -285,5 +285,18 @@ html[data-taekyar-theme="dark"] .space-ref .family .ex,.space-ref[data-theme="da
 .space-ref nav.main a[aria-current="page"]{color:var(--ink);background:var(--surface2);box-shadow:inset 0 -3px 0 var(--red)}
 @media(max-width:760px){.space-ref section{padding:38px 0}.space-ref .hero{padding:24px 0 26px}.space-ref .searchbox .field{padding:5px}.space-ref .searchbox .btn{padding-inline:16px}.space-ref .stats{gap:18px}.space-ref .featured .txt{padding:26px 20px}.space-ref .app-band{padding:28px 20px;border-radius:22px}.space-ref .card{padding:20px 16px;border-radius:18px}.space-ref .dose{grid-template-columns:repeat(3,minmax(0,1fr))}.space-ref .dose b{font-size:1.1rem}}
 @media(max-width:420px){.space-ref .wrap{width:calc(100% - 24px)}.space-ref .belts{grid-template-columns:repeat(2,minmax(0,1fr))}.space-ref .families{grid-template-columns:1fr}.space-ref .family:last-child{grid-column:auto}.space-ref .family{min-height:0}.space-ref .hero-card{inset-inline:12px;bottom:12px;padding:10px 12px}.space-ref .searchbox .btn{padding-inline:12px}}
-.space-ref .movement-technique-link{color:var(--red);font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.space-ref .movement-technique-link:hover{text-decoration-thickness:3px}
+.space-ref .movement-table-wrap{width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.space-ref .movement-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.96rem;line-height:1.8}
+.space-ref .movement-table th,.space-ref .movement-table td{box-sizing:border-box;padding:11px 14px;text-align:right;vertical-align:middle;overflow-wrap:anywhere}
+.space-ref .movement-table thead th{background:var(--surface2);color:var(--ink);font-weight:900;border-bottom:1px solid var(--line)}
+.space-ref .movement-table th:first-child{width:64px;text-align:center}
+.space-ref .movement-table th:nth-child(2),.space-ref .movement-table td:nth-child(2){width:42%}
+.space-ref .movement-table tbody th{color:var(--muted-text);font-weight:900;background:color-mix(in srgb,var(--surface2) 62%,transparent)}
+.space-ref .movement-table tbody td{color:var(--ink)}
+.space-ref .movement-table tbody tr+tr th,.space-ref .movement-table tbody tr+tr td{border-top:1px solid var(--line)}
+.space-ref .movement-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface2) 42%,transparent)}
+.space-ref .movement-technique-link{color:color-mix(in srgb,var(--blue) 68%,var(--ink));font-weight:800;text-decoration:none;border-radius:6px;overflow-wrap:anywhere}
+.space-ref .movement-technique-link:hover{color:color-mix(in srgb,var(--blue) 82%,var(--ink));background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.space-ref .movement-new-tag{display:inline-flex;align-items:center;margin-inline-start:8px;padding:1px 9px;border:1px solid var(--line);border-radius:99px;background:var(--surface2);color:var(--muted-text);font-size:.78rem;font-weight:800;line-height:1.7;white-space:nowrap;vertical-align:middle}
+.space-ref .movement-description{display:block;margin-top:4px;color:var(--muted-text);font-size:.9rem;line-height:1.85}
+@media(max-width:640px){.space-ref .movement-table{font-size:.88rem;line-height:1.75}.space-ref .movement-table th,.space-ref .movement-table td{padding:9px 8px}.space-ref .movement-table th:first-child{width:42px}.space-ref .movement-new-tag{margin-inline-start:5px;padding-inline:7px;font-size:.74rem}}
