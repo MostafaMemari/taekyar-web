@@ -7,6 +7,12 @@ const STALE_R2_PUBLIC_HOSTS = new Set([
 
 const UPLOAD_KEY_PATTERN = /^uploads\/\d{4}\/\d{2}\/[^/]+$/;
 
+const LEGACY_SPACE_IMAGE_PATTERN = /^uploads\/2027\/01\/(space-[1-4])\.jpg$/;
+
+function modernizeLegacyKey(key: string): string {
+  return key.replace(LEGACY_SPACE_IMAGE_PATTERN, "uploads/2027/01/$1.webp");
+}
+
 function normalizePublicBase(value: string | undefined): string | null {
   const trimmed = value?.trim().replace(/\/+$/, "");
   if (!trimmed) return null;
@@ -40,11 +46,11 @@ function decodePath(pathname: string): string {
 
 function keyFromPathname(pathname: string): string | null {
   const path = decodePath(pathname).replace(/^\/+/, "");
-  if (UPLOAD_KEY_PATTERN.test(path)) return path;
+  if (UPLOAD_KEY_PATTERN.test(path)) return modernizeLegacyKey(path);
   const marker = path.indexOf("uploads/");
   if (marker > 0) {
     const key = path.slice(marker);
-    if (UPLOAD_KEY_PATTERN.test(key)) return key;
+    if (UPLOAD_KEY_PATTERN.test(key)) return modernizeLegacyKey(key);
   }
   return null;
 }
@@ -62,16 +68,16 @@ export function normalizeMediaKey(value: string): string {
       const key = keyFromPathname(url.pathname);
       if (key) return key;
       if (host.endsWith(".r2.dev") || STALE_R2_PUBLIC_HOSTS.has(host)) {
-        return decodePath(url.pathname).replace(/^\/+/, "");
+        return modernizeLegacyKey(decodePath(url.pathname).replace(/^\/+/, ""));
       }
       const base = new URL(r2PublicBase());
       if (host === base.hostname.toLowerCase()) {
         const basePath = base.pathname.replace(/\/+$/, "");
         const path = decodePath(url.pathname);
         if (basePath && path.startsWith(`${basePath}/`)) {
-          return path.slice(basePath.length + 1);
+          return modernizeLegacyKey(path.slice(basePath.length + 1));
         }
-        return path.replace(/^\/+/, "");
+        return modernizeLegacyKey(path.replace(/^\/+/, ""));
       }
     } catch {
       return trimmed;
@@ -80,7 +86,7 @@ export function normalizeMediaKey(value: string): string {
   }
   const key = keyFromPathname(trimmed);
   if (key) return key;
-  return trimmed;
+  return modernizeLegacyKey(trimmed);
 }
 
 export function normalizeStoredMediaValue(

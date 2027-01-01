@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "radix-ui"],
   },
   images: {
+    unoptimized: true,
     remotePatterns: mediaRemotePatterns(),
   },
 };

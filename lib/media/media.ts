@@ -5,6 +5,8 @@ export const MEDIA_PREFIX = "uploads/";
 
 export const MEDIA_MAX_BYTES = 1024 * 1024;
 
+export const MEDIA_INPUT_MAX_BYTES = 10 * 1024 * 1024;
+
 export interface MediaItem {
   key: string;
   url: string;

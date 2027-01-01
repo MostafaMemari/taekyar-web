@@ -57,7 +57,7 @@ export const TAXONOMY_LABELS = {
   pageInfoSuffix: "صفحه",
   paginationNavLabel: "صفحه بندی",
   imageLabel: "تصویر",
-  imageHint: "JPG، PNG یا WebP — حداکثر ۱ مگابایت",
+  imageHint: "JPG، PNG یا WebP — حداکثر ۱۰ مگابایت",
   imageEmpty: "تصویری انتخاب نشده",
   imageChange: "تغییر تصویر",
   imageAlt: "پیش نمایش تصویر",
