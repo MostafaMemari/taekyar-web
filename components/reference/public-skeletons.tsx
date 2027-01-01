@@ -181,7 +181,7 @@ export function CategoryCardsSkeleton({ count = 5 }: { count?: number }) {
 
 export function HomeSkeleton() {
   return (
-    <main aria-hidden="true" className="view on">
+    <main id="viewHome" aria-hidden="true" className="view on">
       <div className="wrap hero">
         <div className="hero-grid">
           <div>
