@@ -590,8 +590,10 @@ export function AppSkeleton() {
         <div className="ref-grid-2 app-feature-grid">
           {Array.from({ length: 4 }).map((_, index) => (
             <div key={index} className="ref-card app-feature-card">
-              <Skeleton className="app-feature-icon" />
-              <Skeleton className="h-7 w-2/5" />
+              <div className="ref-card-head">
+                <Skeleton className="app-feature-icon" />
+                <Skeleton className="h-7 w-2/5" />
+              </div>
               <div className="grid gap-2.5">
                 <Lines widths={["w-full", "w-4/5"]} />
               </div>
@@ -604,8 +606,10 @@ export function AppSkeleton() {
         <div className="app-step-grid">
           {Array.from({ length: 3 }).map((_, index) => (
             <div key={index} className="ref-card app-step-card">
-              <Skeleton className="size-10 rounded-full" />
-              <Skeleton className="h-7 w-3/5" />
+              <div className="ref-card-head">
+                <Skeleton className="size-10 shrink-0 rounded-full" />
+                <Skeleton className="h-7 w-3/5" />
+              </div>
               <div className="grid gap-2.5">
                 <Lines widths={["w-full", "w-2/3"]} />
               </div>

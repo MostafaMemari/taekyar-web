@@ -66,10 +66,12 @@ export default function CollabPage() {
         <ul className="ref-grid">
           {COOP_PATHS.map((path) => (
             <li key={path.title} className="ref-card">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--red)_10%,transparent)] text-[var(--red)]">
-                <path.Icon className="size-5" aria-hidden="true" />
-              </span>
-              <h2>{path.title}</h2>
+              <div className="ref-card-head">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--red)_10%,transparent)] text-[var(--red)]">
+                  <path.Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h2>{path.title}</h2>
+              </div>
               <p>{path.description}</p>
               <ul className="mt-2 space-y-2 border-t border-[var(--line)] pt-4">
                 {path.points.map((point) => (
@@ -88,10 +90,12 @@ export default function CollabPage() {
           <ol className="ref-grid">
             {COOP_STEPS.map((step, index) => (
               <li key={step.title} className="ref-card">
-                <span className="flex size-10 items-center justify-center rounded-full bg-[var(--red)] text-sm font-black text-white">
-                  {toFaDigits(index + 1)}
-                </span>
-                <h3>{step.title}</h3>
+                <div className="ref-card-head">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--red)] text-sm font-black text-white">
+                    {toFaDigits(index + 1)}
+                  </span>
+                  <h3>{step.title}</h3>
+                </div>
                 <p>{step.description}</p>
               </li>
             ))}

@@ -204,7 +204,7 @@ html[data-taekyar-theme="dark"] .space-ref,.space-ref[data-theme="dark"]{color-s
 .space-ref .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:18px}
 .space-ref .card h3{margin:0 0 18px;font-size:1.25rem;font-weight:900}
 .space-ref .steps{list-style:none;counter-reset:st;margin:0;padding:0;display:grid;gap:18px}
-.space-ref .steps li{counter-increment:st;display:grid;grid-template-columns:40px 1fr;gap:14px}
+.space-ref .steps li{counter-increment:st;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:6px 14px}.space-ref .steps li>div{display:contents}.space-ref .steps li p{grid-column:1/-1}
 .space-ref .steps li::before{content:counter(st,decimal);width:40px;height:40px;border-radius:13px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
 .space-ref .steps b{display:block}
 .space-ref .steps p{margin:2px 0 0;color:var(--muted-text);font-size:.94rem}

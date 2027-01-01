@@ -47,8 +47,10 @@ export default async function AppPage() {
             return (
               <li key={feature.title}>
                 <article className="ref-card app-feature-card">
-                  <span className="app-feature-icon"><Icon aria-hidden="true" className="size-5" /></span>
-                  <h2>{feature.title}</h2>
+                  <div className="ref-card-head">
+                    <span className="app-feature-icon"><Icon aria-hidden="true" className="size-5" /></span>
+                    <h2>{feature.title}</h2>
+                  </div>
                   <p>{feature.description}</p>
                 </article>
               </li>
@@ -62,8 +64,10 @@ export default async function AppPage() {
         <ol className="app-step-grid">
           {APP_PAGE.steps.map((step, index) => (
             <li key={step.title} className="ref-card app-step-card">
-              <span>{toFaDigits(index + 1)}</span>
-              <h2>{step.title}</h2>
+              <div className="ref-card-head">
+                <span className="app-step-number">{toFaDigits(index + 1)}</span>
+                <h2>{step.title}</h2>
+              </div>
               <p>{step.description}</p>
             </li>
           ))}

@@ -19,10 +19,12 @@ export function AboutValues() {
           const Icon = ABOUT_ICONS[iconName];
           return (
             <li key={id} className="ref-card">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--red)_10%,transparent)] text-[var(--red)]">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <h3>{title}</h3>
+              <div className="ref-card-head">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--red)_10%,transparent)] text-[var(--red)]">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h3>{title}</h3>
+              </div>
               <p>{description}</p>
             </li>
           );

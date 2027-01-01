@@ -212,10 +212,13 @@ export function SpaceShell({
             </div>
             <div className="foot-bottom">
               <p>© {toFaDigits(new Date().getFullYear())} {siteName}؛ همه حقوق محفوظ است.</p>
-              <div>
+              <div className="foot-bottom-links">
                 <Link href="/about">درباره ما</Link>
                 <Link href="/contact">تماس</Link>
                 <Link href="/faq">پرسش ها</Link>
+              </div>
+              <div className="foot-trust" aria-label="جای نماد اعتماد الکترونیکی">
+                <span>نماد اعتماد الکترونیکی</span>
               </div>
             </div>
           </div>
