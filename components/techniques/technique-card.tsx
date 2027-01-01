@@ -20,32 +20,17 @@ export interface TechniqueCardItem {
 
 export function TechniqueCard({
   entry,
-  showFamily = false,
   isNew = false,
-  hideKorean = false,
-  hideUses = false,
-  hideGroup = false,
 }: {
   entry: TechniqueCardItem;
-  showFamily?: boolean;
   isNew?: boolean;
-  hideKorean?: boolean;
-  hideUses?: boolean;
-  hideGroup?: boolean;
 }) {
-  const { item, familySlug, familyName, familyGroup } = entry;
+  const { item, familySlug } = entry;
 
   return (
     <Link href={`/techniques/${familySlug}/${item.slug}`} className="ref-card technique-card h-full">
       {isNew ? <span className="technique-new-ribbon">جدید</span> : null}
-      <span className="flex items-start justify-between gap-3">
-        <ReferenceName name={item.name} korean={hideKorean ? undefined : item.korean} />
-        {hideGroup ? null : (
-          <span className="flex shrink-0 items-center gap-2">
-            <span className="ref-tag">{showFamily ? familyName : familyGroup}</span>
-          </span>
-        )}
-      </span>
+      <ReferenceName name={item.name} />
       <span className="ref-meta">
         <span dir="ltr">{item.latin}</span>
         {" · "}
@@ -53,17 +38,8 @@ export function TechniqueCard({
         {" · "}
         {TECHNIQUE_CARD_TEXT.levelLabel} {item.level}
       </span>
-      <p className="flex-1">{item.hint}</p>
-      {!hideUses && item.uses.length > 0 ? (
-        <span className="ref-chips">
-          {item.uses.slice(0, 3).map((use) => (
-            <span key={use} className="ref-tag">
-              {use}
-            </span>
-          ))}
-        </span>
-      ) : null}
-      <span className="technique-card-action mt-auto inline-flex min-h-11 items-center gap-1 pt-2 font-extrabold text-[var(--red)]">
+      <p>{item.hint}</p>
+      <span className="technique-card-action inline-flex items-center gap-1 font-extrabold text-[var(--red)]">
         {TECHNIQUE_CARD_TEXT.fullPageLabel}
         <ChevronLeft aria-hidden="true" className="size-4" />
       </span>

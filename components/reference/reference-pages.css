@@ -503,3 +503,8 @@ html[data-taekyar-theme="dark"] .space-ref,.space-ref[data-theme="dark"]{--muted
 .space-ref .belt-technique-group h3::after{content:"";height:1px;background:var(--line);flex:1}
 .space-ref .belt-technique-group h3 span{color:var(--muted-text);font-size:.88rem;font-weight:800;white-space:nowrap}
 @media(max-width:640px){.space-ref .belt-condition-card{min-height:104px}.space-ref .belt-condition-head{gap:8px}.space-ref .belt-condition-icon{width:34px;height:34px;border-radius:10px;flex:none}}
+.space-ref .technique-card{padding:16px 18px;gap:6px}
+.space-ref .technique-card .ref-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.space-ref .technique-card p{-webkit-line-clamp:2;min-height:calc(1.85em * 2)}
+.space-ref .technique-card-action{min-height:32px;padding-top:2px}
+@media(max-width:640px){.space-ref .technique-card{padding:15px 16px}.space-ref .technique-card p{min-height:calc(1.85em * 2)}}

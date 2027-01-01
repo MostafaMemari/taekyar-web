@@ -95,7 +95,6 @@ export default async function TechniquesPage({ searchParams }: { searchParams: P
           <TechniqueExplorer
             entries={entries}
             searchPlaceholder={TECHNIQUES_PAGE.searchPlaceholder}
-            showFamily
             showFilters
             requireQuery={!q && !belt}
             initialQuery={q}

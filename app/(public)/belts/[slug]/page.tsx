@@ -130,7 +130,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
           <ul className="ref-grid m-0 list-none p-0">
             {poomsaeEntries.map((entry) => (
               <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
-                <TechniqueCard entry={entry} hideKorean hideUses hideGroup />
+                <TechniqueCard entry={entry} />
               </li>
             ))}
           </ul>
@@ -150,7 +150,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
             <ul className="ref-grid m-0 list-none p-0">
               {section.items.map((entry) => (
                 <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
-                  <TechniqueCard entry={entry} isNew={entry.isNew} hideKorean hideUses hideGroup />
+                  <TechniqueCard entry={entry} isNew={entry.isNew} />
                 </li>
               ))}
             </ul>

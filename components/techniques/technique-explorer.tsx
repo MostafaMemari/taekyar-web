@@ -108,7 +108,6 @@ function FilterSelect({
 export function TechniqueExplorer({
   entries,
   searchPlaceholder,
-  showFamily = false,
   showFilters = false,
   requireQuery = false,
   initialQuery = "",
@@ -116,7 +115,6 @@ export function TechniqueExplorer({
 }: {
   entries: TechniqueCardItem[];
   searchPlaceholder: string;
-  showFamily?: boolean;
   showFilters?: boolean;
   requireQuery?: boolean;
   initialQuery?: string;
@@ -251,7 +249,7 @@ export function TechniqueExplorer({
         <ul className="ref-grid m-0 list-none p-0">
           {results.map((entry) => (
             <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
-              <TechniqueCard entry={entry} showFamily={showFamily} />
+              <TechniqueCard entry={entry} />
             </li>
           ))}
         </ul>
