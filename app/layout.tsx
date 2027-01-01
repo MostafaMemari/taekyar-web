@@ -1,29 +1,15 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Geist_Mono, Lalezar } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import { preload } from "react-dom";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/lib/site/site";
 import { getSiteSettings } from "@/lib/site/site-settings";
 import { AppBackground } from "@/components/shared/app-background";
 
-const vazirmatn = localFont({
-  src: "../fonts/vazirmatn/Vazirmatn-Variable.woff2",
-  variable: "--font-vazirmatn",
-  display: "swap",
-  weight: "100 900",
-});
-
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const lalezar = Lalezar({
-  variable: "--font-lalezar",
-  subsets: ["arabic", "latin"],
-  weight: "400",
-  display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -56,6 +42,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  preload("/api/fonts/dastkhat", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+
   return (
     <html
       lang="fa"
@@ -63,8 +55,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={cn(
         "h-full antialiased font-sans",
-        vazirmatn.variable,
-        lalezar.variable,
         geistMono.variable,
       )}
     >

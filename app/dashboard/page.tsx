@@ -105,7 +105,7 @@ export default async function DashboardOverviewPage() {
         <div aria-hidden="true" className="absolute -bottom-20 right-1/3 size-48 rounded-full bg-[#cd2e3a]/30 blur-3xl" />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-wide text-white/60">تک یار · مرجع تکواندو</p>
+            <p className="text-xs font-bold text-white/60">تک یار · مرجع تکواندو</p>
             <h1 className="mt-2 text-3xl font-black leading-tight sm:text-4xl">داشبورد مرجع تکواندو</h1>
             <p className="mt-2 text-sm leading-7 text-white/70">{OVERVIEW_LABELS.description}</p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">

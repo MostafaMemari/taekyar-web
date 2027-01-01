@@ -167,3 +167,5 @@ html[data-taekyar-theme="dark"] .space-ref .ref-featured-meta,.space-ref[data-th
 .space-ref .ref-family-examples{margin-top:auto;padding-top:10px;color:var(--blue);font-size:.84rem;font-weight:800}
 .space-ref .ref-family-action{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:var(--red)}
 html[data-taekyar-theme="dark"] .space-ref .ref-family-examples,.space-ref[data-theme="dark"] .ref-family-examples{color:#8fc0ff}
+
+@media(max-width:640px){.space-ref .ref-family-title{font-size:.92rem}.space-ref .ref-family-card p{font-size:.82rem}.space-ref .ref-family-examples{font-size:.78rem}}

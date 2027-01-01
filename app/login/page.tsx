@@ -39,7 +39,7 @@ export default async function LoginPage({
                   ت
                 </span>
                 <div className="leading-none">
-                  <p className="font-sans text-[18px] font-black tracking-tight text-card-foreground">تک یار</p>
+                  <p className="font-sans text-[18px] font-black text-card-foreground">تک یار</p>
                   <p lang="ko" className="mt-1 font-sans text-[10px] font-bold tracking-[0.2em] text-muted-foreground">
                     태권도
                   </p>
@@ -47,7 +47,7 @@ export default async function LoginPage({
               </div>
 
               <div className="mt-8">
-                <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 font-sans text-[11px] font-bold tracking-widest text-muted-foreground">
+                <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 font-sans text-[11px] font-bold text-muted-foreground">
                   <Shield className="size-3.5" aria-hidden="true" />
                   پیشخوان مدیریت
                 </p>
@@ -85,7 +85,7 @@ export default async function LoginPage({
             </div>
 
             <div className="mt-6 lg:mt-2">
-              <h1 className="font-heading text-[22px] tracking-tight text-card-foreground sm:text-2xl">{LOGIN_LABELS.title}</h1>
+              <h1 className="font-heading text-[22px] text-card-foreground sm:text-2xl">{LOGIN_LABELS.title}</h1>
               <p className="mt-2 font-sans text-[13px] leading-6 text-muted-foreground">{LOGIN_LABELS.description}</p>
             </div>
 

@@ -12,7 +12,7 @@ export function NotFoundContent({ hint = "ممکن است نشانی تغییر 
     <div className="mx-auto flex w-full max-w-2xl flex-col items-center rounded-[22px] border border-border bg-card px-6 py-14 text-center sm:py-16">
       <p
         aria-hidden="true"
-        className="text-[5rem] font-black leading-none tracking-tight text-[var(--red,#cd2e3a)] select-none sm:text-[6.5rem]"
+        className="text-[5rem] font-black leading-none text-[var(--red,#cd2e3a)] select-none sm:text-[6.5rem]"
       >
         ۴۰۴
       </p>

@@ -166,7 +166,7 @@ function CommentRowItem({ comment }: { comment: CommentRow }) {
 
           {comment.replies.length > 0 ? (
             <div className="mt-4 rounded-lg border border-border bg-surface-muted p-3">
-              <p className="pb-2 text-[11px] font-semibold tracking-wide text-muted-foreground">
+              <p className="pb-2 text-[11px] font-semibold text-muted-foreground">
                 {COMMENTS_ADMIN_LABELS.repliesLabel} · {toFaDigits(comment.replies.length)} پاسخ
               </p>
               <ul className="space-y-2">
