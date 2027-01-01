@@ -1,0 +1,142 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import { ReferenceHero, ReferenceSectionHead } from "@/components/reference/reference-ui";
+import { JsonLd } from "@/components/shared/json-ld";
+import { TechniqueCard } from "@/components/techniques/technique-card";
+import { BELT_DETAIL_TEXT, BELT_PAGES, getBeltPage } from "@/data/reference/belts";
+import { BELTS_PAGE } from "@/data/reference/pages";
+import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
+import { FAMILY_IMAGES } from "@/lib/media/reference-images";
+import { buildStaticMetadata } from "@/lib/seo/seo";
+import { getTechniqueFamilies } from "@/lib/techniques";
+import { toFaDigits } from "@/lib/utils";
+
+interface BeltPageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return BELT_PAGES.map((belt) => ({ slug: belt.slug }));
+}
+
+export async function generateMetadata({ params }: BeltPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const belt = getBeltPage(slug);
+  if (!belt) return { title: "کمربند یافت نشد", robots: { index: false, follow: false } };
+  return buildStaticMetadata({
+    title: `کمربند ${belt.name} تکواندو`,
+    description: belt.goal,
+    path: `/belts/${belt.slug}`,
+    keywords: `کمربند ${belt.name} تکواندو, پومسه ${belt.poomsae}, فن های کمربند ${belt.name}`,
+  });
+}
+
+export default async function BeltDetailPage({ params }: BeltPageProps) {
+  const { slug } = await params;
+  const belt = getBeltPage(slug);
+  if (!belt) notFound();
+  const beltIndex = BELT_PAGES.findIndex((entry) => entry.slug === belt.slug);
+  const previousBelt = BELT_PAGES[beltIndex - 1];
+  const nextBelt = BELT_PAGES[beltIndex + 1];
+  const families = await getTechniqueFamilies();
+  const entries = families.flatMap((family) =>
+    family.items
+      .filter((item) => belt.beltValues.includes(item.belt))
+      .map((item) => ({
+        item,
+        familySlug: family.slug,
+        familyName: family.name,
+        familyGroup: family.group,
+      })),
+  );
+  const poomsaeEntries = entries.filter((entry) => entry.familySlug === "poomsae");
+  const techniqueEntries = entries.filter((entry) => entry.familySlug !== "poomsae");
+
+  return (
+    <div className="wrap ref-page">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "خانه", path: "/" },
+          { name: "کمربندها", path: "/belts" },
+          { name: `کمربند ${belt.name}`, path: `/belts/${belt.slug}` },
+        ])}
+      />
+      <ReferenceHero
+        eyebrow={BELT_DETAIL_TEXT.eyebrow}
+        title={`کمربند ${belt.name}`}
+        description={belt.goal}
+        crumbs={[
+          { name: "خانه", path: "/" },
+          { name: "کمربندها", path: "/belts" },
+          { name: `کمربند ${belt.name}` },
+        ]}
+        stats={[
+          { value: toFaDigits(beltIndex + 1), label: "مرحله کمربند" },
+          { value: toFaDigits(techniqueEntries.length), label: BELT_DETAIL_TEXT.techniqueUnit },
+          { value: toFaDigits(poomsaeEntries.length), label: BELT_DETAIL_TEXT.poomsaeUnit },
+        ]}
+        image={FAMILY_IMAGES.poomsae}
+      />
+      <section className="ref-note">
+        <h2>{BELT_DETAIL_TEXT.goalTitle}</h2>
+        <p>{belt.goal}</p>
+        <div className="ref-chips" style={{ marginTop: "14px" }}>
+          <span className="ref-tag" style={{ borderColor: belt.color }}>{belt.poomsae}</span>
+          {belt.tags.map((tag) => (
+            <span key={tag} className="ref-tag">{tag}</span>
+          ))}
+        </div>
+      </section>
+      <section aria-label={BELT_DETAIL_TEXT.poomsaeTitle} className="ref-section">
+        <ReferenceSectionHead eyebrow={BELT_DETAIL_TEXT.eyebrow} title={BELT_DETAIL_TEXT.poomsaeTitle} />
+        {poomsaeEntries.length > 0 ? (
+          <ul className="ref-grid m-0 list-none p-0">
+            {poomsaeEntries.map((entry) => (
+              <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
+                <TechniqueCard entry={entry} showFamily />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>{BELT_DETAIL_TEXT.poomsaeEmpty}</p>
+        )}
+      </section>
+      <section aria-label={BELT_DETAIL_TEXT.techniquesTitle} className="ref-section">
+        <ReferenceSectionHead
+          eyebrow={BELT_DETAIL_TEXT.eyebrow}
+          title={BELT_DETAIL_TEXT.techniquesTitle}
+          description={BELT_DETAIL_TEXT.techniquesDescription}
+        />
+        <ul className="ref-grid m-0 list-none p-0">
+          {techniqueEntries.map((entry) => (
+            <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
+              <TechniqueCard entry={entry} showFamily />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="ref-note">
+        <h2>یک نکته مهم درباره آزمون</h2>
+        <p>{BELTS_PAGE.note}</p>
+      </section>
+      <nav aria-label={BELT_DETAIL_TEXT.allBeltsLabel} className="ref-chips" style={{ marginTop: "20px" }}>
+        {previousBelt ? (
+          <Link className="ref-tag" href={`/belts/${previousBelt.slug}`}>
+            <ChevronRight aria-hidden="true" className="size-4" />
+            {BELT_DETAIL_TEXT.previousLabel}؛ کمربند {previousBelt.name}
+          </Link>
+        ) : null}
+        <Link className="ref-tag" href="/belts">{BELT_DETAIL_TEXT.allBeltsLabel}</Link>
+        {nextBelt ? (
+          <Link className="ref-tag" href={`/belts/${nextBelt.slug}`}>
+            {BELT_DETAIL_TEXT.nextLabel}؛ کمربند {nextBelt.name}
+            <ChevronLeft aria-hidden="true" className="size-4" />
+          </Link>
+        ) : null}
+      </nav>
+    </div>
+  );
+}

@@ -127,6 +127,12 @@ export function TechniqueExplorer({
   const [belt, setBelt] = useState<string | null>(initialBelt ? shortBeltLabel(initialBelt) : null);
   const [level, setLevel] = useState<string | null>(null);
 
+  const [previousInitialBelt, setPreviousInitialBelt] = useState(initialBelt);
+  if (previousInitialBelt !== initialBelt) {
+    setPreviousInitialBelt(initialBelt);
+    setBelt(initialBelt ? shortBeltLabel(initialBelt) : null);
+  }
+
   const belts = useMemo(
     () => orderedValues(entries.map((entry) => shortBeltLabel(entry.item.belt)), BELT_ORDER),
     [entries],

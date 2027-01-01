@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Menu, Moon, Send, Sun, X } from "lucide-react";
+import { CalendarCheck, Mail, Menu, Moon, Send, Sun, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import "./space.css";
@@ -10,6 +10,8 @@ import "./reference-pages.css";
 import { InstagramIcon, XIcon, YoutubeIcon } from "@/components/shared/icons";
 import type { SiteSocialLink } from "@/lib/site/site-settings";
 import type { MenuItemNode } from "@/lib/site/menu";
+import { Badge } from "@/components/ui/badge";
+import { useTodayPractice } from "@/hooks/use-today-practice";
 import { toFaDigits } from "@/lib/utils";
 
 const SOCIAL_ICONS = { instagram: InstagramIcon, telegram: Send, youtube: YoutubeIcon, x: XIcon } as const;
@@ -83,6 +85,8 @@ export function SpaceShell({
   const footerQuick = flattenMenu(footerQuickMenu, FOOTER_QUICK);
   const footerBlog = flattenMenu(footerBlogMenu, FOOTER_BLOG);
   const [menuOpen, setMenuOpen] = useState(false);
+  const todayItems = useTodayPractice();
+  const todayCount = todayItems?.length ?? null;
   const theme = useSyncExternalStore(
     (onChange) => {
       window.addEventListener("taekyar-theme-change", onChange);
@@ -139,6 +143,18 @@ export function SpaceShell({
               })}
             </nav>
             <div className="header-actions">
+              <Link
+                href="/today"
+                aria-current={pathname === "/today" ? "page" : undefined}
+                aria-label={todayCount === null ? "تمرین امروز" : `تمرین امروز، ${toFaDigits(todayCount)} تمرین`}
+                className="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 font-extrabold text-[var(--ink)] transition-colors hover:bg-[var(--surface2)]"
+              >
+                <CalendarCheck aria-hidden="true" className="size-5 shrink-0" />
+                <span className="hidden min-[1100px]:inline">تمرین امروز</span>
+                <Badge aria-hidden="true" className={`h-6 min-w-6 rounded-full px-1.5 text-xs font-black ${todayCount === null ? "opacity-0" : ""}`}>
+                  {todayCount === null ? "۰" : toFaDigits(todayCount)}
+                </Badge>
+              </Link>
               {appDownloadUrl ? <a className="btn btn-red header-cta" href={appDownloadUrl} target="_blank" rel="noopener noreferrer">دانلود تک یار</a> : <Link className="btn btn-red header-cta" href="/app">دانلود تک یار</Link>}
               <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
               <button className="burger" type="button" aria-label={menuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={menuOpen} aria-controls="mainNav" onClick={() => setMenuOpen((v) => !v)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
@@ -160,6 +176,13 @@ export function SpaceShell({
                 </Link>
               );
             })}
+            <Link href="/today" aria-current={pathname === "/today" ? "page" : undefined} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? undefined : -1} className="flex items-center gap-2">
+              <CalendarCheck aria-hidden="true" className="size-5 shrink-0" />
+              <span className="flex-1">تمرین امروز</span>
+              <Badge aria-hidden="true" className={`h-6 min-w-6 rounded-full px-1.5 text-xs font-black ${todayCount === null ? "opacity-0" : ""}`}>
+                {todayCount === null ? "۰" : toFaDigits(todayCount)}
+              </Badge>
+            </Link>
           </div>
           <div className="mobile-nav-actions">
             {appDownloadUrl ? <a className="btn btn-red mobile-nav-cta" href={appDownloadUrl} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? undefined : -1}>دانلود تک یار</a> : <Link className="btn btn-red mobile-nav-cta" href="/app" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? undefined : -1}>دانلود تک یار</Link>}

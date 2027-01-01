@@ -35,6 +35,14 @@ export interface TechniqueDose {
   prescription: string;
 }
 
+export interface TechniqueMovement {
+  count: string;
+  title: string;
+  stance: string;
+  description: string;
+  isNew?: boolean;
+}
+
 export interface TechniqueDetail {
   summary: string;
   phases: TechniquePhase[];
@@ -48,6 +56,8 @@ export interface TechniqueDetail {
   combinationsNote?: string;
   mastery: string[];
   related?: { name: string; korean: string; subtitle: string; href: string }[];
+  movements?: TechniqueMovement[];
+  movementsSource?: string;
 }
 
 export interface TechniqueFamilyData {
@@ -133,7 +143,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
       "فرم های تگوک و دان با مسیر اجرا، ریتم و نکته های آزمون.",
     items: [
       { slug: "taegeuk-il-jang", name: "تگوک ایل جانگ", korean: "태극 1장", latin: "Taegeuk Il Jang", belt: "زرد", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "اولین فرم؛ ترکیب آرائه ماکی و آپ چاگی — آزمون کمربند زرد." },
-      { slug: "taegeuk-i-jang", name: "تگوک ای جانگ", korean: "태극 2장", latin: "Taegeuk I Jang", belt: "سبز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "ادامه تگوک با یوپ ماکی و دولیو چاگی — آزمون کمربند سبز." },
+      { slug: "taegeuk-i-jang", name: "تگوک ای جانگ", korean: "태극 2장", latin: "Taegeuk I Jang", belt: "سبز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "فرم دوم تگوک با مشت سطح صورت و آپ چاگی — آزمون کمربند سبز." },
       { slug: "taegeuk-sam-jang", name: "تگوک سام جانگ", korean: "태극 3장", latin: "Taegeuk Sam Jang", belt: "آبی", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "ورود ضربات لبه دست — آزمون کمربند آبی." },
       { slug: "taegeuk-sa-jang", name: "تگوک سا جانگ", korean: "태극 4장", latin: "Taegeuk Sa Jang", belt: "قرمز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "ضربات چاقویی و یوپ چاگی — تقویت تعادل جهت ها." },
       { slug: "taegeuk-oh-jang", name: "تگوک اوه جانگ", korean: "태극 5장", latin: "Taegeuk Oh Jang", belt: "قرمز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "هامونی ماکی و بازگشت های دقیق — آزمون کمربند قرمز." },

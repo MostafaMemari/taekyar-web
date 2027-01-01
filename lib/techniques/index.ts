@@ -27,12 +27,19 @@ export interface TechniqueSearchItem {
   href: string | null;
 }
 
+const CANONICAL_BELT_BY_TECHNIQUE = new Map(
+  TECHNIQUE_FAMILIES.flatMap((family) =>
+    family.items.map((item) => [`${family.slug}/${item.slug}`, item.belt] as const),
+  ),
+);
+
 export const FALLBACK_FAMILIES: TechniqueFamilyData[] = TECHNIQUE_FAMILIES.map((family) => ({
   ...family,
   items: family.items.map((item) => ({
     ...item,
     ...TECHNIQUE_CONTENT[`${family.slug}/${item.slug}`]?.item,
     slug: item.slug,
+    belt: item.belt,
   })),
 }));
 
@@ -97,7 +104,7 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
     name: row.name,
     korean: row.korean,
     latin: row.latin,
-    belt: row.belt,
+    belt: CANONICAL_BELT_BY_TECHNIQUE.get(`${row.family.slug}/${row.slug}`) ?? row.belt,
     level: row.level,
     uses: asStringArray(row.uses),
     hint: row.hint,
@@ -119,6 +126,7 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
   const mastery = asStringArray(row.mastery);
   const doseMetrics = asArray<{ value: string; label: string }>(extras.doseMetrics);
   const related = asArray<NonNullable<TechniqueDetail["related"]>[number]>(extras.related);
+  const movements = asArray<NonNullable<TechniqueDetail["movements"]>[number]>(extras.movements);
 
   return normalizePersianValue({
     id: row.id,
@@ -141,6 +149,9 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
         typeof extras.combinationsNote === "string" ? extras.combinationsNote : fallback?.combinationsNote,
       mastery: mastery.length > 0 ? mastery : (fallback?.mastery ?? []),
       related: related.length > 0 ? related : fallback?.related,
+      movements: movements.length > 0 ? movements : fallback?.movements,
+      movementsSource:
+        typeof extras.movementsSource === "string" ? extras.movementsSource : fallback?.movementsSource,
     },
   });
 }
@@ -162,7 +173,7 @@ const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
         name: row.name,
         korean: row.korean,
         latin: row.latin,
-        belt: row.belt,
+        belt: CANONICAL_BELT_BY_TECHNIQUE.get(`${row.family.slug}/${row.slug}`) ?? row.belt,
         level: row.level,
         uses: asStringArray(row.uses),
         hint: row.hint,

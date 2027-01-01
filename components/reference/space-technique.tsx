@@ -2,15 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ChevronLeft, Play, Trash2 } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { useTodayPractice } from "@/hooks/use-today-practice";
+import { toast } from "@/hooks/use-toast";
 import type { TechniqueRecord } from "@/lib/techniques";
+import {
+  isInTodayPractice,
+  readTodayPractice,
+  writeTodayPractice,
+} from "@/lib/techniques/today-practice";
 import { resolveTechniqueImage } from "@/lib/media/cover-image";
 import { toFaDigits } from "@/lib/utils";
-import { useSpaceToast } from "./space-shell";
-
-const TODAY_KEY = "taekyar-today";
-const LEGACY_TODAY_KEY = "taekyar-today-techniques";
+import { TechniqueMovements } from "@/components/techniques/technique-movements";
 
 function parseStoredList(raw: string | null): unknown[] {
   if (!raw) return [];
@@ -26,28 +32,6 @@ function parseStoredList(raw: string | null): unknown[] {
     return [];
   }
   return [];
-}
-
-function todayEntryMatches(entry: unknown, techniqueId: string, techniqueName: string): boolean {
-  if (typeof entry === "string") return entry === techniqueId || entry === techniqueName;
-  if (!entry || typeof entry !== "object") return false;
-  const record = entry as Record<string, unknown>;
-  return (
-    record.id === techniqueId ||
-    `${String(record.familySlug ?? "")}/${String(record.slug ?? "")}` === techniqueId ||
-    record.name === techniqueName
-  );
-}
-
-function readTodayEntries(): unknown[] {
-  try {
-    return [
-      ...parseStoredList(window.localStorage.getItem(TODAY_KEY)),
-      ...parseStoredList(window.localStorage.getItem(LEGACY_TODAY_KEY)),
-    ];
-  } catch {
-    return [];
-  }
 }
 
 function masteryKey(techniqueId: string): string {
@@ -70,29 +54,24 @@ function readMasteryChecked(techniqueId: string, techniqueName: string): string[
   }
 }
 
-function subscribeToLocalPractice(onChange: () => void): () => void {
-  window.addEventListener("taekyar-today-change", onChange);
+function subscribeToMastery(onChange: () => void): () => void {
   window.addEventListener("taekyar-mastery-change", onChange);
   window.addEventListener("storage", onChange);
   return () => {
-    window.removeEventListener("taekyar-today-change", onChange);
     window.removeEventListener("taekyar-mastery-change", onChange);
     window.removeEventListener("storage", onChange);
   };
 }
 
 export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
-  const toast = useSpaceToast();
   const { family, item, detail } = record;
   const techniqueId = `${family.slug}/${item.slug}`;
   const [phase, setPhase] = useState(0);
-  const added = useSyncExternalStore(
-    subscribeToLocalPractice,
-    () => readTodayEntries().some((entry) => todayEntryMatches(entry, techniqueId, item.name)),
-    () => false,
-  );
+  const masteryIdPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const todayItems = useTodayPractice();
+  const added = todayItems !== null && isInTodayPractice(todayItems, techniqueId, item.name);
   const masterySnapshot = useSyncExternalStore(
-    subscribeToLocalPractice,
+    subscribeToMastery,
     () => JSON.stringify(detail.mastery.filter((entry) => readMasteryChecked(techniqueId, item.name).includes(entry))),
     () => "[]",
   );
@@ -103,20 +82,30 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
 
   function toggleToday() {
     try {
-      const entries = readTodayEntries().filter((entry) => !todayEntryMatches(entry, techniqueId, item.name));
+      const entries = readTodayPractice().filter((entry) => entry.id !== techniqueId && entry.name !== item.name);
       const next = added
         ? entries
-        : [...entries, { id: techniqueId, familySlug: family.slug, slug: item.slug, name: item.name }];
-      window.localStorage.setItem(TODAY_KEY, JSON.stringify(next));
-      window.localStorage.removeItem(LEGACY_TODAY_KEY);
-      window.dispatchEvent(new Event("taekyar-today-change"));
+        : [...entries, { id: techniqueId, familySlug: family.slug, slug: item.slug, name: item.name, familyName: family.name }];
+      writeTodayPractice(next);
       toast(
         added
-          ? `${item.name} از فهرست تمرین امروز همین مرورگر حذف شد.`
-          : `${item.name} به فهرست تمرین امروزت در همین مرورگر اضافه شد.`,
+          ? {
+              tone: "success",
+              title: "از تمرین امروز حذف شد",
+              description: `${item.name} از فهرست تمرین امروز همین مرورگر حذف شد.`,
+            }
+          : {
+              tone: "success",
+              title: "به تمرین امروز اضافه شد",
+              description: `${item.name} در فهرست تمرین امروز همین مرورگر است؛ از هدر سایت یا صفحه تمرین امروز می توانی ببینیش.`,
+            },
       );
     } catch {
-      toast("ذخیره تمرین امروز در این مرورگر انجام نشد.");
+      toast({
+        tone: "error",
+        title: "ذخیره انجام نشد",
+        description: "ذخیره تمرین امروز در این مرورگر انجام نشد.",
+      });
     }
   }
 
@@ -133,7 +122,11 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
       window.localStorage.removeItem(legacyMasteryKey(item.name));
       window.dispatchEvent(new Event("taekyar-mastery-change"));
     } catch {
-      toast("ذخیره چک لیست تسلط در این مرورگر انجام نشد.");
+      toast({
+        tone: "error",
+        title: "ذخیره انجام نشد",
+        description: "ذخیره چک لیست تسلط در این مرورگر انجام نشد.",
+      });
     }
   }
 
@@ -186,6 +179,8 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
           </ol>
         </div> : null}
 
+        {(detail.movements?.length ?? 0) > 0 ? <TechniqueMovements movements={detail.movements ?? []} source={detail.movementsSource} /> : null}
+
         {detail.mistakes.length > 0 ? <div className="card">
           <h3>اشتباه های رایج و تمرین اصلاحی</h3>
           {detail.mistakes.map((mistake) => (
@@ -230,20 +225,30 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
         </div> : null}
         {detail.mastery.length > 0 ? <div className="card">
           <h3>چک لیست تسلط</h3>
-          <p className="checklist-progress">{toFaDigits(checkedMastery.size)} از {toFaDigits(detail.mastery.length)} مورد تیک خورده است؛ تیک ها در همین مرورگر می ماند.</p>
-          <ul className="checklist">
-            {detail.mastery.map((entry) => (
-              <li key={entry}>
-                <label className={checkedMastery.has(entry) ? "checklist-item checklist-item-checked" : "checklist-item"}>
-                  <input
-                    type="checkbox"
-                    checked={checkedMastery.has(entry)}
-                    onChange={(event) => toggleMastery(entry, event.target.checked)}
-                  />
-                  <span>{entry}</span>
-                </label>
-              </li>
-            ))}
+          <p className="-mt-1.5 mb-4 text-sm leading-8 text-muted-foreground">{toFaDigits(checkedMastery.size)} از {toFaDigits(detail.mastery.length)} مورد تیک خورده است؛ تیک ها در همین مرورگر می ماند.</p>
+          <ul className="grid list-none gap-2 p-0">
+            {detail.mastery.map((entry, index) => {
+              const checked = checkedMastery.has(entry);
+              const checkboxId = `${masteryIdPrefix}-mastery-${index}`;
+              return (
+                <li key={entry} className="min-w-0">
+                  <div className={`flex min-w-0 items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors ${checked ? "border-primary/30 bg-primary/5" : "border-border bg-background hover:bg-muted/60"}`}>
+                    <Checkbox
+                      id={checkboxId}
+                      checked={checked}
+                      onCheckedChange={(value) => toggleMastery(entry, value === true)}
+                      className="mt-1.5"
+                    />
+                    <Label
+                      htmlFor={checkboxId}
+                      className={`min-w-0 flex-1 cursor-pointer text-[0.95rem] leading-8 font-semibold break-words ${checked ? "text-muted-foreground" : "text-foreground"}`}
+                    >
+                      {entry}
+                    </Label>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div> : null}
         {(detail.related?.length ?? 0) > 0 ? <div className="card">
@@ -258,7 +263,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     </div>
 
     <div className="sticky-cta">
-      <div className="sticky-cta-text"><b>{item.name} را امروز تمرین کن</b><span>{added ? "این فن در فهرست تمرین امروز همین مرورگر است؛ اگر نمی خواهی، حذفش کن." : "در فهرست تمرین امروز همین مرورگر نگهش دار تا در باشگاه مرور کنی."}</span></div>
+      <div className="sticky-cta-text"><b>{item.name} را امروز تمرین کن</b><span>{added ? <>این فن در فهرست تمرین امروز همین مرورگر است؛ <Link href="/today" className="font-extrabold text-white underline underline-offset-4">فهرست تمرین امروز را ببین</Link> یا اگر نمی خواهی، حذفش کن.</> : "در فهرست تمرین امروز همین مرورگر نگهش دار تا در باشگاه مرور کنی."}</span></div>
       <button className="btn btn-red" id="addToday" onClick={toggleToday} aria-pressed={added}>{added ? <><Trash2 aria-hidden="true" className="size-5" /> از تمرین امروز حذف کن</> : "به تمرین امروز اضافه کن"}</button>
     </div>
   </div>

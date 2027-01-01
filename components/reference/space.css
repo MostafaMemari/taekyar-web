@@ -138,17 +138,6 @@ html[data-taekyar-theme="dark"] .space-ref,.space-ref[data-theme="dark"]{color-s
 .space-ref .featured .txt{padding:28px 24px}
 .space-ref .featured img{min-height:230px;order:-1}
 }
-.space-ref .checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.space-ref .checklist li{font-weight:600;font-size:.95rem;min-width:0}
-.space-ref .checklist-progress{width:100%;max-width:none;color:var(--muted-text);font-size:.9rem;line-height:1.9;margin:-6px 0 16px}
-.space-ref .checklist-item{display:flex;gap:10px;align-items:flex-start;width:100%;min-width:0;cursor:pointer;line-height:1.9}
-.space-ref .checklist-item input{appearance:none;flex:none;width:22px;height:22px;margin:5px 0 0;border-radius:7px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center}
-.space-ref .checklist-item input::before{content:"";width:12px;height:7px;border-inline-start:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .15s ease}
-.space-ref .checklist-item input:checked{background:var(--red);border-color:var(--red)}
-.space-ref .checklist-item input:checked::before{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
-.space-ref .checklist-item input:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
-.space-ref .checklist-item span{flex:1;min-width:0;width:100%;overflow-wrap:anywhere}
-.space-ref .checklist-item-checked span{color:var(--muted-text)}
 .space-ref .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .space-ref .article{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .space-ref .article img{aspect-ratio:16/9.5;object-fit:cover;width:100%}
