@@ -235,31 +235,31 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
           }
         />
 
-        <div className="ref-toolbar">
+        <div className="ref-toolbar ref-archive-toolbar">
           <ArchiveChips label={BLOG_INDEX_LABELS.filterNav} chips={chips} />
-          <p className="ref-meta" role="status">
-            {toFaDigits(displayCount)} {BLOG_INDEX_LABELS.resultsSuffix}
-            {activeCategory ? <> · {activeCategory.name}</> : null}
-            {totalPages > 1 ? (
-              <>
-                {" · "}
-                {BLOG_INDEX_LABELS.pageLabel} {toFaDigits(currentPage)}{" "}
-                {BLOG_INDEX_LABELS.pageOfLabel} {toFaDigits(totalPages)}
-              </>
-            ) : null}
-            {query ? (
-              <>
-                {" · "}
-                <Link
-                  href={buildArchiveHref("/blog", { category: activeCategory?.path })}
-                  className="ref-meta-link"
-                >
-                  {BLOG_SEARCH.clear}
-                </Link>
-              </>
-            ) : null}
-          </p>
         </div>
+        <p className="ref-archive-status" role="status">
+          {toFaDigits(displayCount)} {BLOG_INDEX_LABELS.resultsSuffix}
+          {activeCategory ? <> · {activeCategory.name}</> : null}
+          {totalPages > 1 ? (
+            <>
+              {" · "}
+              {BLOG_INDEX_LABELS.pageLabel} {toFaDigits(currentPage)}{" "}
+              {BLOG_INDEX_LABELS.pageOfLabel} {toFaDigits(totalPages)}
+            </>
+          ) : null}
+          {query ? (
+            <>
+              {" · "}
+              <Link
+                href={buildArchiveHref("/blog", { category: activeCategory?.path })}
+                className="ref-meta-link"
+              >
+                {BLOG_SEARCH.clear}
+              </Link>
+            </>
+          ) : null}
+        </p>
 
         {hideEmptyGrid ? null : (
           <PostGrid

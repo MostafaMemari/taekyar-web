@@ -47,13 +47,15 @@ export function PostGridSkeleton({ count = 6 }: { count?: number }) {
 
 function ArchiveToolbarSkeleton() {
   return (
-    <div aria-hidden="true" className="ref-toolbar">
-      <div className="flex flex-wrap gap-2">
-        {["w-28", "w-32", "w-36", "w-28", "w-24"].map((width, index) => (
-          <Skeleton key={index} className={`h-[38px] rounded-full ${width}`} />
-        ))}
+    <div aria-hidden="true">
+      <div className="ref-toolbar ref-archive-toolbar">
+        <div className="flex flex-nowrap gap-2 overflow-hidden pb-0.5">
+          {["w-28", "w-32", "w-36", "w-28", "w-24"].map((width, index) => (
+            <Skeleton key={index} className={`h-[38px] flex-none rounded-full ${width}`} />
+          ))}
+        </div>
       </div>
-      <Skeleton className="h-4 w-40" />
+      <Skeleton className="mx-1 mb-4 h-3 w-32" />
     </div>
   );
 }

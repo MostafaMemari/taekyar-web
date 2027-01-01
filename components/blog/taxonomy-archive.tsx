@@ -157,34 +157,34 @@ export function TaxonomyArchive({
         />
       </ReferenceHero>
 
-      <div className="ref-toolbar">
-        {chipItems.length > 0 ? (
+      {chipItems.length > 0 ? (
+        <div className="ref-toolbar ref-archive-toolbar">
           <ArchiveChips label={chipsLabel} chips={chipItems} />
+        </div>
+      ) : null}
+      <p className="ref-archive-status" role="status">
+        {query ? (
+          <>
+            {BLOG_INDEX_LABELS.searchResultsPrefix} «{query}» ·{" "}
+          </>
         ) : null}
-        <p className="ref-meta" role="status">
-          {query ? (
-            <>
-              {BLOG_INDEX_LABELS.searchResultsPrefix} «{query}» ·{" "}
-            </>
-          ) : null}
-          {toFaDigits(totalCount)} {BLOG_INDEX_LABELS.resultsSuffix}
-          {pagination && pagination.totalPages > 1 ? (
-            <>
-              {" · "}
-              {BLOG_INDEX_LABELS.pageLabel} {toFaDigits(pagination.currentPage)}{" "}
-              {BLOG_INDEX_LABELS.pageOfLabel} {toFaDigits(pagination.totalPages)}
-            </>
-          ) : null}
-          {query ? (
-            <>
-              {" · "}
-              <Link href={basePath} className="ref-meta-link">
-                {BLOG_SEARCH.clear}
-              </Link>
-            </>
-          ) : null}
-        </p>
-      </div>
+        {toFaDigits(totalCount)} {BLOG_INDEX_LABELS.resultsSuffix}
+        {pagination && pagination.totalPages > 1 ? (
+          <>
+            {" · "}
+            {BLOG_INDEX_LABELS.pageLabel} {toFaDigits(pagination.currentPage)}{" "}
+            {BLOG_INDEX_LABELS.pageOfLabel} {toFaDigits(pagination.totalPages)}
+          </>
+        ) : null}
+        {query ? (
+          <>
+            {" · "}
+            <Link href={basePath} className="ref-meta-link">
+              {BLOG_SEARCH.clear}
+            </Link>
+          </>
+        ) : null}
+      </p>
 
       <PostGrid
         posts={posts}

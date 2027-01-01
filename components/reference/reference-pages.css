@@ -66,6 +66,11 @@
 .space-ref .ref-tag-active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .space-ref .ref-chips{display:flex;gap:8px;flex-wrap:wrap}
 .space-ref .ref-toolbar{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:12px;margin-bottom:20px}
+.space-ref .ref-archive-toolbar{padding:12px 14px;margin-bottom:10px}
+.space-ref .ref-archive-toolbar .ref-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.space-ref .ref-archive-toolbar .ref-chips::-webkit-scrollbar{display:none}
+.space-ref .ref-archive-toolbar .ref-tag{flex:none}
+.space-ref .ref-archive-status{color:var(--muted-text);font-size:.78rem;font-weight:700;line-height:1.7;margin:0 4px 16px}
 .space-ref .ref-search{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:16px;padding:6px 14px;background:var(--bg)}
 .space-ref .ref-search input{flex:1;min-width:0;border:0;background:transparent;outline:none;min-height:44px;font:inherit;color:inherit}
 .space-ref .ref-filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
