@@ -66,7 +66,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
     korean: "차기",
     group: "ضربات پا",
     description:
-      "ضربات پا از آپ چاگی پایه تا پرشی و چرخشی، با تعادل، دقت و بازگشت سریع به گارد.",
+      "ضربه های پا از آپ چاگی تا پرشی و چرخشی، با تعادل و بازگشت به گارد.",
     items: [
       { slug: "ap-chagi", name: "آپ چاگی", korean: "앞차기", latin: "Ap Chagi", belt: "زرد", level: "مبتدی", uses: ["پومسه", "کیوروگی", "آزمون کمربند"], hint: "ضربه مستقیم از جلو؛ زانو اول بالا می آید، ضربه با پنجه پا و برگشت کامل به جای اول." },
       { slug: "dollyo-chagi", name: "دولیو چاگی", korean: "돌려차기", latin: "Dollyeo Chagi", belt: "سبز", level: "متوسط", uses: ["پومسه", "کیوروگی", "آزمون کمربند"], hint: "ضربه گردشی با روی پا؛ کف پای تکیه گاه می چرخد و گارد دست ها تا آخر حفظ می شود." },
@@ -88,7 +88,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
     korean: "막기",
     group: "دفاع ها",
     description:
-      "دفاع پایین، میانی و بالا با ساعد و لبه دست، برای پومسه، آزمون و دفاع شخصی.",
+      "دفاع پایین، میانی و بالا با ساعد و لبه دست در پومسه و آزمون.",
     items: [
       { slug: "arae-maki", name: "آرائه ماکی", korean: "아래막기", latin: "Arae Makki", belt: "زرد", level: "مبتدی", uses: ["پومسه", "آزمون کمربند"], hint: "دفاع پایین تنه با ساعد از بالا به پایین؛ شانه رها و مچ سفت." },
       { slug: "eolgul-maki", name: "آپ گولوی ماکی", korean: "얼굴막기", latin: "Eolgul Makki", belt: "سبز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "دفاع صورت با ساعد از داخل به بیرون؛ زاویه آرنج ثابت می ماند." },
@@ -108,7 +108,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
     korean: "지르기",
     group: "ضربه های دست",
     description:
-      "مشت، لبه دست و آرنج با قدرت کمر، برای پومسه، آزمون و مبارزه در فاصله نزدیک.",
+      "مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.",
     items: [
       { slug: "ap-jumeok-jirugi", name: "آپ جموکی", korean: "앞주먹지르기", latin: "Ap Jumeok Jirugi", belt: "سفید", level: "مبتدی", uses: ["پومسه", "آزمون کمربند"], hint: "ضربه مشت مستقیم از کنار کمر؛ شانه بالا نمی آید و بازو کاملا باز نمی شود." },
       { slug: "du-beon-jumeok-jirugi", name: "دوپان جموکی", korean: "두번주먹지르기", latin: "Du Beon Jumeok Jirugi", belt: "سبز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "دو ضربه مشت پشت سرهم؛ اول پایین تنه، بعد صورت." },
@@ -126,7 +126,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
     korean: "품새",
     group: "فرم ها",
     description:
-      "فرم های تگوک و دان با مسیر اجرا، ریتم، نفس و نکته های مهم آزمون و داوری.",
+      "فرم های تگوک و دان با مسیر اجرا، ریتم و نکته های آزمون.",
     items: [
       { slug: "taegeuk-il-jang", name: "تگوک ایل جانگ", korean: "태극 1장", latin: "Taegeuk Il Jang", belt: "زرد", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "اولین فرم؛ ترکیب آرائه ماکی و آپ چاگی — آزمون کمربند زرد." },
       { slug: "taegeuk-i-jang", name: "تگوک ای جانگ", korean: "태극 2장", latin: "Taegeuk I Jang", belt: "سبز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "ادامه تگوک با یوپ ماکی و دولیو چاگی — آزمون کمربند سبز." },
@@ -153,7 +153,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
     korean: "서기",
     group: "ایستادن ها",
     description:
-      "طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل و اجرای امن و سریع همه فن ها.",
+      "طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل همه فن ها.",
     items: [
       { slug: "moa-seogi", name: "موآ سوگی", korean: "모아서기", latin: "Moa Seogi", belt: "سفید", level: "مبتدی", uses: ["پومسه", "آزمون کمربند"], hint: "پاها کنار هم و پنجه ها رو به جلو؛ نقطه شروع و پایان بسیاری از فرم ها." },
       { slug: "ap-seogi", name: "آپ سوگی", korean: "앞서기", latin: "Ap Seogi", belt: "زرد", level: "مبتدی", uses: ["پومسه", "آزمون کمربند"], hint: "قدم کوتاه رو به جلو با وزن متعادل روی هر دو پا." },
@@ -168,11 +168,11 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
 ];
 
 export const TECHNIQUE_FAMILY_CARD_TITLES: Record<string, string> = {
-  chagi: "چاگی ضربه های پا",
-  maki: "ماکی دفاع ها",
-  jirugi: "جیروگی ضربه های دست",
-  seogi: "ایستادن ها",
-  poomsae: "پومسه فرم های تکواندو",
+  chagi: "چاگی (ضربه های پا)",
+  maki: "ماکی (دفاع ها)",
+  jirugi: "جیروگی (ضربه های دست)",
+  seogi: "سوگی (نشست ها)",
+  poomsae: "پومسه (فرم های تکواندو)",
 };
 
 export const TECHNIQUE_CARD_TEXT = {

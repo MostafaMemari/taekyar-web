@@ -93,7 +93,7 @@ export function SpaceHome({
   <section id="belts">
     <div className="wrap">
       <div className="sec-head">
-        <div><h2>مسیر کمربند تو از کجا می گذرد؟</h2><p>هر کمربند، فن ها و پومسه خودش را دارد. کمربندت را انتخاب کن تا بدانی روی چه چیزی باید تمرکز کنی.</p></div>
+        <div><h2>مسیر کمربند تو از کجا می گذرد؟</h2><p>هر کمربند فن ها و پومسه خودش را دارد؛ کمربندت را انتخاب کن و تمرکزت را بشناس.</p></div>
         <Link className="more" href="/techniques">همه فن ها ←</Link>
       </div>
       <div className="belts" id="beltGrid">
@@ -111,14 +111,14 @@ export function SpaceHome({
   <section id="families" style={{paddingTop: "6px"}}>
     <div className="wrap">
       <div className="sec-head">
-        <div><h2>خانواده های فن</h2><p>تکواندو را مثل یک زبان یاد بگیر: اول خانواده ها، بعد جمله سازی در پومسه و کیوروگی.</p></div>
+        <div><h2>خانواده های فن</h2><p>تکواندو را مثل زبان یاد بگیر: اول خانواده ها، بعد جمله سازی در پومسه و کیوروگی.</p></div>
       </div>
       <div className="families">
-        <Link className="family" href="/techniques/chagi"><span className="family-name"><b title="چاگی ضربه های پا">چاگی ضربه های پا</b></span><p title="ضربات پا از آپ چاگی پایه تا پرشی و چرخشی، با تعادل، دقت و بازگشت سریع به گارد.">ضربات پا از آپ چاگی پایه تا پرشی و چرخشی، با تعادل، دقت و بازگشت سریع به گارد.</p><span className="ex">دولیو چاگی · آپ چاگی · یوپ چاگی</span></Link>
-        <Link className="family" href="/techniques/maki"><span className="family-name"><b title="ماکی دفاع ها">ماکی دفاع ها</b></span><p title="دفاع پایین، میانی و بالا با ساعد و لبه دست، برای پومسه، آزمون و دفاع شخصی.">دفاع پایین، میانی و بالا با ساعد و لبه دست، برای پومسه، آزمون و دفاع شخصی.</p><span className="ex">آرائه ماکی · مومتونگ ماکی · آپ گولوی ماکی</span></Link>
-        <Link className="family" href="/techniques/jirugi"><span className="family-name"><b title="جیروگی ضربه های دست">جیروگی ضربه های دست</b></span><p title="مشت، لبه دست و آرنج با قدرت کمر، برای پومسه، آزمون و مبارزه در فاصله نزدیک.">مشت، لبه دست و آرنج با قدرت کمر، برای پومسه، آزمون و مبارزه در فاصله نزدیک.</p><span className="ex">مومتونگ جیروگی · اولگول جیروگی · سونال ته ریگی</span></Link>
-        <Link className="family" href="/techniques/seogi"><span className="family-name"><b title="ایستادن ها">ایستادن ها</b></span><p title="طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل و اجرای امن و سریع همه فن ها.">طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل و اجرای امن و سریع همه فن ها.</p><span className="ex">آپ سوگی · آپ کوبی سوگی · تویت کوبی سوگی</span></Link>
-        <Link className="family" href="/techniques/poomsae"><span className="family-name"><b title="پومسه فرم های تکواندو">پومسه فرم های تکواندو</b></span><p title="فرم های تگوک و دان با مسیر اجرا، ریتم، نفس و نکته های مهم آزمون و داوری.">فرم های تگوک و دان با مسیر اجرا، ریتم، نفس و نکته های مهم آزمون و داوری.</p><span className="ex">تگوک ۱ تا ۸ · کوریو · کومگانگ</span></Link>
+        <Link className="family" href="/techniques/chagi"><span className="family-name"><b title="چاگی (ضربه های پا)">چاگی (ضربه های پا)</b></span><p title="ضربه های پا از آپ چاگی تا پرشی و چرخشی، با تعادل و بازگشت به گارد.">ضربه های پا از آپ چاگی تا پرشی و چرخشی، با تعادل و بازگشت به گارد.</p><span className="ex">دولیو چاگی · آپ چاگی · یوپ چاگی</span></Link>
+        <Link className="family" href="/techniques/maki"><span className="family-name"><b title="ماکی (دفاع ها)">ماکی (دفاع ها)</b></span><p title="دفاع پایین، میانی و بالا با ساعد و لبه دست در پومسه و آزمون.">دفاع پایین، میانی و بالا با ساعد و لبه دست در پومسه و آزمون.</p><span className="ex">آرائه ماکی · مومتونگ ماکی · آپ گولوی ماکی</span></Link>
+        <Link className="family" href="/techniques/jirugi"><span className="family-name"><b title="جیروگی (ضربه های دست)">جیروگی (ضربه های دست)</b></span><p title="مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.">مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.</p><span className="ex">مومتونگ جیروگی · اولگول جیروگی · سونال ته ریگی</span></Link>
+        <Link className="family" href="/techniques/seogi"><span className="family-name"><b title="سوگی (نشست ها)">سوگی (نشست ها)</b></span><p title="طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل همه فن ها.">طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل همه فن ها.</p><span className="ex">آپ سوگی · آپ کوبی سوگی · تویت کوبی سوگی</span></Link>
+        <Link className="family" href="/techniques/poomsae"><span className="family-name"><b title="پومسه (فرم های تکواندو)">پومسه (فرم های تکواندو)</b></span><p title="فرم های تگوک و دان با مسیر اجرا، ریتم و نکته های آزمون.">فرم های تگوک و دان با مسیر اجرا، ریتم و نکته های آزمون.</p><span className="ex">تگوک ۱ تا ۸ · کوریو · کومگانگ</span></Link>
       </div>
 
       <div style={{height: "26px"}}></div>
@@ -139,7 +139,7 @@ export function SpaceHome({
   <section id="articles" style={{paddingTop: "6px"}}>
     <div className="wrap">
       <div className="sec-head">
-        <div><h2>از مجله تک یار</h2><p>مقاله های تکنیک، آمادگی جسمانی و مسابقه؛ نوشته شده برای تمرین واقعی، نه فقط خواندن.</p></div>
+        <div><h2>از مجله تک یار</h2><p>مقاله های تکنیک، آمادگی جسمانی و مسابقه برای تمرین واقعی و کاربردی.</p></div>
         <Link className="more" href="/blog">همه مقاله ها ←</Link>
       </div>
       {homeArticles.length > 0 ? (

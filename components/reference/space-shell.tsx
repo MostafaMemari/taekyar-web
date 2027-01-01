@@ -87,7 +87,7 @@ export function SpaceShell({
                 )}
                 <span>{siteName}<small>مرجع تکواندو</small></span>
               </Link>
-              <p>مرجع فارسی فن ها، پومسه و کمربندهای تکواندو؛ برای هنرجو، مربی و عاشقان این ورزش.</p>
+              <p>مرجع فارسی فن ها، پومسه و کمربندهای تکواندو برای هنرجو و مربی.</p>
             </div>
             <div className="foot-links">
               <Link href="/techniques">فن ها و پومسه</Link>
