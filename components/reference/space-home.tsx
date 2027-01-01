@@ -125,7 +125,7 @@ export function SpaceHome({
     </div>
   </section>
 
-  <section id="families" style={{paddingTop: "6px"}}>
+  <section id="families">
     <div className="wrap">
       <div className="sec-head">
         <div><h2>خانواده های فن</h2><p>تکواندو را مثل زبان یاد بگیر: اول خانواده ها، بعد جمله سازی در پومسه و کیوروگی.</p></div>
@@ -153,7 +153,7 @@ export function SpaceHome({
   </section>
 
 
-  <section id="articles" style={{paddingTop: "6px"}}>
+  <section id="articles">
     <div className="wrap">
       <div className="sec-head">
         <div><h2>از مجله تک یار</h2><p>مقاله های تکنیک، آمادگی جسمانی و مسابقه برای تمرین واقعی و کاربردی.</p></div>
@@ -189,7 +189,7 @@ export function SpaceHome({
     </div>
   </section>
 
-  <section id="app" style={{paddingTop: "6px"}}>
+  <section id="app">
     <div className="wrap">
       <div className="app-band">
         <div>

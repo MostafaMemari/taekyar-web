@@ -250,7 +250,7 @@ export function HomeSkeleton() {
           </div>
         </div>
       </section>
-      <section style={{ paddingTop: "6px" }}>
+      <section>
         <div className="wrap">
           <SectionHeadSkeleton />
           <div className="families">
@@ -283,7 +283,7 @@ export function HomeSkeleton() {
           </div>
         </div>
       </section>
-      <section style={{ paddingTop: "6px" }}>
+      <section>
         <div className="wrap">
           <SectionHeadSkeleton action />
           <div className="articles">
@@ -307,7 +307,7 @@ export function HomeSkeleton() {
           </div>
         </div>
       </section>
-      <section style={{ paddingTop: "6px" }}>
+      <section>
         <div className="wrap">
           <div className="app-band">
             <div>
