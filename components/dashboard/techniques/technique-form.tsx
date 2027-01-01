@@ -90,10 +90,10 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
     keywords: initial.keywords ?? "",
     canonical: initial.canonical ?? "",
     robotsTags: initial.robotsTags ?? "",
-    doseMetrics: Array.isArray(initial.extras.doseMetrics) ? initial.extras.doseMetrics.map((item) => { const metric = item as { value?: unknown; label?: unknown }; return `${String(metric.value ?? "")} | ${String(metric.label ?? "")}`; }).join("\n") : "",
+    doseMetrics: Array.isArray(initial.extras.doseMetrics) ? initial.extras.doseMetrics.map((item: unknown) => { const metric = item as { value?: unknown; label?: unknown }; return `${String(metric.value ?? "")} | ${String(metric.label ?? "")}`; }).join("\n") : "",
     doseNote: typeof initial.extras.doseNote === "string" ? initial.extras.doseNote : "",
     combinationsNote: typeof initial.extras.combinationsNote === "string" ? initial.extras.combinationsNote : "",
-    related: Array.isArray(initial.extras.related) ? initial.extras.related.map((item) => { const rel = item as { name?: unknown; korean?: unknown; subtitle?: unknown; href?: unknown }; return [rel.name, rel.korean, rel.subtitle, rel.href].map((value) => String(value ?? "")).join(" | "); }).join("\n") : "",
+    related: Array.isArray(initial.extras.related) ? initial.extras.related.map((item: unknown) => { const rel = item as { name?: unknown; korean?: unknown; subtitle?: unknown; href?: unknown }; return [rel.name, rel.korean, rel.subtitle, rel.href].map((value) => String(value ?? "")).join(" | "); }).join("\n") : "",
   });
   const [familyId, setFamilyId] = useState(
     initial.familyId > 0 ? String(initial.familyId) : families[0] ? String(families[0].id) : "",

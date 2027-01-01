@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@prisma/client";
+import type { Prisma, PrismaClient } from "@prisma/client";
 
 import { ARTICLE_EXTRAS, SEED_ARTICLES, type SeedArticle } from "./seed-data/articles.ts";
 
@@ -133,7 +133,7 @@ async function fillArticleExtras(prisma: PrismaClient, postId: number, article: 
     select: { quickSummary: true, coachTip: true, keyPoints: true, safetyNote: true, practicePlan: true, faqs: { select: { id: true } } },
   });
   if (!existing) return;
-  const data: Record<string, unknown> = {};
+  const data: Prisma.PostUpdateInput = {};
   if (!existing.quickSummary && extras.quickSummary) data.quickSummary = cleanText(extras.quickSummary);
   if (!existing.coachTip && extras.coachTip) data.coachTip = cleanText(extras.coachTip);
   if ((!Array.isArray(existing.keyPoints) || existing.keyPoints.length === 0) && extras.keyPoints?.length) data.keyPoints = extras.keyPoints.map(cleanText);

@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { notFound } from "next/navigation";
 
 import { DashboardEmptyState } from "@/components/dashboard/shared/dashboard-empty-state";
@@ -37,7 +38,7 @@ export default async function EditTechniquePage({ params }: EditTechniquePagePro
   if (!Number.isInteger(techniqueId) || techniqueId <= 0) notFound();
 
   let families: { id: number; name: string; slug: string }[] = [];
-  let technique: Awaited<ReturnType<typeof prisma.technique.findUnique>> = null;
+  let technique: Prisma.TechniqueGetPayload<{ include: { seo: true } }> | null = null;
   let dbError = false;
   try {
     [families, technique] = await Promise.all([

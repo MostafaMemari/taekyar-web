@@ -1,3 +1,5 @@
+import type { Prisma } from "@prisma/client";
+
 import { DashboardEmptyState } from "@/components/dashboard/shared/dashboard-empty-state";
 import { DashboardPageHeader } from "@/components/dashboard/shared/dashboard-page-header";
 import { TechniqueFamilyForm } from "@/components/dashboard/techniques/technique-family-form";
@@ -8,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "خانواده های فن", robots: { index: false, follow: false } };
 
 export default async function TechniqueFamiliesPage() {
-  let families: Awaited<ReturnType<typeof prisma.techniqueFamily.findMany>> = [];
+  let families: Prisma.TechniqueFamilyGetPayload<{ include: { seo: true } }>[] = [];
   let dbError = false;
   try {
     await getTechniqueFamilyOptions();
@@ -28,7 +30,7 @@ export default async function TechniqueFamiliesPage() {
         <DashboardEmptyState variant="error" title="دیتابیس در دسترس نیست" hint="اتصال دیتابیس را بررسی کنید و دوباره تلاش کنید." />
       ) : (
         <div className="space-y-8">
-          {families.map((family: (typeof families)[number] & { seo: { seoTitle: string | null; seoDescription: string | null; keywords: string | null; canonical: string | null; robotsTags: string | null } | null }) => (
+          {families.map((family) => (
             <TechniqueFamilyForm
               key={family.id}
               id={family.id}
