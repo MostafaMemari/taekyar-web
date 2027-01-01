@@ -11,7 +11,7 @@ import { BELTS_PAGE } from "@/data/reference/pages";
 import { beltJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { FAMILY_IMAGES } from "@/lib/media/reference-images";
 import { buildStaticMetadata } from "@/lib/seo/seo";
-import { getTechniqueFamilies } from "@/lib/techniques";
+import { getTechniqueRecords } from "@/lib/techniques";
 import { toFaDigits } from "@/lib/utils";
 
 interface BeltPageProps {
@@ -41,19 +41,31 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
   const beltIndex = BELT_PAGES.findIndex((entry) => entry.slug === belt.slug);
   const previousBelt = BELT_PAGES[beltIndex - 1];
   const nextBelt = BELT_PAGES[beltIndex + 1];
-  const families = await getTechniqueFamilies();
-  const entries = families.flatMap((family) =>
-    family.items
-      .filter((item) => belt.beltValues.includes(item.belt))
-      .map((item) => ({
-        item,
-        familySlug: family.slug,
-        familyName: family.name,
-        familyGroup: family.group,
-      })),
-  );
-  const poomsaeEntries = entries.filter((entry) => entry.familySlug === "poomsae");
-  const techniqueEntries = entries.filter((entry) => entry.familySlug !== "poomsae");
+  const records = await getTechniqueRecords();
+  const recordByHref = new Map(records.map((record) => [record.href, record]));
+  const toEntry = (record: (typeof records)[number]) => ({
+    item: record.item,
+    familySlug: record.family.slug,
+    familyName: record.family.name,
+    familyGroup: record.family.group,
+    isNew: belt.beltValues.includes(record.item.belt),
+  });
+  const poomsaeEntries = records
+    .filter((record) => record.family.slug === "poomsae" && belt.beltValues.includes(record.item.belt))
+    .map(toEntry);
+  const formTechniqueHrefs = [
+    ...new Set(
+      records
+        .filter((record) => record.family.slug === "poomsae" && belt.beltValues.includes(record.item.belt))
+        .flatMap((record) => (record.detail.movements ?? []).flatMap((movement) => movement.links ?? []))
+        .map((link) => link.href),
+    ),
+  ];
+  const techniqueEntries = formTechniqueHrefs
+    .map((href) => recordByHref.get(href))
+    .filter((record) => record !== undefined)
+    .map(toEntry);
+  const entries = [...poomsaeEntries, ...techniqueEntries];
 
   return (
     <div className="wrap ref-page">
@@ -103,6 +115,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
           {techniqueEntries.map((entry) => (
             <Link key={`${entry.familySlug}/${entry.item.slug}`} className="ref-tag" href={`/techniques/${entry.familySlug}/${entry.item.slug}`}>
               {BELT_DETAIL_TEXT.techniqueLinkPrefix} {entry.item.name}
+              {entry.isNew ? ` · ${BELT_DETAIL_TEXT.newLabel}` : ""}
             </Link>
           ))}
         </div>
@@ -130,7 +143,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
         <ul className="ref-grid m-0 list-none p-0">
           {techniqueEntries.map((entry) => (
             <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
-              <TechniqueCard entry={entry} showFamily />
+              <TechniqueCard entry={entry} showFamily isNew={entry.isNew} />
             </li>
           ))}
         </ul>

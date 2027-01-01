@@ -21,9 +21,11 @@ export interface TechniqueCardItem {
 export function TechniqueCard({
   entry,
   showFamily = false,
+  isNew = false,
 }: {
   entry: TechniqueCardItem;
   showFamily?: boolean;
+  isNew?: boolean;
 }) {
   const { item, familySlug, familyName, familyGroup } = entry;
 
@@ -31,7 +33,10 @@ export function TechniqueCard({
     <Link href={`/techniques/${familySlug}/${item.slug}`} className="ref-card technique-card h-full">
       <span className="flex items-start justify-between gap-3">
         <ReferenceName name={item.name} korean={item.korean} />
-        <span className="ref-tag shrink-0">{showFamily ? familyName : familyGroup}</span>
+        <span className="flex shrink-0 items-center gap-2">
+          {isNew ? <span className="ref-tag">جدید</span> : null}
+          <span className="ref-tag">{showFamily ? familyName : familyGroup}</span>
+        </span>
       </span>
       <span className="ref-meta">
         <span dir="ltr">{item.latin}</span>

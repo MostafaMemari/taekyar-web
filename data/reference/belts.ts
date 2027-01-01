@@ -118,7 +118,7 @@ export const BELT_DETAIL_TEXT = {
   poomsaeTitle: "پومسه این مرحله",
   poomsaeEmpty: "در این مرحله پومسه تگوک در برنامه مرجع تک یار نیست و تمرکز روی فن های پایه است.",
   techniquesTitle: "فن های این کمربند در مرجع تک یار",
-  techniquesDescription: "این فهرست فقط فن هایی را نشان می دهد که در مرجع تک یار برای همین کمربند ثبت شده اند.",
+  techniquesDescription: "همه فن هایی که در فرم این کمربند اجرا می شوند اینجا آمده اند و فن تازه این مرحله برچسب جدید دارد.",
   previousLabel: "کمربند قبلی",
   nextLabel: "کمربند بعدی",
   allBeltsLabel: "همه کمربندها",
@@ -127,4 +127,5 @@ export const BELT_DETAIL_TEXT = {
   faqTitle: "پرسش های رایج این مرحله",
   formLinkLabel: "آموزش کامل فرم یک، تگوک ایل جانگ",
   techniqueLinkPrefix: "آموزش",
+  newLabel: "جدید",
 };
