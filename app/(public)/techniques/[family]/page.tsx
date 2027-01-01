@@ -17,7 +17,8 @@ import { buildPageMetadata } from "@/lib/seo/seo";
 import { resolveSeo } from "@/lib/seo/seo-resolve";
 import { categoryHref } from "@/lib/routes";
 import { getTechniqueFamilies, getTechniqueRecords } from "@/lib/techniques";
-import { FAMILY_IMAGES } from "@/lib/media/reference-images";
+import { resolveCoverImage } from "@/lib/media/cover-image";
+import { FAMILY_IMAGES, SPACE_IMAGE_2 } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
 interface TechniqueFamilyPageProps {
@@ -72,6 +73,14 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
     { value: toFaDigits(beltCount), label: TECHNIQUE_FAMILY_PAGE.stats[1].label },
     { value: toFaDigits(levelCount), label: TECHNIQUE_FAMILY_PAGE.stats[2].label },
   ];
+  const storedImage = resolveCoverImage(family.image);
+  const fallbackImage = FAMILY_IMAGES[family.slug] ?? {
+    src: SPACE_IMAGE_2,
+    alt: `خانواده فن ${family.name} در تکواندو`,
+  };
+  const heroImage = storedImage
+    ? { src: storedImage, alt: family.imageAlt?.trim() || `خانواده فن ${family.name} در تکواندو` }
+    : fallbackImage;
   const previousFamily =
     families.length > 1 ? families[(familyIndex - 1 + families.length) % families.length] : null;
   const nextFamily = families.length > 1 ? families[(familyIndex + 1) % families.length] : null;
@@ -105,7 +114,16 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
             { name: family.name },
           ]}
           stats={stats}
-          image={FAMILY_IMAGES[family.slug]}
+          image={heroImage}
+          video={
+            family.videoUrl
+              ? {
+                  src: family.videoUrl,
+                  poster: heroImage?.src,
+                  label: `پخش فیلم خانواده ${family.name}`,
+                }
+              : undefined
+          }
         >
           <nav aria-label={TECHNIQUE_FAMILY_PAGE.chipsLabel} className="ref-chips mt-6">
           <ReferenceChip href="/techniques">{TECHNIQUE_FAMILY_PAGE.allChip}</ReferenceChip>

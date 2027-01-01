@@ -57,6 +57,9 @@ export interface TechniqueFamilyData {
   korean: string;
   group: string;
   description: string;
+  image?: string | null;
+  imageAlt?: string | null;
+  videoUrl?: string | null;
   items: TechniqueItem[];
 }
 

@@ -10,6 +10,7 @@ export async function seedTechniques(prisma: PrismaClient) {
     if (!familyOrder.has(seed.family.slug)) familyOrder.set(seed.family.slug, familyOrder.size);
     let familyId = familyIdBySlug.get(seed.family.slug);
     if (!familyId) {
+      const familyImageKey = `uploads/2027/01/family-${seed.family.slug}.webp`;
       const family = await prisma.techniqueFamily.upsert({
         where: { slug: seed.family.slug },
         update: {
@@ -26,7 +27,13 @@ export async function seedTechniques(prisma: PrismaClient) {
           group: seed.family.group,
           description: seed.family.description,
           sortOrder: familyOrder.get(seed.family.slug) ?? 0,
+          image: familyImageKey,
+          imageAlt: `تصویر خانواده فن ${seed.family.name} در تکواندو`,
         },
+      });
+      await prisma.techniqueFamily.updateMany({
+        where: { id: family.id, image: null },
+        data: { image: familyImageKey, imageAlt: `تصویر خانواده فن ${seed.family.name} در تکواندو` },
       });
       familyId = family.id;
       familyIdBySlug.set(seed.family.slug, familyId);
@@ -34,7 +41,7 @@ export async function seedTechniques(prisma: PrismaClient) {
 
     const existing = await prisma.technique.findUnique({
       where: { familyId_slug: { familyId, slug: seed.item.slug } },
-      select: { extras: true },
+      select: { extras: true, image: true, imageAlt: true },
     });
     const existingExtras =
       existing?.extras && typeof existing.extras === "object" && !Array.isArray(existing.extras)
@@ -70,13 +77,17 @@ export async function seedTechniques(prisma: PrismaClient) {
         },
     };
 
+    const imageKey = `uploads/2027/01/technique-${seed.family.slug}-${seed.item.slug}.webp`;
+    const imageUpdate = existing?.image ? {} : { image: imageKey, imageAlt: existing?.imageAlt ?? `تصویر اجرای ${seed.item.name} در تکواندو` };
     await prisma.technique.upsert({
       where: { familyId_slug: { familyId, slug: seed.item.slug } },
-      update: shouldUpdateContent ? content : {},
+      update: { ...(shouldUpdateContent ? content : {}), ...imageUpdate },
       create: {
         slug: seed.item.slug,
         familyId,
         ...content,
+        image: imageKey,
+        imageAlt: `تصویر اجرای ${seed.item.name} در تکواندو`,
         sortOrder: seed.sortOrder,
         status: "PUBLISHED",
       },

@@ -83,6 +83,9 @@ interface DbTechniqueRow {
     korean: string;
     group: string;
     description: string;
+    image: string | null;
+    imageAlt: string | null;
+    videoUrl: string | null;
     seo: import("@/lib/seo/seo").SeoOverrides | null;
   };
 }
@@ -180,14 +183,64 @@ export async function getTechniqueRecords(): Promise<TechniqueRecord[]> {
   return (await loadDbRecords()) ?? TECHNIQUE_RECORDS;
 }
 
-export async function getTechniqueFamilies(): Promise<TechniqueFamilyData[]> {
-  const records = await loadDbRecords();
-  if (!records) return FALLBACK_FAMILIES;
-  const families = new Map<string, TechniqueFamilyData>();
-  for (const record of records) {
-    if (!families.has(record.family.slug)) families.set(record.family.slug, record.family);
+interface DbTechniqueFamilyRow {
+  slug: string;
+  name: string;
+  korean: string;
+  group: string;
+  description: string;
+  image: string | null;
+  imageAlt: string | null;
+  videoUrl: string | null;
+  seo: import("@/lib/seo/seo").SeoOverrides | null;
+}
+
+const loadDbFamilies = cache(async (): Promise<TechniqueFamilyData[] | null> => {
+  if (!process.env.DATABASE_URL) return null;
+  try {
+    const rows = await prisma.techniqueFamily.findMany({
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+      include: { seo: true },
+    });
+    if (rows.length === 0) return null;
+    return rows.map((row: DbTechniqueFamilyRow) => normalizePersianValue({
+      slug: row.slug,
+      name: row.name,
+      korean: row.korean,
+      group: row.group,
+      description: row.description,
+      image: row.image,
+      imageAlt: row.imageAlt,
+      videoUrl: row.videoUrl,
+      seo: row.seo,
+      items: [],
+    }));
+  } catch (error) {
+    console.error("Failed to load technique families from database; using fallback data", error);
+    return null;
   }
-  return Array.from(families.values());
+});
+
+export async function getTechniqueFamilies(): Promise<TechniqueFamilyData[]> {
+  const [records, dbFamilies] = await Promise.all([loadDbRecords(), loadDbFamilies()]);
+  if (!dbFamilies) {
+    if (!records) return FALLBACK_FAMILIES;
+    const families = new Map<string, TechniqueFamilyData>();
+    for (const record of records) {
+      if (!families.has(record.family.slug)) families.set(record.family.slug, record.family);
+    }
+    return Array.from(families.values());
+  }
+  const itemsByFamily = new Map<string, TechniqueItem[]>();
+  for (const record of records ?? []) {
+    const list = itemsByFamily.get(record.family.slug) ?? [];
+    if (!list.some((item) => item.slug === record.item.slug)) list.push(record.item);
+    itemsByFamily.set(record.family.slug, list);
+  }
+  return dbFamilies.map((family) => ({
+    ...family,
+    items: itemsByFamily.get(family.slug) ?? [],
+  }));
 }
 
 export async function getTechnique(familySlug: string, slug: string) {

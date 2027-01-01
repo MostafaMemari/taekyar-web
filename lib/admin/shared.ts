@@ -519,10 +519,27 @@ export type TechniqueFamilyValidationResult =
 
 export function normalizeTechniqueFamilyInput(input: TechniqueFamilyInput): TechniqueFamilyValidationResult {
   const fieldErrors: TechniqueFamilyFieldErrors = {};
+  const slug = cleanText(input.slug, 200).toLowerCase();
   const name = cleanText(input.name, 200);
   const description = cleanText(input.description, 4000);
+  const videoUrl = normalizeOptionalRaw(String(input.videoUrl ?? "").trim().slice(0, 2000));
+  if (!slug) {
+    fieldErrors.slug = "نامک خانواده فن را بنویسید.";
+  } else if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    fieldErrors.slug = "نامک فقط با حروف انگلیسی کوچک، عدد و خط تیره ساخته می شود.";
+  }
   if (!name) fieldErrors.name = "نام خانواده فن را بنویسید.";
   if (!description) fieldErrors.description = "توضیح خانواده فن را بنویسید.";
+  if (videoUrl) {
+    try {
+      const parsed = new URL(videoUrl);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        fieldErrors.videoUrl = "لینک فیلم باید با http یا https شروع شود.";
+      }
+    } catch {
+      fieldErrors.videoUrl = "لینک فیلم درست نیست؛ نشانی کامل فیلم را بنویسید.";
+    }
+  }
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
   const sortOrder = Number(input.sortOrder);
   return {
@@ -530,10 +547,14 @@ export function normalizeTechniqueFamilyInput(input: TechniqueFamilyInput): Tech
     data: {
       ...normalizeSeoInput(input),
       seo: normalizeSeoInput(input),
+      slug,
       name,
       korean: cleanText(input.korean, 200),
       group: cleanText(input.group, 200),
       description,
+      image: normalizeStoredMediaValue(String(input.image ?? "").trim().slice(0, 2000)),
+      imageAlt: normalizeOptionalText(cleanText(input.imageAlt, 500)),
+      videoUrl,
       sortOrder: Number.isInteger(sortOrder) ? sortOrder : 0,
     },
   };

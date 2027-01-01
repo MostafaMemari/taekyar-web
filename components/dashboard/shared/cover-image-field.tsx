@@ -46,6 +46,7 @@ const DEFAULT_LABELS: CoverImageLabels = {
 };
 
 interface CoverImageFieldProps {
+  idPrefix?: string;
   value: CoverImageValue;
   onChange: (value: CoverImageValue) => void;
   labels?: Partial<CoverImageLabels>;
@@ -53,7 +54,7 @@ interface CoverImageFieldProps {
   altError?: string;
 }
 
-export function CoverImageField({ value, onChange, labels, error, altError }: CoverImageFieldProps) {
+export function CoverImageField({ idPrefix = "cover-image", value, onChange, labels, error, altError }: CoverImageFieldProps) {
   const t = { ...DEFAULT_LABELS, ...labels };
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
@@ -72,7 +73,7 @@ export function CoverImageField({ value, onChange, labels, error, altError }: Co
         <p className="text-xs leading-5 text-muted-foreground">{t.description}</p>
       </CardHeader>
       <CardContent className="space-y-4">
-        <FieldError errorId="cover-image-error" message={error} />
+        <FieldError errorId={`${idPrefix}-error`} message={error} />
         {value.key && value.url ? (
           <div className="relative">
             <MediaPicker
@@ -144,19 +145,19 @@ export function CoverImageField({ value, onChange, labels, error, altError }: Co
 
         {value.key ? (
           <div className="space-y-1.5">
-            <Label htmlFor="cover-image-alt" className="text-[13px] font-bold">
+            <Label htmlFor={`${idPrefix}-alt`} className="text-[13px] font-bold">
               {t.altLabel}
             </Label>
             <Input
-              id="cover-image-alt"
+              id={`${idPrefix}-alt`}
               value={value.alt}
               placeholder={t.altPlaceholder}
               className="h-10 rounded-xl"
               aria-invalid={Boolean(altError)}
-              aria-describedby={altError ? "cover-image-alt-error" : undefined}
+              aria-describedby={altError ? `${idPrefix}-alt-error` : undefined}
               onChange={(event) => onChange({ ...value, alt: event.target.value })}
             />
-            <FieldError errorId="cover-image-alt-error" message={altError} />
+            <FieldError errorId={`${idPrefix}-alt-error`} message={altError} />
           </div>
         ) : null}
       </CardContent>

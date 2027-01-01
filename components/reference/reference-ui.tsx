@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface ReferenceCrumb {
@@ -34,6 +34,7 @@ export function ReferenceHero({
   stats,
   aside,
   image,
+  video,
   children,
 }: {
   eyebrow: string;
@@ -44,11 +45,12 @@ export function ReferenceHero({
   stats?: Array<{ value: string; label: string }>;
   aside?: React.ReactNode;
   image?: { src: string; alt: string };
+  video?: { src: string; poster?: string; label?: string };
   children?: React.ReactNode;
 }) {
   return (
-    <header className={cn("ref-hero", (aside || image) && "ref-hero-split")}>
-      {korean && !aside && !image ? <span aria-hidden="true" className="ref-hero-kr">{korean}</span> : null}
+    <header className={cn("ref-hero", (aside || image || video) && "ref-hero-split")}>
+      {korean && !aside && !image && !video ? <span aria-hidden="true" className="ref-hero-kr">{korean}</span> : null}
       <div className="ref-hero-main">
         {crumbs ? <ReferenceCrumbs items={crumbs} /> : null}
         <span className="eyebrow">{eyebrow}</span>
@@ -66,7 +68,21 @@ export function ReferenceHero({
         ) : null}
         {children}
       </div>
-      {aside ?? (image ? (
+      {aside ?? (video ? (
+        /\.(mp4|webm|mov)(\?|#|$)/i.test(video.src) ? (
+          <figure className="ref-hero-media ref-hero-video">
+            <video src={video.src} poster={video.poster} controls preload="metadata" playsInline aria-label={video.label ?? "فیلم هیرو"} />
+          </figure>
+        ) : (
+          <a className="ref-hero-media ref-hero-video-link" href={video.src} target="_blank" rel="noopener" aria-label={video.label ?? "پخش فیلم هیرو"}>
+            {video.poster ? <Image src={video.poster} alt="" width={960} height={640} priority /> : null}
+            <span className="ref-hero-play">
+              <i><Play aria-hidden="true" className="size-8" fill="currentColor" /></i>
+              <b>{video.label ?? "پخش فیلم"}</b>
+            </span>
+          </a>
+        )
+      ) : image ? (
         <figure className="ref-hero-media">
           <Image src={image.src} alt={image.alt} width={960} height={640} priority />
         </figure>

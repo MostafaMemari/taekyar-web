@@ -242,14 +242,18 @@ export type TechniqueFieldKey = "name" | "slug" | "familyId";
 export type TechniqueFieldErrors = Partial<Record<TechniqueFieldKey, string>>;
 
 export interface TechniqueFamilyInput extends SeoOverrideInput {
+  slug: string;
   name: string;
   korean: string;
   group: string;
   description: string;
+  image: string | null;
+  imageAlt: string | null;
+  videoUrl: string | null;
   sortOrder: number;
 }
 
-export type TechniqueFamilyFieldKey = "name" | "description";
+export type TechniqueFamilyFieldKey = "slug" | "name" | "description" | "videoUrl";
 export type TechniqueFamilyFieldErrors = Partial<Record<TechniqueFamilyFieldKey, string>>;
 export interface TechniqueFamilyFormState {
   status: "idle" | "error";

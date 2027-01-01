@@ -23,31 +23,13 @@ export function resolveCoverImage(value: string | null | undefined): string | nu
   return r2PublicUrl(value);
 }
 
-const TECHNIQUE_FAMILY_IMAGES: Record<string, { src: string; alt: string }> = {
-  chagi: {
-    src: SPACE_IMAGE_1,
-    alt: "دو تکواندوکار در مسابقه و اجرای ضربه پا به حریف",
-  },
-  maki: {
-    src: SPACE_IMAGE_3,
-    alt: "تکواندوکار در حال اجرای حرکت دست در پومسه",
-  },
-  jirugi: {
-    src: SPACE_IMAGE_3,
-    alt: "تکواندوکار در حال اجرای حرکت دست در پومسه",
-  },
-  seogi: {
-    src: SPACE_IMAGE_3,
-    alt: "تکواندوکار با دوبوک سفید در حال اجرای پومسه",
-  },
-  poomsae: {
-    src: SPACE_IMAGE_3,
-    alt: "تکواندوکار در حال اجرای پومسه با دوبوک سفید و کمربند مشکی",
-  },
-};
+export function techniqueImageKey(familySlug: string, techniqueSlug: string): string {
+  return `uploads/2027/01/technique-${familySlug}-${techniqueSlug}.webp`;
+}
 
 export function resolveTechniqueImage(
   familySlug: string,
+  techniqueSlug: string,
   image: string | null | undefined,
   imageAlt: string | null | undefined,
   techniqueName: string,
@@ -60,9 +42,9 @@ export function resolveTechniqueImage(
       isFallback: false,
     };
   }
-  const fallback = TECHNIQUE_FAMILY_IMAGES[familySlug] ?? {
-    src: SPACE_IMAGE_2,
-    alt: "دو تکواندوکار در مسابقه تکواندو",
+  return {
+    src: r2PublicUrl(techniqueImageKey(familySlug, techniqueSlug)),
+    alt: `تصویر اجرای ${techniqueName} در تکواندو`,
+    isFallback: true,
   };
-  return { ...fallback, isFallback: true };
 }

@@ -400,7 +400,7 @@ export function TechniqueSkeleton() {
             ))}
           </div>
         </div>
-        <div className="grid max-w-3xl gap-2.5 pb-6">
+        <div className="grid w-full gap-2.5 pb-6">
           <Lines widths={["w-full", "w-4/5"]} />
         </div>
         <Skeleton className="aspect-[16/8.2] w-full rounded-[26px] max-[760px]:aspect-[4/3]" />
