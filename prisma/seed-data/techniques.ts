@@ -6,7 +6,7 @@ import {
   type TechniqueItem,
 } from "../../data/techniques.ts";
 
-export const TECHNIQUE_CONTENT_VERSION = 4;
+export const TECHNIQUE_CONTENT_VERSION = 5;
 
 export interface TechniqueSeed {
   family: TechniqueFamilyData;

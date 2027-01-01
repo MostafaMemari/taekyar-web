@@ -160,7 +160,12 @@ const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
   if (!process.env.DATABASE_URL) return null;
   try {
     const rows = await prisma.technique.findMany({
-      where: { status: "PUBLISHED" },
+      where: {
+        status: "PUBLISHED",
+        OR: TECHNIQUE_FAMILIES.flatMap((family) =>
+          family.items.map((item) => ({ family: { slug: family.slug }, slug: item.slug })),
+        ),
+      },
       orderBy: [{ family: { sortOrder: "asc" } }, { sortOrder: "asc" }, { id: "asc" }],
       include: { family: { include: { seo: true } }, seo: true },
     });

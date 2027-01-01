@@ -27,8 +27,8 @@ export default function BeltsPage() {
         crumbs={[{ name: "خانه", path: "/" }, { name: "کمربندها" }]}
         stats={[
           { value: toFaDigits(BELT_PAGES.length), label: "مرحله کمربند" },
-          { value: "۱۷", label: "پومسه تگوک و دان" },
-          { value: "۵۵", label: "فن و فرم در مرجع" },
+          { value: "۸", label: "فرم تگوک در مسیر" },
+          { value: "۸", label: "فن و فرم ثبت شده فرم یک" },
         ]}
         image={FAMILY_IMAGES.poomsae}
       />

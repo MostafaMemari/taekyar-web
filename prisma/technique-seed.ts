@@ -74,6 +74,8 @@ export async function seedTechniques(prisma: PrismaClient) {
           doseNote: seed.detail.doseNote ?? null,
           combinationsNote: seed.detail.combinationsNote ?? null,
           related: seed.detail.related ?? [],
+          movements: seed.detail.movements ?? [],
+          movementsSource: seed.detail.movementsSource ?? null,
         },
     };
 
@@ -94,5 +96,12 @@ export async function seedTechniques(prisma: PrismaClient) {
     });
   }
 
+  const keep = TECHNIQUE_SEED.map((seed) => ({
+    family: { slug: seed.family.slug },
+    slug: seed.item.slug,
+  }));
+  await prisma.technique.deleteMany({
+    where: { NOT: { OR: keep } },
+  });
   return prisma.technique.count();
 }

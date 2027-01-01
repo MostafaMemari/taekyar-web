@@ -85,7 +85,7 @@ export function Hero({ appDownloadUrl }: HeroProps) {
               ضربه گردشی اصلی تکواندو؛ چرخش لگن، ضربه با روی پا و بازگشت سریع به گارد را قدم به قدم یاد بگیر.
             </p>
             <Button asChild size="lg" className="mt-7 h-12 rounded-xl bg-white px-6 font-extrabold text-slate-950 hover:bg-slate-200">
-              <Link href="/techniques/chagi/dollyo-chagi">
+              <Link href="/techniques/poomsae/taegeuk-il-jang">
                 دیدن صفحه فن
                 <ArrowLeft aria-hidden="true" />
               </Link>

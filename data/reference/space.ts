@@ -1,27 +1,21 @@
 export const SPACE_TECHNIQUES = [
-  { name: "دولیو چاگی", kr: "돌려차기", fam: "چاگی", href: "/techniques/chagi/dollyo-chagi" },
   { name: "آپ چاگی", kr: "앞차기", fam: "چاگی", href: "/techniques/chagi/ap-chagi" },
-  { name: "یوپ چاگی", kr: "옆차기", fam: "چاگی", href: "/techniques/chagi/yeop-chagi" },
-  { name: "تویتو دولیو چاگی", kr: "뛰어 돌려차기", fam: "چاگی", href: "/techniques/chagi/twit-dollyo-chagi" },
-  { name: "باندال چاگی", kr: "반달차기", fam: "چاگی", href: "/techniques/chagi/bandal-chagi" },
-  { name: "آرائه ماکی", kr: "아래막기", fam: "ماکی", href: "/techniques/maki/arae-maki" },
-  { name: "مومتونگ ماکی", kr: "몸통막기", fam: "ماکی", href: null },
-  { name: "آپ گولوی ماکی", kr: "얼굴막기", fam: "ماکی", href: "/techniques/maki/eolgul-maki" },
-  { name: "مومتونگ جیروگی", kr: "몸통지르기", fam: "جیروگی", href: null },
-  { name: "آپ کوبی سوگی", kr: "앞굽이", fam: "ایستادن", href: "/techniques/seogi/ap-kubi-seogi" },
-  { name: "تویت کوبی سوگی", kr: "뒷굽이", fam: "ایستادن", href: "/techniques/seogi/dwit-kubi-seogi" },
-  { name: "پومسه تگوک ۱", kr: "태극 1장", fam: "پومسه", href: "/techniques/poomsae/taegeuk-il-jang" },
-  { name: "پومسه تگوک ۵", kr: "태극 5장", fam: "پومسه", href: "/techniques/poomsae/taegeuk-oh-jang" },
-  { name: "پومسه کوریو", kr: "고려", fam: "پومسه", href: "/techniques/poomsae/koryo" },
+  { name: "آره ماکی", kr: "아래막기", fam: "ماکی", href: "/techniques/maki/arae-maki" },
+  { name: "مومتونگ آن ماکی", kr: "몸통안막기", fam: "ماکی", href: "/techniques/maki/momtong-an-maki" },
+  { name: "اولگول ماکی", kr: "얼굴막기", fam: "ماکی", href: "/techniques/maki/eolgul-maki" },
+  { name: "مومتونگ جیروگی", kr: "몸통지르기", fam: "جیروگی", href: "/techniques/jirugi/ap-jumeok-jirugi" },
+  { name: "آپ سوگی", kr: "앞서기", fam: "سوگی", href: "/techniques/seogi/ap-seogi" },
+  { name: "آپ کوبی سوگی", kr: "앞굽이서기", fam: "سوگی", href: "/techniques/seogi/ap-kubi-seogi" },
+  { name: "تگوک ایل جانگ", kr: "태극 1장", fam: "پومسه", href: "/techniques/poomsae/taegeuk-il-jang" },
 ] as const;
 
 export const SPACE_BELTS = [
-  { name: "سفید", color: "#ffffff", poomsae: "بدون پومسه", desc: "شروع راه؛ ایستادن های پایه، مشت مستقیم و آداب دوجانگ. هدف این مرحله تعادل و نظم است.", tags: ["آپ جموکی", "موآ سوگی", "نارانهی سوگی"] },
-  { name: "زرد", color: "#f5c518", poomsae: "تگوک ۱", desc: "اولین پومسه وارد برنامه می شود؛ آپ چاگی و دفاع پایین شکل می گیرند و کیوروگی سبک شروع می شود.", tags: ["آپ چاگی", "آرائه ماکی", "تگوک ۱"] },
-  { name: "سبز", color: "#1d9e57", poomsae: "تگوک ۲", desc: "دولیو چاگی و ترکیب های دوضربه ای؛ سرعت و دقت هم زمان مهم می شوند.", tags: ["دولیو چاگی", "تگوک ۲", "تویت کوبی سوگی"] },
-  { name: "آبی", color: "#1565d8", poomsae: "تگوک ۳", desc: "یوپ چاگی، ضربات لبه دست و ضدحمله؛ بدن برای مسابقه ساخته می شود.", tags: ["یوپ چاگی", "تگوک ۳", "هانسونال ماکی"] },
-  { name: "قرمز", color: "#cd2e3a", poomsae: "تگوک ۴ و ۵", desc: "آمادگی دان؛ فرم های پیچیده تر، کنترل فاصله و مبارزه کامل. شخصیت ورزشی در این مرحله ساخته می شود.", tags: ["تگوک ۴", "تگوک ۵", "کیوروگی کامل"] },
-  { name: "مشکی", color: "#101114", poomsae: "تگوک ۶ تا ۸ و کوریو", desc: "آغاز واقعی یادگیری؛ پایان تگوک ها، پومسه های دان، داوری و مربیگری. دان یک تازه اول راه است.", tags: ["تگوک ۸", "کوریو", "کومگانگ"] },
+  { name: "سفید", color: "#ffffff", poomsae: "فرم یک، تگوک ایل جانگ", desc: "کمربند سفید فرم یک را یاد می گیرد. تگوک ایل جانگ نشانه KEON یعنی آسمان و نور است و با آپ سوگی، آپ کوبی، سه دفاع اصلی، مشت وسط و آپ چاگی ساخته شده است.", tags: ["تگوک ایل جانگ", "آپ سوگی", "آره ماکی"] },
+  { name: "زرد", color: "#f5c518", poomsae: "فرم دو، تگوک ای جانگ", desc: "کمربند زرد فرم دو را یاد می گیرد و تگوک ایل جانگ را هم برای آزمون و مرور نگه می دارد.", tags: ["تگوک ای جانگ", "مرور فرم یک"] },
+  { name: "سبز", color: "#1d9e57", poomsae: "فرم سه و چهار، تگوک سام جانگ و تگوک سا جانگ", desc: "کمربند سبز فرم سه و چهار را یاد می گیرد و فرم های قبلی را در مسیر آزمون مرور می کند.", tags: ["تگوک سام جانگ", "تگوک سا جانگ"] },
+  { name: "آبی", color: "#1565d8", poomsae: "فرم پنج و شش، تگوک او جانگ و تگوک یوک جانگ", desc: "کمربند آبی فرم پنج و شش را یاد می گیرد و بر اجرای دقیق فرم های قبلی مسلط می شود.", tags: ["تگوک او جانگ", "تگوک یوک جانگ"] },
+  { name: "قرمز", color: "#cd2e3a", poomsae: "فرم هفت و هشت، تگوک چیل جانگ و تگوک پال جانگ", desc: "کمربند قرمز فرم هفت و هشت را یاد می گیرد و برای آزمون پوم یک و دان یک آماده می شود.", tags: ["تگوک چیل جانگ", "تگوک پال جانگ"] },
+  { name: "مشکی", color: "#101114", poomsae: "پوم یک و دان یک، فرم هفت و هشت", desc: "در آزمون پوم یک و دان یک، تگوک چیل جانگ و تگوک پال جانگ اجرا می شود. پس از آن مسیر پومسه های دان ادامه پیدا می کند.", tags: ["پوم یک", "دان یک", "تگوک پال جانگ"] },
 ] as const;
 
 export const SPACE_PHASES = [

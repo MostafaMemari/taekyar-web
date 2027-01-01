@@ -5,7 +5,7 @@ export const REFERENCE_HERO = {
     "فن ها، پومسه ها و مسیر کمربندها را با اسم فارسی و کره ای، نکته مربی و تمرین مشخص پیدا کن؛ بعد تمرین امروزت را در اپ تک یار ادامه بده.",
   primaryCta: { label: "دانشنامه فن ها", href: "/techniques" },
   secondaryCta: { label: "مسیر کمربندها", href: "/belts" },
-  searchPlaceholder: "جستجوی فن؛ مثلا دولیو، چاگی یا Dollyeo",
+  searchPlaceholder: "جستجوی فن؛ مثلا آپ چاگی یا Ap Chagi",
   searchLabel: "جستجوی فن تکواندو",
   emptySearch: " فنی با این نام پیدا نشد؛ اسم فارسی، کره ای یا لاتین را امتحان کن.",
 };
@@ -32,8 +32,8 @@ export const STUDY_PATHS = [
   {
     title: "مسیر مسابقه",
     description: "ضربه های امتیازی و آماده سازی کیوروگی از همین جا شروع می شود.",
-    href: "/techniques/chagi/dollyo-chagi",
-    label: "شروع با دولیو چاگی",
+    href: "/techniques/poomsae/taegeuk-il-jang",
+    label: "شروع با تگوک ایل جانگ",
   },
 ];
 
@@ -47,8 +47,8 @@ export const APP_INTRO = {
   fallbackCta: "معرفی اپ تک یار",
   todayTitle: "تمرین امروز",
   todayItems: [
-    { title: "دولیو چاگی روی میت", dose: "۴ × ۱۲ هر پا" },
-    { title: "تگوک ای جانگ", dose: "۳ اجرای کامل" },
+    { title: "آپ چاگی در فرم یک", dose: "۴ × ۱۲ هر پا" },
+    { title: "تگوک ایل جانگ", dose: "۳ اجرای کامل" },
     { title: "کشش و انعطاف پا", dose: "۱۰ دقیقه" },
   ],
 };

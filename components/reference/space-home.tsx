@@ -59,7 +59,7 @@ export function SpaceHome({
         <p className="lead">از اولین چاگی تا آزمون دان؛ فن ها، پومسه، کمربندها و برنامه تمرین را قدم به قدم یاد بگیر و تمرین روزانه ات را با اپ تک یار ادامه بده.</p>
         <form className="searchbox" onSubmit={(e) => { e.preventDefault(); submitSearch(); }} onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }}>
           <div className="field">
-            <input id="searchInput" type="search" placeholder="دنبال کدام فنی؟ مثلا دولیو چاگی…" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
+            <input id="searchInput" type="search" placeholder="دنبال کدام فنی؟ مثلا آپ چاگی…" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
             <button className="btn btn-ink" id="searchBtn" type="submit">جستجو</button>
           </div>
           <div className={`results${searchOpen && query.trim() ? " show" : ""}`} id="searchResults">
@@ -70,22 +70,21 @@ export function SpaceHome({
         </form>
         <div className="chips">
           <span>پرجستجو:</span>
-          <Link className="chip" href="/techniques/chagi/dollyo-chagi">دولیو چاگی</Link>
           <Link className="chip" href="/techniques/chagi/ap-chagi">آپ چاگی</Link>
-          <Link className="chip" href="/techniques/chagi/twit-dollyo-chagi">تویتو دولیو چاگی</Link>
+          <Link className="chip" href="/techniques/maki/arae-maki">آره ماکی</Link>
           <Link className="chip" href="/techniques/poomsae/taegeuk-il-jang">پومسه تگوک ۱</Link>
         </div>
         <div className="stats">
-          <div><b>{toFaDigits(techniques.length > 20 ? techniques.length : 55)}</b><span>فن و فرم در نقشه مرجع</span></div>
-          <div><b>۱۷</b><span>پومسه تگوک و دان در مسیر</span></div>
+          <div><b>{toFaDigits(techniques.length)}</b><span>فن و فرم در نقشه مرجع</span></div>
+          <div><b>۸</b><span>فرم تگوک در مسیر کمربند</span></div>
           <div><b>۶</b><span>کمربند، از سفید تا مشکی</span></div>
         </div>
       </div>
       <div className="hero-media">
         <Image src={SPACE_IMAGE_1} alt="دو تکواندوکار در مسابقه؛ بازیکن قرمز در حال اجرای ضربه پا به حریف آبی" width={960} height={640} />
         <div className="hero-card">
-          <div><b>فن امروز: دولیو چاگی</b><span>ضربه چرخشی پا · خانواده چاگی</span></div>
-          <Link className="go" href="/techniques/chagi/dollyo-chagi" aria-label="باز کردن صفحه دولیو چاگی"><ArrowLeft aria-hidden="true" className="size-5" /></Link>
+          <div><b>فن امروز: آپ چاگی</b><span>ضربه مستقیم پا · خانواده چاگی</span></div>
+          <Link className="go" href="/techniques/poomsae/taegeuk-il-jang" aria-label="باز کردن صفحه تگوک ایل جانگ"><ArrowLeft aria-hidden="true" className="size-5" /></Link>
         </div>
       </div>
     </div>
@@ -115,21 +114,21 @@ export function SpaceHome({
         <div><h2>خانواده های فن</h2><p>تکواندو را مثل زبان یاد بگیر: اول خانواده ها، بعد جمله سازی در پومسه و کیوروگی.</p></div>
       </div>
       <div className="families">
-        <Link className="family" href="/techniques/chagi"><span className="family-name"><b title="چاگی (ضربه های پا)">چاگی (ضربه های پا)</b></span><p title="ضربه های پا از آپ چاگی تا پرشی و چرخشی، با تعادل و بازگشت به گارد.">ضربه های پا از آپ چاگی تا پرشی و چرخشی، با تعادل و بازگشت به گارد.</p><span className="ex">دولیو چاگی · آپ چاگی · یوپ چاگی</span></Link>
-        <Link className="family" href="/techniques/maki"><span className="family-name"><b title="ماکی (دفاع ها)">ماکی (دفاع ها)</b></span><p title="دفاع پایین، میانی و بالا با ساعد و لبه دست در پومسه و آزمون.">دفاع پایین، میانی و بالا با ساعد و لبه دست در پومسه و آزمون.</p><span className="ex">آرائه ماکی · مومتونگ ماکی · آپ گولوی ماکی</span></Link>
-        <Link className="family" href="/techniques/jirugi"><span className="family-name"><b title="جیروگی (ضربه های دست)">جیروگی (ضربه های دست)</b></span><p title="مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.">مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.</p><span className="ex">مومتونگ جیروگی · اولگول جیروگی · سونال ته ریگی</span></Link>
-        <Link className="family" href="/techniques/seogi"><span className="family-name"><b title="سوگی (نشست ها)">سوگی (نشست ها)</b></span><p title="طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل همه فن ها.">طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل همه فن ها.</p><span className="ex">آپ سوگی · آپ کوبی سوگی · تویت کوبی سوگی</span></Link>
-        <Link className="family" href="/techniques/poomsae"><span className="family-name"><b title="پومسه (فرم های تکواندو)">پومسه (فرم های تکواندو)</b></span><p title="فرم های تگوک و دان با مسیر اجرا، ریتم و نکته های آزمون.">فرم های تگوک و دان با مسیر اجرا، ریتم و نکته های آزمون.</p><span className="ex">تگوک ۱ تا ۸ · کوریو · کومگانگ</span></Link>
+        <Link className="family" href="/techniques/chagi"><span className="family-name"><b title="چاگی (ضربه های پا)">چاگی (ضربه های پا)</b></span><p title="ضربه های پا از آپ چاگی تا پرشی و چرخشی، با تعادل و بازگشت به گارد.">ضربه های پا از آپ چاگی تا پرشی و چرخشی، با تعادل و بازگشت به گارد.</p><span className="ex">آپ چاگی در فرم یک</span></Link>
+        <Link className="family" href="/techniques/maki"><span className="family-name"><b title="ماکی (دفاع ها)">ماکی (دفاع ها)</b></span><p title="دفاع پایین، میانی و بالا با ساعد و لبه دست در پومسه و آزمون.">دفاع پایین، میانی و بالا با ساعد و لبه دست در پومسه و آزمون.</p><span className="ex">آره ماکی · مومتونگ آن ماکی · اولگول ماکی</span></Link>
+        <Link className="family" href="/techniques/jirugi"><span className="family-name"><b title="جیروگی (ضربه های دست)">جیروگی (ضربه های دست)</b></span><p title="مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.">مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.</p><span className="ex">مومتونگ جیروگی در فرم یک</span></Link>
+        <Link className="family" href="/techniques/seogi"><span className="family-name"><b title="سوگی (نشست ها)">سوگی (نشست ها)</b></span><p title="طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل همه فن ها.">طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل همه فن ها.</p><span className="ex">آپ سوگی · آپ کوبی سوگی</span></Link>
+        <Link className="family" href="/techniques/poomsae"><span className="family-name"><b title="پومسه (فرم های تکواندو)">پومسه (فرم های تکواندو)</b></span><p title="فرم های تگوک با مسیر اجرا و حرکت های هر فرم؛ فعلا فرم یک کامل ثبت شده است.">فرم های تگوک با مسیر اجرا و حرکت های هر فرم؛ فعلا فرم یک کامل ثبت شده است.</p><span className="ex">فعلا تگوک ایل جانگ کامل ثبت شده است</span></Link>
       </div>
 
       <div style={{height: "26px"}}></div>
       <div className="featured">
         <div className="txt">
           <span className="eyebrow">صفحه فن نمونه</span>
-          <h2>دولیو چاگی را مثل مربی ببین</h2>
-          <p>فازهای حرکت، گام های اجرا، اشتباه های رایج و تمرین اصلاحی، دوز تمرین و ترکیب های مسابقه ای؛ همه در یک صفحه که در چند دقیقه خوانده می شود و در باشگاه به کار می آید.</p>
-          <div className="meta"><span>خانواده: چاگی</span><span>کمربند: زرد به بالا</span><span>کاربرد: کیوروگی و پومسه</span></div>
-          <Link className="btn btn-red" href="/techniques/chagi/dollyo-chagi">باز کردن صفحه دولیو چاگی <ArrowLeft aria-hidden="true" className="size-4" /></Link>
+          <h2>تگوک ایل جانگ را حرکت به حرکت ببین</h2>
+          <p>توضیح نشانه KEON، جدول کامل ۱۸ حرکت با حالت پا و حالت دست و تعریف بانده و بارو در یک صفحه آمده است.</p>
+          <div className="meta"><span>خانواده: پومسه</span><span>کمربند: سفید</span><span>۱۸ حرکت</span></div>
+          <Link className="btn btn-red" href="/techniques/poomsae/taegeuk-il-jang">باز کردن صفحه تگوک ایل جانگ <ArrowLeft aria-hidden="true" className="size-4" /></Link>
         </div>
         <Image src={SPACE_IMAGE_2} alt="دو تکواندوکار زن با دوبوک قرمز و آبی در مسابقه المپیک" width={960} height={640} />
       </div>
