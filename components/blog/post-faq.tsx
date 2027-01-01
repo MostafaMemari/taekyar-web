@@ -19,7 +19,7 @@ export function PostFaq({ faqs }: { faqs: FaqRef[] }) {
               <span className="min-w-0 flex-1">{faq.question}</span>
               <ChevronDown
                 aria-hidden="true"
-                className="size-4 shrink-0 text-[var(--muted)] transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                className="size-4 shrink-0 text-[var(--muted-text)] transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
               />
             </summary>
             <p>{faq.answer}</p>

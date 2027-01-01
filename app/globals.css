@@ -151,7 +151,7 @@
   --secondary-foreground: #0f172a;
 
   --muted: #f1f5f9;
-  --muted-foreground: #64748b;
+  --muted-foreground: #526174;
 
   --accent: color-mix(in srgb, var(--brand) 15%, #ffffff);
   --accent-foreground: color-mix(in srgb, var(--brand) 40%, #241a00);
@@ -563,5 +563,6 @@
 }
 .editor-figcaption:empty::before {
   content: "زیرنویس تصویر (اختیاری)";
-  opacity: 0.6;
+  color: var(--muted-foreground);
+  opacity: 1;
 }

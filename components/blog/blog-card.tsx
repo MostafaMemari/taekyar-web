@@ -26,7 +26,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
       ) : (
         <div
           aria-hidden="true"
-          className="flex aspect-[16/8] w-full items-center justify-center bg-[var(--surface2)] text-[var(--muted)] min-[921px]:aspect-[16/9.5]"
+          className="flex aspect-[16/8] w-full items-center justify-center bg-[var(--surface2)] text-[var(--muted-text)] min-[921px]:aspect-[16/9.5]"
         >
           <Newspaper className="size-10" />
         </div>

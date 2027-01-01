@@ -48,6 +48,10 @@ function buildSocials(row: {
   });
 }
 
+function normalizeSiteName(value: string | null): string | null {
+  return value?.replaceAll("تک\u200cیار", "تک یار") ?? null;
+}
+
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   const fallback: SiteSettings = {
     ...FALLBACK_SITE_SETTINGS,
@@ -65,15 +69,15 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     if (!row) return fallback;
 
     return {
-      siteName: row.siteName,
-      siteTitle: row.siteTitle,
-      siteDescription: row.siteDescription,
-      defaultSeoTitle: row.defaultSeoTitle,
-      defaultSeoDescription: row.defaultSeoDescription,
+      siteName: normalizeSiteName(row.siteName) ?? row.siteName,
+      siteTitle: normalizeSiteName(row.siteTitle) ?? row.siteTitle,
+      siteDescription: normalizeSiteName(row.siteDescription) ?? row.siteDescription,
+      defaultSeoTitle: normalizeSiteName(row.defaultSeoTitle),
+      defaultSeoDescription: normalizeSiteName(row.defaultSeoDescription),
       logo: {
         key: row.logoImage,
         url: row.logoImage ? r2PublicUrl(row.logoImage) : null,
-        alt: row.logoImageAlt,
+        alt: normalizeSiteName(row.logoImageAlt),
       },
       favicon: {
         key: row.faviconImage,
@@ -82,7 +86,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       ogImage: {
         key: row.defaultOgImage,
         url: row.defaultOgImage ? r2PublicUrl(row.defaultOgImage) : null,
-        alt: row.defaultOgImageAlt,
+        alt: normalizeSiteName(row.defaultOgImageAlt),
       },
       appDownloadUrl: row.appDownloadUrl?.trim() || null,
       socials: buildSocials(row),

@@ -19,7 +19,7 @@ export function CommentRole({ role, team }: { role: string; team?: boolean }) {
     <span
       className={cn(
         "rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-bold leading-5",
-        team ? "text-[var(--red)]" : "text-[var(--muted)]",
+        team ? "text-[var(--red)]" : "text-[var(--muted-text)]",
       )}
     >
       {role}

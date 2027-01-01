@@ -75,7 +75,7 @@ export default function CollabPage() {
               <p>{path.description}</p>
               <ul className="mt-2 space-y-2 border-t border-[var(--line)] pt-4">
                 {path.points.map((point) => (
-                  <li key={point} className="flex items-center gap-2 text-sm font-bold text-[var(--muted)]">
+                  <li key={point} className="flex items-center gap-2 text-sm font-bold text-[var(--muted-text)]">
                     <span aria-hidden="true" className="size-1.5 shrink-0 rounded-[2px] bg-[var(--red)]" />
                     {point}
                   </li>

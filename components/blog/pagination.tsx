@@ -24,7 +24,7 @@ export function BlogPagination({ currentPage, totalPages, hrefFor }: BlogPaginat
           {BLOG_PAGINATION.prev}
         </Link>
       ) : (
-        <span aria-disabled="true" className="ref-tag gap-1.5 opacity-45">
+        <span aria-disabled="true" className="ref-tag gap-1.5 opacity-70">
           <ArrowRight aria-hidden="true" className="size-4" />
           {BLOG_PAGINATION.prev}
         </span>
@@ -54,7 +54,7 @@ export function BlogPagination({ currentPage, totalPages, hrefFor }: BlogPaginat
           <ArrowLeft aria-hidden="true" className="size-4" />
         </Link>
       ) : (
-        <span aria-disabled="true" className="ref-tag gap-1.5 opacity-45">
+        <span aria-disabled="true" className="ref-tag gap-1.5 opacity-70">
           {BLOG_PAGINATION.next}
           <ArrowLeft aria-hidden="true" className="size-4" />
         </span>

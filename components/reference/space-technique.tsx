@@ -91,7 +91,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
               </div>
             );
           })}
-          {detail.combinationsNote ? <p style={{color: "var(--muted)", margin: "14px 0 0", fontSize: ".93rem"}}>{detail.combinationsNote}</p> : null}
+          {detail.combinationsNote ? <p style={{color: "var(--muted-text)", margin: "14px 0 0", fontSize: ".93rem"}}>{detail.combinationsNote}</p> : null}
         </div>
       </div>
 
@@ -109,7 +109,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
               <div key={metric.value}><b>{metric.value}</b><span>{metric.label}</span></div>
             ))}
           </div>
-          {detail.doseNote ? <p style={{color: "var(--muted)", margin: "16px 0 0", fontSize: ".92rem"}}>{detail.doseNote}</p> : null}
+          {detail.doseNote ? <p style={{color: "var(--muted-text)", margin: "16px 0 0", fontSize: ".92rem"}}>{detail.doseNote}</p> : null}
         </div>
         <div className="card">
           <h3>چک‌لیست تسلط</h3>

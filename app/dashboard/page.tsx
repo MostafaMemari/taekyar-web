@@ -262,7 +262,7 @@ export default async function DashboardOverviewPage() {
           </DashboardSection>
 
           <Card className="gap-0 overflow-hidden rounded-2xl border-0 bg-[#0047a0] p-5 text-white shadow-none">
-            <p className="text-xs font-bold text-white/65">میانبر محتوا</p>
+            <p className="text-xs font-bold text-white/85">میانبر محتوا</p>
             <h2 className="mt-1 text-lg font-black">فن یا مقاله بعدی را بساز</h2>
             <div className="mt-4 grid grid-cols-2 gap-2">
               <Button asChild variant="secondary" className="h-10 rounded-xl bg-white font-bold text-[#101114] hover:bg-white/90">

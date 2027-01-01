@@ -41,10 +41,10 @@ export function FaqSection({ faqs, eyebrow, title, description, id, className, a
             value={`faq-${index + 1}`}
             className="rounded-[22px] border border-[var(--line)] bg-[var(--surface)] px-5 py-1 shadow-none ring-0 transition-colors hover:translate-y-0 hover:border-[var(--ink)] hover:shadow-none data-[state=open]:shadow-none data-[state=open]:ring-0 sm:px-6"
           >
-            <AccordionTrigger className="min-h-12 py-4 text-[15px] font-extrabold hover:text-[var(--red)] data-[state=open]:text-[var(--red)] [&>span]:bg-[var(--surface2)] [&>span]:text-[var(--muted)] group-data-[state=open]:[&>span]:bg-[var(--red)] group-data-[state=open]:[&>span]:text-white">
+            <AccordionTrigger className="min-h-12 py-4 text-[15px] font-extrabold hover:text-[var(--red)] data-[state=open]:text-[var(--red)] [&>span]:bg-[var(--surface2)] [&>span]:text-[var(--muted-text)] group-data-[state=open]:[&>span]:bg-[var(--red)] group-data-[state=open]:[&>span]:text-white">
               {question}
             </AccordionTrigger>
-            <AccordionContent className="pb-5 leading-8 text-[var(--muted)]">{answer}</AccordionContent>
+            <AccordionContent className="pb-5 leading-8 text-[var(--muted-text)]">{answer}</AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

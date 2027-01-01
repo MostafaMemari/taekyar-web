@@ -16,7 +16,7 @@ export function SectionHeader({ eyebrow, title, description, className }: Sectio
     <div className={cn("max-w-3xl", className)}>
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2 className="mt-3">{title}</h2>
-      {description ? <p className="mt-3 text-[var(--muted)]">{description}</p> : null}
+      {description ? <p className="mt-3 text-[var(--muted-text)]">{description}</p> : null}
     </div>
   );
 }

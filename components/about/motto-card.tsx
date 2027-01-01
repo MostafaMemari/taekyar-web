@@ -7,7 +7,7 @@ import { ABOUT_MOTTO_CARD } from "@/data/about";
 import { cn, toFaDigits } from "@/lib/utils";
 
 const NAV_BUTTON =
-  "flex size-10 cursor-pointer items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+  "flex size-10 cursor-pointer items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--muted-text)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 export function MottoCard() {
   const { quotes, navLabels } = ABOUT_MOTTO_CARD;
@@ -39,7 +39,7 @@ export function MottoCard() {
           <button type="button" onClick={() => moveTo(-1)} aria-label={navLabels.prev} className={NAV_BUTTON}>
             <ArrowRight className="size-4" aria-hidden="true" />
           </button>
-          <span className="min-w-9 text-center text-xs font-bold tabular-nums text-[var(--muted)]" aria-hidden="true">
+          <span className="min-w-9 text-center text-xs font-bold tabular-nums text-[var(--muted-text)]" aria-hidden="true">
             {toFaDigits(active + 1)} / {toFaDigits(count)}
           </span>
           <button type="button" onClick={() => moveTo(1)} aria-label={navLabels.next} className={NAV_BUTTON}>

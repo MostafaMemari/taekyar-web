@@ -22,7 +22,7 @@ export function PostCover({ post }: { post: BlogPost }) {
       ) : (
         <div
           aria-hidden="true"
-          className="flex aspect-[16/8.4] w-full flex-col items-center justify-center gap-3 bg-[var(--surface2)] text-[var(--muted)]"
+          className="flex aspect-[16/8.4] w-full flex-col items-center justify-center gap-3 bg-[var(--surface2)] text-[var(--muted-text)]"
         >
           <Newspaper className="size-14" />
           {post.category ? <span className="ref-meta">{post.category}</span> : null}

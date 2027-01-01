@@ -12,7 +12,7 @@ export function SubmissionSuccess({ onReset }: { onReset: () => void }) {
         <CircleCheck className="size-7" aria-hidden="true" />
       </span>
       <h3 className="mt-5 text-lg font-black">{FORM_LABELS.successTitle}</h3>
-      <p className="mt-2 max-w-sm text-sm leading-7 text-[var(--muted)]">{FORM_LABELS.successDescription}</p>
+      <p className="mt-2 max-w-sm text-sm leading-7 text-[var(--muted-text)]">{FORM_LABELS.successDescription}</p>
       <Button
         type="button"
         variant="outline"

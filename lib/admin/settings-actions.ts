@@ -12,6 +12,10 @@ export interface SiteSettingsFormState {
   fieldErrors?: SiteSettingsFieldErrors;
 }
 
+function normalizeSiteName(value: unknown): string {
+  return String(value ?? "").trim().replaceAll("تک\u200cیار", "تک یار");
+}
+
 function normalizeUrl(value: unknown): string | null | "invalid" {
   const text = String(value ?? "").trim();
   if (!text) return null;
@@ -33,9 +37,9 @@ function normalizeSettingsInput(input: SiteSettingsInput): {
 } {
   const errors: SiteSettingsFieldErrors = {};
 
-  const siteName = String(input.siteName ?? "").trim();
-  const siteTitle = String(input.siteTitle ?? "").trim();
-  const siteDescription = String(input.siteDescription ?? "").trim();
+  const siteName = normalizeSiteName(input.siteName);
+  const siteTitle = normalizeSiteName(input.siteTitle);
+  const siteDescription = normalizeSiteName(input.siteDescription);
   if (!siteName) errors.siteName = SETTINGS_LABELS.required;
   if (!siteTitle) errors.siteTitle = SETTINGS_LABELS.required;
   if (!siteDescription) errors.siteDescription = SETTINGS_LABELS.required;
@@ -56,7 +60,7 @@ function normalizeSettingsInput(input: SiteSettingsInput): {
   if (Object.keys(errors).length > 0) return { ok: false, fieldErrors: errors };
 
   const optionalText = (value: unknown) => {
-    const text = String(value ?? "").trim();
+    const text = normalizeSiteName(value);
     return text.length > 0 ? text : null;
   };
 

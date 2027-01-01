@@ -64,7 +64,7 @@ export async function SupportInfo() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex size-11 items-center justify-center rounded-[14px] border border-[var(--line)] text-[var(--muted)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="flex size-11 items-center justify-center rounded-[14px] border border-[var(--line)] text-[var(--muted-text)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   <Icon className="size-[18px]" aria-hidden="true" />
                 </a>

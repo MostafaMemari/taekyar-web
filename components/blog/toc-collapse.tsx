@@ -23,7 +23,7 @@ export function TocCollapse({ items }: { items: TocItem[] }) {
         </span>
         <ChevronDown
           aria-hidden="true"
-          className="ms-auto size-4 shrink-0 text-[var(--muted)] transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+          className="ms-auto size-4 shrink-0 text-[var(--muted-text)] transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
         />
       </summary>
       <div className="border-t border-[var(--line)] pt-2">

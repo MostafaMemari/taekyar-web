@@ -149,7 +149,7 @@ export function ContactForm() {
                 <Send className="size-4" aria-hidden="true" />
                 {FORM_LABELS.submit}
               </Button>
-              <p className="mt-3 text-xs leading-6 text-[var(--muted)]">{FORM_LABELS.formHint}</p>
+              <p className="mt-3 text-xs leading-6 text-[var(--muted-text)]">{FORM_LABELS.formHint}</p>
             </div>
           </form>
         </>

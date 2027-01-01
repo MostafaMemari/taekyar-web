@@ -34,7 +34,7 @@ export function TaxonomySeoContent({
         ) : PlaceholderIcon ? (
           <span
             aria-hidden="true"
-            className="flex aspect-square w-full max-w-40 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface)] text-[var(--muted)]"
+            className="flex aspect-square w-full max-w-40 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface)] text-[var(--muted-text)]"
           >
             <PlaceholderIcon className="size-11" />
           </span>
