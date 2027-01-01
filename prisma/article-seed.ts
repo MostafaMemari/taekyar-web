@@ -1,6 +1,10 @@
 import type { Prisma, PrismaClient } from "@prisma/client";
 
 import { ARTICLE_EXTRAS, SEED_ARTICLES, type SeedArticle } from "./seed-data/articles.ts";
+import {
+  ARTICLE_COVERS,
+  isGenericArticleCover,
+} from "../lib/blog/article-covers.ts";
 
 const ARTICLE_SEED_VERSION = 4;
 const VERSION_PATTERN = /(?:^|,)taekyar-article-seed-v(\d+)(?=,|$)/;
@@ -62,7 +66,7 @@ const LEGACY_ARTICLE = {
 
 
 function isGenericCover(value: string | null | undefined): boolean {
-  return !value || value.startsWith("space:") || /(?:^|\/)space-\d+\.(?:webp|jpe?g|png)(?:\?.*)?$/i.test(value);
+  return isGenericArticleCover(value);
 }
 
 function cleanText(value: string): string {
@@ -256,35 +260,18 @@ async function mergeTechniqueCategories(prisma: PrismaClient) {
   });
 }
 
-const LEGACY_ARTICLE_COVERS: Record<string, { coverImage: string; coverImageAlt: string }> = {
-  "dollyo-chagki-common-mistakes": {
-    coverImage: "uploads/2027/01/article-dollyo-mistakes.webp",
-    coverImageAlt: "تمرین اصلاح دولیو چاگی با مربی و میت",
-  },
-  "poomsae-taeguk-one-guide": {
-    coverImage: "uploads/2027/01/article-poomsae-taegeuk-one.webp",
-    coverImageAlt: "تکواندوکار در حال اجرای تگوک ایل جانگ",
-  },
-  "olympic-rules-2026-changes": {
-    coverImage: "uploads/2027/01/article-olympic-rules.webp",
-    coverImageAlt: "مسابقه رسمی تکواندو با داور کنار تشک",
-  },
-  "home-flexibility-routine": {
-    coverImage: "uploads/2027/01/article-home-flexibility.webp",
-    coverImageAlt: "تکواندوکار در تمرین کشش و انعطاف در خانه",
-  },
-  "competition-mindset-stress-control": {
-    coverImage: "uploads/2027/01/article-competition-mindset.webp",
-    coverImageAlt: "تکواندوکار آرام و متمرکز پیش از مسابقه",
-  },
-  "belt-test-week-nutrition-plan": {
-    coverImage: "uploads/2027/01/article-belt-test-nutrition.webp",
-    coverImageAlt: "تکواندوکار کنار میز غذای سالم پیش از آزمون کمربند",
-  },
-};
+const LEGACY_ARTICLE_SLUGS = [
+  "dollyo-chagki-common-mistakes",
+  "poomsae-taeguk-one-guide",
+  "olympic-rules-2026-changes",
+  "home-flexibility-routine",
+  "competition-mindset-stress-control",
+  "belt-test-week-nutrition-plan",
+] as const;
 
 async function fillLegacyArticleCovers(prisma: PrismaClient) {
-  for (const [slug, cover] of Object.entries(LEGACY_ARTICLE_COVERS)) {
+  for (const slug of LEGACY_ARTICLE_SLUGS) {
+    const cover = ARTICLE_COVERS[slug];
     const existing = await prisma.post.findUnique({
       where: { slug },
       select: { id: true, coverImage: true, coverImageAlt: true },

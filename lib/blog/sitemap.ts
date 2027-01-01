@@ -8,6 +8,7 @@ import { getBeltPages } from "@/lib/belts";
 import { parseRobotsTags } from "@/lib/seo/seo";
 import { SITE_URL } from "@/lib/site/site";
 import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveArticleCover } from "./article-covers";
 
 export const SITEMAP_URLS_PER_FILE = 50_000;
 
@@ -100,7 +101,7 @@ export interface SitemapSlugEntry {
 }
 
 export const getBlogSitemapEntries = cachedPublicData(
-  "blog-sitemap-entries-v1",
+  "blog-sitemap-entries-v2",
   async (chunk: number): Promise<SitemapSlugEntry[]> => {
     const posts = await prisma.post.findMany({
       where: PUBLIC_POST_WHERE,
@@ -109,7 +110,10 @@ export const getBlogSitemapEntries = cachedPublicData(
       skip: (chunk - 1) * SITEMAP_URLS_PER_FILE,
       take: SITEMAP_URLS_PER_FILE,
     });
-    return posts.filter((post) => isIndexable(post.seo, `/blog/${post.slug}`)).map((post) => ({ slug: post.slug, updatedAt: post.updatedAt, image: post.coverImage ? r2PublicUrl(post.coverImage) || undefined : undefined })).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+    return posts.filter((post) => isIndexable(post.seo, `/blog/${post.slug}`)).map((post) => {
+      const cover = resolveArticleCover(post.slug, post.coverImage, null);
+      return { slug: post.slug, updatedAt: post.updatedAt, image: cover.coverImage ? r2PublicUrl(cover.coverImage) || undefined : undefined };
+    }).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
   },
   { tags: [CACHE_TAGS.sitemap, CACHE_TAGS.posts], fallback: [] },
 );

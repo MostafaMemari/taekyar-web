@@ -1,5 +1,9 @@
 import type { SeoOverrides } from "@/lib/seo/seo";
 import { normalizePersianValue } from "@/lib/text/normalize";
+import {
+  isGenericArticleCover,
+  resolveArticleCover,
+} from "./article-covers";
 
 export interface PostCategoryRef {
   id: number;
@@ -74,6 +78,15 @@ export interface BlogPostRow {
 export function toBlogPost(post: BlogPostRow): BlogPost {
   const categories = [...post.categories].sort((a, b) => a.id - b.id);
   const primaryCategory = categories[0] ?? null;
+  const cover = resolveArticleCover(
+    post.slug,
+    post.coverImage,
+    post.coverImageAlt,
+  );
+  const categoryImage =
+    primaryCategory?.image && !isGenericArticleCover(primaryCategory.image)
+      ? primaryCategory.image
+      : null;
   return normalizePersianValue({
     id: post.id,
     slug: post.slug,
@@ -82,13 +95,13 @@ export function toBlogPost(post: BlogPostRow): BlogPost {
     categories,
     category: primaryCategory?.name ?? null,
     categoryPath: primaryCategory?.path ?? null,
-    categoryImage: primaryCategory?.image ?? null,
+    categoryImage,
     tags: post.tags,
     faqs: [...(post.faqs ?? [])].sort((a, b) => a.order - b.order || a.id - b.id),
     date: post.date,
     readTimeMinutes: post.readTimeMinutes,
-    coverImage: post.coverImage,
-    coverImageAlt: post.coverImageAlt,
+    coverImage: cover.coverImage,
+    coverImageAlt: cover.coverImageAlt,
     quickSummary: post.quickSummary ?? null,
     coachTip: post.coachTip ?? null,
     keyPoints: Array.isArray(post.keyPoints) ? post.keyPoints.filter((item): item is string => typeof item === "string") : [],

@@ -58,7 +58,7 @@ function withSearch(
 }
 
 export const getBlogPosts = cachedPublicData(
-  "blog-posts-v1",
+  "blog-posts-v2",
   async (): Promise<BlogPost[]> => {
     const posts = await prisma.post.findMany({
       where: PUBLIC_POST_WHERE,
@@ -71,7 +71,7 @@ export const getBlogPosts = cachedPublicData(
 );
 
 export const getLatestBlogPosts = cachedPublicData(
-  "latest-blog-posts-v1",
+  "latest-blog-posts-v2",
   async (limit: number): Promise<BlogPost[] | null> => {
     const posts = await prisma.post.findMany({
       where: PUBLIC_POST_WHERE,
@@ -85,7 +85,7 @@ export const getLatestBlogPosts = cachedPublicData(
 );
 
 export const getBlogPostsCount = cachedPublicData(
-  "blog-posts-count-v1",
+  "blog-posts-count-v2",
   async (category: BlogCategoryName | null): Promise<number> => {
     const where = category
       ? { ...PUBLIC_POST_WHERE, categories: { some: { name: category } } }
@@ -96,7 +96,7 @@ export const getBlogPostsCount = cachedPublicData(
 );
 
 export const getFeaturedBlogPost = cachedPublicData(
-  "featured-blog-post-v1",
+  "featured-blog-post-v2",
   async (): Promise<BlogPost | null> => {
     const post = await prisma.post.findFirst({
       where: PUBLIC_POST_WHERE,
@@ -109,7 +109,7 @@ export const getFeaturedBlogPost = cachedPublicData(
 );
 
 export const getPaginatedBlogPosts = cachedPublicData(
-  "paginated-blog-posts-v1",
+  "paginated-blog-posts-v2",
   async ({
     category,
     page,
@@ -137,7 +137,7 @@ export const getPaginatedBlogPosts = cachedPublicData(
 );
 
 export const getPostBySlug = cachedPublicData(
-  "blog-post-by-slug-v1",
+  "blog-post-by-slug-v2",
   async (slug: string): Promise<PostWithContent | null> => {
     const post = await prisma.post.findUnique({
       where: { slug },
@@ -177,7 +177,7 @@ async function getDescendantCategoryIds(path: string): Promise<number[]> {
 }
 
 export const getPostsByCategory = cachedPublicData(
-  "blog-posts-by-category-v1",
+  "blog-posts-by-category-v2",
   async (category: { id: number; path: string }): Promise<BlogPost[]> => {
     const categoryIds = [category.id, ...(await getDescendantCategoryIds(category.path))];
     const posts = await prisma.post.findMany({
@@ -194,7 +194,7 @@ export const getPostsByCategory = cachedPublicData(
 );
 
 export const getPostsByTag = cachedPublicData(
-  "blog-posts-by-tag-v1",
+  "blog-posts-by-tag-v2",
   async (tagId: number): Promise<BlogPost[]> => {
     const posts = await prisma.post.findMany({
       where: { ...PUBLIC_POST_WHERE, tags: { some: { id: tagId } } },
@@ -207,7 +207,7 @@ export const getPostsByTag = cachedPublicData(
 );
 
 export const getPaginatedPostsByCategory = cachedPublicData(
-  "paginated-posts-by-category-v1",
+  "paginated-posts-by-category-v2",
   async (
     category: { id: number; path: string },
     { page, perPage, query }: ArchivePaginationInput,
@@ -226,7 +226,7 @@ export const getPaginatedPostsByCategory = cachedPublicData(
 );
 
 export const getPaginatedPostsByTag = cachedPublicData(
-  "paginated-posts-by-tag-v1",
+  "paginated-posts-by-tag-v2",
   async (
     tagId: number,
     { page, perPage, query }: ArchivePaginationInput,
@@ -241,7 +241,7 @@ export const getPaginatedPostsByTag = cachedPublicData(
 );
 
 export const getRelatedBlogPosts = cachedPublicData(
-  "related-blog-posts-v1",
+  "related-blog-posts-v2",
   async (post: BlogPost, count: number): Promise<BlogPost[]> => {
       const categoryIds = post.categories.map((category) => category.id);
       const tagIds = post.tags.map((tag) => tag.id);
