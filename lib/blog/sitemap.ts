@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { PUBLIC_POST_WHERE } from "./posts";
 import { TECHNIQUE_FAMILIES } from "@/data/techniques";
 import { getTechniqueFamilies, getTechniqueRecords } from "@/lib/techniques";
+import { getBeltPages } from "@/lib/belts";
 import { parseRobotsTags } from "@/lib/seo/seo";
 import { SITE_URL } from "@/lib/site/site";
 
@@ -155,9 +156,10 @@ export const SITEMAP_PAGES = [
 ] as const;
 
 export const getSitemapPages = cache(async () => {
-  const [families, records] = await Promise.all([
+  const [families, records, belts] = await Promise.all([
     getTechniqueFamilies().catch(() => TECHNIQUE_FAMILIES),
     getTechniqueRecords().catch(() => []),
+    getBeltPages().catch(() => []),
   ]);
   const recordByHref = new Map(records.map((record) => [record.href, record]));
   return [
@@ -175,6 +177,9 @@ export const getSitemapPages = cache(async () => {
     ]),
     { path: "/blog", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/belts", changeFrequency: "weekly" as const, priority: 0.8 },
+    ...belts
+      .filter((belt) => isIndexable({ canonical: belt.canonical, robotsTags: belt.robotsTags }, `/belts/${belt.slug}`))
+      .map((belt) => ({ path: `/belts/${belt.slug}`, changeFrequency: "weekly" as const, priority: 0.8 })),
     { path: "/app", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.8 },

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 
 import { ReferenceCta, ReferenceHero } from "@/components/reference/reference-ui";
-import { BELT_PAGES } from "@/data/reference/belts";
+import { getBeltPages } from "@/lib/belts";
 import { BELTS_PAGE } from "@/data/reference/pages";
 import { FAMILY_IMAGES } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
@@ -27,7 +27,8 @@ const BELT_TAG_HREFS: Record<string, string> = {
   "پومسه کوریو": "/techniques/poomsae/koryo",
 };
 
-export default function BeltsPage() {
+export default async function BeltsPage() {
+  const belts = await getBeltPages();
   return (
     <div className="wrap ref-page">
       <JsonLd data={breadcrumbJsonLd([{ name: "خانه", path: "/" }, { name: "کمربندها", path: "/belts" }])} />
@@ -37,14 +38,14 @@ export default function BeltsPage() {
         description={BELTS_PAGE.description}
         crumbs={[{ name: "خانه", path: "/" }, { name: "کمربندها" }]}
         stats={[
-          { value: toFaDigits(BELT_PAGES.length), label: "مرحله کمربند" },
+          { value: toFaDigits(belts.length), label: "مرحله کمربند" },
           { value: "۹", label: "فرم تا کوریو" },
           { value: "۳۰", label: "حرکت پومسه کوریو" },
         ]}
         image={FAMILY_IMAGES.poomsae}
       />
       <ol className="belt-page-grid">
-        {BELT_PAGES.map((belt, index) => (
+        {belts.map((belt, index) => (
           <li key={belt.name}>
             <article className="ref-card belt-page-card">
               <span className="belt-page-strap" style={{ background: belt.color }} aria-hidden="true" />

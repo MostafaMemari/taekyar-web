@@ -176,6 +176,8 @@ model SeoMetadata {
   technique      Technique? @relation(fields: [techniqueId], references: [id], onDelete: Cascade)
   techniqueFamilyId Int?   @unique
   techniqueFamily TechniqueFamily? @relation(fields: [techniqueFamilyId], references: [id], onDelete: Cascade)
+  beltId          Int?   @unique
+  belt            Belt?  @relation(fields: [beltId], references: [id], onDelete: Cascade)
   seoTitle       String?
   seoDescription String?
   keywords       String?
@@ -299,4 +301,25 @@ model Technique {
   @@unique([familyId, slug])
   @@index([familyId, sortOrder])
   @@index([status, sortOrder])
+}
+
+model Belt {
+  id                      Int          @id @default(autoincrement())
+  slug                    String       @unique
+  name                    String
+  color                   String
+  poomsae                 String
+  goal                    String
+  tags                    Json         @default("[]")
+  beltValues              Json         @default("[]")
+  conditions              Json         @default("[]")
+  learningPathTitle       String
+  learningPathDescription String
+  faq                     Json         @default("[]")
+  sortOrder               Int          @default(0)
+  createdAt               DateTime     @default(now())
+  updatedAt               DateTime     @default(now()) @updatedAt
+  seo                     SeoMetadata?
+
+  @@index([sortOrder])
 }

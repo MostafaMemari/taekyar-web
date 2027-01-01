@@ -10,6 +10,8 @@ export function DashboardRouteLoading() {
   const pathname = usePathname();
   const isForm =
     pathname === "/dashboard/settings" ||
+    pathname === "/dashboard/belts" ||
+    pathname === "/dashboard/techniques/families" ||
     pathname.endsWith("/new") ||
     pathname.endsWith("/edit");
   return isForm ? <DashboardFormSkeleton /> : <DashboardListSkeleton />;

@@ -15,6 +15,8 @@ export interface BeltPageData {
   tags: readonly string[];
   beltValues: string[];
   conditions: readonly { icon: string; value: string; label: string }[];
+  canonical?: string | null;
+  robotsTags?: string | null;
 }
 
 const BELT_SLUGS = ["white", "yellow", "green", "blue", "red", "black"] as const;

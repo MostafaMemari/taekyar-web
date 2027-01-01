@@ -8,6 +8,7 @@ import { getPostBlocks } from "./seed-data/post-content.ts";
 import { TAG_DESCRIPTIONS } from "./seed-data/taxonomy.ts";
 import { MOCK_COMMENTS } from "./seed-data/comments.ts";
 import { seedTechniques } from "./technique-seed.ts";
+import { seedBelts } from "./belt-seed.ts";
 
 const { PrismaClient } = prismaPackage;
 
@@ -238,7 +239,7 @@ async function wipeAll() {
   await prisma.comment.deleteMany();
   await prisma.faq.deleteMany();
   await prisma.menuItem.deleteMany();
-  await prisma.seoMetadata.deleteMany();
+  await prisma.seoMetadata.deleteMany({ where: { beltId: null } });
   await prisma.post.deleteMany();
   await prisma.category.deleteMany();
   await prisma.tag.deleteMany();
@@ -464,6 +465,7 @@ async function main() {
   await wipeAll();
   await seedSiteSettings();
   await seedTechniques(prisma);
+  await seedBelts(prisma);
 
   const categoryIdByName = await seedCategories();
   const tagIdByName = await seedTags();
@@ -473,7 +475,7 @@ async function main() {
   await seedMenus(categoryIdByName);
   await seedPages();
 
-  const [posts, categories, tags, comments, faqs, menus, pages, techniques] = await Promise.all([
+  const [posts, categories, tags, comments, faqs, menus, pages, techniques, belts] = await Promise.all([
     prisma.post.count(),
     prisma.category.count(),
     prisma.tag.count(),
@@ -482,10 +484,11 @@ async function main() {
     prisma.menuItem.count(),
     prisma.page.count(),
     prisma.technique.count(),
+    prisma.belt.count(),
   ]);
 
   console.log(
-    `Seed completed: ${posts} posts, ${categories} categories, ${tags} tags, ${comments} comments, ${faqs} faqs, ${menus} menu items, ${pages} pages, ${techniques} techniques.`,
+    `Seed completed: ${posts} posts, ${categories} categories, ${tags} tags, ${comments} comments, ${faqs} faqs, ${menus} menu items, ${pages} pages, ${techniques} techniques, ${belts} belts.`,
   );
 }
 

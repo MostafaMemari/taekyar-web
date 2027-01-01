@@ -6,11 +6,12 @@ import { BadgeCheck, Cake, CalendarClock, ChevronLeft, ChevronRight, ScrollText 
 import { ReferenceHero, ReferenceSectionHead } from "@/components/reference/reference-ui";
 import { JsonLd } from "@/components/shared/json-ld";
 import { TechniqueCard } from "@/components/techniques/technique-card";
-import { BELT_DETAIL_TEXT, BELT_PAGES, getBeltPage } from "@/data/reference/belts";
+import { BELT_DETAIL_TEXT, BELT_PAGES } from "@/data/reference/belts";
+import { getBeltPage, getBeltPages } from "@/lib/belts";
 import { BELTS_PAGE } from "@/data/reference/pages";
 import { beltJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { FAMILY_IMAGES } from "@/lib/media/reference-images";
-import { buildStaticMetadata } from "@/lib/seo/seo";
+import { buildPageMetadata, parseRobotsTags } from "@/lib/seo/seo";
 import { getTechniqueRecords } from "@/lib/techniques";
 import { toFaDigits } from "@/lib/utils";
 
@@ -24,23 +25,25 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: BeltPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const belt = getBeltPage(slug);
+  const belt = await getBeltPage(slug);
   if (!belt) return { title: "کمربند یافت نشد", robots: { index: false, follow: false } };
-  return buildStaticMetadata({
+  return buildPageMetadata({
     title: belt.seoTitle,
     description: belt.seoDescription,
     path: `/belts/${belt.slug}`,
     keywords: belt.keywords,
+    canonical: belt.canonical ?? `/belts/${belt.slug}`,
+    robots: parseRobotsTags(belt.robotsTags),
   });
 }
 
 export default async function BeltDetailPage({ params }: BeltPageProps) {
   const { slug } = await params;
-  const belt = getBeltPage(slug);
+  const [belt, belts] = await Promise.all([getBeltPage(slug), getBeltPages()]);
   if (!belt) notFound();
-  const beltIndex = BELT_PAGES.findIndex((entry) => entry.slug === belt.slug);
-  const previousBelt = BELT_PAGES[beltIndex - 1];
-  const nextBelt = BELT_PAGES[beltIndex + 1];
+  const beltIndex = belts.findIndex((entry) => entry.slug === belt.slug);
+  const previousBelt = belts[beltIndex - 1];
+  const nextBelt = belts[beltIndex + 1];
   const records = await getTechniqueRecords();
   const recordByHref = new Map(records.map((record) => [record.href, record]));
   const toEntry = (record: (typeof records)[number]) => ({

@@ -266,3 +266,26 @@ export interface TechniqueFormState {
   message?: string;
   fieldErrors?: TechniqueFieldErrors;
 }
+
+export interface BeltInput extends SeoOverrideInput {
+  slug: string;
+  name: string;
+  color: string;
+  poomsae: string;
+  goal: string;
+  tags: string[];
+  beltValues: string[];
+  conditions: { icon: string; value: string; label: string }[];
+  learningPathTitle: string;
+  learningPathDescription: string;
+  faq: { question: string; answer: string }[];
+  sortOrder: number;
+}
+
+export type BeltFieldKey = "slug" | "name" | "color" | "poomsae" | "goal" | "learningPathTitle" | "learningPathDescription";
+export type BeltFieldErrors = Partial<Record<BeltFieldKey, string>>;
+export interface BeltFormState {
+  status: "idle" | "error";
+  message?: string;
+  fieldErrors?: BeltFieldErrors;
+}

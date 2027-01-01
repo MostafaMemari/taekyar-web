@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { SPACE_BELTS, SPACE_TECHNIQUES } from "@/data/reference/space";
+import { SPACE_TECHNIQUES } from "@/data/reference/space";
+import { BELT_PAGES, type BeltPageData } from "@/data/reference/belts";
 import type { TechniqueSearchItem } from "@/lib/techniques";
 import { APP_SCREEN_IMAGE, SPACE_IMAGE_1, SPACE_IMAGE_2 } from "@/lib/media/reference-images";
 import { HOME_ARTICLE_FALLBACK, type HomeArticle } from "@/data/blog/home-articles";
@@ -17,10 +18,12 @@ export function SpaceHome({
   appDownloadUrl,
   searchItems,
   articles,
+  belts = BELT_PAGES,
 }: {
   appDownloadUrl: string;
   searchItems?: TechniqueSearchItem[] | null;
   articles?: HomeArticle[] | null;
+  belts?: BeltPageData[];
 }) {
   const homeArticles = articles === null || articles === undefined ? HOME_ARTICLE_FALLBACK : articles;
   const techniques: readonly TechniqueSearchItem[] =
@@ -97,13 +100,13 @@ export function SpaceHome({
         <Link className="more" href="/techniques">همه فن ها <ArrowLeft aria-hidden="true" className="size-4" /></Link>
       </div>
       <div className="belts" id="beltGrid">
-        {SPACE_BELTS.map((b, i) => (
+        {belts.map((b, i) => (
           <button key={b.name} className={`belt${i === belt ? " active" : ""}`} onClick={() => setBelt(i)}><span className="strap" style={{ background: b.color }}></span><b>کمربند {b.name}</b><span>{b.poomsae}</span></button>
         ))}
       </div>
       <div className="belt-detail" id="beltDetail">
-        <div><h3>کمربند {SPACE_BELTS[belt].name} · {SPACE_BELTS[belt].poomsae}</h3><p>{SPACE_BELTS[belt].desc}</p><div className="tags">{SPACE_BELTS[belt].tags.map((t) => <span key={t}>{t}</span>)}</div></div>
-        <Link className="btn btn-red" href={`/techniques?belt=${encodeURIComponent(SPACE_BELTS[belt].name)}#technique-search`}>فن های این کمربند <ArrowLeft aria-hidden="true" className="size-4" /></Link>
+        <div><h3>کمربند {belts[belt].name} · {belts[belt].poomsae}</h3><p>{belts[belt].goal}</p><div className="tags">{belts[belt].tags.map((t) => <span key={t}>{t}</span>)}</div></div>
+        <Link className="btn btn-red" href={`/techniques?belt=${encodeURIComponent(belts[belt].name)}#technique-search`}>فن های این کمربند <ArrowLeft aria-hidden="true" className="size-4" /></Link>
       </div>
     </div>
   </section>

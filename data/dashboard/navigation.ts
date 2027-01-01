@@ -9,6 +9,7 @@ import {
   MessagesSquare,
   Plus,
   Settings,
+  Award,
   Swords,
   StickyNote,
   Tag as TagIcon,
@@ -42,6 +43,7 @@ export const DASHBOARD_NAV_SECTIONS: DashboardNavSection[] = [
     items: [
       { href: "/dashboard/techniques", label: "فن ها", Icon: Swords },
       { href: "/dashboard/techniques/families", label: "خانواده های فن", Icon: FolderTree },
+      { href: "/dashboard/belts", label: "کمربندها", Icon: Award },
       { href: "/dashboard/posts", label: "مقالات", Icon: FileText },
       { href: "/dashboard/pages", label: "برگه ها", Icon: StickyNote },
       { href: "/dashboard/menus", label: "منوها", Icon: ListTree },

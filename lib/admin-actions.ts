@@ -10,3 +10,4 @@ export * from "./admin/media-actions";
 export * from "./admin/settings-actions";
 export * from "./admin/faq-actions";
 export * from "./admin/technique-actions";
+export * from "./admin/belt-actions";
