@@ -136,7 +136,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     <div className="crumbs">
       <Link href="/">خانه</Link><ChevronLeft aria-hidden="true" className="size-4 opacity-50" /><Link href="/techniques">فن ها و پومسه</Link><ChevronLeft aria-hidden="true" className="size-4 opacity-50" /><Link href={`/techniques/${family.slug}`}>{family.name}</Link><ChevronLeft aria-hidden="true" className="size-4 opacity-50" /><b style={{color: "var(--ink)"}}>{item.name}</b>
     </div>
-    <div className="tech-head">
+    <div className="tech-hero"><div className="tech-hero-text"><div className="tech-head">
       <div>
         <span className="eyebrow">خانواده {family.name} · {family.group}</span>
         <h1>{item.name}</h1>
@@ -149,17 +149,19 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
       </div>
     </div>
     <p className="tech-summary">{detail.summary}</p>
+    </div>
 
     {item.videoUrl ? (
       <a className="media-panel" id="videoPanel" href={item.videoUrl} target="_blank" rel="noopener" style={{border: "0", padding: "0", width: "100%"}} aria-label={`پخش ویدیوی آموزش ${item.name}`}>
-        <Image src={techniqueImage.src} alt={techniqueImage.alt} width={960} height={640} unoptimized={!techniqueImage.isFallback} />
+        <Image src={techniqueImage.src} alt={techniqueImage.alt} width={960} height={960} unoptimized={!techniqueImage.isFallback} />
         <span className="play"><i><Play aria-hidden="true" className="size-8" fill="currentColor" /></i><b>ویدیوی آموزش چندزاویه</b><span>نمای روبه رو و کنار · اجرای آهسته · نمای نزدیک مسیر حرکت</span></span>
       </a>
     ) : (
       <figure className="media-panel" id="videoPanel" style={{border: "0", padding: "0", width: "100%", margin: "0"}}>
-        <Image src={techniqueImage.src} alt={techniqueImage.alt} width={960} height={640} unoptimized={!techniqueImage.isFallback} />
+        <Image src={techniqueImage.src} alt={techniqueImage.alt} width={960} height={960} unoptimized={!techniqueImage.isFallback} />
       </figure>
     )}
+    </div>
 
     {phases.length > 0 ? <><div className="phases" id="phaseTabs">
       {phases.map((p, i) => (

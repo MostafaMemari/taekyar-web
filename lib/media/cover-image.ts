@@ -24,7 +24,7 @@ export function resolveCoverImage(value: string | null | undefined): string | nu
 }
 
 export function techniqueImageKey(familySlug: string, techniqueSlug: string): string {
-  return `uploads/2027/01/technique-${familySlug}-${techniqueSlug}.webp`;
+  return `uploads/2027/01/technique-${familySlug}-${techniqueSlug}-studio.webp`;
 }
 
 export function resolveTechniqueImage(
@@ -34,7 +34,9 @@ export function resolveTechniqueImage(
   imageAlt: string | null | undefined,
   techniqueName: string,
 ): { src: string; alt: string; isFallback: boolean } {
-  const resolved = resolveCoverImage(image);
+  const defaultKey = techniqueImageKey(familySlug, techniqueSlug);
+  const legacyKey = defaultKey.replace("-studio.webp", ".webp");
+  const resolved = resolveCoverImage(image === legacyKey ? defaultKey : image);
   if (resolved) {
     return {
       src: resolved,

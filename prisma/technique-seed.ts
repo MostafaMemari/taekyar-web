@@ -77,8 +77,8 @@ export async function seedTechniques(prisma: PrismaClient) {
         },
     };
 
-    const imageKey = `uploads/2027/01/technique-${seed.family.slug}-${seed.item.slug}.webp`;
-    const imageUpdate = existing?.image ? {} : { image: imageKey, imageAlt: existing?.imageAlt ?? `تصویر اجرای ${seed.item.name} در تکواندو` };
+    const imageKey = `uploads/2027/01/technique-${seed.family.slug}-${seed.item.slug}-studio.webp`;
+    const imageUpdate = existing?.image && !existing.image.endsWith(`technique-${seed.family.slug}-${seed.item.slug}.webp`) ? {} : { image: imageKey, imageAlt: existing?.imageAlt ?? `تصویر اجرای ${seed.item.name} در تکواندو` };
     await prisma.technique.upsert({
       where: { familyId_slug: { familyId, slug: seed.item.slug } },
       update: { ...(shouldUpdateContent ? content : {}), ...imageUpdate },

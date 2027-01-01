@@ -124,7 +124,7 @@ function Toaster() {
         tabIndex={-1}
         className={cn(
           "fixed inset-x-0 top-0 z-[100] m-0 flex list-none flex-col gap-2 p-4 outline-none",
-          "sm:inset-x-auto sm:start-0 sm:top-0 sm:max-w-[380px] [--radix-toast-swipe-end-y:-100%]",
+          "sm:inset-x-auto sm:start-0 sm:top-0 sm:w-[560px] sm:max-w-[calc(100vw-32px)] [--radix-toast-swipe-end-y:-100%]",
         )}
       />
     </ToastPrimitive.Provider>
