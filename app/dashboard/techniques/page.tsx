@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExternalLink, Pencil, Plus } from "lucide-react";
 
 import { DeleteTechniqueButton } from "@/components/dashboard/techniques/delete-technique-button";
+import { TechniqueFilterForm } from "@/components/dashboard/techniques/technique-filter-form";
 import { DashboardEmptyState } from "@/components/dashboard/shared/dashboard-empty-state";
 import { DashboardPageHeader } from "@/components/dashboard/shared/dashboard-page-header";
 import {
@@ -94,8 +95,6 @@ getTechniqueFamilyOptions(),
   }
 
   const hasFilters = Boolean(query || familySlug || statusFilter);
-  const selectClass =
-    "h-10 rounded-lg border border-border bg-background px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
 
   return (
     <div className="space-y-5">
@@ -121,35 +120,12 @@ getTechniqueFamilyOptions(),
             defaultValue={query}
             hiddenFields={{ family: familySlug, status: statusFilter }}
           />
-          <form action="/dashboard/techniques" className="flex flex-wrap items-center gap-2">
-            {query ? <input type="hidden" name="q" value={query} /> : null}
-            <select
-              name="family"
-              defaultValue={familySlug}
-              aria-label={TECHNIQUE_LABELS.columns.family}
-              className={selectClass}
-            >
-              <option value="">{TECHNIQUE_LABELS.allFamilies}</option>
-              {families.map((item) => (
-                <option key={item.id} value={item.slug}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-            <select
-              name="status"
-              defaultValue={statusFilter}
-              aria-label={TECHNIQUE_LABELS.columns.status}
-              className={selectClass}
-            >
-              <option value="">{TECHNIQUE_LABELS.allStatuses}</option>
-              <option value="PUBLISHED">{TECHNIQUE_LABELS.published}</option>
-              <option value="DRAFT">{TECHNIQUE_LABELS.draft}</option>
-            </select>
-            <Button type="submit" variant="outline" className="h-10 rounded-lg px-4 text-[13px] font-bold">
-              اعمال فیلتر
-            </Button>
-          </form>
+          <TechniqueFilterForm
+            query={query}
+            familySlug={familySlug}
+            statusFilter={statusFilter}
+            families={families}
+          />
           <DashboardCountChip count={rows.length} suffix={TECHNIQUE_LABELS.resultsSuffix} />
         </DashboardToolbar>
 

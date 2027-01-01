@@ -370,7 +370,7 @@ export function ContactSkeleton() {
           <Skeleton className="h-4 w-28 bg-white/20" />
           <div className="contact-channel-list">
             {Array.from({ length: 4 }).map((_, index) => (
-              <Skeleton key={index} className="h-[76px] rounded-2xl bg-white/15" />
+              <Skeleton key={index} className="h-[62px] rounded-2xl bg-white/15" />
             ))}
           </div>
         </div>

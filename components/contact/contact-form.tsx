@@ -4,6 +4,13 @@ import { useRef, useState } from "react";
 import { Mail, Send } from "lucide-react";
 
 import { FORM_LABELS, SUBJECT_OPTIONS, type ContactMessageDraft } from "@/data/contact";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { SubmissionSuccess } from "./submission-success";
 import {
   EMPTY_CONTACT_DRAFT,
@@ -125,18 +132,28 @@ export function ContactForm({ initialSubject }: { initialSubject?: string }) {
             />
           </FieldShell>
         </div>
-        <FieldShell id="contact-subject" label={FORM_LABELS.subject}>
-          <select
-            {...fieldProps("contact-subject")}
+        <FieldShell id="contact-subject" label={FORM_LABELS.subject} error={errors.subject}>
+          <Select
+            dir="rtl"
             value={draft.subject}
-            onChange={(event) => handleFieldChange("subject", event.target.value)}
+            onValueChange={(value) => handleFieldChange("subject", value)}
           >
-            {SUBJECT_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              id="contact-subject"
+              aria-invalid={Boolean(errors.subject)}
+              aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+              className="contact-input contact-select-trigger"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent dir="rtl" position="popper" className="contact-select-content">
+              {SUBJECT_OPTIONS.map((option) => (
+                <SelectItem key={option} value={option}>
+                  {option}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </FieldShell>
         <FieldShell id="contact-message" label={FORM_LABELS.message} error={errors.message}>
           <textarea

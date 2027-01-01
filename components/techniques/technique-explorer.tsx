@@ -4,6 +4,13 @@ import { useId, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 
 import { ReferenceEmpty } from "@/components/reference/reference-ui";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { TechniqueCard, type TechniqueCardItem } from "@/components/techniques/technique-card";
 import { TECHNIQUE_EXPLORER_TEXT } from "@/data/techniques";
 import { toFaDigits } from "@/lib/utils";
@@ -73,20 +80,28 @@ function FilterSelect({
   if (options.length < 2) return null;
 
   return (
-    <label className="ref-filter-select" htmlFor={selectId}>
-      <span>{label}</span>
-      <select
-        id={selectId}
-        value={value ?? ""}
-        onChange={(event) => onChange(event.target.value || null)}
-        aria-label={label}
+    <div className="ref-filter-select">
+      <span id={`${selectId}-label`}>{label}</span>
+      <Select
+        dir="rtl"
+        value={value ?? "__all__"}
+        onValueChange={(nextValue) => onChange(nextValue === "__all__" ? null : nextValue)}
       >
-        <option value="">{TECHNIQUE_EXPLORER_TEXT.allLabel}</option>
-        {options.map((option) => (
-          <option key={option} value={option}>{option}</option>
-        ))}
-      </select>
-    </label>
+        <SelectTrigger
+          id={selectId}
+          aria-labelledby={`${selectId}-label`}
+          className="ref-filter-trigger"
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent dir="rtl" position="popper">
+          <SelectItem value="__all__">{TECHNIQUE_EXPLORER_TEXT.allLabel}</SelectItem>
+          {options.map((option) => (
+            <SelectItem key={option} value={option}>{option}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
   );
 }
 
