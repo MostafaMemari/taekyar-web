@@ -1,5 +1,5 @@
-import { BlogIndexSkeleton } from "@/components/blog/loading-skeletons";
+import { PublicRouteLoading } from "@/components/reference/public-route-loading";
 
-export default function BlogLoading() {
-  return <BlogIndexSkeleton />;
+export default function Loading() {
+  return <PublicRouteLoading />;
 }

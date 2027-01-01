@@ -1,56 +1,5 @@
-import { LoadingStatus, PostGridSkeleton } from "@/components/blog/loading-skeletons";
-import { CtaSkeleton, SectionHeadSkeleton } from "@/components/reference/public-skeletons";
-import { Skeleton } from "@/components/ui/skeleton";
-import { POST_LAYOUT } from "@/data/blog/post-config";
-import { cn } from "@/lib/utils";
+import { PostLoadingSkeleton } from "@/components/blog/loading-skeletons";
 
 export default function PostLoading() {
-  return (
-    <div className="wrap ref-page">
-      <LoadingStatus label="در حال بارگذاری مقاله…" />
-      <div aria-hidden="true">
-        <div className="ref-article-head">
-          <Skeleton className="mx-auto h-4 w-48 max-w-full" />
-          <div className="mt-5 flex justify-center gap-2">
-            <Skeleton className="h-9 w-24 rounded-full" />
-            <Skeleton className="h-9 w-28 rounded-full" />
-          </div>
-          <Skeleton className="mx-auto mt-6 h-10 w-full max-w-2xl" />
-          <Skeleton className="mx-auto mt-3 h-10 w-2/3 max-w-xl" />
-          <Skeleton className="mx-auto mt-6 h-4 w-full max-w-xl" />
-          <Skeleton className="mx-auto mt-2.5 h-4 w-1/2 max-w-md" />
-          <Skeleton className="mx-auto mt-6 h-4 w-64 max-w-full" />
-        </div>
-
-        <Skeleton className="ref-cover aspect-[16/8.4] w-full" />
-
-        <div className={cn("mt-10 grid gap-8 lg:gap-x-10", POST_LAYOUT.postColumns)}>
-          <div className="ref-card grid min-w-0 gap-3">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-11/12" />
-            <Skeleton className="mt-4 h-6 w-1/3" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-4/5" />
-            <Skeleton className="mt-4 h-24 w-full rounded-2xl" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-3/5" />
-          </div>
-          <div className="ref-card ref-toc-card hidden min-w-0 lg:grid">
-            <Skeleton className="h-5 w-2/3" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-            <Skeleton className="h-4 w-4/6" />
-          </div>
-        </div>
-
-        <section className="ref-section">
-          <SectionHeadSkeleton />
-          <PostGridSkeleton count={3} />
-        </section>
-
-        <CtaSkeleton />
-      </div>
-    </div>
-  );
+  return <PostLoadingSkeleton />;
 }

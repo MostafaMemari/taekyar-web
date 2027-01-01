@@ -1,10 +1,5 @@
-import { FamilySkeleton, LoadingLabel } from "@/components/reference/public-skeletons";
+import { PublicRouteLoading } from "@/components/reference/public-route-loading";
 
-export default function TechniqueFamilyLoading() {
-  return (
-    <>
-      <LoadingLabel label="در حال بارگذاری خانواده فن…" />
-      <FamilySkeleton />
-    </>
-  );
+export default function Loading() {
+  return <PublicRouteLoading />;
 }

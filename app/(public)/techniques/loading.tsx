@@ -1,10 +1,5 @@
-import { LoadingLabel, TechniquesSkeleton } from "@/components/reference/public-skeletons";
+import { PublicRouteLoading } from "@/components/reference/public-route-loading";
 
-export default function TechniquesLoading() {
-  return (
-    <>
-      <LoadingLabel label="در حال بارگذاری فن ها…" />
-      <TechniquesSkeleton />
-    </>
-  );
+export default function Loading() {
+  return <PublicRouteLoading />;
 }

@@ -1,11 +1,5 @@
-import { HomeSkeleton, LoadingLabel } from "@/components/reference/public-skeletons";
-import { SpaceShell } from "@/components/reference/space-shell";
+import { PublicRouteLoading } from "@/components/reference/public-route-loading";
 
-export default function PublicLoading() {
-  return (
-    <SpaceShell appDownloadUrl="">
-      <LoadingLabel label="در حال بارگذاری صفحه اصلی…" />
-      <HomeSkeleton />
-    </SpaceShell>
-  );
+export default function Loading() {
+  return <PublicRouteLoading />;
 }
