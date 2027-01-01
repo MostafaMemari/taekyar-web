@@ -18,7 +18,7 @@ export const POOMSAE_TAEGEUK_CONTENT: Record<string, TechniqueContentEntry> = {
     },
     detail: {
       summary:
-        "تگوک ایل جانگ در برگیرنده KEON است که اصلی ترین شاخه است. KEON نشانه آسمان و نور است. آسمان باران می دهد و خورشید جهان گستر نور می افشاند. این دو، یعنی آب و انرژی خورشید، مهم ترین عوامل زندگی و آغاز همه چیز بر روی کره زمین هستند. KEON را می توان با اژدهایی که از زمین به آسمان رفته است مقایسه کرد. در تجزیه و تحلیل این فرم می توان گفت که با بارش باران آغاز و با تابش نور تمام می گردد. در طراحی این تگوک پومسه سعی شده است با قرار دادن تعداد زیادی آپ سوگی، اجرای آن برای هنرجویان تازه کار آسان شود. در تگوک ایل جانگ، جیروگی به مشت وسط محدود شده و سه دفاع اصلی به همراه تکنیک پایه آپ چاگی نیز در این فرم گنجانده شده است.",
+        "آموزش تگوک ایل جانگ، فرم یک تکواندو و پومسه کمربند سفید، با ۱۸ حرکت پایه انجام می شود. نماد این فرم KEON و معنای آن آسمان و نور و آغاز راه است؛ به همین دلیل اجرا باید روشن، استوار و بدون شتاب باشد. در این فرم آپ سوگی و آپ کوبی سوگی، آره ماکی، مومتونگ آن ماکی، اولگول ماکی، مومتونگ جیروگی و آپ چاگی کنار هم قرار می گیرند تا هنرجو جهت ها، تعادل، همزمانی دست و پا و بازگشت دقیق به نقطه آغاز را یاد بگیرد. جدول حرکت های تگوک ایل جانگ در ادامه به ترتیب آمده و نام هر فن به صفحه آموزش همان فن وصل است.",
       phases: [
         { title: "۱. شناخت نقشه فرم", subtitle: "جهت ها پیش از قدرت", description: "نقشه کلی فرم و چرخش های آن را بدون ضربه محکم راه برو. در هر جهت، اول نگاه و پنجه پا را تنظیم کن و بعد دست را حرکت بده تا از همان آغاز، جهت بدن با جهت فن یکی شود." },
         { title: "۲. ساختن ایستادن ها", subtitle: "آپ سوگی و آپ کوبی خوانا", description: "تفاوت قدم کوتاه آپ سوگی و قدم بلند آپ کوبی را جدا تمرین کن. طول و عرض قدم، خم زانوی جلو در آپ کوبی و صاف ماندن تنه باید پیش از سرعت دیده شود." },
@@ -93,7 +93,7 @@ export const POOMSAE_TAEGEUK_CONTENT: Record<string, TechniqueContentEntry> = {
         { count: "۱۷", title: "حالت دست: ون آره ماکی", stance: "حالت پا: ون آپ کوبی سوگی", isNew: true, links: [{ label: "آره ماکی", href: "/techniques/maki/arae-maki" }, { label: "آپ کوبی سوگی", href: "/techniques/seogi/ap-kubi-seogi" }] },
         { count: "۱۸", title: "حالت دست: اورن مومتونگ بانده جیروگی و کی هاپ", stance: "حالت پا: اورن آپ کوبی سوگی", isNew: true, links: [{ label: "مومتونگ جیروگی", href: "/techniques/jirugi/ap-jumeok-jirugi" }, { label: "آپ کوبی سوگی", href: "/techniques/seogi/ap-kubi-seogi" }] },
       ],
-      movementsSource: "بانده یعنی تکنیک دست موافق پای جلو و بارو یعنی تکنیک دست مخالف پای جلو. معنای KEON به عنوان آسمان و نور با توضیح رسمی کوکی وون هم خوانی دارد و دقت حرکت های پایه و ارائه اجرا در قوانین مسابقات پومسه ورلد تکواندو سنجیده می شود.",
+      movementsSource: "بانده یعنی تکنیک دست موافق پای جلو و بارو یعنی تکنیک دست مخالف پای جلو. معنای نماد فرم بر پایه توضیح رسمی کوکی وون درباره پومسه های تگوک نوشته شده و دقت حرکت های پایه و ارائه اجرا با معیارهای قوانین مسابقات پومسه ورلد تکواندو سنجیده می شود.",
     },
   },
   "taegeuk-ee-jang": {
@@ -108,7 +108,7 @@ export const POOMSAE_TAEGEUK_CONTENT: Record<string, TechniqueContentEntry> = {
     },
     detail: {
       summary:
-        "تگوک ایی جانگ مجموعه ای از تکنیک هاست که بیانگر TAE از هشت شاخه است. TAE به معنی شادی و نشاط است. شادی حالتی است که شخص احساس آرامش و سبکی کرده، ظاهری موقر و آرام دارد. به همین دلیل این پومسه را باید با ملایمت و قدرت اجرا نمود. این فرم با آره ماکی آغاز و با جیروگی، آپ چاگی و اولگول ماکی ادامه پیدا می کند. در طراحی این تگوک پومسه تکنیک جدیدی قرار نداده اند تا هنرجو با روحیه بیشتر و بهتری به فراگیری تکنیک های پایه و اساسی بپردازد.",
+        "آموزش تگوک ایی جانگ، فرم دو تکواندو و پومسه کمربند زرد، با ۱۸ حرکت و بر پایه فن های فرم یک ساخته شده است. نماد این فرم TAE و معنای آن شادی، آرامش درونی و استواری در ظاهر است؛ پس حرکت ها باید روان و سبک دیده شوند، اما پایان هر دفاع و ضربه قدرت روشن داشته باشد. آپ سوگی، آپ کوبی سوگی، دفاع های پایه، مومتونگ جیروگی و آپ چاگی در این فرم تثبیت می شوند و اولگول جیروگی در حرکت های هشت و ده، مشت را نخستین بار به سطح صورت می آورد. جدول حرکت های تگوک ایی جانگ در ادامه به ترتیب آمده و نام هر فن به صفحه آموزش همان فن وصل است.",
       phases: [
         { title: "۱. آرام و سبک شروع کن", subtitle: "معنای TAE در اجرا", description: "فرم را با بدن رها و نگاه روشن شروع کن. ملایمت یعنی حرکت روان و بدون گرفتگی، نه اجرای شل و بی قدرت." },
         { title: "۲. فن های پایه را تثبیت کن", subtitle: "همان فن ها، اجرای تمیزتر", description: "آپ سوگی، آپ کوبی سوگی، دفاع ها و مشت وسط همان فن های فرم یک هستند. در این مرحله کیفیت ایستادن و همزمانی دست و پا باید از فرم یک بهتر شود." },
@@ -171,19 +171,19 @@ export const POOMSAE_TAEGEUK_CONTENT: Record<string, TechniqueContentEntry> = {
         { count: "۵", title: "حالت دست: اورن مومتونگ آن ماکی", stance: "حالت پا: ون آپ سوگی", links: [{ label: "مومتونگ آن ماکی", href: "/techniques/maki/momtong-an-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
         { count: "۶", title: "حالت دست: ون مومتونگ آن ماکی", stance: "حالت پا: اورن آپ سوگی", links: [{ label: "مومتونگ آن ماکی", href: "/techniques/maki/momtong-an-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
         { count: "۷", title: "حالت دست: ون آره ماکی", stance: "حالت پا: ون آپ سوگی", links: [{ label: "آره ماکی", href: "/techniques/maki/arae-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
-        { count: "۸", title: "حالت دست: اورن الگول بانده جیروگی", stance: "حالت پا: اورن آپ چاگی و اورن آپ کوبی سوگی", isNew: true, links: [{ label: "اولگول جیروگی", href: "/techniques/jirugi/eolgul-jirugi" }, { label: "آپ چاگی", href: "/techniques/chagi/ap-chagi" }, { label: "آپ کوبی سوگی", href: "/techniques/seogi/ap-kubi-seogi" }] },
+        { count: "۸", title: "حالت دست: اورن الگول بانده جیروگی", stance: "حالت پا: اورن آپ چاگی و اورن آپ کوبی سوگی", isNew: true, newLinks: ["/techniques/jirugi/eolgul-jirugi"], links: [{ label: "اولگول جیروگی", href: "/techniques/jirugi/eolgul-jirugi" }, { label: "آپ چاگی", href: "/techniques/chagi/ap-chagi" }, { label: "آپ کوبی سوگی", href: "/techniques/seogi/ap-kubi-seogi" }] },
         { count: "۹", title: "حالت دست: اورن آره ماکی", stance: "حالت پا: اورن آپ سوگی", links: [{ label: "آره ماکی", href: "/techniques/maki/arae-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
-        { count: "۱۰", title: "حالت دست: ون الگول بانده جیروگی", stance: "حالت پا: ون آپ چاگی و ون آپ کوبی سوگی", isNew: true, links: [{ label: "اولگول جیروگی", href: "/techniques/jirugi/eolgul-jirugi" }, { label: "آپ چاگی", href: "/techniques/chagi/ap-chagi" }, { label: "آپ کوبی سوگی", href: "/techniques/seogi/ap-kubi-seogi" }] },
+        { count: "۱۰", title: "حالت دست: ون الگول بانده جیروگی", stance: "حالت پا: ون آپ چاگی و ون آپ کوبی سوگی", isNew: true, newLinks: ["/techniques/jirugi/eolgul-jirugi"], links: [{ label: "اولگول جیروگی", href: "/techniques/jirugi/eolgul-jirugi" }, { label: "آپ چاگی", href: "/techniques/chagi/ap-chagi" }, { label: "آپ کوبی سوگی", href: "/techniques/seogi/ap-kubi-seogi" }] },
         { count: "۱۱", title: "حالت دست: ون الگول ماکی", stance: "حالت پا: ون آپ سوگی", links: [{ label: "اولگول ماکی", href: "/techniques/maki/eolgul-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
         { count: "۱۲", title: "حالت دست: اورن الگول ماکی", stance: "حالت پا: اورن آپ سوگی", links: [{ label: "اولگول ماکی", href: "/techniques/maki/eolgul-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
         { count: "۱۳", title: "حالت دست: اورن مومتونگ آن ماکی", stance: "حالت پا: ون آپ سوگی", links: [{ label: "مومتونگ آن ماکی", href: "/techniques/maki/momtong-an-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
-        { count: "۱۴", title: "حالت دست: ون مومتونگ آن ماکی", stance: "حالت پا: اورن آپ سوگی، حرکت ۱۳ به ۱۴ دیرو دورا می شود", links: [{ label: "مومتونگ آن ماکی", href: "/techniques/maki/momtong-an-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
+        { count: "۱۴", title: "حالت دست: ون مومتونگ آن ماکی", stance: "حالت پا: اورن آپ سوگی با چرخش دیرو دورا", links: [{ label: "مومتونگ آن ماکی", href: "/techniques/maki/momtong-an-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
         { count: "۱۵", title: "حالت دست: ون آره ماکی", stance: "حالت پا: ون آپ سوگی", links: [{ label: "آره ماکی", href: "/techniques/maki/arae-maki" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
         { count: "۱۶", title: "حالت دست: اورن مومتونگ بانده جیروگی", stance: "حالت پا: اورن آپ چاگی و اورن آپ سوگی", links: [{ label: "مومتونگ جیروگی", href: "/techniques/jirugi/ap-jumeok-jirugi" }, { label: "آپ چاگی", href: "/techniques/chagi/ap-chagi" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
         { count: "۱۷", title: "حالت دست: ون مومتونگ بانده جیروگی", stance: "حالت پا: ون آپ چاگی و ون آپ سوگی", links: [{ label: "مومتونگ جیروگی", href: "/techniques/jirugi/ap-jumeok-jirugi" }, { label: "آپ چاگی", href: "/techniques/chagi/ap-chagi" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
         { count: "۱۸", title: "حالت دست: اورن مومتونگ بانده جیروگی و کی هاپ", stance: "حالت پا: اورن آپ چاگی و اورن آپ سوگی", links: [{ label: "مومتونگ جیروگی", href: "/techniques/jirugi/ap-jumeok-jirugi" }, { label: "آپ چاگی", href: "/techniques/chagi/ap-chagi" }, { label: "آپ سوگی", href: "/techniques/seogi/ap-seogi" }] },
       ],
-      movementsSource: "بانده یعنی تکنیک دست موافق پای جلو و بارو یعنی تکنیک دست مخالف پای جلو. در این فرم تکنیک پایه جدیدی نیست و فن های فرم یک تثبیت می شوند؛ اولگول جیروگی در حرکت های هشت و ده نخستین بار در سطح صورت دیده می شود و در بخش فن های تازه این فرم آمده است.",
+      movementsSource: "بانده یعنی تکنیک دست موافق پای جلو و بارو یعنی تکنیک دست مخالف پای جلو. معنای نماد فرم بر پایه توضیح رسمی کوکی وون درباره پومسه های تگوک نوشته شده و دقت حرکت های پایه و ارائه اجرا با معیارهای قوانین مسابقات پومسه ورلد تکواندو سنجیده می شود. در این فرم فقط اولگول جیروگی فن تازه است.",
     },
   },
 };

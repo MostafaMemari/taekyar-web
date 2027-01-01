@@ -41,6 +41,7 @@ export interface TechniqueMovement {
   stance: string;
   description?: string;
   isNew?: boolean;
+  newLinks?: string[];
   links?: { label: string; href: string }[];
 }
 

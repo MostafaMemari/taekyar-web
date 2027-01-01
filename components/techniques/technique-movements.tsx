@@ -57,6 +57,7 @@ function newTechniqueGroups(movements: TechniqueMovement[]) {
   for (const movement of movements) {
     if (!movement.isNew) continue;
     for (const link of movement.links ?? []) {
+      if (movement.newLinks && !movement.newLinks.includes(link.href)) continue;
       if (!byHref.has(link.href)) byHref.set(link.href, link);
     }
   }
