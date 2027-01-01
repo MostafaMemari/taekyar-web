@@ -8,6 +8,7 @@ import { CalendarCheck, ChartNoAxesColumn, Route, Users } from "lucide-react";
 import { ReferenceCta, ReferenceHero, ReferenceSectionHead } from "@/components/reference/reference-ui";
 import { APP_PAGE } from "@/data/reference/pages";
 import { getSiteSettings } from "@/lib/site/site-settings";
+import { APP_SCREEN_IMAGE } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
 const FEATURE_ICONS = [CalendarCheck, Route, Users, ChartNoAxesColumn] as const;
@@ -28,6 +29,7 @@ export default async function AppPage() {
         description={APP_PAGE.description}
         korean="앱"
         crumbs={[{ name: "خانه", path: "/" }, { name: "اپ تک یار" }]}
+        image={{ src: APP_SCREEN_IMAGE, alt: "صفحه ورود اپ تک یار" }}
       >
         <div className="ref-actions">
           {settings.appDownloadUrl ? (

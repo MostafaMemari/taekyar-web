@@ -47,7 +47,7 @@ export function HeroSkeleton({
         {stats > 0 ? (
           <div className="ref-stats">
             {Array.from({ length: stats }).map((_, index) => (
-              <div key={index} className="grid gap-2">
+              <div key={index}>
                 <Skeleton className="h-8 w-14 bg-white/20" />
                 <Skeleton className="h-3.5 w-24 bg-white/15" />
               </div>
@@ -204,7 +204,7 @@ export function HomeSkeleton() {
             </div>
             <div className="stats">
               {Array.from({ length: 3 }).map((_, index) => (
-                <div key={index} className="grid gap-2">
+                <div key={index}>
                   <Skeleton className="h-8 w-14" />
                   <Skeleton className="h-3.5 w-full max-w-28" />
                 </div>
@@ -317,7 +317,7 @@ export function HomeSkeleton() {
               </div>
               <div className="app-feats mt-6">
                 {Array.from({ length: 4 }).map((_, index) => (
-                  <div key={index} className="grid gap-2">
+                  <div key={index}>
                     <Skeleton className="h-5 w-28 bg-white/20" />
                     <Skeleton className="h-3.5 w-full bg-white/15" />
                   </div>
@@ -353,7 +353,7 @@ function TechniqueToolbarSkeleton() {
 export function TechniquesSkeleton() {
   return (
     <div className="wrap ref-page">
-      <HeroSkeleton stats={3} chips />
+      <HeroSkeleton aside stats={3} chips />
       <SectionHeadSkeleton />
       <CardGridSkeleton count={5} gridClassName="ref-grid-2" lines={2} cardClassName="min-h-[188px]" />
       <div className="ref-section">
@@ -370,7 +370,7 @@ export function TechniquesSkeleton() {
 export function FamilySkeleton() {
   return (
     <div className="wrap ref-page">
-      <HeroSkeleton stats={3} chips />
+      <HeroSkeleton aside stats={3} chips />
       <SectionHeadSkeleton />
       <TechniqueToolbarSkeleton />
       <CardGridSkeleton count={6} lines={2} />
@@ -430,7 +430,7 @@ export function TechniqueSkeleton() {
 export function AboutSkeleton() {
   return (
     <div className="wrap ref-page">
-      <HeroSkeleton />
+      <HeroSkeleton aside />
       <CardGridSkeleton count={4} gridClassName="ref-grid-4" lines={1} />
       <div className="ref-section">
         <CardGridSkeleton count={2} gridClassName="ref-grid-2" lines={5} />
@@ -507,7 +507,7 @@ export function ContactSkeleton() {
 export function CollabSkeleton() {
   return (
     <div className="wrap ref-page">
-      <HeroSkeleton />
+      <HeroSkeleton aside />
       <CardGridSkeleton count={3} lines={5} />
       <div className="ref-section">
         <SectionHeadSkeleton />
@@ -521,7 +521,7 @@ export function CollabSkeleton() {
 export function FaqSkeleton() {
   return (
     <div className="wrap ref-page">
-      <HeroSkeleton />
+      <HeroSkeleton aside />
       <div className="mx-auto w-full max-w-4xl">
         <SectionHeadSkeleton />
         <div aria-hidden="true" className="grid gap-3">
@@ -554,7 +554,7 @@ export function DbPageSkeleton() {
 export function BeltsSkeleton() {
   return (
     <div className="wrap ref-page">
-      <HeroSkeleton stats={3} />
+      <HeroSkeleton aside stats={3} />
       <div aria-hidden="true" className="belt-page-grid">
         {Array.from({ length: 6 }).map((_, index) => (
           <div key={index} className="ref-card belt-page-card">
@@ -584,7 +584,7 @@ export function BeltsSkeleton() {
 export function AppSkeleton() {
   return (
     <div className="wrap ref-page">
-      <HeroSkeleton actions />
+      <HeroSkeleton aside actions />
       <section aria-hidden="true">
         <SectionHeadSkeleton />
         <div className="ref-grid-2 app-feature-grid">

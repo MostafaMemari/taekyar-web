@@ -13,6 +13,7 @@ import { TechniqueFamilyCard } from "@/components/techniques/technique-family-ca
 import { TECHNIQUES_PAGE } from "@/data/techniques";
 import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { getTechniqueFamilies } from "@/lib/techniques";
+import { SPACE_IMAGE_4 } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string; belt?: string }> }): Promise<Metadata> {
@@ -59,6 +60,7 @@ export default async function TechniquesPage({ searchParams }: { searchParams: P
           description={TECHNIQUES_PAGE.description}
           crumbs={[{ name: "خانه", path: "/" }, { name: TECHNIQUES_PAGE.title }]}
           stats={stats}
+          image={{ src: SPACE_IMAGE_4, alt: "دو تکواندوکار در مسابقه کیوروگی" }}
         >
           <nav aria-label={TECHNIQUES_PAGE.familiesHead.title} className="ref-chips mt-7">
             {families.map((family) => (

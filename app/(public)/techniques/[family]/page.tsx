@@ -17,6 +17,7 @@ import { buildPageMetadata } from "@/lib/seo/seo";
 import { resolveSeo } from "@/lib/seo/seo-resolve";
 import { categoryHref } from "@/lib/routes";
 import { getTechniqueFamilies, getTechniqueRecords } from "@/lib/techniques";
+import { FAMILY_IMAGES } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
 interface TechniqueFamilyPageProps {
@@ -104,6 +105,7 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
             { name: family.name },
           ]}
           stats={stats}
+          image={FAMILY_IMAGES[family.slug]}
         >
           <nav aria-label={TECHNIQUE_FAMILY_PAGE.chipsLabel} className="ref-chips mt-6">
           <ReferenceChip href="/techniques">{TECHNIQUE_FAMILY_PAGE.allChip}</ReferenceChip>

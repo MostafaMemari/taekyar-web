@@ -11,6 +11,7 @@ import {
 } from "@/components/reference/reference-ui";
 import { getHomepageFaqs } from "@/lib/site/faq";
 import { FAQ_INTRO, CONTACT_CARD, FAQS } from "@/data/home/faq";
+import { FAMILY_IMAGES } from "@/lib/media/reference-images";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildStaticMetadata({ title: FAQ_INTRO.title, description: FAQ_INTRO.description, path: "/faq", keywords: "پرسش های متداول تکواندو, سوال تکواندو" });
@@ -35,6 +36,7 @@ export default async function FaqPage() {
           description={FAQ_INTRO.description}
           korean="질문"
           crumbs={[{ name: "خانه", path: "/" }, { name: "پرسش های متداول" }]}
+          image={FAMILY_IMAGES.maki}
         />
 
         {faqs.length > 0 ? (

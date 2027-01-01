@@ -9,6 +9,7 @@ import {
   ReferenceSectionHead,
 } from "@/components/reference/reference-ui";
 import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
+import { FAMILY_IMAGES } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -61,6 +62,7 @@ export default function CollabPage() {
           description="تک یار مرجع فارسی فن ها و پومسه تکواندوست و با مربی ها، باشگاه ها و برندهای مرتبط با این ورزش در تماس است. اگر پیشنهادی داری، آن را بفرست تا بررسی شود؛ نتیجه بررسی به تناسب پیشنهاد با مسیر تک یار بستگی دارد."
           korean="협력"
           crumbs={[{ name: "خانه", path: "/" }, { name: "همکاری با ما" }]}
+          image={FAMILY_IMAGES.chagi}
         />
 
         <ul className="ref-grid">

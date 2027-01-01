@@ -8,6 +8,7 @@ import { ChevronLeft } from "lucide-react";
 import { ReferenceCta, ReferenceHero } from "@/components/reference/reference-ui";
 import { SPACE_BELTS } from "@/data/reference/space";
 import { BELTS_PAGE } from "@/data/reference/pages";
+import { FAMILY_IMAGES } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -29,6 +30,7 @@ export default function BeltsPage() {
           { value: "۱۷", label: "پومسه تگوک و دان" },
           { value: "۵۵", label: "فن و فرم در مرجع" },
         ]}
+        image={FAMILY_IMAGES.poomsae}
       />
       <ol className="belt-page-grid">
         {SPACE_BELTS.map((belt, index) => (

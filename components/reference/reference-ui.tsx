@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ export function ReferenceHero({
   crumbs,
   stats,
   aside,
+  image,
   children,
 }: {
   eyebrow: string;
@@ -41,11 +43,12 @@ export function ReferenceHero({
   crumbs?: ReferenceCrumb[];
   stats?: Array<{ value: string; label: string }>;
   aside?: React.ReactNode;
+  image?: { src: string; alt: string };
   children?: React.ReactNode;
 }) {
   return (
-    <header className={cn("ref-hero", aside && "ref-hero-split")}>
-      {korean && !aside ? <span aria-hidden="true" className="ref-hero-kr">{korean}</span> : null}
+    <header className={cn("ref-hero", (aside || image) && "ref-hero-split")}>
+      {korean && !aside && !image ? <span aria-hidden="true" className="ref-hero-kr">{korean}</span> : null}
       <div className="ref-hero-main">
         {crumbs ? <ReferenceCrumbs items={crumbs} /> : null}
         <span className="eyebrow">{eyebrow}</span>
@@ -63,7 +66,11 @@ export function ReferenceHero({
         ) : null}
         {children}
       </div>
-      {aside}
+      {aside ?? (image ? (
+        <figure className="ref-hero-media">
+          <Image src={image.src} alt={image.alt} width={960} height={640} priority />
+        </figure>
+      ) : null)}
     </header>
   );
 }
