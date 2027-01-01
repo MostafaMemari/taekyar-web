@@ -1,4 +1,6 @@
 import { cache } from "react";
+
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 import type { Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
@@ -44,18 +46,18 @@ function toPageData(page: PageWithSeo): PageData {
   });
 }
 
-export const getPublishedPageBySlug = cache(async (slug: string): Promise<PageWithContent | null> => {
-  try {
+export const getPublishedPageBySlug = cachedPublicData(
+  "published-page-by-slug-v1",
+  async (slug: string): Promise<PageWithContent | null> => {
     const page = await prisma.page.findUnique({
       where: { slug },
       include: PAGE_INCLUDE,
     });
     if (!page || page.status !== "PUBLISHED") return null;
     return { ...toPageData(page), content: parsePostHtml(page.content) };
-  } catch (error) {
-    throw error;
-  }
-});
+  },
+  { tags: [CACHE_TAGS.pages, CACHE_TAGS.menus, CACHE_TAGS.sitemap] },
+);
 
 export const getPageBySlugForAdmin = cache(async (slug: string): Promise<(PageWithContent & { status: PostPublishStatus }) | null> => {
   try {
@@ -86,10 +88,10 @@ export interface PageSitemapEntry {
   updatedAt: Date;
 }
 
-export const getPageSitemapEntries = cache(
+export const getPageSitemapEntries = cachedPublicData(
+  "page-sitemap-entries-v1",
   async ({ skip, take }: { skip: number; take: number }): Promise<PageSitemapEntry[]> => {
-    try {
-      const pages = await prisma.page.findMany({
+    const pages = await prisma.page.findMany({
         where: PUBLIC_PAGE_WHERE,
         orderBy: { id: "asc" },
         select: { slug: true, updatedAt: true, seo: { select: { canonical: true, robotsTags: true } } },
@@ -104,9 +106,20 @@ export const getPageSitemapEntries = cache(
           const canonicalPath = canonical.startsWith(SITE_URL) ? canonical.slice(SITE_URL.length) || "/" : canonical;
           return canonicalPath === `/${page.slug}`;
         })
-        .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
-    } catch {
-      return [];
-    }
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
   },
+  { tags: [CACHE_TAGS.pages, CACHE_TAGS.sitemap], fallback: [] },
+);
+
+export const getPublishedPageSlugs = cachedPublicData(
+  "published-page-slugs-v1",
+  async (): Promise<string[]> => {
+    const pages = await prisma.page.findMany({
+      where: PUBLIC_PAGE_WHERE,
+      orderBy: { id: "asc" },
+      select: { slug: true },
+    });
+    return pages.map((page) => page.slug);
+  },
+  { tags: [CACHE_TAGS.pages, CACHE_TAGS.sitemap], fallback: [] },
 );

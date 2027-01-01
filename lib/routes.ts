@@ -20,5 +20,3 @@ function encodePathSegments(value: string): string {
 }
 
 export const sitemapHref = (id: string): string => `/sitemap/${id}.xml`;
-
-export const PATHNAME_HEADER = "x-taekyar-pathname";

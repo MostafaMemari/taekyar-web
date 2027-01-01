@@ -1,4 +1,4 @@
-import { cache } from "react";
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 
 import { prisma } from "@/lib/prisma";
 import { normalizePersianValue } from "@/lib/text/normalize";
@@ -9,31 +9,31 @@ export interface PublicFaq {
   answer: string;
 }
 
-export const getHomepageFaqs = cache(async (): Promise<PublicFaq[]> => {
-  try {
+export const getHomepageFaqs = cachedPublicData(
+  "homepage-faqs-v1",
+  async (): Promise<PublicFaq[]> => {
     const faqs = await prisma.faq.findMany({
       where: { location: "HOMEPAGE", isActive: true },
       orderBy: [{ order: "asc" }, { id: "asc" }],
       select: { id: true, question: true, answer: true },
     });
     return normalizePersianValue(faqs);
-  } catch {
-    return [];
-  }
-});
+  },
+  { tags: [CACHE_TAGS.faqs], fallback: [] },
+);
 
-export const getPostFaqs = cache(async (postId: number): Promise<PublicFaq[]> => {
-  try {
+export const getPostFaqs = cachedPublicData(
+  "post-faqs-v1",
+  async (postId: number): Promise<PublicFaq[]> => {
     const faqs = await prisma.faq.findMany({
       where: { postId, isActive: true },
       orderBy: [{ order: "asc" }, { id: "asc" }],
       select: { id: true, question: true, answer: true },
     });
     return normalizePersianValue(faqs);
-  } catch {
-    return [];
-  }
-});
+  },
+  { tags: [CACHE_TAGS.faqs, CACHE_TAGS.posts], fallback: [] },
+);
 
 export function faqJsonLd(faqs: PublicFaq[]) {
   return {

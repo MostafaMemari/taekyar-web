@@ -11,6 +11,8 @@ import { getSiteSettings } from "@/lib/site/site-settings";
 import { APP_SCREEN_IMAGE } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
+
+export const revalidate = 3600;
 const FEATURE_ICONS = [CalendarCheck, Route, Users, ChartNoAxesColumn] as const;
 
 export async function generateMetadata(): Promise<Metadata> {

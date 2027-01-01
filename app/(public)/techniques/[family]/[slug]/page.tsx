@@ -9,14 +9,17 @@ import { buildPageMetadata } from "@/lib/seo/seo";
 import { resolveSeo } from "@/lib/seo/seo-resolve";
 import { getSiteSettings } from "@/lib/site/site-settings";
 import { getMenuTree } from "@/lib/site/menu";
-import { getTechnique, TECHNIQUE_RECORDS } from "@/lib/techniques";
+import { getTechnique, getTechniqueRecords } from "@/lib/techniques";
 
+
+export const revalidate = 3600;
 interface TechniquePageProps {
   params: Promise<{ family: string; slug: string }>;
 }
 
-export function generateStaticParams() {
-  return TECHNIQUE_RECORDS.map(({ family, item }) => ({ family: family.slug, slug: item.slug }));
+export async function generateStaticParams() {
+  const records = await getTechniqueRecords();
+  return records.map(({ family, item }) => ({ family: family.slug, slug: item.slug }));
 }
 
 export async function generateMetadata({ params }: TechniquePageProps): Promise<Metadata> {

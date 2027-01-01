@@ -2,6 +2,8 @@
 
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
+
+import { CACHE_TAGS, updateCacheTags } from "@/lib/cache/server-cache";
 import { redirect } from "next/navigation";
 
 import type { BeltFieldErrors, BeltFormState, BeltInput } from "@/lib/admin/types";
@@ -22,6 +24,7 @@ function cleanList(value: unknown): string[] {
 }
 
 function revalidateBeltPaths(slug: string) {
+  updateCacheTags(CACHE_TAGS.belts, CACHE_TAGS.sitemap);
   revalidateSitemapPaths();
   revalidatePath("/");
   revalidatePath("/belts");

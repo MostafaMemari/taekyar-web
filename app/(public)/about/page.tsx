@@ -11,6 +11,8 @@ import { ContactBanner } from "@/components/shared/contact-banner";
 import { ABOUT_CTA } from "@/data/about";
 import { getTechniqueRecords } from "@/lib/techniques";
 
+
+export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   return buildStaticMetadata({ title: "درباره ما", description: "آشنایی با تک یار؛ مرجع فارسی فن ها، پومسه و کمربندهای تکواندو برای هنرجو و مربی، همراه مجله تمرینی تک یار.", path: "/about", keywords: "درباره تک یار, مرجع تکواندو" });
 }

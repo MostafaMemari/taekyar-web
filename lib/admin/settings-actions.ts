@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+
+import { CACHE_TAGS, updateCacheTags } from "@/lib/cache/server-cache";
 import { SETTINGS_LABELS } from "@/data/dashboard/settings";
 import type { SiteSettingsFieldErrors, SiteSettingsInput } from "@/lib/admin/types";
 import { prisma } from "@/lib/prisma";
@@ -107,6 +109,8 @@ export async function saveSiteSettings(input: SiteSettingsInput): Promise<SiteSe
     return { status: "error", message: SETTINGS_LABELS.error };
   }
 
+  updateCacheTags(CACHE_TAGS.siteSettings, CACHE_TAGS.sitemap);
   revalidatePath("/", "layout");
+  revalidatePath("/llms.txt");
   return { status: "success", message: SETTINGS_LABELS.saved };
 }

@@ -1,4 +1,6 @@
 import { cache } from "react";
+
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 import type { Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
@@ -9,6 +11,8 @@ import { parsePostHtml } from "@/lib/blog/post-content";
 import { rankRelatedPosts } from "@/lib/blog/related";
 import { POST_INCLUDE, toPostRows, toBlogPost } from "./types";
 import type { BlogPost, PostWithContent } from "./types";
+
+const POST_CACHE_TAGS = [CACHE_TAGS.blog, CACHE_TAGS.posts, CACHE_TAGS.categories, CACHE_TAGS.tags, CACHE_TAGS.faqs, CACHE_TAGS.search, CACHE_TAGS.sitemap];
 
 export const PUBLIC_POST_WHERE = { status: "PUBLISHED", deletedAt: null } as const;
 
@@ -53,62 +57,59 @@ function withSearch(
   return search ? { AND: [where, search] } : where;
 }
 
-export const getBlogPosts = cache(async (): Promise<BlogPost[]> => {
-  try {
+export const getBlogPosts = cachedPublicData(
+  "blog-posts-v1",
+  async (): Promise<BlogPost[]> => {
     const posts = await prisma.post.findMany({
       where: PUBLIC_POST_WHERE,
       orderBy: POST_ORDER,
       include: POST_INCLUDE,
     });
     return toPostRows(posts);
-  } catch {
-    return [];
-  }
-});
-
-export const getLatestBlogPosts = cache(
-  async (limit: number): Promise<BlogPost[] | null> => {
-    try {
-      const posts = await prisma.post.findMany({
-        where: PUBLIC_POST_WHERE,
-        orderBy: POST_ORDER,
-        include: POST_INCLUDE,
-        take: limit,
-      });
-      return toPostRows(posts);
-    } catch {
-      return null;
-    }
   },
+  { tags: POST_CACHE_TAGS, fallback: [] },
 );
 
-export const getBlogPostsCount = cache(
+export const getLatestBlogPosts = cachedPublicData(
+  "latest-blog-posts-v1",
+  async (limit: number): Promise<BlogPost[] | null> => {
+    const posts = await prisma.post.findMany({
+      where: PUBLIC_POST_WHERE,
+      orderBy: POST_ORDER,
+      include: POST_INCLUDE,
+      take: limit,
+    });
+    return toPostRows(posts);
+  },
+  { tags: POST_CACHE_TAGS, fallback: null },
+);
+
+export const getBlogPostsCount = cachedPublicData(
+  "blog-posts-count-v1",
   async (category: BlogCategoryName | null): Promise<number> => {
     const where = category
       ? { ...PUBLIC_POST_WHERE, categories: { some: { name: category } } }
       : PUBLIC_POST_WHERE;
-    try {
-      return await prisma.post.count({ where });
-    } catch {
-      return 0;
-    }
+    return prisma.post.count({ where });
   },
+  { tags: POST_CACHE_TAGS, fallback: 0 },
 );
 
-export const getFeaturedBlogPost = cache(async (): Promise<BlogPost | null> => {
-  try {
+export const getFeaturedBlogPost = cachedPublicData(
+  "featured-blog-post-v1",
+  async (): Promise<BlogPost | null> => {
     const post = await prisma.post.findFirst({
       where: PUBLIC_POST_WHERE,
       orderBy: POST_ORDER,
       include: POST_INCLUDE,
     });
     return post ? toBlogPost(post) : null;
-  } catch {
-    return null;
-  }
-});
+  },
+  { tags: POST_CACHE_TAGS, fallback: null },
+);
 
-export const getPaginatedBlogPosts = cache(
+export const getPaginatedBlogPosts = cachedPublicData(
+  "paginated-blog-posts-v1",
   async ({
     category,
     page,
@@ -130,28 +131,23 @@ export const getPaginatedBlogPosts = cache(
       },
       query,
     );
-    try {
-      return await paginatePosts(where, { page, perPage });
-    } catch (error) {
-      throw error;
-    }
+    return paginatePosts(where, { page, perPage });
   },
+  { tags: POST_CACHE_TAGS },
 );
 
-export const getPostBySlug = cache(
+export const getPostBySlug = cachedPublicData(
+  "blog-post-by-slug-v1",
   async (slug: string): Promise<PostWithContent | null> => {
-    try {
-      const post = await prisma.post.findUnique({
-        where: { slug },
-        include: POST_INCLUDE,
-      });
-      if (!post || post.status !== "PUBLISHED" || post.deletedAt) return null;
-      const blogPost = toBlogPost(post);
-      return { ...blogPost, content: parsePostHtml(post.content) };
-    } catch (error) {
-      throw error;
-    }
+    const post = await prisma.post.findUnique({
+      where: { slug },
+      include: POST_INCLUDE,
+    });
+    if (!post || post.status !== "PUBLISHED" || post.deletedAt) return null;
+    const blogPost = toBlogPost(post);
+    return { ...blogPost, content: parsePostHtml(post.content) };
   },
+  { tags: POST_CACHE_TAGS },
 );
 
 export const getPostBySlugForAdmin = cache(
@@ -180,60 +176,57 @@ async function getDescendantCategoryIds(path: string): Promise<number[]> {
   return descendants.map((descendant: { id: number }) => descendant.id);
 }
 
-export const getPostsByCategory = cache(
+export const getPostsByCategory = cachedPublicData(
+  "blog-posts-by-category-v1",
   async (category: { id: number; path: string }): Promise<BlogPost[]> => {
-    try {
-      const categoryIds = [category.id, ...(await getDescendantCategoryIds(category.path))];
-      const posts = await prisma.post.findMany({
-        where: {
-          ...PUBLIC_POST_WHERE,
-          categories: { some: { id: { in: categoryIds } } },
-        },
-        orderBy: POST_ORDER,
-        include: POST_INCLUDE,
-      });
-      return toPostRows(posts);
-    } catch {
-      return [];
-    }
+    const categoryIds = [category.id, ...(await getDescendantCategoryIds(category.path))];
+    const posts = await prisma.post.findMany({
+      where: {
+        ...PUBLIC_POST_WHERE,
+        categories: { some: { id: { in: categoryIds } } },
+      },
+      orderBy: POST_ORDER,
+      include: POST_INCLUDE,
+    });
+    return toPostRows(posts);
   },
+  { tags: POST_CACHE_TAGS, fallback: [] },
 );
 
-export const getPostsByTag = cache(async (tagId: number): Promise<BlogPost[]> => {
-  try {
+export const getPostsByTag = cachedPublicData(
+  "blog-posts-by-tag-v1",
+  async (tagId: number): Promise<BlogPost[]> => {
     const posts = await prisma.post.findMany({
       where: { ...PUBLIC_POST_WHERE, tags: { some: { id: tagId } } },
       orderBy: POST_ORDER,
       include: POST_INCLUDE,
     });
     return toPostRows(posts);
-  } catch {
-    return [];
-  }
-});
+  },
+  { tags: POST_CACHE_TAGS, fallback: [] },
+);
 
-export const getPaginatedPostsByCategory = cache(
+export const getPaginatedPostsByCategory = cachedPublicData(
+  "paginated-posts-by-category-v1",
   async (
     category: { id: number; path: string },
     { page, perPage, query }: ArchivePaginationInput,
   ): Promise<PaginatedPosts> => {
-    try {
-      const categoryIds = [category.id, ...(await getDescendantCategoryIds(category.path))];
-      const where = withSearch(
-        {
-          ...PUBLIC_POST_WHERE,
-          categories: { some: { id: { in: categoryIds } } },
-        },
-        query,
-      );
-      return await paginatePosts(where, { page, perPage });
-    } catch (error) {
-      throw error;
-    }
+    const categoryIds = [category.id, ...(await getDescendantCategoryIds(category.path))];
+    const where = withSearch(
+      {
+        ...PUBLIC_POST_WHERE,
+        categories: { some: { id: { in: categoryIds } } },
+      },
+      query,
+    );
+    return paginatePosts(where, { page, perPage });
   },
+  { tags: POST_CACHE_TAGS },
 );
 
-export const getPaginatedPostsByTag = cache(
+export const getPaginatedPostsByTag = cachedPublicData(
+  "paginated-posts-by-tag-v1",
   async (
     tagId: number,
     { page, perPage, query }: ArchivePaginationInput,
@@ -242,17 +235,14 @@ export const getPaginatedPostsByTag = cache(
       { ...PUBLIC_POST_WHERE, tags: { some: { id: tagId } } },
       query,
     );
-    try {
-      return await paginatePosts(where, { page, perPage });
-    } catch (error) {
-      throw error;
-    }
+    return paginatePosts(where, { page, perPage });
   },
+  { tags: POST_CACHE_TAGS },
 );
 
-export const getRelatedBlogPosts = cache(
+export const getRelatedBlogPosts = cachedPublicData(
+  "related-blog-posts-v1",
   async (post: BlogPost, count: number): Promise<BlogPost[]> => {
-    try {
       const categoryIds = post.categories.map((category) => category.id);
       const tagIds = post.tags.map((tag) => tag.id);
       const relationFilters: Prisma.PostWhereInput[] = [
@@ -291,8 +281,6 @@ export const getRelatedBlogPosts = cache(
         }),
       );
       return [...ranked, ...fillers];
-    } catch {
-      return [];
-    }
   },
+  { tags: POST_CACHE_TAGS, fallback: [] },
 );

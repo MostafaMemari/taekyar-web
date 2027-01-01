@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { TodayPractice } from "@/components/techniques/today-practice";
 import { buildStaticMetadata } from "@/lib/seo/seo";
 
+
+export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   return buildStaticMetadata({
     title: "تمرین های امروز | تک یار",

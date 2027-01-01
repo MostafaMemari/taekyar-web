@@ -19,6 +19,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { ReferenceCta } from "@/components/reference/reference-ui";
 import { BLOG_APP_CTA, POST_LAYOUT, RELATED_POSTS_COUNT } from "@/data/blog/post-config";
 import {
+  getBlogPosts,
   getCategoryAncestorsByPath,
   getPostBySlug,
   getPostComments,
@@ -37,7 +38,12 @@ interface PostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const revalidate = 60;
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
 
 function decodeParam(value: string): string {
   try {

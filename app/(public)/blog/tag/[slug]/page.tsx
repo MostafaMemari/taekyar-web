@@ -23,11 +23,16 @@ import { SITE_NAME } from "@/lib/site/site";
 import { getSiteSettings } from "@/lib/site/site-settings";
 import { toFaDigits } from "@/lib/utils";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 interface TagPageProps {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ page?: string; q?: string }>;
+}
+
+export async function generateStaticParams() {
+  const tags = await getTags();
+  return tags.map((tag: { slug: string }) => ({ slug: tag.slug }));
 }
 
 function decodeSegment(segment: string): string {

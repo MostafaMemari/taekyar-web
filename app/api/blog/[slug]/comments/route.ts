@@ -14,7 +14,7 @@ export async function GET(
     { comments },
     {
       headers: {
-        "Cache-Control": "public, max-age=15, s-maxage=60, stale-while-revalidate=300",
+        "Cache-Control": "public, max-age=15, s-maxage=60, stale-while-revalidate=60",
         "X-Robots-Tag": "noindex, nofollow",
       },
     },

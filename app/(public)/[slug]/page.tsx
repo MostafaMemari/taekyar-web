@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/shared/json-ld";
 import { ReferenceCrumbs } from "@/components/reference/reference-ui";
-import { getPublishedPageBySlug, pageMetaDescriptionFallback } from "@/lib/site/pages";
+import { getPublishedPageBySlug, getPublishedPageSlugs, pageMetaDescriptionFallback } from "@/lib/site/pages";
 import { htmlToPlainText, parsePostHtml, sanitizePostHtml } from "@/lib/blog/post-content";
 import { buildPageMetadata } from "@/lib/seo/seo";
 import { resolveSeo } from "@/lib/seo/seo-resolve";
@@ -17,7 +17,12 @@ interface StaticPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const revalidate = 60;
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const slugs = await getPublishedPageSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
 
 function decodeParam(value: string): string {
   try {

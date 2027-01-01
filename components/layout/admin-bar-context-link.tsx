@@ -1,31 +1,10 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Pencil } from "lucide-react";
-import useSWR from "swr";
 
-import { getAdminBarEditContext } from "@/lib/admin-actions";
 import type { AdminBarEdit } from "@/lib/admin/admin-bar-context";
-import { swrKeys } from "@/lib/client-cache/swr-keys";
 
-interface AdminBarContextLinkProps {
-  initialPathname: string;
-  initialEdit: AdminBarEdit | null;
-}
-
-export function AdminBarContextLink({ initialPathname, initialEdit }: AdminBarContextLinkProps) {
-  const pathname = usePathname();
-  const { data: edit, isLoading } = useSWR(
-    swrKeys.adminBarEdit(pathname),
-    ([, currentPathname]) => getAdminBarEditContext(currentPathname),
-    {
-      fallbackData: pathname === initialPathname ? initialEdit : undefined,
-      revalidateOnMount: pathname !== initialPathname,
-    },
-  );
-
-  if (isLoading || !edit) return null;
+export function AdminBarContextLink({ edit }: { edit: AdminBarEdit | null }) {
+  if (!edit) return null;
 
   return (
     <Link

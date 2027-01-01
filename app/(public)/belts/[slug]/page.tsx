@@ -6,7 +6,7 @@ import { BadgeCheck, Cake, CalendarClock, ChevronLeft, ChevronRight, ScrollText 
 import { ReferenceHero, ReferenceSectionHead } from "@/components/reference/reference-ui";
 import { JsonLd } from "@/components/shared/json-ld";
 import { TechniqueCard } from "@/components/techniques/technique-card";
-import { BELT_DETAIL_TEXT, BELT_PAGES } from "@/data/reference/belts";
+import { BELT_DETAIL_TEXT } from "@/data/reference/belts";
 import { getBeltPage, getBeltPages } from "@/lib/belts";
 import { BELTS_PAGE } from "@/data/reference/pages";
 import { beltJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
@@ -15,12 +15,15 @@ import { buildPageMetadata, parseRobotsTags } from "@/lib/seo/seo";
 import { getTechniqueRecords } from "@/lib/techniques";
 import { toFaDigits } from "@/lib/utils";
 
+
+export const revalidate = 3600;
 interface BeltPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return BELT_PAGES.map((belt) => ({ slug: belt.slug }));
+export async function generateStaticParams() {
+  const belts = await getBeltPages();
+  return belts.map((belt) => ({ slug: belt.slug }));
 }
 
 export async function generateMetadata({ params }: BeltPageProps): Promise<Metadata> {

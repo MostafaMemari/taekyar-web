@@ -1,4 +1,5 @@
 import { blogSearchWhere, normalizeBlogQuery } from "@/lib/blog/archive";
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 import { PUBLIC_POST_WHERE } from "@/lib/blog/posts";
 import { prisma } from "@/lib/prisma";
 import { getTechniqueRecords } from "@/lib/techniques";
@@ -71,8 +72,7 @@ interface ArticleSearchRow {
 
 async function searchArticles(query: string, limit: number): Promise<PublicSearchResult[]> {
   if (!process.env.DATABASE_URL) return [];
-  try {
-    const posts: ArticleSearchRow[] = await prisma.post.findMany({
+  const posts: ArticleSearchRow[] = await prisma.post.findMany({
       where: { ...PUBLIC_POST_WHERE, ...blogSearchWhere(query) },
       orderBy: [{ date: "desc" }, { createdAt: "desc" }, { id: "desc" }],
       take: limit * 2,
@@ -104,17 +104,18 @@ async function searchArticles(query: string, limit: number): Promise<PublicSearc
       .sort((first, second) => second.score - first.score || first.result.title.localeCompare(second.result.title, "fa"))
       .slice(0, limit)
       .map(({ result }) => result);
-  } catch (error) {
-    console.error("Failed to search articles", error);
-    return [];
-  }
 }
 
-export async function searchPublicContent(
-  rawQuery: string,
-  kind: PublicSearchKind = "all",
-  rawLimit = 8,
-): Promise<{ query: string; results: PublicSearchResult[] }> {
+export const searchPublicContent = cachedPublicData<
+  [string, PublicSearchKind, number],
+  { query: string; results: PublicSearchResult[] }
+>(
+  "public-search-v1",
+  async (
+    rawQuery: string,
+    kind: PublicSearchKind,
+    rawLimit: number,
+  ): Promise<{ query: string; results: PublicSearchResult[] }> => {
   const query = normalizeBlogQuery(rawQuery);
   const limit = Math.min(Math.max(Math.trunc(rawLimit) || 8, 1), 12);
   if (query.length < 2) return { query, results: [] };
@@ -125,5 +126,11 @@ export async function searchPublicContent(
   const results = kind === "all"
     ? [...techniques.slice(0, Math.ceil(limit * 0.65)), ...articles].slice(0, limit)
     : [...techniques, ...articles].slice(0, limit);
-  return { query, results };
-}
+    return { query, results };
+  },
+  {
+    tags: [CACHE_TAGS.search, CACHE_TAGS.posts, CACHE_TAGS.categories, CACHE_TAGS.techniques, CACHE_TAGS.techniqueFamilies],
+    revalidate: 300,
+    fallback: (rawQuery: string) => ({ query: normalizeBlogQuery(rawQuery), results: [] }),
+  },
+);

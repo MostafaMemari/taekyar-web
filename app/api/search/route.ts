@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const data = await searchPublicContent(searchParams.get("q") ?? "", kind, limit);
   return NextResponse.json(data, {
     headers: {
-      "Cache-Control": "public, max-age=30, s-maxage=300, stale-while-revalidate=86400",
+      "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=300",
       "X-Robots-Tag": "noindex, nofollow",
     },
   });

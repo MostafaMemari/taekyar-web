@@ -1,4 +1,4 @@
-import { cache } from "react";
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 import { prisma } from "@/lib/prisma";
 import { categoryHref, pageHref, postHref, tagHref } from "@/lib/routes";
 import { normalizePersianText } from "@/lib/text/normalize";
@@ -76,15 +76,18 @@ function buildMenuTree(rows: MenuItemRow[]): MenuItemNode[] {
   return roots;
 }
 
-export const getMenuTree = cache(async (location: MenuLocation): Promise<MenuItemNode[]> => {
-  try {
+export const getMenuTree = cachedPublicData(
+  "site-menu-tree-v1",
+  async (location: MenuLocation): Promise<MenuItemNode[]> => {
     const rows = await prisma.menuItem.findMany({
       where: { location },
       orderBy: [{ order: "asc" }, { id: "asc" }],
       select: ITEM_SELECT,
     });
     return buildMenuTree(rows as MenuItemRow[]);
-  } catch {
-    return [];
-  }
-});
+  },
+  {
+    tags: [CACHE_TAGS.menus, CACHE_TAGS.pages, CACHE_TAGS.posts, CACHE_TAGS.categories, CACHE_TAGS.tags],
+    fallback: [],
+  },
+);

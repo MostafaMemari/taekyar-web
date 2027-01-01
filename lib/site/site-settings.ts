@@ -1,4 +1,4 @@
-import { cache } from "react";
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 
 import { SOCIAL_PLATFORMS, type SocialIconName } from "@/data/socials";
 import { prisma } from "@/lib/prisma";
@@ -53,7 +53,9 @@ function normalizeSiteName(value: string | null): string | null {
   return value === null ? null : normalizePersianText(value);
 }
 
-export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
+export const getSiteSettings = cachedPublicData(
+  "site-settings-v1",
+  async (): Promise<SiteSettings> => {
   const fallback: SiteSettings = {
     ...FALLBACK_SITE_SETTINGS,
     defaultSeoTitle: null,
@@ -65,9 +67,8 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     socials: [],
   };
 
-  try {
-    const row = await prisma.siteSettings.findUnique({ where: { id: 1 } });
-    if (!row) return fallback;
+  const row = await prisma.siteSettings.findUnique({ where: { id: 1 } });
+  if (!row) return fallback;
 
     return {
       siteName: normalizeSiteName(row.siteName) ?? row.siteName,
@@ -90,9 +91,20 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
         alt: normalizeSiteName(row.defaultOgImageAlt),
       },
       appDownloadUrl: row.appDownloadUrl?.trim() || null,
-      socials: buildSocials(row),
-    };
-  } catch {
-    return fallback;
-  }
-});
+    socials: buildSocials(row),
+  };
+  },
+  {
+    tags: [CACHE_TAGS.siteSettings, CACHE_TAGS.sitemap],
+    fallback: () => ({
+      ...FALLBACK_SITE_SETTINGS,
+      defaultSeoTitle: null,
+      defaultSeoDescription: null,
+      logo: { key: null, url: null, alt: null },
+      favicon: { key: null, url: null },
+      ogImage: { key: null, url: null, alt: null },
+      appDownloadUrl: null,
+      socials: [],
+    }),
+  },
+);

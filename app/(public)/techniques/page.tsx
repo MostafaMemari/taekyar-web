@@ -6,6 +6,7 @@ import {
   ReferenceCta,
   ReferenceHero,
   ReferenceSectionHead,
+
 } from "@/components/reference/reference-ui";
 import { JsonLd } from "@/components/shared/json-ld";
 import { TechniqueExplorer } from "@/components/techniques/technique-explorer";
@@ -15,6 +16,8 @@ import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { getTechniqueFamilies } from "@/lib/techniques";
 import { SPACE_IMAGE_4 } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
+
+export const revalidate = 3600;
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string; belt?: string }> }): Promise<Metadata> {
   const { q = "", belt = "" } = await searchParams;

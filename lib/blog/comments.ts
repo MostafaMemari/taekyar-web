@@ -1,11 +1,11 @@
-import { cache } from "react";
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 import { prisma } from "@/lib/prisma";
 import type { PostComment } from "@/data/blog/comments";
 import { normalizePersianValue } from "@/lib/text/normalize";
 
-export const getPostComments = cache(
+export const getPostComments = cachedPublicData(
+  "blog-post-comments-v1",
   async (slug: string): Promise<PostComment[]> => {
-    try {
       const post = await prisma.post.findFirst({
         where: { slug, status: "PUBLISHED", deletedAt: null },
         select: { id: true },
@@ -39,8 +39,6 @@ export const getPostComments = cache(
           message: reply.message,
         })),
       })));
-    } catch {
-      return [];
-    }
   },
+  { tags: [CACHE_TAGS.comments, CACHE_TAGS.posts], revalidate: 60, fallback: [] },
 );

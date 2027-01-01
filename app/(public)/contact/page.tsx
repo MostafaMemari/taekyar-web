@@ -10,6 +10,8 @@ import { ContactHeader } from "@/components/contact/contact-header";
 import { SupportInfo } from "@/components/contact/support-info";
 import { getSiteSettings } from "@/lib/site/site-settings";
 
+
+export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   return buildStaticMetadata({ title: "تماس با ما", description: "راه های ارتباط با تک یار؛ فرم پیام، ایمیل، تلفن و شبکه های اجتماعی برای سوال، پیشنهاد یا گزارش اشکال.", path: "/contact", keywords: "تماس با تک یار" });
 }

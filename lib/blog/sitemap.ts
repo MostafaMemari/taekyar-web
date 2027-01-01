@@ -1,4 +1,4 @@
-import { cache } from "react";
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_POST_WHERE } from "./posts";
@@ -47,8 +47,9 @@ export function buildSitemapSectionIds(counts: SitemapSectionCounts): string[] {
   return ids;
 }
 
-export const getSitemapSectionCounts = cache(async (): Promise<SitemapSectionCounts> => {
-  try {
+export const getSitemapSectionCounts = cachedPublicData(
+  "sitemap-section-counts-v1",
+  async (): Promise<SitemapSectionCounts> => {
     const [blog, categories, tags, pages] = await Promise.all([
       prisma.post.count({ where: PUBLIC_POST_WHERE }),
       prisma.category.count(),
@@ -56,13 +57,16 @@ export const getSitemapSectionCounts = cache(async (): Promise<SitemapSectionCou
       prisma.page.count({ where: { status: "PUBLISHED" } }),
     ]);
     return { blog, categories, tags, pages };
-  } catch {
-    return { blog: 0, categories: 0, tags: 0, pages: 0 };
-  }
-});
+  },
+  {
+    tags: [CACHE_TAGS.sitemap, CACHE_TAGS.posts, CACHE_TAGS.categories, CACHE_TAGS.tags, CACHE_TAGS.pages],
+    fallback: { blog: 0, categories: 0, tags: 0, pages: 0 },
+  },
+);
 
-export const getSitemapIndexEntries = cache(async (): Promise<SitemapIndexEntry[]> => {
-  try {
+export const getSitemapIndexEntries = cachedPublicData(
+  "sitemap-index-entries-v1",
+  async (): Promise<SitemapIndexEntry[]> => {
     const [counts, blog, categories, tags, pages] = await Promise.all([
       getSitemapSectionCounts(),
       prisma.post.aggregate({ _max: { updatedAt: true }, where: PUBLIC_POST_WHERE }),
@@ -77,18 +81,21 @@ export const getSitemapIndexEntries = cache(async (): Promise<SitemapIndexEntry[
       pages: pages._max.updatedAt,
     };
     return buildSitemapSectionIds(counts).map((id) => ({ id, lastmod: lastmods[id.split("-")[0]] ?? null }));
-  } catch {
-    return [];
-  }
-});
+  },
+  {
+    tags: [CACHE_TAGS.sitemap, CACHE_TAGS.posts, CACHE_TAGS.categories, CACHE_TAGS.tags, CACHE_TAGS.pages, CACHE_TAGS.techniques, CACHE_TAGS.belts],
+    fallback: [],
+  },
+);
 
 export interface SitemapSlugEntry {
   slug: string;
   updatedAt: Date;
 }
 
-export const getBlogSitemapEntries = cache(async (chunk: number): Promise<SitemapSlugEntry[]> => {
-  try {
+export const getBlogSitemapEntries = cachedPublicData(
+  "blog-sitemap-entries-v1",
+  async (chunk: number): Promise<SitemapSlugEntry[]> => {
     const posts = await prisma.post.findMany({
       where: PUBLIC_POST_WHERE,
       orderBy: { id: "asc" },
@@ -97,18 +104,18 @@ export const getBlogSitemapEntries = cache(async (chunk: number): Promise<Sitema
       take: SITEMAP_URLS_PER_FILE,
     });
     return posts.filter((post) => isIndexable(post.seo, `/blog/${post.slug}`)).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
-  } catch {
-    return [];
-  }
-});
+  },
+  { tags: [CACHE_TAGS.sitemap, CACHE_TAGS.posts], fallback: [] },
+);
 
 export interface SitemapPathEntry {
   path: string;
   updatedAt: Date;
 }
 
-export const getCategorySitemapEntries = cache(async (chunk: number): Promise<SitemapPathEntry[]> => {
-  try {
+export const getCategorySitemapEntries = cachedPublicData(
+  "category-sitemap-entries-v1",
+  async (chunk: number): Promise<SitemapPathEntry[]> => {
     const categories = await prisma.category.findMany({
       orderBy: { id: "asc" },
       select: { path: true, updatedAt: true, seo: { select: { canonical: true, robotsTags: true } } },
@@ -116,13 +123,13 @@ export const getCategorySitemapEntries = cache(async (chunk: number): Promise<Si
       take: SITEMAP_URLS_PER_FILE,
     });
     return categories.filter((category) => isIndexable(category.seo, `/blog/category/${category.path}`)).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
-  } catch {
-    return [];
-  }
-});
+  },
+  { tags: [CACHE_TAGS.sitemap, CACHE_TAGS.categories], fallback: [] },
+);
 
-export const getTagSitemapEntries = cache(async (chunk: number): Promise<SitemapSlugEntry[]> => {
-  try {
+export const getTagSitemapEntries = cachedPublicData(
+  "tag-sitemap-entries-v1",
+  async (chunk: number): Promise<SitemapSlugEntry[]> => {
     const tags = await prisma.tag.findMany({
       orderBy: { id: "asc" },
       select: { slug: true, updatedAt: true, seo: { select: { canonical: true, robotsTags: true } } },
@@ -130,10 +137,9 @@ export const getTagSitemapEntries = cache(async (chunk: number): Promise<Sitemap
       take: SITEMAP_URLS_PER_FILE,
     });
     return tags.filter((tag) => isIndexable(tag.seo, `/blog/tag/${tag.slug}`)).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
-  } catch {
-    return [];
-  }
-});
+  },
+  { tags: [CACHE_TAGS.sitemap, CACHE_TAGS.tags], fallback: [] },
+);
 
 export const SITEMAP_PAGES = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
@@ -155,7 +161,9 @@ export const SITEMAP_PAGES = [
   { path: "/faq", changeFrequency: "weekly", priority: 0.8 },
 ] as const;
 
-export const getSitemapPages = cache(async () => {
+export const getSitemapPages = cachedPublicData(
+  "sitemap-pages-v1",
+  async () => {
   const [families, records, belts] = await Promise.all([
     getTechniqueFamilies().catch(() => TECHNIQUE_FAMILIES),
     getTechniqueRecords().catch(() => []),
@@ -186,4 +194,9 @@ export const getSitemapPages = cache(async () => {
     { path: "/collab", changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/faq", changeFrequency: "weekly" as const, priority: 0.8 },
   ];
-});
+  },
+  {
+    tags: [CACHE_TAGS.sitemap, CACHE_TAGS.techniques, CACHE_TAGS.techniqueFamilies, CACHE_TAGS.belts, CACHE_TAGS.pages],
+    fallback: () => SITEMAP_PAGES.map((page) => ({ ...page })),
+  },
+);

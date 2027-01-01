@@ -1,11 +1,19 @@
 "use server";
 
 import { getSession } from "@/lib/auth/auth";
-import { resolveAdminBarEditContext } from "./admin-bar-context";
+import { resolveAdminBarEditContext, type AdminBarEdit } from "./admin-bar-context";
 
-export async function getAdminBarEditContext(pathname: string): Promise<Awaited<ReturnType<typeof resolveAdminBarEditContext>>> {
+export interface AdminBarState {
+  username: string;
+  edit: AdminBarEdit | null;
+}
+
+export async function getAdminBarState(pathname: string): Promise<AdminBarState | null> {
   const session = await getSession();
   if (!session) return null;
 
-  return resolveAdminBarEditContext(pathname);
+  return {
+    username: session.username,
+    edit: await resolveAdminBarEditContext(pathname),
+  };
 }

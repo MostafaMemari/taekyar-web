@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { AdminBar } from "@/components/layout/admin-bar";
 import { Toaster } from "@/components/ui/toast";
 import { PublicShell } from "@/components/layout/public-shell";
@@ -20,9 +19,7 @@ export default async function PublicLayout({ children }: { children: React.React
     <>
       <JsonLd data={organizationJsonLd(settings)} />
       <JsonLd data={websiteJsonLd(settings)} />
-      <Suspense fallback={null}>
-        <AdminBar />
-      </Suspense>
+      <AdminBar />
       <PublicShell appDownloadUrl={settings.appDownloadUrl ?? ""} siteName={settings.siteName} siteDescription={settings.siteDescription} logoUrl={settings.logo.url} logoAlt={settings.logo.alt} socials={settings.socials} headerMenu={headerMenu} mobileMenu={mobileMenu} footerQuickMenu={footerQuickMenu} footerBlogMenu={footerBlogMenu}>
         {children}
       </PublicShell>

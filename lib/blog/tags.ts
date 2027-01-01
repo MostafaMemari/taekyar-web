@@ -1,29 +1,28 @@
-import { cache } from "react";
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 import { prisma } from "@/lib/prisma";
 import { normalizePersianValue } from "@/lib/text/normalize";
 
-export const getTags = cache(async () => {
-  try {
-    return normalizePersianValue(
+export const getTags = cachedPublicData(
+  "blog-tags-v1",
+  async () =>
+    normalizePersianValue(
       await prisma.tag.findMany({
-      orderBy: { name: "asc" },
-      include: {
-        _count: {
-          select: { posts: { where: { status: "PUBLISHED", deletedAt: null } } },
+        orderBy: { name: "asc" },
+        include: {
+          _count: {
+            select: { posts: { where: { status: "PUBLISHED", deletedAt: null } } },
+          },
         },
-      },
       }),
-    );
-  } catch {
-    return [];
-  }
-});
+    ),
+  { tags: [CACHE_TAGS.blog, CACHE_TAGS.tags, CACHE_TAGS.posts, CACHE_TAGS.menus, CACHE_TAGS.sitemap], fallback: [] },
+);
 
-export const getTagBySlug = cache(async (slug: string) => {
-  try {
+export const getTagBySlug = cachedPublicData(
+  "blog-tag-by-slug-v1",
+  async (slug: string) => {
     const tag = await prisma.tag.findUnique({ where: { slug }, include: { seo: true } });
     return tag ? normalizePersianValue(tag) : null;
-  } catch (error) {
-    throw error;
-  }
-});
+  },
+  { tags: [CACHE_TAGS.blog, CACHE_TAGS.tags, CACHE_TAGS.menus, CACHE_TAGS.sitemap] },
+);

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { PATHNAME_HEADER } from "@/lib/routes";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
 
 export function proxy(request: NextRequest) {
@@ -21,16 +20,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(destination, request.url));
   }
 
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set(PATHNAME_HEADER, pathname);
-
-  return NextResponse.next({
-    request: {
-      headers: requestHeaders,
-    },
-  });
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/", "/about", "/contact", "/blog", "/blog/:path*", "/dashboard/:path*", "/login"],
+  matcher: ["/dashboard/:path*", "/login"],
 };

@@ -42,7 +42,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { archiveJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { toFaDigits } from "@/lib/utils";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 interface BlogPageProps {
   searchParams: Promise<{ category?: string; page?: string; q?: string }>;

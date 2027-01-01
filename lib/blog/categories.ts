@@ -1,4 +1,4 @@
-import { cache } from "react";
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 import type { Category, Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
@@ -6,18 +6,17 @@ import { normalizePersianText, normalizePersianValue } from "@/lib/text/normaliz
 
 export type CategoryWithSeo = Prisma.CategoryGetPayload<{ include: { seo: true } }>;
 
-export const getCategories = cache(async () => {
-  try {
-    return normalizePersianValue(
+export const getCategories = cachedPublicData(
+  "blog-categories-v1",
+  async () =>
+    normalizePersianValue(
       await prisma.category.findMany({
         orderBy: { name: "asc" },
         include: { _count: { select: { posts: true } } },
       }),
-    );
-  } catch {
-    return [];
-  }
-});
+    ),
+  { tags: [CACHE_TAGS.blog, CACHE_TAGS.categories, CACHE_TAGS.posts, CACHE_TAGS.menus, CACHE_TAGS.sitemap], fallback: [] },
+);
 
 export interface PublicCategoryNode {
   id: number;
@@ -29,8 +28,9 @@ export interface PublicCategoryNode {
   children: PublicCategoryNode[];
 }
 
-export const getCategoryTree = cache(async (): Promise<PublicCategoryNode[]> => {
-  try {
+export const getCategoryTree = cachedPublicData(
+  "blog-category-tree-v1",
+  async (): Promise<PublicCategoryNode[]> => {
     const [rows, publishedPosts] = await Promise.all([
       prisma.category.findMany({ orderBy: { name: "asc" } }),
       prisma.post.findMany({
@@ -103,10 +103,9 @@ export const getCategoryTree = cache(async (): Promise<PublicCategoryNode[]> => 
     sortRecursively(roots);
 
     return roots;
-  } catch {
-    return [];
-  }
-});
+  },
+  { tags: [CACHE_TAGS.blog, CACHE_TAGS.categories, CACHE_TAGS.posts, CACHE_TAGS.menus, CACHE_TAGS.sitemap], fallback: [] },
+);
 
 export function flattenPublicCategoryTree(
   nodes: PublicCategoryNode[],
@@ -204,37 +203,36 @@ export function toCategorySelectOptions(
   }));
 }
 
-export const getCategoryAncestorsByPath = cache(async (path: string): Promise<Category[]> => {
-  const segments = path.split("/");
-  if (segments.length < 2) return [];
-
-  const prefixes = segments
-    .slice(0, -1)
-    .map((_, index) => segments.slice(0, index + 1).join("/"));
-
-  try {
+export const getCategoryAncestorsByPath = cachedPublicData(
+  "blog-category-ancestors-v1",
+  async (path: string): Promise<Category[]> => {
+    const segments = path.split("/");
+    if (segments.length < 2) return [];
+    const prefixes = segments
+      .slice(0, -1)
+      .map((_, index) => segments.slice(0, index + 1).join("/"));
     return normalizePersianValue(
       await prisma.category.findMany({
         where: { path: { in: prefixes } },
         orderBy: { path: "asc" },
       }),
     );
-  } catch {
-    return [];
-  }
-});
+  },
+  { tags: [CACHE_TAGS.blog, CACHE_TAGS.categories], fallback: [] },
+);
 
 export type ResolvedCategoryPath =
   | { status: "found"; category: CategoryWithSeo; ancestors: Category[] }
   | { status: "redirect"; category: CategoryWithSeo }
   | { status: "missing" };
 
-export const resolveCategoryPath = cache(async (segments: string[]): Promise<ResolvedCategoryPath> => {
+export const resolveCategoryPath = cachedPublicData(
+  "blog-category-path-v1",
+  async (segments: string[]): Promise<ResolvedCategoryPath> => {
   const path = segments.filter(Boolean).join("/");
   if (!path) return { status: "missing" };
 
-  try {
-    const category = await prisma.category.findUnique({ where: { path }, include: { seo: true } });
+  const category = await prisma.category.findUnique({ where: { path }, include: { seo: true } });
     if (category) {
       const ancestors = await getCategoryAncestorsByPath(category.path);
       return { status: "found", category: normalizePersianValue(category), ancestors };
@@ -247,7 +245,6 @@ export const resolveCategoryPath = cache(async (segments: string[]): Promise<Res
     if (bySlug) return { status: "redirect", category: normalizePersianValue(bySlug) };
 
     return { status: "missing" };
-  } catch (error) {
-    throw error;
-  }
-});
+  },
+  { tags: [CACHE_TAGS.blog, CACHE_TAGS.categories, CACHE_TAGS.menus, CACHE_TAGS.sitemap] },
+);

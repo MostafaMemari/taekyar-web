@@ -11,6 +11,8 @@ import { BELTS_PAGE } from "@/data/reference/pages";
 import { FAMILY_IMAGES } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
+
+export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   return buildStaticMetadata({ title: "کمربندهای تکواندو", description: BELTS_PAGE.description, path: "/belts", keywords: "کمربند تکواندو, کمربندهای تکواندو, آزمون کمربند" });
 }

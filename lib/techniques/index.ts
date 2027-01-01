@@ -1,5 +1,7 @@
 import { cache } from "react";
 
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
+
 import {
   TECHNIQUE_FAMILIES,
   type TechniqueDetail,
@@ -156,10 +158,11 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
   });
 }
 
-const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
+const loadDbRecords = cachedPublicData(
+  "technique-records-v1",
+  async (): Promise<TechniqueRecord[] | null> => {
   if (!process.env.DATABASE_URL) return null;
-  try {
-    const rows = await prisma.technique.findMany({
+  const rows = await prisma.technique.findMany({
       where: {
         status: "PUBLISHED",
         OR: TECHNIQUE_FAMILIES.flatMap((family) =>
@@ -189,11 +192,12 @@ const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
       itemsByFamily.set(row.family.slug, list);
     }
     return rows.map((row: DbTechniqueRow) => mapRow(row, itemsByFamily.get(row.family.slug) ?? []));
-  } catch (error) {
-    console.error("Failed to load techniques from database; using fallback data", error);
-    return null;
-  }
-});
+  },
+  {
+    tags: [CACHE_TAGS.techniques, CACHE_TAGS.techniqueFamilies, CACHE_TAGS.belts, CACHE_TAGS.search, CACHE_TAGS.sitemap],
+    fallback: null,
+  },
+);
 
 export async function getTechniqueRecords(): Promise<TechniqueRecord[]> {
   return (await loadDbRecords()) ?? TECHNIQUE_RECORDS;
@@ -211,10 +215,11 @@ interface DbTechniqueFamilyRow {
   seo: import("@/lib/seo/seo").SeoOverrides | null;
 }
 
-const loadDbFamilies = cache(async (): Promise<TechniqueFamilyData[] | null> => {
+const loadDbFamilies = cachedPublicData(
+  "technique-families-v1",
+  async (): Promise<TechniqueFamilyData[] | null> => {
   if (!process.env.DATABASE_URL) return null;
-  try {
-    const rows = await prisma.techniqueFamily.findMany({
+  const rows = await prisma.techniqueFamily.findMany({
       orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
       include: { seo: true },
     });
@@ -231,13 +236,14 @@ const loadDbFamilies = cache(async (): Promise<TechniqueFamilyData[] | null> => 
       seo: row.seo,
       items: [],
     }));
-  } catch (error) {
-    console.error("Failed to load technique families from database; using fallback data", error);
-    return null;
-  }
-});
+  },
+  {
+    tags: [CACHE_TAGS.techniques, CACHE_TAGS.techniqueFamilies, CACHE_TAGS.belts, CACHE_TAGS.search, CACHE_TAGS.sitemap],
+    fallback: null,
+  },
+);
 
-export async function getTechniqueFamilies(): Promise<TechniqueFamilyData[]> {
+export const getTechniqueFamilies = cache(async (): Promise<TechniqueFamilyData[]> => {
   const [records, dbFamilies] = await Promise.all([loadDbRecords(), loadDbFamilies()]);
   if (!dbFamilies) {
     if (!records) return FALLBACK_FAMILIES;
@@ -257,7 +263,7 @@ export async function getTechniqueFamilies(): Promise<TechniqueFamilyData[]> {
     ...family,
     items: itemsByFamily.get(family.slug) ?? [],
   }));
-}
+});
 
 export async function getTechnique(familySlug: string, slug: string) {
   const records = await getTechniqueRecords();

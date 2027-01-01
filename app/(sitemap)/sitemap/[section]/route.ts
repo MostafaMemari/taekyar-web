@@ -83,5 +83,5 @@ export async function GET(
     }));
   }
 
-  return new Response(urlSetXml(entries), { headers: { "Content-Type": "text/xml; charset=utf-8" } });
+  return new Response(urlSetXml(entries), { headers: { "Content-Type": "text/xml; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" } });
 }

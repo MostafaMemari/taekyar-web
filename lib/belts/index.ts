@@ -1,4 +1,4 @@
-import { cache } from "react";
+import { CACHE_TAGS, cachedPublicData } from "@/lib/cache/server-cache";
 
 import type { Prisma } from "@prisma/client";
 
@@ -53,8 +53,9 @@ function toBeltPageData(entry: BeltRow): BeltPageData {
   };
 }
 
-export const getBeltPages = cache(async (): Promise<BeltPageData[]> => {
-  try {
+export const getBeltPages = cachedPublicData(
+  "belt-pages-v1",
+  async (): Promise<BeltPageData[]> => {
     const rows = await prisma.belt.findMany({
       orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
       include: { seo: true },
@@ -71,11 +72,9 @@ export const getBeltPages = cache(async (): Promise<BeltPageData[]> => {
         .map(toBeltPageData),
     ];
     return ordered;
-  } catch (error) {
-    console.error("Failed to load belts", error);
-    return BELT_PAGES;
-  }
-});
+  },
+  { tags: [CACHE_TAGS.belts, CACHE_TAGS.sitemap], fallback: () => BELT_PAGES },
+);
 
 export async function getBeltPage(slug: string): Promise<BeltPageData | undefined> {
   const belts = await getBeltPages();

@@ -1,6 +1,8 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
+
+import { CACHE_TAGS, updateCacheTags } from "@/lib/cache/server-cache";
 import { MENUS_LABELS } from "@/data/dashboard/ui";
 import type {
   MenuItemFieldErrors,
@@ -12,10 +14,9 @@ import { requireSession } from "./shared";
 import { normalizePersianText } from "@/lib/text/normalize";
 
 function revalidateMenus() {
+  updateCacheTags(CACHE_TAGS.menus);
   revalidatePath("/", "layout");
-  revalidatePath("/blog");
   revalidatePath("/dashboard/menus");
-  revalidateTag("menus", "max");
 }
 
 function targetFieldErrors(input: MenuItemInput): MenuItemFieldErrors | null {

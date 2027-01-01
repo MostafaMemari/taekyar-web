@@ -9,6 +9,8 @@ import { getTechniqueSearchItems } from "@/lib/techniques";
 import { getLatestBlogPosts } from "@/lib/blog/posts";
 import { getBeltPages } from "@/lib/belts";
 
+
+export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   return buildStaticMetadata({ title: "مرجع تکواندو", description: "مرجع فارسی تکواندو؛ آموزش فن ها و پومسه، مسیر کمربندها، مقاله های آموزشی و معرفی اپ تک یار.", path: "/", keywords: "تکواندو, آموزش تکواندو, فن های تکواندو, پومسه, کمربند تکواندو" });
 }

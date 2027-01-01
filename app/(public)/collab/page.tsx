@@ -7,10 +7,13 @@ import {
   ReferenceCta,
   ReferenceHero,
   ReferenceSectionHead,
+
 } from "@/components/reference/reference-ui";
 import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { FAMILY_IMAGES } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
+
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildStaticMetadata({ title: "همکاری با تک یار", description: "مربی هستی، باشگاه داری یا محصولی مرتبط با تکواندو عرضه می کنی؟ پیشنهاد همکاری ات را برای تک یار بفرست تا بررسی شود.", path: "/collab", keywords: "همکاری با تک یار, مربی تکواندو, باشگاه تکواندو" });

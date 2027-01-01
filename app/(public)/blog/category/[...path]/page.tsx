@@ -9,6 +9,7 @@ import { CATEGORY_PAGE_LABELS } from "@/data/blog/category-page";
 import { archiveJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import {
   buildArchiveHref,
+  getCategories,
   getCategoryTree,
   getPaginatedPostsByCategory,
   normalizeBlogQuery,
@@ -23,11 +24,16 @@ import { categoryHref } from "@/lib/routes";
 import { getSiteSettings } from "@/lib/site/site-settings";
 import { toFaDigits } from "@/lib/utils";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 interface CategoryPageProps {
   params: Promise<{ path: string[] }>;
   searchParams: Promise<{ page?: string; q?: string }>;
+}
+
+export async function generateStaticParams() {
+  const categories = await getCategories();
+  return categories.map((category: { path: string }) => ({ path: category.path.split("/") }));
 }
 
 function decodeSegments(segments: string[]): string[] {

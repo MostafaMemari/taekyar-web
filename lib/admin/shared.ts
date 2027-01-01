@@ -1,4 +1,6 @@
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
+
+import { CACHE_TAGS, updateCacheTags } from "@/lib/cache/server-cache";
 import { redirect } from "next/navigation";
 import { FAQ_LABELS, POST_FORM_LABELS, PAGES_FORM_LABELS, TAXONOMY_LABELS, TECHNIQUE_LABELS } from "@/data/dashboard/ui";
 import { getSession } from "@/lib/auth/auth";
@@ -32,43 +34,66 @@ export async function requireSession() {
 }
 
 export function revalidateSitemapPaths() {
+  updateCacheTags(CACHE_TAGS.sitemap);
   revalidatePath("/sitemap.xml");
   revalidatePath("/sitemap/pages.xml");
   revalidatePath("/sitemap/blog.xml");
   revalidatePath("/sitemap/categories.xml");
   revalidatePath("/sitemap/tags.xml");
+  revalidatePath("/llms.txt");
   revalidatePath("/robots.txt");
 }
 
 export function revalidatePostPaths(slug: string) {
+  updateCacheTags(
+    CACHE_TAGS.blog,
+    CACHE_TAGS.posts,
+    CACHE_TAGS.categories,
+    CACHE_TAGS.tags,
+    CACHE_TAGS.faqs,
+    CACHE_TAGS.comments,
+    CACHE_TAGS.menus,
+    CACHE_TAGS.search,
+    CACHE_TAGS.sitemap,
+  );
   revalidateSitemapPaths();
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/blog");
   revalidatePath(`/blog/${slug}`);
+  revalidatePath("/blog/[slug]", "page");
+  revalidatePath("/blog/category/[...path]", "page");
+  revalidatePath("/blog/tag/[slug]", "page");
   revalidatePath("/dashboard/posts");
   revalidatePath("/dashboard/posts/trash");
   revalidatePath("/dashboard/comments");
-  revalidateTag("blog", "max");
-  revalidateTag("posts", "max");
-  revalidateTag(`post-${slug}`, "max");
 }
 
 export function revalidateCommentTargets(slug: string) {
+  updateCacheTags(CACHE_TAGS.comments);
   revalidatePath(`/blog/${slug}`);
   revalidatePath("/dashboard/comments");
   revalidatePath("/dashboard");
-  revalidateTag("blog", "max");
-  revalidateTag("comments", "max");
 }
 
 export function revalidateTaxonomy(kind: "categories" | "tags") {
+  updateCacheTags(
+    CACHE_TAGS.blog,
+    CACHE_TAGS.posts,
+    CACHE_TAGS.categories,
+    CACHE_TAGS.tags,
+    CACHE_TAGS.menus,
+    CACHE_TAGS.search,
+    CACHE_TAGS.sitemap,
+  );
   revalidateSitemapPaths();
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/blog");
+  revalidatePath("/blog/[slug]", "page");
+  revalidatePath("/blog/category/[...path]", "page");
+  revalidatePath("/blog/tag/[slug]", "page");
+  revalidatePath("/techniques/[family]", "page");
   revalidatePath(`/dashboard/${kind}`);
   revalidatePath("/dashboard");
-  revalidateTag("blog", "max");
-  revalidateTag(kind, "max");
 }
 
 export function revalidateMedia() {
@@ -77,20 +102,19 @@ export function revalidateMedia() {
 }
 
 export function revalidatePagePaths(slug: string) {
+  updateCacheTags(CACHE_TAGS.pages, CACHE_TAGS.menus, CACHE_TAGS.sitemap);
   revalidateSitemapPaths();
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath(`/${slug}`);
-  revalidatePath(`/dashboard/pages`);
-  revalidateTag("pages", "max");
-  revalidateTag(`page-${slug}`, "max");
+  revalidatePath("/dashboard/pages");
 }
 
 export function revalidateFaqPaths(slug?: string) {
+  updateCacheTags(CACHE_TAGS.faqs, CACHE_TAGS.posts);
   revalidatePath("/");
   revalidatePath("/faq");
   revalidatePath("/dashboard/faqs");
   revalidatePath("/dashboard");
-  revalidateTag("faqs", "max");
   if (slug) {
     revalidatePostPaths(slug);
     revalidatePath(`/dashboard/posts/${slug}/edit`);
@@ -389,9 +413,22 @@ export function normalizePostFaqs(value: unknown): FaqInput[] {
 
 
 export function revalidateTechniquePaths(familySlug?: string, slug?: string) {
+  updateCacheTags(
+    CACHE_TAGS.techniques,
+    CACHE_TAGS.techniqueFamilies,
+    CACHE_TAGS.belts,
+    CACHE_TAGS.search,
+    CACHE_TAGS.sitemap,
+  );
   revalidateSitemapPaths();
   revalidatePath("/");
+  revalidatePath("/about");
   revalidatePath("/techniques");
+  revalidatePath("/techniques/[family]", "page");
+  revalidatePath("/techniques/[family]/[slug]", "page");
+  revalidatePath("/belts");
+  revalidatePath("/belts/[slug]", "page");
+  revalidatePath("/blog/[slug]", "page");
   if (familySlug) revalidatePath(`/techniques/${familySlug}`);
   if (familySlug && slug) revalidatePath(`/techniques/${familySlug}/${slug}`);
   revalidatePath("/dashboard/techniques");
@@ -559,9 +596,22 @@ export function normalizeTechniqueFamilyInput(input: TechniqueFamilyInput): Tech
 }
 
 export function revalidateTechniqueFamilyPaths(slug?: string) {
+  updateCacheTags(
+    CACHE_TAGS.techniques,
+    CACHE_TAGS.techniqueFamilies,
+    CACHE_TAGS.belts,
+    CACHE_TAGS.search,
+    CACHE_TAGS.sitemap,
+  );
   revalidateSitemapPaths();
   revalidatePath("/");
+  revalidatePath("/about");
   revalidatePath("/techniques");
+  revalidatePath("/techniques/[family]", "page");
+  revalidatePath("/techniques/[family]/[slug]", "page");
+  revalidatePath("/belts");
+  revalidatePath("/belts/[slug]", "page");
+  revalidatePath("/blog/[slug]", "page");
   if (slug) revalidatePath(`/techniques/${slug}`);
   revalidatePath("/dashboard/techniques");
   revalidatePath("/dashboard/techniques/families");

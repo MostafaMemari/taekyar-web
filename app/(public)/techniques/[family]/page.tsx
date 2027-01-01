@@ -7,10 +7,11 @@ import {
   ReferenceCta,
   ReferenceHero,
   ReferenceSectionHead,
+
 } from "@/components/reference/reference-ui";
 import { JsonLd } from "@/components/shared/json-ld";
 import { TechniqueExplorer } from "@/components/techniques/technique-explorer";
-import { TECHNIQUE_FAMILIES, TECHNIQUE_FAMILY_PAGE } from "@/data/techniques";
+import { TECHNIQUE_FAMILY_PAGE } from "@/data/techniques";
 import { getCategoryTree } from "@/lib/blog";
 import { breadcrumbJsonLd, techniqueFamilyJsonLd } from "@/lib/blog/structured-data";
 import { buildPageMetadata } from "@/lib/seo/seo";
@@ -21,12 +22,15 @@ import { resolveCoverImage } from "@/lib/media/cover-image";
 import { FAMILY_IMAGES, SPACE_IMAGE_2 } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
+export const revalidate = 3600;
+
 interface TechniqueFamilyPageProps {
   params: Promise<{ family: string }>;
 }
 
-export function generateStaticParams() {
-  return TECHNIQUE_FAMILIES.map((family) => ({ family: family.slug }));
+export async function generateStaticParams() {
+  const families = await getTechniqueFamilies();
+  return families.map((family) => ({ family: family.slug }));
 }
 
 export async function generateMetadata({ params }: TechniqueFamilyPageProps): Promise<Metadata> {
