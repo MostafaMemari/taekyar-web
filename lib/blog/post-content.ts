@@ -3,6 +3,7 @@ import { r2PublicUrl } from "@/lib/media/r2-url";
 export interface TocItem {
   id: string;
   text: string;
+  level: number;
 }
 
 export function headingId(index: number): string {
@@ -91,10 +92,26 @@ export function parsePostHtml(value: unknown): string {
 
 export function injectHeadingIds(html: string): string {
   let index = 0;
-  return html.replace(/<h([1-4])(\s[^>]*)?>/g, (match) => {
+  return html.replace(/<h([1-4])(\s[^>]*)?>/g, (match, level: string, attrs = "") => {
     const id = headingId(index++);
-    return match.replace(/>$/, ` id="${id}">`);
+    const cleanAttrs = attrs.replace(/\sid\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i, "");
+    return `<h${level}${cleanAttrs} id="${id}">`;
   });
+}
+
+function decodeHeadingText(value: string): string {
+  return value
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&zwnj;/gi, "‌")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function getHeadings(html: string): TocItem[] {
@@ -104,8 +121,9 @@ export function getHeadings(html: string): TocItem[] {
   let index = 0;
 
   while ((match = pattern.exec(html)) !== null) {
-    const text = match[2].replace(/<[^>]*>/g, "").trim();
-    if (text) items.push({ id: headingId(index++), text });
+    const id = headingId(index++);
+    const text = decodeHeadingText(match[2]);
+    if (text) items.push({ id, text, level: Number(match[1]) });
   }
 
   return items;

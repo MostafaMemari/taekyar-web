@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import { ReferenceSectionHead } from "@/components/reference/reference-ui";
+import { ReferenceName, ReferenceSectionHead } from "@/components/reference/reference-ui";
 import { POST_LABELS } from "@/data/blog/post-config";
 import type { BlogPost } from "@/lib/blog";
 import type { TechniqueRecord } from "@/lib/techniques";
@@ -74,10 +74,7 @@ export function RelatedTechnique({ record }: { record: TechniqueRecord }) {
         title={POST_LABELS.techniqueTitle}
       />
       <Link href={record.href} className="ref-card ref-card-hover">
-        <h3>{record.item.name}</h3>
-        <span className="ref-kr-small" dir="ltr" aria-hidden="true">
-          {record.item.korean}
-        </span>
+        <ReferenceName name={record.item.name} korean={record.item.korean} />
         <p>{record.item.hint}</p>
         <span className="ref-meta mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-2">
           <span>{record.family.name}</span>

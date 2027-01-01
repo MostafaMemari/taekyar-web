@@ -115,7 +115,7 @@
 .space-ref .families{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .space-ref .family{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 18px;text-align:right;display:flex;flex-direction:column;gap:6px;min-height:196px;transition:transform .15s,border-color .15s;width:100%}
 .space-ref .family:hover{transform:translateY(-3px);border-color:var(--ink)}
-.space-ref .family .kr{font-size:.78rem;font-weight:600;line-height:1.4;color:var(--muted-text);opacity:.55;text-align:right}
+.space-ref .family-name{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}.space-ref .family .kr{font-size:.76rem;font-weight:600;line-height:1.4;color:var(--muted-text);opacity:.55;white-space:nowrap}
 .space-ref .family b{font-size:1.18rem;line-height:1.5}
 .space-ref .family p{color:var(--muted-text);font-size:.88rem;margin:0;line-height:1.75}
 .space-ref .family .ex{margin-top:auto;padding-top:12px;font-size:.83rem;font-weight:700;color:var(--blue)}
@@ -233,7 +233,7 @@
 .space-ref .related button{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--surface2);border:1px solid transparent;border-radius:16px;padding:14px 16px;min-height:60px}
 .space-ref .related button:hover{border-color:var(--ink)}
 .space-ref .related .kr{color:var(--muted-text);font-size:.85rem}
-.space-ref .related .kr-faint{font-size:.74rem;opacity:.55}
+.space-ref .related-name{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}.space-ref .related .kr-faint{font-size:.74rem;color:var(--muted-text);opacity:.55;white-space:nowrap}
 .space-ref .related .arr{margin-inline-start:auto;color:var(--red);font-weight:900;display:grid;place-items:center;width:34px;height:34px;flex:none;line-height:1;text-align:center}
 .space-ref .sticky-cta{position:sticky;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;background:var(--black-band);color:var(--on-black);border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow);margin:10px 0 50px}
 .space-ref .sticky-cta b{display:block;line-height:1.5}

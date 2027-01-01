@@ -14,6 +14,7 @@ interface PostHeaderProps {
 }
 
 export function PostHeader({ post, trail }: PostHeaderProps) {
+  const date = post.date ?? post.createdAt;
   const ancestors = trail.slice(0, -1);
   const crumbs = [
     { name: "خانه", path: "/" },
@@ -45,12 +46,10 @@ export function PostHeader({ post, trail }: PostHeaderProps) {
           <PenLine aria-hidden="true" className="size-4 text-[var(--red)]" />
           {POST_LABELS.author}
         </span>
-        {post.date ? (
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarDays aria-hidden="true" className="size-4 text-[var(--red)]" />
-            <time dateTime={post.date.toISOString()}>{formatFaDate(post.date)}</time>
-          </span>
-        ) : null}
+        <span className="inline-flex items-center gap-1.5">
+          <CalendarDays aria-hidden="true" className="size-4 text-[var(--red)]" />
+          <time dateTime={date.toISOString()}>{formatFaDate(date)}</time>
+        </span>
         {post.readTimeMinutes ? (
           <span className="inline-flex items-center gap-1.5">
             <Clock aria-hidden="true" className="size-4 text-[var(--red)]" />

@@ -1,7 +1,7 @@
 import prismaPackage from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
-import { seedReferenceArticle } from "./article-seed.ts";
+import { seedReferenceArticles } from "./article-seed.ts";
 import { seedTechniques } from "./technique-seed.ts";
 
 const { PrismaClient } = prismaPackage;
@@ -11,9 +11,9 @@ const prisma = new PrismaClient({
 });
 
 seedTechniques(prisma)
-  .then(async (count) => [count, await seedReferenceArticle(prisma)] as const)
+  .then(async (count) => [count, await seedReferenceArticles(prisma)] as const)
   .then(([count, article]) => {
-    console.log(`Reference seed completed: ${count} techniques, article ${article.slug}.`);
+    console.log(`Reference seed completed: ${count} techniques, articles ${article.length}.`);
   })
   .catch((error) => {
     console.error(error);

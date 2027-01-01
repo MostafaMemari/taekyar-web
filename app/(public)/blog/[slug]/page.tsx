@@ -18,13 +18,12 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { ReferenceCta } from "@/components/reference/reference-ui";
 import { BLOG_APP_CTA, POST_LAYOUT, RELATED_POSTS_COUNT } from "@/data/blog/post-config";
 import {
-  getBlogPosts,
   getCategoryAncestorsByPath,
   getPostBySlug,
   getPostComments,
+  getRelatedBlogPosts,
 } from "@/lib/blog";
 import { getHeadings } from "@/lib/blog/post-content";
-import { getRelatedPosts } from "@/lib/blog/related";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { categoryHref, postHref } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/seo";
@@ -75,15 +74,14 @@ export default async function PostPage({ params }: PostPageProps) {
   if (!post) notFound();
 
   const headings = getHeadings(post.content);
-  const [allPosts, comments, categoryAncestors, techniqueRecords, settings] =
+  const [relatedPosts, comments, categoryAncestors, techniqueRecords, settings] =
     await Promise.all([
-      getBlogPosts(),
+      getRelatedBlogPosts(post, RELATED_POSTS_COUNT),
       getPostComments(post.slug),
       getCategoryAncestorsByPath(post.categoryPath ?? ""),
       getTechniqueRecords(),
       getSiteSettings(),
     ]);
-  const relatedPosts = getRelatedPosts(allPosts, post.slug, post.category, RELATED_POSTS_COUNT);
   const relatedTechnique = findRelatedTechnique(post, techniqueRecords);
   const categoryTrail =
     post.category && post.categoryPath

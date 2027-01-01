@@ -63,6 +63,27 @@ export function ReferenceHero({
   );
 }
 
+export function ReferenceName({
+  name,
+  korean,
+  as: Heading = "h3",
+}: {
+  name: string;
+  korean?: string;
+  as?: "h2" | "h3";
+}) {
+  return (
+    <span className="ref-name">
+      <Heading>{name}</Heading>
+      {korean ? (
+        <span className="ref-kr-small" dir="ltr" aria-hidden="true">
+          {korean}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
 export function ReferenceSectionHead({
   eyebrow,
   title,

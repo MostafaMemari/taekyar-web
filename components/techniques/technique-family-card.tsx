@@ -4,6 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import type { TechniqueFamilyData } from "@/data/techniques";
 import { TECHNIQUE_CARD_TEXT } from "@/data/techniques";
 import { toFaDigits } from "@/lib/utils";
+import { ReferenceName } from "@/components/reference/reference-ui";
 
 export function TechniqueFamilyCard({ family }: { family: TechniqueFamilyData }) {
   const unitLabel =
@@ -14,13 +15,10 @@ export function TechniqueFamilyCard({ family }: { family: TechniqueFamilyData })
   return (
     <Link href={`/techniques/${family.slug}`} className="ref-card h-full">
       <span className="flex items-start justify-between gap-3">
-        <h2>{family.name}</h2>
+        <ReferenceName as="h2" name={family.name} korean={family.korean} />
         <span className="ref-tag shrink-0">
           {toFaDigits(family.items.length)} {unitLabel}
         </span>
-      </span>
-      <span className="ref-kr-small" dir="ltr">
-        {family.korean}
       </span>
       <span className="ref-meta">{family.group}</span>
       <p className="flex-1">{family.description}</p>

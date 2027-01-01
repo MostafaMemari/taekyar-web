@@ -9,9 +9,11 @@ export const BLOG_INDEX_LABELS = {
   filterNav: "دسته بندی مقاله‌ها",
   allCategories: "همه مقاله‌ها",
   latestTitle: "جدیدترین مقاله‌ها",
+  latestEyebrow: "تازه‌های مجله",
   articlesStat: "مقاله منتشرشده",
   categoriesStat: "دسته بندی",
   readTimeSuffix: "دقیقه مطالعه",
+  readAction: "خواندن مقاله",
   emptyTitle: "هنوز مقاله‌ای منتشر نشده",
   emptyState: "در این بخش هنوز مقاله‌ای نیست؛ مقاله‌های دیگر مجله را ببین.",
   resultsSuffix: "مقاله",
@@ -20,7 +22,36 @@ export const BLOG_INDEX_LABELS = {
   clearFilter: "نمایش همه مقاله‌ها",
   browseAction: "خواندن مقاله‌ها",
   techniquesAction: "مرجع فن‌ها",
+  categoryEyebrow: "دسته بندی",
+  searchEyebrow: "جستجو در مجله",
+  searchResultsPrefix: "نتیجه جستجو برای",
+  searchEmptyTitle: "مقاله‌ای پیدا نشد",
+  searchEmptyState:
+    "برای این عبارت مقاله‌ای در مجله نیست؛ عبارت کوتاه تری بنویس یا همه مقاله‌ها را ببین.",
+  categoryEmptyTitle: "در این دسته بندی هنوز مقاله‌ای نیست",
+  categoryEmptyState: "مقاله‌های این دسته بندی به زودی منتشر می‌شود؛ تا آن زمان بقیه مجله را بخوان.",
 };
+
+export const BLOG_SEARCH = {
+  label: "جستجوی مقاله",
+  placeholder: "نام فن، موضوع یا کلمه‌ای از مقاله را بنویس",
+  submit: "جستجو",
+  clear: "پاک کردن جستجو",
+} as const;
+
+export const BLOG_FEATURED = {
+  eyebrow: "مقاله ویژه",
+  sectionLabel: "مقاله ویژه مجله تک یار",
+  readAction: "خواندن مقاله ویژه",
+} as const;
+
+export const BLOG_CATEGORIES_SECTION = {
+  eyebrow: "دسته بندی‌های مجله",
+  title: "از کجا شروع می‌کنی؟",
+  description: "موضوعی را انتخاب کن و مقاله‌های همان بخش را یک جا بخوان.",
+  articlesSuffix: "مقاله",
+  viewAction: "دیدن مقاله‌ها",
+} as const;
 
 export const BLOG_PAGINATION = {
   postsPerPage: 6,

@@ -1,5 +1,10 @@
 import type { PrismaClient } from "@prisma/client";
 
+import { SEED_ARTICLES, type SeedArticle } from "./seed-data/articles.ts";
+
+const ARTICLE_SEED_VERSION = 1;
+const VERSION_PATTERN = /(?:^|,)taekyar-article-seed-v(\d+)(?=,|$)/;
+
 const ARTICLE_SLUG = "dollyo-chagi-complete-guide";
 
 const ARTICLE_CONTENT = `<p>دولیو چاگی، ضربه دورانی پا، یکی از شناخته شده ترین فن‌های تکواندو و ستون اصلی بسیاری از ترکیب‌های کیوروگی است. قدرت این ضربه فقط از پا نمی‌آید؛ از چرخش پای اتکا، انتقال لگن، زمان بندی و بازگشت سریع به گارد ساخته می‌شود. اگر این زنجیره درست کنار هم قرار بگیرد، ضربه هم سریع می‌شود، هم دقیق و هم برای زانوی شما امن تر.</p>
@@ -37,84 +42,149 @@ const ARTICLE_CONTENT = `<p>دولیو چاگی، ضربه دورانی پا، �
 <p>دولیو چاگی خوب، ضربه‌ای نیست که فقط بلند زده شود؛ ضربه‌ای است که در لحظه درست، با لگن چرخیده و بازگشت سریع اجرا شود. فرم را آهسته بسازید، اشتباه‌ها را یکی یکی اصلاح کنید و بعد سرعت را اضافه کنید. مسیر یادگیری و ترکیب های کاربردی این فن در <a href="/techniques/chagi/dollyo-chagi">صفحه دولیو چاگی</a> آماده است.</p>
 <p>منابع بررسی این مقاله: کتاب آموزشی کوکی وان، راهنمای داوری پومسه ورلد تکواندو و قوانین مسابقه کیوروگی ورلد تکواندو. برنامه تمرینی بالا پیشنهاد عمومی است و جای برنامه مربی شما را نمی‌گیرد.</p>`;
 
-export async function seedReferenceArticle(prisma: PrismaClient) {
+const LEGACY_ARTICLE = {
+  slug: ARTICLE_SLUG,
+  title: "آموزش دولیو چاگی؛ اجرای درست، اشتباه‌های رایج و برنامه تمرین",
+  excerpt: "دولیو چاگی را اصولی یاد بگیرید: اجرای گام به گام، چرخش لگن، چهار اشتباه رایج، تمرین اصلاحی و برنامه چهار هفته ای برای سرعت و دقت بیشتر.",
+  content: ARTICLE_CONTENT,
+  readTimeMinutes: 6,
+  categories: [
+    { name: "تکنیک‌ها", slug: "techniques", path: "techniques", description: "آموزش گام به گام فن‌های تکواندو، اشتباه‌های رایج و تمرین‌های اصلاحی." },
+    { name: "چاگی", slug: "chagi", path: "techniques/chagi", parentName: "تکنیک‌ها", description: "آموزش ضربات پا در تکواندو؛ از اجرای فنی تا ترکیب‌های کاربردی." },
+  ],
+  tags: ["دولیو چاگی", "آموزش تکواندو"],
+  seoTitle: "آموزش دولیو چاگی | اجرای درست و برنامه تمرین تک یار",
+  seoDescription: "آموزش کامل دولیو چاگی در تکواندو با اجرای گام به گام، اشتباه‌های رایج، تمرین اصلاحی و برنامه چهار هفته ای.",
+  keywords: "دولیو چاگی, آموزش دولیو چاگی, ضربه دورانی تکواندو, آموزش تکواندو",
+} satisfies SeedArticle;
+
+
+function cleanText(value: string): string {
+  return value.replaceAll("اً", "ا").replaceAll("هٔ", "ه");
+}
+
+function versionMarker(): string {
+  return `taekyar-article-seed-v${ARTICLE_SEED_VERSION}`;
+}
+
+function seededVersion(robotsTags: string | null | undefined): number | null {
+  const match = robotsTags?.match(VERSION_PATTERN);
+  return match ? Number(match[1]) : null;
+}
+
+function withVersionMarker(robotsTags: string | null | undefined): string {
+  const parts = (robotsTags ?? "")
+    .split(",")
+    .map((part) => part.trim())
+    .filter((part) => part && !part.startsWith("taekyar-article-seed-v"));
+  return [...parts, versionMarker()].join(",");
+}
+
+function tagSlug(name: string): string {
+  return name.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+}
+
+async function ensureCategories(prisma: PrismaClient, article: SeedArticle) {
+  const ids = new Map<string, number>();
+  const pending = [...article.categories];
+  while (pending.length > 0) {
+    const index = pending.findIndex((category) => !category.parentName || ids.has(category.parentName));
+    if (index < 0) throw new Error(`Category parent missing for ${article.slug}`);
+    const [category] = pending.splice(index, 1);
+    const existing =
+      (await prisma.category.findUnique({ where: { path: category.path } })) ??
+      (await prisma.category.findUnique({ where: { slug: category.slug } })) ??
+      (await prisma.category.findUnique({ where: { name: category.name } }));
+    const parentId = category.parentName ? ids.get(category.parentName) : undefined;
+    const row = existing ?? (await prisma.category.create({
+      data: {
+        name: cleanText(category.name),
+        slug: category.slug,
+        path: category.path,
+        parentId,
+        description: cleanText(category.description),
+      },
+    }));
+    ids.set(category.name, row.id);
+  }
+  return [...ids.values()];
+}
+
+async function ensureTags(prisma: PrismaClient, article: SeedArticle) {
+  const ids: number[] = [];
+  for (const name of article.tags) {
+    const existing = await prisma.tag.findUnique({ where: { name } });
+    const row = existing ?? (await prisma.tag.create({ data: { name: cleanText(name), slug: tagSlug(name) } }));
+    ids.push(row.id);
+  }
+  return ids;
+}
+
+async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
   const existing = await prisma.post.findUnique({
-    where: { slug: ARTICLE_SLUG },
-    select: { id: true, slug: true, title: true, excerpt: true, content: true },
+    where: { slug: article.slug },
+    select: { id: true, slug: true, title: true, excerpt: true, content: true, seo: { select: { robotsTags: true } } },
   });
   if (existing) {
-    const title = existing.title.replaceAll("اً", "ا");
-    const excerpt = existing.excerpt?.replaceAll("اً", "ا") ?? null;
-    const content = existing.content.replaceAll("اً", "ا");
-    if (title !== existing.title || excerpt !== existing.excerpt || content !== existing.content) {
-      await prisma.post.update({
-        where: { id: existing.id },
-        data: { title, excerpt, content },
-      });
+    const version = seededVersion(existing.seo?.robotsTags);
+    if (version === null || version >= ARTICLE_SEED_VERSION) {
+      if (typeof existing.content === "string") {
+        const title = cleanText(existing.title);
+        const excerpt = existing.excerpt ? cleanText(existing.excerpt) : null;
+        const content = cleanText(existing.content);
+        if (title !== existing.title || excerpt !== existing.excerpt || content !== existing.content) {
+          await prisma.post.update({ where: { id: existing.id }, data: { title, excerpt, content } });
+        }
+      }
+      return { id: existing.id, slug: existing.slug };
     }
-    return { id: existing.id, slug: existing.slug };
   }
-
-  const parentCategory = await prisma.category.upsert({
-    where: { name: "تکنیک‌ها" },
-    update: {},
-    create: {
-      name: "تکنیک‌ها",
-      slug: "techniques",
-      path: "techniques",
-      description: "آموزش گام به گام فن‌های تکواندو، اشتباه‌های رایج و تمرین‌های اصلاحی.",
-    },
-  });
-  const chagiCategory = await prisma.category.upsert({
-    where: { name: "چاگی" },
-    update: {},
-    create: {
-      name: "چاگی",
-      slug: "chagi",
-      path: `${parentCategory.path}/chagi`,
-      parentId: parentCategory.id,
-      description: "آموزش ضربات پا در تکواندو؛ از اجرای فنی تا ترکیب‌های کاربردی.",
-    },
-  });
-  const tags = await Promise.all(
-    [
-      { name: "دولیو چاگی", slug: "dollyo-chagi", description: "آموزش و تمرین ضربه دورانی دولیو چاگی." },
-      { name: "آموزش تکواندو", slug: "taekwondo-training", description: "راهنمای عملی یادگیری و تمرین تکواندو." },
-    ].map((tag) =>
-      prisma.tag.upsert({ where: { name: tag.name }, update: {}, create: tag }),
-    ),
-  );
+  const categoryIds = await ensureCategories(prisma, article);
+  const tagIds = await ensureTags(prisma, article);
   const now = new Date();
-  const post = await prisma.post.create({
-    data: {
-      slug: ARTICLE_SLUG,
-      title: "آموزش دولیو چاگی؛ اجرای درست، اشتباه‌های رایج و برنامه تمرین",
-      excerpt:
-        "دولیو چاگی را اصولی یاد بگیرید: اجرای گام به گام، چرخش لگن، چهار اشتباه رایج، تمرین اصلاحی و برنامه چهار هفته ای برای سرعت و دقت بیشتر.",
-      content: ARTICLE_CONTENT,
-      date: now,
-      readTimeMinutes: 6,
-      status: "PUBLISHED",
-      createdAt: now,
-      updatedAt: now,
-      categories: { connect: [{ id: parentCategory.id }, { id: chagiCategory.id }] },
-      tags: { connect: tags.map((tag) => ({ id: tag.id })) },
-    },
-    select: { id: true, slug: true },
-  });
-
+  const fields = {
+    title: cleanText(article.title),
+    excerpt: cleanText(article.excerpt),
+    content: cleanText(article.content),
+    readTimeMinutes: article.readTimeMinutes,
+    status: "PUBLISHED" as const,
+    deletedAt: null,
+  };
+  const post = existing
+    ? await prisma.post.update({
+        where: { id: existing.id },
+        data: { ...fields, categories: { set: categoryIds.map((id) => ({ id })) }, tags: { set: tagIds.map((id) => ({ id })) } },
+        select: { id: true, slug: true },
+      })
+    : await prisma.post.create({
+        data: { ...fields, slug: article.slug, date: now, createdAt: now, updatedAt: now, categories: { connect: categoryIds.map((id) => ({ id })) }, tags: { connect: tagIds.map((id) => ({ id })) } },
+        select: { id: true, slug: true },
+      });
   await prisma.seoMetadata.upsert({
     where: { postId: post.id },
-    update: {},
+    update: {
+      seoTitle: cleanText(article.seoTitle),
+      seoDescription: cleanText(article.seoDescription),
+      keywords: cleanText(article.keywords),
+      canonical: `/blog/${article.slug}`,
+      robotsTags: withVersionMarker(existing?.seo?.robotsTags),
+    },
     create: {
       postId: post.id,
-      seoTitle: "آموزش دولیو چاگی | اجرای درست و برنامه تمرین تک یار",
-      seoDescription:
-        "آموزش کامل دولیو چاگی در تکواندو با اجرای گام به گام، اشتباه‌های رایج، تمرین اصلاحی و برنامه چهار هفته ای.",
-      keywords: "دولیو چاگی, آموزش دولیو چاگی, ضربه دورانی تکواندو, آموزش تکواندو",
-      canonical: `/blog/${ARTICLE_SLUG}`,
+      seoTitle: cleanText(article.seoTitle),
+      seoDescription: cleanText(article.seoDescription),
+      keywords: cleanText(article.keywords),
+      canonical: `/blog/${article.slug}`,
+      robotsTags: versionMarker(),
     },
   });
-
   return post;
+}
+
+export async function seedReferenceArticles(prisma: PrismaClient) {
+  const seeded = [];
+  for (const article of [LEGACY_ARTICLE, ...SEED_ARTICLES]) {
+    seeded.push(await seedArticle(prisma, article));
+  }
+  return seeded;
 }

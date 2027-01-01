@@ -3,6 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ArchiveChips } from "@/components/blog/archive-chips";
+import { BlogSearch } from "@/components/blog/blog-search";
+import { CategoryCards } from "@/components/blog/category-cards";
+import { FeaturedPost } from "@/components/blog/featured-post";
 import { BlogIndexSkeleton } from "@/components/blog/loading-skeletons";
 import { BlogPagination } from "@/components/blog/pagination";
 import { PaginationScrollTop } from "@/components/blog/pagination-scroll-top";
@@ -13,45 +16,78 @@ import {
   ReferenceSectionHead,
 } from "@/components/reference/reference-ui";
 import {
+  BLOG_CATEGORIES_SECTION,
   BLOG_INDEX_INTRO,
   BLOG_INDEX_LABELS,
   BLOG_PAGINATION,
+  BLOG_SEARCH,
 } from "@/data/blog/index-page";
 import { BLOG_APP_CTA } from "@/data/blog/post-config";
 import {
+  buildArchiveHref,
   flattenPublicCategoryTree,
   getBlogPostsCount,
   getCategoryTree,
+  getFeaturedBlogPost,
   getPaginatedBlogPosts,
   getPaginatedPostsByCategory,
+  normalizeBlogQuery,
+  resolveArchivePage,
 } from "@/lib/blog";
+import type { PublicCategoryNode } from "@/lib/blog/categories";
 import { categoryHref } from "@/lib/routes";
 import { getSiteSettings } from "@/lib/site/site-settings";
 import { toFaDigits } from "@/lib/utils";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "مجله تک یار",
-  description:
-    "مقاله‌های آموزشی تکواندو در مجله تک یار؛ فن، پومسه، آمادگی جسمانی و مسابقه.",
-};
-
 interface BlogPageProps {
-  searchParams: Promise<{ category?: string; page?: string }>;
+  searchParams: Promise<{ category?: string; page?: string; q?: string }>;
 }
 
-function resolvePage(value?: string): number {
-  const parsed = Number(value);
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
+function findActiveCategory(
+  categories: PublicCategoryNode[],
+  value: string | undefined,
+): PublicCategoryNode | null {
+  if (!value) return null;
+  return (
+    categories.find(
+      (category) =>
+        category.name === value || category.slug === value || category.path === value,
+    ) ?? null
+  );
 }
 
-function buildPageHref(activeCategory: string | null, page: number): string {
-  const params = new URLSearchParams();
-  if (activeCategory) params.set("category", activeCategory);
-  if (page > 1) params.set("page", String(page));
-  const query = params.toString();
-  return query ? `/blog?${query}` : "/blog";
+export async function generateMetadata({ searchParams }: BlogPageProps): Promise<Metadata> {
+  const { category, page, q } = await searchParams;
+  const query = normalizeBlogQuery(q);
+  const requestedPage = resolveArchivePage(page);
+  const categoryTree = await getCategoryTree();
+  const activeCategory = findActiveCategory(
+    flattenPublicCategoryTree(categoryTree).map(({ item }) => item),
+    category,
+  );
+
+  const baseTitle = query
+    ? `${BLOG_INDEX_LABELS.searchResultsPrefix} «${query}» در ${BLOG_INDEX_INTRO.title}`
+    : activeCategory
+      ? `${activeCategory.name} در ${BLOG_INDEX_INTRO.title}`
+      : BLOG_INDEX_INTRO.title;
+  const title =
+    requestedPage > 1
+      ? `${baseTitle} · ${BLOG_INDEX_LABELS.pageLabel} ${toFaDigits(requestedPage)}`
+      : baseTitle;
+
+  return {
+    title,
+    description:
+      "مقاله‌های آموزشی تکواندو در مجله تک یار؛ فن، پومسه، آمادگی جسمانی و مسابقه.",
+    alternates: {
+      canonical:
+        !query && activeCategory ? categoryHref(activeCategory.path) : "/blog",
+    },
+    ...(query ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default function BlogPage({ searchParams }: BlogPageProps) {
@@ -63,8 +99,9 @@ export default function BlogPage({ searchParams }: BlogPageProps) {
 }
 
 async function BlogIndex({ searchParams }: BlogPageProps) {
-  const { category, page } = await searchParams;
-  const requestedPage = resolvePage(page);
+  const { category, page, q } = await searchParams;
+  const query = normalizeBlogQuery(q);
+  const requestedPage = resolveArchivePage(page);
 
   const [categoryTree, totalArticles, settings] = await Promise.all([
     getCategoryTree(),
@@ -72,20 +109,23 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
     getSiteSettings(),
   ]);
   const allCategories = flattenPublicCategoryTree(categoryTree).map(({ item }) => item);
-  const activeCategory = category
-    ? (allCategories.find((item) => item.name === category) ?? null)
-    : null;
+  const activeCategory = findActiveCategory(allCategories, category);
+  const isDefaultView = !query && !activeCategory;
+
+  const featuredPost = isDefaultView ? await getFeaturedBlogPost() : null;
 
   const fetchPage = (targetPage: number) =>
     activeCategory
       ? getPaginatedPostsByCategory(
           { id: activeCategory.id, path: activeCategory.path },
-          { page: targetPage, perPage: BLOG_PAGINATION.postsPerPage },
+          { page: targetPage, perPage: BLOG_PAGINATION.postsPerPage, query },
         )
       : getPaginatedBlogPosts({
           category: null,
           page: targetPage,
           perPage: BLOG_PAGINATION.postsPerPage,
+          query,
+          excludeId: featuredPost?.id,
         });
 
   const firstFetch = await fetchPage(requestedPage);
@@ -98,15 +138,32 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
   const chips = [
     {
       name: BLOG_INDEX_LABELS.allCategories,
-      path: "/blog",
+      path: buildArchiveHref("/blog", { query }),
       active: !activeCategory,
     },
-    ...categoryTree.map((node) => ({
-      name: node.name,
-      path: categoryHref(node.path),
-      active: activeCategory?.id === node.id,
-    })),
+    ...categoryTree
+      .filter((node) => node.postCount > 0 || node.id === activeCategory?.id)
+      .map((node) => ({
+        name: node.name,
+        path: buildArchiveHref("/blog", { query, category: node.name }),
+        active: activeCategory?.id === node.id,
+      })),
   ];
+
+  const sectionEyebrow = query
+    ? BLOG_INDEX_LABELS.searchEyebrow
+    : activeCategory
+      ? BLOG_INDEX_LABELS.categoryEyebrow
+      : BLOG_INDEX_LABELS.latestEyebrow;
+  const sectionTitle = query
+    ? `${BLOG_INDEX_LABELS.searchResultsPrefix} «${query}»`
+    : activeCategory
+      ? activeCategory.name
+      : BLOG_INDEX_LABELS.latestTitle;
+
+  const showFeatured = featuredPost !== null && currentPage === 1;
+  const hideEmptyGrid = showFeatured && visiblePosts.length === 0 && totalCount === 0;
+  const rootCategories = categoryTree.filter((node) => node.postCount > 0);
 
   return (
     <div id="archive-top" className="wrap ref-page scroll-mt-24">
@@ -122,31 +179,47 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
           ...(totalArticles > 0
             ? [{ value: toFaDigits(totalArticles), label: BLOG_INDEX_LABELS.articlesStat }]
             : []),
-          ...(allCategories.length > 0
+          ...(rootCategories.length > 0
             ? [
                 {
-                  value: toFaDigits(allCategories.length),
+                  value: toFaDigits(rootCategories.length),
                   label: BLOG_INDEX_LABELS.categoriesStat,
                 },
               ]
             : []),
         ]}
       >
+        <BlogSearch
+          action="/blog"
+          query={query}
+          category={activeCategory?.name}
+          variant="hero"
+        />
         <div className="ref-actions">
           <Link href="#articles" className="btn btn-red">
             {BLOG_INDEX_LABELS.browseAction}
           </Link>
-          <Link href="/techniques" className="btn border border-white/40 text-white hover:bg-white/10">
+          <Link
+            href="/techniques"
+            className="btn border border-white/40 text-white hover:bg-white/10"
+          >
             {BLOG_INDEX_LABELS.techniquesAction}
           </Link>
         </div>
       </ReferenceHero>
 
+      {showFeatured && featuredPost ? (
+        <div className="mb-10">
+          <FeaturedPost post={featuredPost} />
+        </div>
+      ) : null}
+
       <div id="articles" className="scroll-mt-24">
         <ReferenceSectionHead
-          title={activeCategory ? activeCategory.name : BLOG_INDEX_LABELS.latestTitle}
+          eyebrow={sectionEyebrow}
+          title={sectionTitle}
           action={
-            activeCategory ? (
+            activeCategory || query ? (
               <Link href="/blog" className="ref-tag">
                 {BLOG_INDEX_LABELS.clearFilter}
               </Link>
@@ -156,8 +229,9 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
 
         <div className="ref-toolbar">
           <ArchiveChips label={BLOG_INDEX_LABELS.filterNav} chips={chips} />
-          <p className="ref-meta">
+          <p className="ref-meta" role="status">
             {toFaDigits(totalCount)} {BLOG_INDEX_LABELS.resultsSuffix}
+            {activeCategory ? <> · {activeCategory.name}</> : null}
             {totalPages > 1 ? (
               <>
                 {" · "}
@@ -165,17 +239,82 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
                 {BLOG_INDEX_LABELS.pageOfLabel} {toFaDigits(totalPages)}
               </>
             ) : null}
+            {query ? (
+              <>
+                {" · "}
+                <Link
+                  href={buildArchiveHref("/blog", { category: activeCategory?.name })}
+                  className="ref-meta-link"
+                >
+                  {BLOG_SEARCH.clear}
+                </Link>
+              </>
+            ) : null}
           </p>
         </div>
 
-        <PostGrid posts={visiblePosts} />
+        {hideEmptyGrid ? null : (
+          <PostGrid
+            posts={visiblePosts}
+            emptyTitle={
+              query
+                ? BLOG_INDEX_LABELS.searchEmptyTitle
+                : activeCategory
+                  ? BLOG_INDEX_LABELS.categoryEmptyTitle
+                  : BLOG_INDEX_LABELS.emptyTitle
+            }
+            emptyDescription={
+              query
+                ? BLOG_INDEX_LABELS.searchEmptyState
+                : activeCategory
+                  ? BLOG_INDEX_LABELS.categoryEmptyState
+                  : BLOG_INDEX_LABELS.emptyState
+            }
+            emptyAction={
+              query || activeCategory ? (
+                <>
+                  {query ? (
+                    <Link
+                      href={buildArchiveHref("/blog", {
+                        category: activeCategory?.name,
+                      })}
+                      className="btn btn-ink"
+                    >
+                      {BLOG_SEARCH.clear}
+                    </Link>
+                  ) : null}
+                  <Link href="/blog" className="btn btn-ghost">
+                    {BLOG_INDEX_LABELS.allCategories}
+                  </Link>
+                </>
+              ) : undefined
+            }
+          />
+        )}
 
         <BlogPagination
           currentPage={currentPage}
           totalPages={totalPages}
-          hrefFor={(targetPage) => buildPageHref(activeCategory?.name ?? null, targetPage)}
+          hrefFor={(targetPage) =>
+            buildArchiveHref("/blog", {
+              query,
+              category: activeCategory?.name,
+              page: targetPage,
+            })
+          }
         />
       </div>
+
+      {rootCategories.length > 0 ? (
+        <section className="ref-section">
+          <ReferenceSectionHead
+            eyebrow={BLOG_CATEGORIES_SECTION.eyebrow}
+            title={BLOG_CATEGORIES_SECTION.title}
+            description={BLOG_CATEGORIES_SECTION.description}
+          />
+          <CategoryCards categories={rootCategories} query={query} />
+        </section>
+      ) : null}
 
       <ReferenceCta
         title={BLOG_APP_CTA.title}

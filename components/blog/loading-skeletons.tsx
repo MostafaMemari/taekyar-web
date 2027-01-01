@@ -52,6 +52,7 @@ function ArchiveSkeleton() {
           <Skeleton className="h-9 w-20 bg-white/20" />
           <Skeleton className="h-9 w-20 bg-white/20" />
         </div>
+        <Skeleton className="mt-7 h-14 w-full max-w-xl rounded-2xl bg-white/15" />
       </div>
       <div aria-hidden="true" className="ref-toolbar">
         <div className="flex flex-wrap gap-2">

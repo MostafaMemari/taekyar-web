@@ -108,11 +108,11 @@ export function SpaceHome({
         <div><h2>خانواده‌های فن</h2><p>تکواندو را مثل یک زبان یاد بگیر: اول خانواده‌ها، بعد جمله‌سازی در پومسه و کیوروگی.</p></div>
       </div>
       <div className="families">
-        <Link className="family" href="/techniques/chagi"><b>چاگی — ضربه‌های پا</b><span className="kr" dir="ltr">차기</span><p>قلب تکواندو؛ از آپ چاگی تا ضربه‌های پرشی و چرخشی.</p><span className="ex">دولیو چاگی · آپ چاگی · یوپ چاگی</span></Link>
-        <Link className="family" href="/techniques/maki"><b>ماکی — دفاع‌ها</b><span className="kr" dir="ltr">막기</span><p>دفاع پایین، میانی و بالا؛ پایه هر پومسه و آزمون.</p><span className="ex">آره ماکی · مومتونگ ماکی · اولگول ماکی</span></Link>
-        <Link className="family" href="/techniques/jirugi"><b>جیروگی — ضربه‌های دست</b><span className="kr" dir="ltr">지르기</span><p>مشت مستقیم و تکنیک‌های دست در فرم و مبارزه.</p><span className="ex">مومتونگ جیروگی · اولگول جیروگی</span></Link>
-        <Link className="family" href="/techniques/seogi"><b>ایستادن‌ها</b><span className="kr" dir="ltr">서기</span><p>تعادل و قدرت از پا شروع می‌شود؛ سوگی‌های اصلی را بشناس.</p><span className="ex">آپ سوگی · آپ‌کوبی · دویت‌کوبی</span></Link>
-        <Link className="family" href="/techniques/poomsae"><b>پومسه</b><span className="kr" dir="ltr">품새</span><p>فرم‌های تگوک و دان، حرکت‌به‌حرکت با نقشه اجرا.</p><span className="ex">تگوک ۱ تا ۸ · کوریو · کومگانگ</span></Link>
+        <Link className="family" href="/techniques/chagi"><span className="family-name"><b>چاگی — ضربه‌های پا</b><span className="kr" dir="ltr">차기</span></span><p>قلب تکواندو؛ از آپ چاگی تا ضربه‌های پرشی و چرخشی.</p><span className="ex">دولیو چاگی · آپ چاگی · یوپ چاگی</span></Link>
+        <Link className="family" href="/techniques/maki"><span className="family-name"><b>ماکی — دفاع‌ها</b><span className="kr" dir="ltr">막기</span></span><p>دفاع پایین، میانی و بالا؛ پایه هر پومسه و آزمون.</p><span className="ex">آره ماکی · مومتونگ ماکی · اولگول ماکی</span></Link>
+        <Link className="family" href="/techniques/jirugi"><span className="family-name"><b>جیروگی — ضربه‌های دست</b><span className="kr" dir="ltr">지르기</span></span><p>مشت مستقیم و تکنیک‌های دست در فرم و مبارزه.</p><span className="ex">مومتونگ جیروگی · اولگول جیروگی</span></Link>
+        <Link className="family" href="/techniques/seogi"><span className="family-name"><b>ایستادن‌ها</b><span className="kr" dir="ltr">서기</span></span><p>تعادل و قدرت از پا شروع می‌شود؛ سوگی‌های اصلی را بشناس.</p><span className="ex">آپ سوگی · آپ‌کوبی · دویت‌کوبی</span></Link>
+        <Link className="family" href="/techniques/poomsae"><span className="family-name"><b>پومسه</b><span className="kr" dir="ltr">품새</span></span><p>فرم‌های تگوک و دان، حرکت‌به‌حرکت با نقشه اجرا.</p><span className="ex">تگوک ۱ تا ۸ · کوریو · کومگانگ</span></Link>
       </div>
 
       <div style={{height: "26px"}}></div>

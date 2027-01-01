@@ -15,6 +15,8 @@ export function TocList({ items, activeId }: { items: TocItem[]; activeId: strin
                 aria-current={active ? "true" : undefined}
                 className={cn(
                   "flex min-h-11 items-start gap-2.5 rounded-xl px-2.5 py-2 text-[13px] leading-6 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--blue)]/50",
+                  item.level >= 4 && "ms-6",
+                  item.level === 3 && "ms-3",
                   active
                     ? "bg-[var(--surface2)] font-extrabold text-[var(--red)]"
                     : "font-medium text-[var(--muted-text)] hover:bg-[var(--surface2)] hover:text-[var(--ink)]",

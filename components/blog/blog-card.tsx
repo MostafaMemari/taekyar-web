@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Newspaper } from "lucide-react";
+import { ArrowLeft, Newspaper } from "lucide-react";
 
 import { BLOG_INDEX_LABELS } from "@/data/blog/index-page";
 import type { BlogPost } from "@/lib/blog";
@@ -8,12 +8,17 @@ import { r2PublicUrl } from "@/lib/media/r2-url";
 import { categoryHref, postHref } from "@/lib/routes";
 import { formatFaDate, toFaDigits } from "@/lib/utils";
 
-export function BlogCard({ post }: { post: BlogPost }) {
+interface BlogCardProps {
+  post: BlogPost;
+  titleAs?: "h2" | "h3";
+}
+
+export function BlogCard({ post, titleAs: Title = "h3" }: BlogCardProps) {
   const cover = post.coverImage ?? post.categoryImage;
-  const hasMeta = Boolean(post.date || post.readTimeMinutes);
+  const date = post.date ?? post.createdAt;
 
   return (
-    <article className="article ref-card-hover relative h-full transition-[transform,border-color] duration-150">
+    <article className="article ref-article-card ref-card-hover relative h-full">
       {cover ? (
         <Image
           src={r2PublicUrl(cover)}
@@ -24,11 +29,9 @@ export function BlogCard({ post }: { post: BlogPost }) {
           sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 380px"
         />
       ) : (
-        <div
-          aria-hidden="true"
-          className="flex aspect-[16/8] w-full items-center justify-center bg-[var(--surface2)] text-[var(--muted-text)] min-[921px]:aspect-[16/9.5]"
-        >
+        <div aria-hidden="true" className="ref-article-placeholder">
           <Newspaper className="size-10" />
+          {post.category ? <span>{post.category}</span> : null}
         </div>
       )}
 
@@ -39,27 +42,30 @@ export function BlogCard({ post }: { post: BlogPost }) {
           </Link>
         ) : null}
 
-        <h3>
+        <Title>
           <Link
             href={postHref(post.slug)}
             className="line-clamp-2 rounded-sm before:absolute before:inset-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--blue)]/50"
           >
             {post.title}
           </Link>
-        </h3>
+        </Title>
 
         {post.excerpt ? <p className="line-clamp-2">{post.excerpt}</p> : null}
 
-        {hasMeta ? (
-          <div className="foot">
-            {post.date ? <span>{formatFaDate(post.date)}</span> : <span aria-hidden="true" />}
-            {post.readTimeMinutes ? (
-              <span>
-                {toFaDigits(post.readTimeMinutes)} {BLOG_INDEX_LABELS.readTimeSuffix}
-              </span>
-            ) : null}
-          </div>
-        ) : null}
+        <div className="foot">
+          <time dateTime={date.toISOString()}>{formatFaDate(date)}</time>
+          {post.readTimeMinutes ? (
+            <span>
+              {toFaDigits(post.readTimeMinutes)} {BLOG_INDEX_LABELS.readTimeSuffix}
+            </span>
+          ) : (
+            <span className="ref-article-action" aria-hidden="true">
+              {BLOG_INDEX_LABELS.readAction}
+              <ArrowLeft className="size-4" />
+            </span>
+          )}
+        </div>
       </div>
     </article>
   );

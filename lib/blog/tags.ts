@@ -5,7 +5,11 @@ export const getTags = cache(async () => {
   try {
     return await prisma.tag.findMany({
       orderBy: { name: "asc" },
-      include: { _count: { select: { posts: true } } },
+      include: {
+        _count: {
+          select: { posts: { where: { status: "PUBLISHED", deletedAt: null } } },
+        },
+      },
     });
   } catch {
     return [];

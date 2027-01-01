@@ -3,6 +3,7 @@ import { ChevronLeft } from "lucide-react";
 
 import type { TechniqueItem } from "@/data/techniques";
 import { TECHNIQUE_CARD_TEXT } from "@/data/techniques";
+import { ReferenceName } from "@/components/reference/reference-ui";
 
 export interface TechniqueCardItem {
   item: TechniqueItem;
@@ -23,11 +24,8 @@ export function TechniqueCard({
   return (
     <Link href={`/techniques/${familySlug}/${item.slug}`} className="ref-card h-full">
       <span className="flex items-start justify-between gap-3">
-        <h3>{item.name}</h3>
+        <ReferenceName name={item.name} korean={item.korean} />
         <span className="ref-tag shrink-0">{showFamily ? familyName : familyGroup}</span>
-      </span>
-      <span className="ref-kr-small" dir="ltr">
-        {item.korean}
       </span>
       <span className="ref-meta">
         <span dir="ltr">{item.latin}</span>
