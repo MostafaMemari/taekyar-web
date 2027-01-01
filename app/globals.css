@@ -234,6 +234,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
   }
   html {
     @apply font-sans scroll-smooth;
@@ -593,4 +594,14 @@ html[data-taekyar-theme="dark"] .theme-light:not(.theme-admin) {
 }
 html[data-taekyar-theme="dark"] [data-slot="toast"] {
   background: #16181d;
+}
+
+@media (pointer: coarse) {
+  main button,
+  main a,
+  main input,
+  main select,
+  main textarea {
+    min-height: 44px;
+  }
 }
