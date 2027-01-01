@@ -20,7 +20,6 @@ const SPACE_COVERS: Record<string, string> = {
 export function resolveCoverImage(value: string | null | undefined): string | null {
   if (!value) return null;
   if (value.startsWith("space:")) return SPACE_COVERS[value] ?? null;
-  if (/^(https?:|data:|\/)/.test(value)) return value;
   return r2PublicUrl(value);
 }
 

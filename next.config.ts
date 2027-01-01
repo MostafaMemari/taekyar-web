@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { DEFAULT_R2_PUBLIC_URL, r2PublicBase } from "./lib/media/r2-url";
+
 const nextConfig: NextConfig = {
   serverExternalPackages: ["svg-captcha"],
   experimental: {
@@ -8,13 +10,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       ...new Set(
-        [
-          "https://pub-9647e65a458f459dabe85731843886b4.r2.dev",
-          process.env.NEXT_PUBLIC_R2_PUBLIC_URL,
-          process.env.R2_PUBLIC_URL,
-        ]
-          .filter((value): value is string => Boolean(value?.trim()))
-          .map((value) => new URL(value).hostname),
+        [DEFAULT_R2_PUBLIC_URL, r2PublicBase()].map(
+          (value) => new URL(value).hostname,
+        ),
       ),
     ].map((hostname) => ({ protocol: "https" as const, hostname })),
   },
