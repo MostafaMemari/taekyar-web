@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, Inbox, LoaderCircle, Search, Upload } from "luci
 import { useMediaUpload } from "./hooks/use-media-upload";
 import { MediaGrid } from "./media-grid";
 import { listMediaAction } from "@/lib/admin-actions";
+import { invalidateDashboardMedia } from "@/lib/client-cache/media-cache";
 import { swrKeys } from "@/lib/client-cache/swr-keys";
 import { Button } from "@/components/ui/button";
 import {
@@ -68,6 +69,7 @@ export function MediaPicker({
   } = useSWR(
     open ? swrKeys.dashboardMedia(submittedQuery, page) : null,
     ([, currentQuery, currentPage]) => listMediaAction({ query: currentQuery, page: currentPage }),
+    { keepPreviousData: true, revalidateOnFocus: true },
   );
   const loadFailed = Boolean(loadError);
   const { mutate: mutateMediaCache } = useSWRConfig();
@@ -93,11 +95,7 @@ export function MediaPicker({
     setSubmittedQuery("");
     setPage(1);
     setSelectedKey(keys[0] ?? null);
-    void mutateMediaCache(
-      (key) => Array.isArray(key) && key[0] === "dashboard-media",
-      undefined,
-      { revalidate: true },
-    );
+    void invalidateDashboardMedia(mutateMediaCache);
   }
 
   function handleSearch(event: React.FormEvent) {

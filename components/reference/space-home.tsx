@@ -12,6 +12,8 @@ import { APP_SCREEN_IMAGE, SPACE_IMAGE_1, SPACE_IMAGE_2 } from "@/lib/media/refe
 import { HOME_ARTICLE_FALLBACK, type HomeArticle } from "@/data/blog/home-articles";
 import { resolveCoverImage } from "@/lib/media/cover-image";
 import { toFaDigits } from "@/lib/utils";
+import { usePublicSearch } from "@/hooks/use-public-search";
+import type { PublicSearchResult } from "@/lib/search/public-search-types";
 import { useSpaceToast } from "./space-shell";
 
 export function SpaceHome({
@@ -35,20 +37,32 @@ export function SpaceHome({
   const [belt, setBelt] = useState(1);
 
   const q = query.trim();
-  const hits = q
-    ? techniques.filter((t) => t.name.includes(q) || t.kr.includes(q) || t.fam.includes(q))
+  const localHits: PublicSearchResult[] = q
+    ? techniques
+        .filter((t) => t.name.includes(q) || t.kr.includes(q) || t.fam.includes(q))
+        .slice(0, 8)
+        .map((t) => ({
+          id: `technique:${t.href ?? t.name}`,
+          kind: "technique",
+          title: t.name,
+          subtitle: t.kr,
+          badge: t.fam,
+          href: t.href ?? "",
+        }))
     : [];
+  const { results: remoteHits, isLoading: searchLoading } = usePublicSearch(query, "all");
+  const hits = remoteHits.length > 0 ? remoteHits : localHits;
 
-  function openTechnique(t: TechniqueSearchItem) {
+  function openTechnique(t: PublicSearchResult) {
     setSearchOpen(false);
     if (t.href) router.push(t.href);
-    else toast(`صفحه «${t.name}» در نمونه اولیه هنوز آماده نیست.`);
+    else toast(`صفحه «${t.title}» در نمونه اولیه هنوز آماده نیست.`);
   }
 
   function submitSearch() {
     if (!q) return;
-    const hit = techniques.find((t) => t.name.includes(q) || t.kr.includes(q) || t.fam.includes(q));
-    if (hit && hit.href) router.push(hit.href);
+    const hit = hits.find((t) => t.href);
+    if (hit) router.push(hit.href);
     else setSearchOpen(true);
   }
 
@@ -62,12 +76,12 @@ export function SpaceHome({
         <p className="lead">از اولین چاگی تا آزمون دان؛ فن ها، پومسه، کمربندها و برنامه تمرین را قدم به قدم یاد بگیر و تمرین روزانه ات را با اپ تک یار ادامه بده.</p>
         <form className="searchbox" onSubmit={(e) => { e.preventDefault(); submitSearch(); }} onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }}>
           <div className="field">
-            <input id="searchInput" type="search" placeholder="دنبال کدام فنی؟ مثلا آپ چاگی…" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
+            <input id="searchInput" type="search" placeholder="دنبال کدام فن یا مقاله ای؟ مثلا آپ چاگی…" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
             <button className="btn btn-ink" id="searchBtn" type="submit">جستجو</button>
           </div>
           <div className={`results${searchOpen && query.trim() ? " show" : ""}`} id="searchResults">
-            {query.trim() && hits.length === 0 ? <div className="empty">فنی با این نام پیدا نشد؛ نام دیگری امتحان کن.</div> : hits.map((t) => (
-              <button key={t.name} type="button" onClick={() => openTechnique(t)}><span className="nm">{t.name}</span><span className="kr">{t.kr}</span><span className="fam">{t.fam}</span></button>
+            {query.trim() && hits.length === 0 ? <div className="empty">{searchLoading ? "در حال جستجو" : "فن یا مقاله ای با این نام پیدا نشد؛ نام دیگری امتحان کن."}</div> : hits.map((t) => (
+              <button key={t.id} type="button" onClick={() => openTechnique(t)}><span className="nm">{t.title}</span><span className="kr">{t.subtitle}</span><span className="fam">{t.badge}</span></button>
             ))}
           </div>
         </form>

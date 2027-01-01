@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, Mail, Menu, Moon, Send, Sun, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import "./space.css";
 import "./reference-pages.css";
 import { InstagramIcon, XIcon, YoutubeIcon } from "@/components/shared/icons";
@@ -13,6 +13,7 @@ import type { MenuItemNode } from "@/lib/site/menu";
 import { Badge } from "@/components/ui/badge";
 import { useTodayPractice } from "@/hooks/use-today-practice";
 import { useThemeStore } from "@/lib/stores/theme-store";
+import { useUiStore } from "@/lib/stores/ui-store";
 import { toFaDigits } from "@/lib/utils";
 
 const SOCIAL_ICONS = { instagram: InstagramIcon, telegram: Send, youtube: YoutubeIcon, x: XIcon } as const;
@@ -49,10 +50,8 @@ function flattenMenu(items: MenuItemNode[] | undefined, fallback: readonly { hre
   return flat;
 }
 
-const ToastContext = createContext<(message: string) => void>(() => {});
-
 export function useSpaceToast() {
-  return useContext(ToastContext);
+  return useUiStore((state) => state.showPublicToast);
 }
 
 export function SpaceShell({
@@ -85,11 +84,17 @@ export function SpaceShell({
   const mobileNav = flattenMenu(mobileMenu, desktopNav);
   const footerQuick = flattenMenu(footerQuickMenu, FOOTER_QUICK);
   const footerBlog = flattenMenu(footerBlogMenu, FOOTER_BLOG);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const menuOpen = useUiStore((state) => state.publicMenuOpen);
+  const setMenuOpen = useUiStore((state) => state.setPublicMenuOpen);
+  const toggleMenu = useUiStore((state) => state.togglePublicMenu);
+  const toast = useUiStore((state) => state.publicToast);
   const todayItems = useTodayPractice();
   const todayCount = todayItems?.length ?? null;
   const theme = useThemeStore((state) => state.theme);
   const toggleTheme = useThemeStore((state) => state.toggleTheme);
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname, setMenuOpen]);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
@@ -97,18 +102,9 @@ export function SpaceShell({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = previousOverflow; };
-  }, [menuOpen]);
-  const [toast, setToast] = useState("");
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const showToast = useCallback((message: string) => {
-    setToast(message);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setToast(""), 3200);
-  }, []);
+  }, [menuOpen, setMenuOpen]);
 
   return (
-    <ToastContext.Provider value={showToast}>
       <div className="space-ref" data-theme={theme}>
         <header className="site-header">
           <div className="wrap hbar">
@@ -145,7 +141,7 @@ export function SpaceShell({
               </Link>
               {appDownloadUrl ? <a className="btn btn-red header-cta" href={appDownloadUrl} target="_blank" rel="noopener noreferrer">دانلود تک یار</a> : <Link className="btn btn-red header-cta" href="/app">دانلود تک یار</Link>}
               <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
-              <button className="burger" type="button" aria-label={menuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={menuOpen} aria-controls="mainNav" onClick={() => setMenuOpen((v) => !v)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+              <button className="burger" type="button" aria-label={menuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={menuOpen} aria-controls="mainNav" onClick={toggleMenu}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
             </div>
           </div>
         </header>
@@ -236,6 +232,5 @@ export function SpaceShell({
         </footer>
         <div className={`toast${toast ? " show" : ""}`} role="status">{toast}</div>
       </div>
-    </ToastContext.Provider>
   );
 }

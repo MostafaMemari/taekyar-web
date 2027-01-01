@@ -8,6 +8,7 @@ import { SidebarNavSection } from "@/components/dashboard/layout/sidebar-nav-sec
 import { Logo } from "@/components/layout/header/logo";
 import { BeltDivider } from "@/components/shared/belt-divider";
 import { Button } from "@/components/ui/button";
+import { usePendingComments } from "@/hooks/use-pending-comments";
 import { DASHBOARD_LABELS, DASHBOARD_NAV_PRIMARY, DASHBOARD_NAV_SECTIONS } from "@/data/dashboard/ui";
 import { logout } from "@/lib/admin-actions";
 
@@ -29,6 +30,7 @@ export function DashboardSidebar({
   onNavigate,
 }: DashboardSidebarProps) {
   const pathname = usePathname();
+  const livePendingCount = usePendingComments(pendingCount);
   const initial = username.trim().charAt(0).toUpperCase() || "م";
 
   return (
@@ -49,7 +51,7 @@ export function DashboardSidebar({
         <SidebarNavSection
           items={[DASHBOARD_NAV_PRIMARY]}
           pathname={pathname}
-          pendingCount={pendingCount}
+          pendingCount={livePendingCount}
           onNavigate={onNavigate}
         />
         {DASHBOARD_NAV_SECTIONS.map((section) => (
@@ -58,7 +60,7 @@ export function DashboardSidebar({
             label={section.label}
             items={section.items}
             pathname={pathname}
-            pendingCount={pendingCount}
+            pendingCount={livePendingCount}
             onNavigate={onNavigate}
           />
         ))}

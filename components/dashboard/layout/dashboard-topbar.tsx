@@ -11,8 +11,10 @@ import { DashboardSidebar } from "@/components/dashboard/layout/dashboard-sideba
 import { DashboardUserMenu } from "@/components/dashboard/layout/dashboard-user-menu";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { usePendingComments } from "@/hooks/use-pending-comments";
 import { DASHBOARD_LABELS } from "@/data/dashboard/ui";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { useUiStore } from "@/lib/stores/ui-store";
 import { resolveDashboardTitle } from "@/lib/dashboard/dashboard-navigation";
 import { toFaDigits } from "@/lib/utils";
 
@@ -32,7 +34,9 @@ export function DashboardTopbar({
   pendingCount = 0,
 }: DashboardTopbarProps) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const livePendingCount = usePendingComments(pendingCount);
+  const open = useUiStore((state) => state.dashboardMenuOpen);
+  const setOpen = useUiStore((state) => state.setDashboardMenuOpen);
   const isDesktop = useMediaQuery("(min-width: 64rem)");
   const [wasDesktop, setWasDesktop] = useState(isDesktop);
   const title = resolveDashboardTitle(pathname);
@@ -70,7 +74,7 @@ export function DashboardTopbar({
               siteName={siteName}
               logoImage={logoImage}
               logoImageAlt={logoImageAlt}
-              pendingCount={pendingCount}
+              pendingCount={livePendingCount}
               onNavigate={() => setOpen(false)}
             />
           </SheetContent>
@@ -83,12 +87,12 @@ export function DashboardTopbar({
         <div className="flex shrink-0 items-center gap-1.5">
           <DashboardCommandMenu />
 
-          {pendingCount > 0 ? (
+          {livePendingCount > 0 ? (
             <Button
               variant="ghost"
               size="icon"
               asChild
-              aria-label={`${DASHBOARD_LABELS.pendingTitle}: ${toFaDigits(pendingCount)}`}
+              aria-label={`${DASHBOARD_LABELS.pendingTitle}: ${toFaDigits(livePendingCount)}`}
               title={DASHBOARD_LABELS.pendingTitle}
               className="relative size-10 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
             >
@@ -98,7 +102,7 @@ export function DashboardTopbar({
                   aria-hidden="true"
                   className="absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-warning px-1 text-[10px] font-bold tabular-nums text-warning-foreground"
                 >
-                  {toFaDigits(pendingCount)}
+                  {toFaDigits(livePendingCount)}
                 </span>
               </Link>
             </Button>

@@ -3,6 +3,7 @@
 import { PenLine } from "lucide-react";
 
 import { CommentDialog } from "@/components/blog/comments/comment-dialog";
+import { usePostComments } from "@/hooks/use-post-comments";
 import { CommentList } from "@/components/blog/comments/comment-list";
 import { ReferenceSectionHead } from "@/components/reference/reference-ui";
 import { COMMENTS_LABELS, type PostComment } from "@/data/blog/comments";
@@ -20,7 +21,8 @@ interface CommentsSectionProps {
   postSlug: string;
 }
 
-export function CommentsSection({ comments, postSlug }: CommentsSectionProps) {
+export function CommentsSection({ comments: initialComments, postSlug }: CommentsSectionProps) {
+  const comments = usePostComments(postSlug, initialComments);
   const totalComments = countComments(comments);
 
   return (

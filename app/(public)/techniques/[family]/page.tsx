@@ -149,6 +149,7 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
             entries={entries}
             searchPlaceholder={TECHNIQUE_FAMILY_PAGE.searchPlaceholder}
             showFilters
+            scope={family.slug}
           />
         </section>
 

@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { TechniqueCard, type TechniqueCardItem } from "@/components/techniques/technique-card";
 import { TECHNIQUE_EXPLORER_TEXT } from "@/data/techniques";
+import { useTechniqueFilterStore } from "@/lib/stores/technique-filter-store";
 import { toFaDigits } from "@/lib/utils";
 
 const BELT_ORDER = [
@@ -112,6 +113,7 @@ export function TechniqueExplorer({
   requireQuery = false,
   initialQuery = "",
   initialBelt = null,
+  scope = "all",
 }: {
   entries: TechniqueCardItem[];
   searchPlaceholder: string;
@@ -119,16 +121,42 @@ export function TechniqueExplorer({
   requireQuery?: boolean;
   initialQuery?: string;
   initialBelt?: string | null;
+  scope?: string;
 }) {
   const searchId = useId();
-  const [query, setQuery] = useState(initialQuery);
-  const [belt, setBelt] = useState<string | null>(initialBelt ? shortBeltLabel(initialBelt) : null);
-  const [level, setLevel] = useState<string | null>(null);
+  const setStoredFilter = useTechniqueFilterStore((state) => state.setFilter);
+  const resetStoredFilter = useTechniqueFilterStore((state) => state.resetFilter);
+  const [query, setQueryState] = useState(() =>
+    initialQuery || useTechniqueFilterStore.getState().filtersByScope[scope]?.query || "",
+  );
+  const [belt, setBeltState] = useState<string | null>(() =>
+    initialBelt
+      ? shortBeltLabel(initialBelt)
+      : useTechniqueFilterStore.getState().filtersByScope[scope]?.belt ?? null,
+  );
+  const [level, setLevelState] = useState<string | null>(
+    () => useTechniqueFilterStore.getState().filtersByScope[scope]?.level ?? null,
+  );
 
   const [previousInitialBelt, setPreviousInitialBelt] = useState(initialBelt);
   if (previousInitialBelt !== initialBelt) {
     setPreviousInitialBelt(initialBelt);
-    setBelt(initialBelt ? shortBeltLabel(initialBelt) : null);
+    setBeltState(initialBelt ? shortBeltLabel(initialBelt) : null);
+  }
+
+  function setQuery(nextQuery: string) {
+    setQueryState(nextQuery);
+    setStoredFilter(scope, { query: nextQuery, belt, level });
+  }
+
+  function setBelt(nextBelt: string | null) {
+    setBeltState(nextBelt);
+    setStoredFilter(scope, { query, belt: nextBelt, level });
+  }
+
+  function setLevel(nextLevel: string | null) {
+    setLevelState(nextLevel);
+    setStoredFilter(scope, { query, belt, level: nextLevel });
   }
 
   const belts = useMemo(
@@ -141,7 +169,7 @@ export function TechniqueExplorer({
   );
 
   const normalizedQuery = normalize(query);
-  const waitingForQuery = requireQuery && normalizedQuery.length === 0;
+  const waitingForQuery = requireQuery && normalizedQuery.length === 0 && belt === null && level === null;
   const hasActiveFilter = normalizedQuery.length > 0 || belt !== null || level !== null;
 
   const results = useMemo(() => {
@@ -168,9 +196,10 @@ export function TechniqueExplorer({
   }, [belt, entries, level, normalizedQuery, waitingForQuery]);
 
   function reset() {
-    setQuery("");
-    setBelt(null);
-    setLevel(null);
+    setQueryState("");
+    setBeltState(null);
+    setLevelState(null);
+    resetStoredFilter(scope);
   }
 
   return (

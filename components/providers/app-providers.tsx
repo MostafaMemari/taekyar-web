@@ -33,6 +33,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         dedupingInterval: 5000,
         errorRetryCount: 2,
         revalidateOnFocus: false,
+        revalidateOnReconnect: true,
       }}
     >
       {children}

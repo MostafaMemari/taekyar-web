@@ -20,10 +20,13 @@ import {
   DASHBOARD_QUICK_ACTIONS,
   type DashboardNavItem,
 } from "@/data/dashboard/navigation";
+import { useUiStore } from "@/lib/stores/ui-store";
 import { cn } from "@/lib/utils";
 
 export function DashboardCommandMenu() {
-  const [open, setOpen] = useState(false);
+  const open = useUiStore((state) => state.dashboardCommandOpen);
+  const setOpen = useUiStore((state) => state.setDashboardCommandOpen);
+  const toggleOpen = useUiStore((state) => state.toggleDashboardCommand);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -32,12 +35,12 @@ export function DashboardCommandMenu() {
       const target = event.target as HTMLElement | null;
       if (target?.isContentEditable || target?.closest("input, textarea, select")) return;
       event.preventDefault();
-      setOpen((previous) => !previous);
+      toggleOpen();
     }
 
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
-  }, []);
+  }, [toggleOpen]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

@@ -2,16 +2,24 @@
 
 import { useRef } from "react";
 import { useRouter } from "next/navigation";
+import { useSWRConfig } from "swr";
 import { LoaderCircle, Upload } from "lucide-react";
 
 import { useMediaUpload } from "./hooks/use-media-upload";
 import { Button } from "@/components/ui/button";
 import { MEDIA_LABELS } from "@/data/dashboard/ui";
+import { invalidateDashboardMedia } from "@/lib/client-cache/media-cache";
 
 export function MediaUploadButton() {
   const router = useRouter();
+  const { mutate } = useSWRConfig();
   const inputRef = useRef<HTMLInputElement>(null);
-  const { isPending, upload } = useMediaUpload({ onUploaded: () => router.refresh() });
+  const { isPending, upload } = useMediaUpload({
+    onUploaded: () => {
+      void invalidateDashboardMedia(mutate);
+      router.refresh();
+    },
+  });
 
   return (
     <>
