@@ -66,6 +66,14 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
     .filter((record) => record !== undefined)
     .map(toEntry);
   const entries = [...poomsaeEntries, ...techniqueEntries];
+  const techniqueGroups = ["ضربات پا", "دفاع ها", "ضربه های دست", "ایستادن ها"]
+    .map((group) => ({
+      group: group === "ضربات پا" ? "ضربه های پا" : group,
+      items: techniqueEntries.filter((entry) => entry.familyGroup === group),
+    }))
+    .filter((section) => section.items.length > 0);
+  const conditionColor = belt.color.toLowerCase() === "#ffffff" || belt.color.toLowerCase() === "#fff" ? "#94a3b8" : belt.color;
+  const conditionIconColor = belt.color.toLowerCase() === "#ffffff" || belt.color.toLowerCase() === "#fff" ? "#1f2937" : belt.color;
 
   return (
     <div className="wrap ref-page">
@@ -96,21 +104,18 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
       <section className="ref-note">
         <h2>{BELT_DETAIL_TEXT.goalTitle}</h2>
         <p>{belt.goal}</p>
-        <div className="ref-chips" style={{ marginTop: "14px" }}>
-          {belt.tags.map((tag) => (
-            <span key={tag} className="ref-tag" style={{ borderColor: belt.color }}>{tag}</span>
-          ))}
-        </div>
       </section>
       <section aria-label={BELT_DETAIL_TEXT.conditionsTitle} className="belt-conditions">
         <h2>{BELT_DETAIL_TEXT.conditionsTitle}</h2>
         <div className="belt-conditions-grid">
           {belt.conditions.map((condition) => (
-            <article key={`${condition.value}-${condition.label}`} className="belt-condition-card" style={{ borderColor: belt.color }}>
-              <span className="belt-condition-icon" style={{ background: belt.color }} aria-hidden="true">
-                {condition.icon === "time" ? <CalendarClock className="size-5" /> : condition.icon === "age" ? <Cake className="size-5" /> : condition.icon === "exam" ? <BadgeCheck className="size-5" /> : <ScrollText className="size-5" />}
+            <article key={`${condition.value}-${condition.label}`} className="belt-condition-card" style={{ borderColor: conditionColor }}>
+              <span className="belt-condition-head">
+                <span className="belt-condition-icon" style={{ background: conditionIconColor }} aria-hidden="true">
+                  {condition.icon === "time" ? <CalendarClock className="size-5" /> : condition.icon === "age" ? <Cake className="size-5" /> : condition.icon === "exam" ? <BadgeCheck className="size-5" /> : <ScrollText className="size-5" />}
+                </span>
+                <b>{condition.value}</b>
               </span>
-              <b>{condition.value}</b>
               <span>{condition.label}</span>
             </article>
           ))}
@@ -119,19 +124,6 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
       <section aria-label={belt.learningPathTitle} className="ref-note">
         <h2>{belt.learningPathTitle}</h2>
         <p>{belt.learningPathDescription}</p>
-        <div className="ref-chips" style={{ marginTop: "14px" }}>
-          {poomsaeEntries.map((entry) => (
-            <Link key={`${entry.familySlug}/${entry.item.slug}`} className="ref-tag" href={`/techniques/${entry.familySlug}/${entry.item.slug}`}>
-              {belt.slug === "white" ? BELT_DETAIL_TEXT.formLinkLabel : `${BELT_DETAIL_TEXT.techniqueLinkPrefix} ${entry.item.name}`}
-            </Link>
-          ))}
-          {techniqueEntries.map((entry) => (
-            <Link key={`${entry.familySlug}/${entry.item.slug}`} className="ref-tag" href={`/techniques/${entry.familySlug}/${entry.item.slug}`}>
-              {BELT_DETAIL_TEXT.techniqueLinkPrefix} {entry.item.name}
-              {entry.isNew ? ` · ${BELT_DETAIL_TEXT.newLabel}` : ""}
-            </Link>
-          ))}
-        </div>
       </section>
       <section aria-label={BELT_DETAIL_TEXT.poomsaeTitle} className="ref-section">
         <ReferenceSectionHead eyebrow={BELT_DETAIL_TEXT.eyebrow} title={BELT_DETAIL_TEXT.poomsaeTitle} />
@@ -139,7 +131,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
           <ul className="ref-grid m-0 list-none p-0">
             {poomsaeEntries.map((entry) => (
               <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
-                <TechniqueCard entry={entry} showFamily />
+                <TechniqueCard entry={entry} hideKorean hideUses />
               </li>
             ))}
           </ul>
@@ -153,13 +145,18 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
           title={BELT_DETAIL_TEXT.techniquesTitle}
           description={BELT_DETAIL_TEXT.techniquesDescription}
         />
-        <ul className="ref-grid m-0 list-none p-0">
-          {techniqueEntries.map((entry) => (
-            <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
-              <TechniqueCard entry={entry} showFamily isNew={entry.isNew} />
-            </li>
-          ))}
-        </ul>
+        {techniqueGroups.map((section) => (
+          <div key={section.group} className="belt-technique-group">
+            <h3>{section.group}<span>{toFaDigits(section.items.length)} فن</span></h3>
+            <ul className="ref-grid m-0 list-none p-0">
+              {section.items.map((entry) => (
+                <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
+                  <TechniqueCard entry={entry} isNew={entry.isNew} hideKorean hideUses />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
       {belt.faq.length > 0 ? (
         <section aria-label={BELT_DETAIL_TEXT.faqTitle} className="ref-section">

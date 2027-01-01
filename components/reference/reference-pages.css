@@ -492,3 +492,14 @@ html[data-taekyar-theme="dark"] .space-ref,.space-ref[data-theme="dark"]{--muted
 .space-ref .belt-condition-card b{font-size:1.15rem;font-weight:900;line-height:1.5}
 .space-ref .belt-condition-card>span:last-child{color:var(--muted-text);line-height:1.7}
 @media(max-width:640px){.space-ref .belt-conditions-grid{grid-template-columns:1fr 1fr}.space-ref .belt-condition-card{min-height:122px;padding:13px}.space-ref .belt-condition-card b{font-size:1rem}}
+.space-ref .belt-condition-head{display:flex;align-items:center;gap:10px;min-width:0}
+.space-ref .belt-condition-head b{min-width:0}
+.space-ref .belt-condition-card{min-height:112px}
+.space-ref .technique-new-label{display:inline-flex;align-items:center;gap:6px;color:var(--red);font-size:.82rem;font-weight:900;white-space:nowrap}
+.space-ref .technique-new-label::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--red);flex:none}
+.space-ref .belt-technique-group{margin-top:26px}
+.space-ref .belt-technique-group:first-of-type{margin-top:8px}
+.space-ref .belt-technique-group h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:1.2rem;font-weight:900}
+.space-ref .belt-technique-group h3::after{content:"";height:1px;background:var(--line);flex:1}
+.space-ref .belt-technique-group h3 span{color:var(--muted-text);font-size:.88rem;font-weight:800;white-space:nowrap}
+@media(max-width:640px){.space-ref .belt-condition-card{min-height:104px}.space-ref .belt-condition-head{gap:8px}.space-ref .belt-condition-icon{width:34px;height:34px;border-radius:10px;flex:none}}

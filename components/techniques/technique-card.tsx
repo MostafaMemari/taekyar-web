@@ -22,19 +22,23 @@ export function TechniqueCard({
   entry,
   showFamily = false,
   isNew = false,
+  hideKorean = false,
+  hideUses = false,
 }: {
   entry: TechniqueCardItem;
   showFamily?: boolean;
   isNew?: boolean;
+  hideKorean?: boolean;
+  hideUses?: boolean;
 }) {
   const { item, familySlug, familyName, familyGroup } = entry;
 
   return (
     <Link href={`/techniques/${familySlug}/${item.slug}`} className="ref-card technique-card h-full">
       <span className="flex items-start justify-between gap-3">
-        <ReferenceName name={item.name} korean={item.korean} />
+        <ReferenceName name={item.name} korean={hideKorean ? undefined : item.korean} />
         <span className="flex shrink-0 items-center gap-2">
-          {isNew ? <span className="ref-tag">جدید</span> : null}
+          {isNew ? <span className="technique-new-label">تازه این مرحله</span> : null}
           <span className="ref-tag">{showFamily ? familyName : familyGroup}</span>
         </span>
       </span>
@@ -46,7 +50,7 @@ export function TechniqueCard({
         {TECHNIQUE_CARD_TEXT.levelLabel} {item.level}
       </span>
       <p className="flex-1">{item.hint}</p>
-      {item.uses.length > 0 ? (
+      {!hideUses && item.uses.length > 0 ? (
         <span className="ref-chips">
           {item.uses.slice(0, 3).map((use) => (
             <span key={use} className="ref-tag">
