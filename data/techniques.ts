@@ -110,7 +110,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
     description:
       "ضربات مشت، لبه دست و آرنج؛ از جای درست شروع می شوند: کمر و نشیمن، نه شانه. پایه پومسه و دفاع شخصی همین خانواده است.",
     items: [
-      { slug: "ap-jumeok-jirugi", name: "آپ جموکی", korean: "앞주먹지르기", latin: "Ap Jumeok Jirugi", belt: "سفید", level: "مبتدی", uses: ["پومسه", "آزمون کمربند"], hint: "ضربه مشت مستقیم از کنار کمر؛ شانه بالا نمی آید و بازو کاملاً باز نمی شود." },
+      { slug: "ap-jumeok-jirugi", name: "آپ جموکی", korean: "앞주먹지르기", latin: "Ap Jumeok Jirugi", belt: "سفید", level: "مبتدی", uses: ["پومسه", "آزمون کمربند"], hint: "ضربه مشت مستقیم از کنار کمر؛ شانه بالا نمی آید و بازو کاملا باز نمی شود." },
       { slug: "du-beon-jumeok-jirugi", name: "دوپان جموکی", korean: "두번주먹지르기", latin: "Du Beon Jumeok Jirugi", belt: "سبز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "دو ضربه مشت پشت سرهم؛ اول پایین تنه، بعد صورت." },
       { slug: "yeop-jumeok-jirugi", name: "یوپ جموکی", korean: "옆주먹지르기", latin: "Yeop Jumeok Jirugi", belt: "سبز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "ضربه مشت به پهلو؛ قدرتش از چرخش کمر می آید نه از بازو." },
       { slug: "sonnal-ttaerigi", name: "سونال ته ریگی", korean: "손날때리기", latin: "Sonnal Ttaerigi", belt: "آبی", level: "پیشرفته", uses: ["پومسه", "آزمون کمربند"], hint: "ضربه برش با لبه دست به گردن؛ مچ صاف و مسیر مستقیم." },
@@ -126,7 +126,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
     korean: "품새",
     group: "فرم ها",
     description:
-      "هشت تگوک و نُه فرم ارشد؛ ردیف درست فن ها با نفس و ریتم. پومسه آیینه پیشرفت هر کمربند است و در آزمون ها دقیقاً سر جایش بررسی می شود.",
+      "هشت تگوک و نُه فرم ارشد؛ ردیف درست فن ها با نفس و ریتم. پومسه آیینه پیشرفت هر کمربند است و در آزمون ها دقیقا سر جایش بررسی می شود.",
     items: [
       { slug: "taegeuk-il-jang", name: "تگوک ایل جانگ", korean: "태극 1장", latin: "Taegeuk Il Jang", belt: "زرد", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "اولین فرم؛ ترکیب آرائه ماکی و آپ چاگی — آزمون کمربند زرد." },
       { slug: "taegeuk-i-jang", name: "تگوک ای جانگ", korean: "태극 2장", latin: "Taegeuk I Jang", belt: "سبز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "ادامه تگوک با یوپ ماکی و دولیو چاگی — آزمون کمربند سبز." },

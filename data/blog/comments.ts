@@ -29,7 +29,7 @@ export const COMMENT_REPLY_LABELS = {
 
 export const COMMENT_FORM_LABELS = {
   name: "نام و نام خانوادگی",
-  namePlaceholder: "مثلاً سارا محمدی",
+  namePlaceholder: "مثلا سارا محمدی",
   message: "دیدگاه شما",
   messagePlaceholder: "نظرت درباره این مقاله چیه؟",
   submit: "ثبت دیدگاه",
@@ -38,8 +38,8 @@ export const COMMENT_FORM_LABELS = {
   captchaLabel: "تأیید امنیتی",
   captchaHint: "اعداد داخل تصویر را وارد کنید",
   captchaClickHint: "برای کد جدید روی تصویر کلیک کنید",
-  captchaPlaceholder: "مثلاً ۷۳۹۴",
-  captchaUnavailable: "کد امنیتی موقتاً در دسترس نیست؛ روی تصویر کلیک کنید.",
+  captchaPlaceholder: "مثلا ۷۳۹۴",
+  captchaUnavailable: "کد امنیتی موقتا در دسترس نیست؛ روی تصویر کلیک کنید.",
 } as const;
 
 export const COMMENT_TOAST_MESSAGES = {

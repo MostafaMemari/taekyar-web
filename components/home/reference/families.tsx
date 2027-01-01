@@ -19,7 +19,7 @@ export function ReferenceFamilies() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <CardTitle className="text-xl text-slate-950">{family.name}</CardTitle>
-                  <p className="mt-1 text-xs font-bold text-slate-500">{family.group} · {family.korean}</p>
+                  <p className="mt-1 text-xs font-bold text-slate-500">{family.group} · <span className="opacity-55" dir="ltr">{family.korean}</span></p>
                 </div>
                 <Badge variant="secondary">{toFaDigits(family.items.length)} {family.slug === "poomsae" ? "فرم" : "فن"}</Badge>
               </div>

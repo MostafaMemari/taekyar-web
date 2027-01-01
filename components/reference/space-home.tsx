@@ -3,15 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { SPACE_BELTS, SPACE_TECHNIQUES, WEIGHT_LIMITS } from "@/data/reference/space";
+import { useState } from "react";
+import { SPACE_BELTS, SPACE_TECHNIQUES } from "@/data/reference/space";
 import type { TechniqueSearchItem } from "@/lib/techniques";
 import { SPACE_IMAGE_1, SPACE_IMAGE_2, SPACE_IMAGE_3, SPACE_IMAGE_4, SPACE_IMAGE_5 } from "@/data/reference/space-images";
 import { useSpaceToast } from "./space-shell";
-
-function faNum(n: number) {
-  return String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
-}
 
 export function SpaceHome({
   appDownloadUrl,
@@ -27,14 +23,6 @@ export function SpaceHome({
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [belt, setBelt] = useState(1);
-  const [seconds, setSeconds] = useState(120);
-  const [round, setRound] = useState(1);
-  const [rest, setRest] = useState(false);
-  const [running, setRunning] = useState(false);
-  const [sex, setSex] = useState<"m" | "f">("m");
-  const [kg, setKg] = useState("");
-  const stateRef = useRef({ seconds, round, rest });
-  useEffect(() => { stateRef.current = { seconds, round, rest }; }, [seconds, round, rest]);
 
   const q = query.trim();
   const hits = q
@@ -54,57 +42,6 @@ export function SpaceHome({
     else setSearchOpen(true);
   }
 
-  useEffect(() => {
-    if (!running) return;
-    const id = setInterval(() => {
-      const cur = stateRef.current;
-      const next = cur.seconds - 1;
-      if (next < 0) {
-        if (!cur.rest && cur.round < 3) {
-          setRest(true);
-          setSeconds(60);
-          toast(`پایان راند ${faNum(cur.round)}؛ یک دقیقه استراحت`);
-          return;
-        }
-        if (cur.rest) {
-          setRest(false);
-          setRound(cur.round + 1);
-          setSeconds(120);
-          toast(`راند ${faNum(cur.round + 1)} شروع شد`);
-          return;
-        }
-        setRunning(false);
-        setSeconds(0);
-        toast("پایان مسابقه؛ آفرین!");
-        return;
-      }
-      setSeconds(next);
-    }, 1000);
-    return () => clearInterval(id);
-  }, [running, toast]);
-
-  function toggleTimer() {
-    setRunning((v) => !v);
-  }
-
-  function resetTimer() {
-    setRunning(false);
-    setSeconds(120);
-    setRound(1);
-    setRest(false);
-  }
-
-  const timerFace = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-  const weight = parseFloat(kg);
-  let weightLabel = "وزنت را وارد کن";
-  if (weight && weight >= 25) {
-    const limits = WEIGHT_LIMITS[sex];
-    const limit = limits.find((l) => weight <= l);
-    weightLabel = limit
-      ? `رده وزنی تو: منفی ${faNum(limit)} کیلوگرم`
-      : `رده وزنی تو: مثبت ${faNum(limits[limits.length - 1])} کیلوگرم`;
-  }
-
   return (
 <main id="viewHome" className="view on">
   <div className="wrap hero">
@@ -115,7 +52,7 @@ export function SpaceHome({
         <p className="lead">از اولین چاگی تا آزمون دان؛ فن‌ها، پومسه، کمربندها و برنامه تمرین را قدم‌به‌قدم یاد بگیر و تمرین روزانه‌ات را با اپ تک یار ادامه بده.</p>
         <div className="searchbox">
           <div className="field">
-            <input id="searchInput" type="search" placeholder="دنبال کدام فنی؟ مثلاً دولیو چاگی…" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
+            <input id="searchInput" type="search" placeholder="دنبال کدام فنی؟ مثلا دولیو چاگی…" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
             <button className="btn btn-ink" id="searchBtn" onClick={submitSearch}>جستجو</button>
           </div>
           <div className={`results${searchOpen && query.trim() ? " show" : ""}`} id="searchResults">
@@ -171,11 +108,11 @@ export function SpaceHome({
         <div><h2>خانواده‌های فن</h2><p>تکواندو را مثل یک زبان یاد بگیر: اول خانواده‌ها، بعد جمله‌سازی در پومسه و کیوروگی.</p></div>
       </div>
       <div className="families">
-        <Link className="family" href="/techniques/chagi"><span className="kr">차기</span><b>چاگی — ضربه‌های پا</b><p>قلب تکواندو؛ از آپ چاگی تا ضربه‌های پرشی و چرخشی.</p><span className="ex">دولیو چاگی · آپ چاگی · یوپ چاگی</span></Link>
-        <Link className="family" href="/techniques/maki"><span className="kr">막기</span><b>ماکی — دفاع‌ها</b><p>دفاع پایین، میانی و بالا؛ پایه هر پومسه و آزمون.</p><span className="ex">آره ماکی · مومتونگ ماکی · اولگول ماکی</span></Link>
-        <Link className="family" href="/techniques/jirugi"><span className="kr">지르기</span><b>جیروگی — ضربه‌های دست</b><p>مشت مستقیم و تکنیک‌های دست در فرم و مبارزه.</p><span className="ex">مومتونگ جیروگی · اولگول جیروگی</span></Link>
-        <Link className="family" href="/techniques/seogi"><span className="kr">서기</span><b>ایستادن‌ها</b><p>تعادل و قدرت از پا شروع می‌شود؛ سوگی‌های اصلی را بشناس.</p><span className="ex">آپ سوگی · آپ‌کوبی · دویت‌کوبی</span></Link>
-        <Link className="family" href="/techniques/poomsae"><span className="kr">품새</span><b>پومسه</b><p>فرم‌های تگوک و دان، حرکت‌به‌حرکت با نقشه اجرا.</p><span className="ex">تگوک ۱ تا ۸ · کوریو · کومگانگ</span></Link>
+        <Link className="family" href="/techniques/chagi"><b>چاگی — ضربه‌های پا</b><span className="kr" dir="ltr">차기</span><p>قلب تکواندو؛ از آپ چاگی تا ضربه‌های پرشی و چرخشی.</p><span className="ex">دولیو چاگی · آپ چاگی · یوپ چاگی</span></Link>
+        <Link className="family" href="/techniques/maki"><b>ماکی — دفاع‌ها</b><span className="kr" dir="ltr">막기</span><p>دفاع پایین، میانی و بالا؛ پایه هر پومسه و آزمون.</p><span className="ex">آره ماکی · مومتونگ ماکی · اولگول ماکی</span></Link>
+        <Link className="family" href="/techniques/jirugi"><b>جیروگی — ضربه‌های دست</b><span className="kr" dir="ltr">지르기</span><p>مشت مستقیم و تکنیک‌های دست در فرم و مبارزه.</p><span className="ex">مومتونگ جیروگی · اولگول جیروگی</span></Link>
+        <Link className="family" href="/techniques/seogi"><b>ایستادن‌ها</b><span className="kr" dir="ltr">서기</span><p>تعادل و قدرت از پا شروع می‌شود؛ سوگی‌های اصلی را بشناس.</p><span className="ex">آپ سوگی · آپ‌کوبی · دویت‌کوبی</span></Link>
+        <Link className="family" href="/techniques/poomsae"><b>پومسه</b><span className="kr" dir="ltr">품새</span><p>فرم‌های تگوک و دان، حرکت‌به‌حرکت با نقشه اجرا.</p><span className="ex">تگوک ۱ تا ۸ · کوریو · کومگانگ</span></Link>
       </div>
 
       <div style={{height: "26px"}}></div>
@@ -192,45 +129,6 @@ export function SpaceHome({
     </div>
   </section>
 
-  <section id="tools" style={{paddingTop: "6px"}}>
-    <div className="wrap">
-      <div className="sec-head">
-        <div><h2>ابزارهای تمرین و مسابقه</h2><p>ابزارهای کوچک و کاربردی برای باشگاه و خانه؛ بدون ثبت‌نام، همین‌جا.</p></div>
-      </div>
-      <div className="tools">
-        <div className="tool">
-          <h3>تایمر راند کیوروگی</h3>
-          <p>سه راند دو دقیقه‌ای با یک دقیقه استراحت؛ مثل مسابقه رسمی بزرگسالان.</p>
-          <div className="timer-face" id="timerFace">{timerFace}</div>
-          <div className="timer-round" id="timerRound">{rest ? "استراحت بین راندها" : `راند ${faNum(round)} از ۳`}</div>
-          <div className="row">
-            <button className="btn btn-red" id="timerToggle" onClick={toggleTimer}>{running ? "توقف" : "شروع"}</button>
-            <button className="btn btn-ghost" id="timerReset" onClick={resetTimer}>از اول</button>
-          </div>
-        </div>
-        <div className="tool">
-          <h3>رده وزنی من چیست؟</h3>
-          <p>وزنت را وارد کن تا رده وزنی بزرگسالان در مسابقات رسمی را ببینی.</p>
-          <div className="wc-grid">
-            <select id="wcSex" aria-label="گروه" value={sex} onChange={(e) => setSex(e.target.value as "m" | "f")}><option value="m">مردان</option><option value="f">زنان</option></select>
-            <input id="wcKg" type="number" inputMode="decimal" min="30" max="200" placeholder="وزن (کیلوگرم)" value={kg} onChange={(e) => setKg(e.target.value)} />
-          </div>
-          <div className="wc-out" id="wcOut">{weightLabel}</div>
-        </div>
-        <div className="tool">
-          <h3>چک‌لیست آزمون کمربند</h3>
-          <p>قبل از آزمون، این پنج مورد را با مربی‌ات مرور کن.</p>
-          <ul className="checklist">
-            <li>پومسه کمربند فعلی بدون مکث و اشتباه</li>
-            <li>فن‌های پایه هر دو پا با تعادل کامل</li>
-            <li>کیوروگی یا مبارزه نمایشی متناسب با سطح</li>
-            <li>شکستن تخته (کیوکپا) با فن تعیین‌شده</li>
-            <li>واژه‌های کره‌ای و آداب دوجانگ</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="articles" style={{paddingTop: "6px"}}>
     <div className="wrap">

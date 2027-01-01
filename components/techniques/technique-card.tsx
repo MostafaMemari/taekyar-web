@@ -23,12 +23,12 @@ export function TechniqueCard({
   return (
     <Link href={`/techniques/${familySlug}/${item.slug}`} className="ref-card h-full">
       <span className="flex items-start justify-between gap-3">
-        <span className="ref-kr" dir="ltr">
-          {item.korean}
-        </span>
+        <h3>{item.name}</h3>
         <span className="ref-tag shrink-0">{showFamily ? familyName : familyGroup}</span>
       </span>
-      <h3>{item.name}</h3>
+      <span className="ref-kr-small" dir="ltr">
+        {item.korean}
+      </span>
       <span className="ref-meta">
         <span dir="ltr">{item.latin}</span>
         {" · "}

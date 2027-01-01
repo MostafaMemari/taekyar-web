@@ -102,7 +102,7 @@ export interface ContactMessageDraft {
 export const FORM_LABELS = {
   legend: "فرم تماس",
   name: "نام و نام خانوادگی",
-  namePlaceholder: "مثلاً سارا محمدی",
+  namePlaceholder: "مثلا سارا محمدی",
   email: "آدرس ایمیل",
   emailPlaceholder: "you@example.com",
   subject: "موضوع پیام",

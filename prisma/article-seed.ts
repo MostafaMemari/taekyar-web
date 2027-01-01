@@ -3,7 +3,7 @@ import type { PrismaClient } from "@prisma/client";
 const ARTICLE_SLUG = "dollyo-chagi-complete-guide";
 
 const ARTICLE_CONTENT = `<p>دولیو چاگی، ضربه دورانی پا، یکی از شناخته شده ترین فن‌های تکواندو و ستون اصلی بسیاری از ترکیب‌های کیوروگی است. قدرت این ضربه فقط از پا نمی‌آید؛ از چرخش پای اتکا، انتقال لگن، زمان بندی و بازگشت سریع به گارد ساخته می‌شود. اگر این زنجیره درست کنار هم قرار بگیرد، ضربه هم سریع می‌شود، هم دقیق و هم برای زانوی شما امن تر.</p>
-<h2>دولیو چاگی دقیقاً چیست؟</h2>
+<h2>دولیو چاگی دقیقا چیست؟</h2>
 <p>در دولیو چاگی زانو ابتدا بالا می‌آید، لگن به سمت هدف می‌چرخد و ساق پا مثل شلاق باز می‌شود. در کیوروگی و تمرین با میت، برخورد معمولا با روی پا انجام می‌شود؛ در بعضی اجراهای پومسه و شکستن، پنجه پا هم سطح برخورد است و در قوانین کیوروگی ورلد تکواندو، ضربه پا به تنه دو امتیاز و به سر سه امتیاز دارد. تفاوت اجرای خوب و متوسط در لحظه قبل از باز شدن ساق مشخص می‌شود: وقتی لگن هنوز نچرخیده و پا زود باز می‌شود، ضربه به هل دادن تبدیل می‌شود و تعادل از بین می‌رود.</p>
 <h2>اجرای گام به گام</h2>
 <ol>
@@ -40,9 +40,20 @@ const ARTICLE_CONTENT = `<p>دولیو چاگی، ضربه دورانی پا، �
 export async function seedReferenceArticle(prisma: PrismaClient) {
   const existing = await prisma.post.findUnique({
     where: { slug: ARTICLE_SLUG },
-    select: { id: true, slug: true },
+    select: { id: true, slug: true, title: true, excerpt: true, content: true },
   });
-  if (existing) return existing;
+  if (existing) {
+    const title = existing.title.replaceAll("اً", "ا");
+    const excerpt = existing.excerpt?.replaceAll("اً", "ا") ?? null;
+    const content = existing.content.replaceAll("اً", "ا");
+    if (title !== existing.title || excerpt !== existing.excerpt || content !== existing.content) {
+      await prisma.post.update({
+        where: { id: existing.id },
+        data: { title, excerpt, content },
+      });
+    }
+    return { id: existing.id, slug: existing.slug };
+  }
 
   const parentCategory = await prisma.category.upsert({
     where: { name: "تکنیک‌ها" },

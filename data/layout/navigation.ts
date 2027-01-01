@@ -6,7 +6,6 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { href: "/techniques", label: "فن‌ها و پومسه" },
   { href: "/#belts", label: "کمربندها" },
-  { href: "/#tools", label: "ابزارها" },
   { href: "/blog", label: "مجله" },
   { href: "/about", label: "درباره ما" },
 ];

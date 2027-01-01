@@ -21,7 +21,7 @@ export const DASHBOARD_LABELS = {
   openMenu: "باز کردن منو",
   moreActions: "اقدام‌های بیشتر",
   errorTitle: "بارگذاری این بخش انجام نشد",
-  errorDescription: "ممکن است ارتباط با سرور موقتاً قطع شده باشد. یک‌بار دیگر تلاش کنید.",
+  errorDescription: "ممکن است ارتباط با سرور موقتا قطع شده باشد. یک‌بار دیگر تلاش کنید.",
   errorRetry: "تلاش دوباره",
   errorHome: "بازگشت به نمای کلی",
 } as const;

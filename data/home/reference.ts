@@ -5,7 +5,7 @@ export const REFERENCE_HERO = {
     "فن‌ها، پومسه‌ها و مسیر کمربندها را با اسم فارسی و کره‌ای، نکته مربی و تمرین مشخص پیدا کن؛ بعد تمرین امروزت را در اپ تک یار ادامه بده.",
   primaryCta: { label: "دانشنامه فن‌ها", href: "/techniques" },
   secondaryCta: { label: "مسیر کمربندها", href: "#belts" },
-  searchPlaceholder: "جستجوی فن؛ مثلاً دولیو، چاگی یا Dollyeo",
+  searchPlaceholder: "جستجوی فن؛ مثلا دولیو، چاگی یا Dollyeo",
   searchLabel: "جستجوی فن تکواندو",
   emptySearch: " فنی با این نام پیدا نشد؛ اسم فارسی، کره‌ای یا لاتین را امتحان کن.",
 };
@@ -15,32 +15,6 @@ export const FAMILIES_SECTION = {
   description: "از هر خانواده وارد شو و صفحه اختصاصی هر فن را با گام اجرا، اشتباه رایج و دوز تمرین ببین.",
 };
 
-export const TOOLS_SECTION = {
-  title: "ابزارهای تمرین و مسابقه",
-  description: "دو ابزار سریع همین‌جا؛ نسخه کامل ثبت تمرین و برنامه روزانه داخل اپ تک یار است.",
-  timer: {
-    title: "تایمر راند کیوروگی",
-    description: "راند و استراحت را انتخاب کن و بدون نگاه کردن به ساعت تمرین کن.",
-    roundLabel: "مدت راند",
-    restLabel: "استراحت",
-    start: "شروع",
-    pause: "مکث",
-    reset: "از اول",
-    round: "راند",
-    rest: "استراحت",
-    done: "تمام شد",
-  },
-  weight: {
-    title: "محاسبه رده وزنی",
-    description: "رده‌های وزنی بزرگسالان کیوروگی بر اساس حدود رسمی رایج؛ مقررات هر مسابقه را قبل از ثبت‌نام چک کن.",
-    genderLabel: "گروه",
-    male: "مردان",
-    female: "زنان",
-    weightLabel: "وزن بدن (کیلوگرم)",
-    resultLabel: "رده وزنی تو",
-    invalid: "وزن معتبر وارد کن.",
-  },
-};
 
 export const STUDY_PATHS = [
   {
@@ -57,7 +31,7 @@ export const STUDY_PATHS = [
   },
   {
     title: "مسیر مسابقه",
-    description: "ضربه‌های امتیازی، تایمر راند و رده وزنی؛ آماده‌سازی کیوروگی از همین‌جا شروع می‌شود.",
+    description: "ضربه‌های امتیازی و آماده‌سازی کیوروگی از همین‌جا شروع می‌شود.",
     href: "/techniques/chagi/dollyo-chagi",
     label: "شروع با دولیو چاگی",
   },

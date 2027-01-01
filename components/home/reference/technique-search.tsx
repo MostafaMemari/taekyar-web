@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Search } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { REFERENCE_HERO } from "@/data/home/reference";
 import { TECHNIQUE_RECORDS } from "@/lib/techniques";
@@ -52,7 +51,7 @@ export function TechniqueSearch() {
                       </span>
                     </span>
                     <span className="flex shrink-0 items-center gap-2">
-                      <Badge variant="outline" className="border-[#0047A0]/25 text-[#0047A0]">{item.korean}</Badge>
+                      <span className="text-[11px] font-medium text-slate-400 opacity-60" dir="ltr">{item.korean}</span>
                       <ArrowLeft aria-hidden="true" className="size-4 text-[#CD2E3A]" />
                     </span>
                   </Link>

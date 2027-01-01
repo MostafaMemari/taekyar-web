@@ -32,9 +32,10 @@
 .space-ref .ref-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .15s,border-color .15s}
 .space-ref a.ref-card:hover,.space-ref .ref-card-hover:hover{transform:translateY(-3px);border-color:var(--ink)}
 .space-ref .ref-card h2,.space-ref .ref-card h3{margin:0;font-weight:900;line-height:1.55}
-.space-ref .ref-card h2{font-size:1.25rem}.space-ref .ref-card h3{font-size:1.1rem}
+.space-ref .ref-card h2{font-size:1.35rem}.space-ref .ref-card h3{font-size:1.28rem}
 .space-ref .ref-card p{color:var(--muted-text);margin:0;font-size:.93rem}
 .space-ref .ref-kr{font-size:1.55rem;font-weight:900;line-height:1.3}
+.space-ref .ref-kr-small{font-size:.78rem;font-weight:600;line-height:1.4;color:var(--muted-text);opacity:.55;text-align:right}
 .space-ref .ref-meta{color:var(--muted-text);font-size:.84rem;font-weight:700}
 .space-ref .ref-tag{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font-weight:700;font-size:.86rem;min-height:38px}
 .space-ref .ref-tag:hover{border-color:var(--ink)}

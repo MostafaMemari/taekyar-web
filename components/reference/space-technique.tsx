@@ -121,7 +121,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
           <h3>فن‌های مرتبط</h3>
           <div className="related">
             {(detail.related ?? []).map((related) => (
-              <Link key={related.href} href={related.href}><span><b>{related.name}</b><br /><span className="kr">{related.korean} · {related.subtitle}</span></span><span className="arr">←</span></Link>
+              <Link key={related.href} href={related.href}><span><b>{related.name}</b><br /><span className="kr">{related.subtitle} <span className="kr-faint" dir="ltr">{related.korean}</span></span></span><span className="arr">←</span></Link>
             ))}
           </div>
         </div>

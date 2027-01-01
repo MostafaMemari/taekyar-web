@@ -74,10 +74,10 @@ export function RelatedTechnique({ record }: { record: TechniqueRecord }) {
         title={POST_LABELS.techniqueTitle}
       />
       <Link href={record.href} className="ref-card ref-card-hover">
-        <span className="ref-kr" aria-hidden="true">
+        <h3>{record.item.name}</h3>
+        <span className="ref-kr-small" dir="ltr" aria-hidden="true">
           {record.item.korean}
         </span>
-        <h3>{record.item.name}</h3>
         <p>{record.item.hint}</p>
         <span className="ref-meta mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-2">
           <span>{record.family.name}</span>
