@@ -48,8 +48,8 @@ const LEGACY_ARTICLE = {
   excerpt: "دولیو چاگی را اصولی یاد بگیرید: اجرای گام به گام، چرخش لگن، چهار اشتباه رایج، تمرین اصلاحی و برنامه چهار هفته ای برای سرعت و دقت بیشتر.",
   content: ARTICLE_CONTENT,
   readTimeMinutes: 6,
-  coverImage: "space:1",
-  coverImageAlt: "دو تکواندوکار در مسابقه و اجرای ضربه پا به حریف",
+  coverImage: "uploads/2027/01/article-dollyo-chagi.webp",
+  coverImageAlt: "تکواندوکار در حال اجرای دولیو چاگی به میت",
   categories: [
     { name: "تکنیک ها", slug: "techniques", path: "techniques", description: "آموزش گام به گام فن های تکواندو، اشتباه های رایج و تمرین های اصلاحی." },
     { name: "چاگی", slug: "chagi", path: "techniques/chagi", parentName: "تکنیک ها", description: "آموزش ضربات پا در تکواندو؛ از اجرای فنی تا ترکیب های کاربردی." },
@@ -164,10 +164,7 @@ async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
         if (excerpt !== existing.excerpt) data.excerpt = excerpt;
         if (content !== existing.content) data.content = content;
       }
-      if (!existing.coverImage) {
-        data.coverImage = article.coverImage;
-        if (!existing.coverImageAlt) data.coverImageAlt = article.coverImageAlt;
-      } else if (article.slug === "belt-test-preparation-guide" && existing.coverImage === "space:6") {
+      if (!existing.coverImage || existing.coverImage.startsWith("space:")) {
         data.coverImage = article.coverImage;
         data.coverImageAlt = article.coverImageAlt;
       }
@@ -186,8 +183,8 @@ async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
     excerpt: cleanText(article.excerpt),
     content: cleanText(article.content),
     readTimeMinutes: article.readTimeMinutes,
-    coverImage: existing?.coverImage ?? article.coverImage,
-    coverImageAlt: existing?.coverImageAlt ?? article.coverImageAlt,
+    coverImage: existing?.coverImage && !existing.coverImage.startsWith("space:") ? existing.coverImage : article.coverImage,
+    coverImageAlt: existing?.coverImage && !existing.coverImage.startsWith("space:") ? existing.coverImageAlt : article.coverImageAlt,
     status: "PUBLISHED" as const,
     deletedAt: null,
   };
@@ -257,24 +254,24 @@ async function mergeTechniqueCategories(prisma: PrismaClient) {
 
 const LEGACY_ARTICLE_COVERS: Record<string, { coverImage: string; coverImageAlt: string }> = {
   "dollyo-chagki-common-mistakes": {
-    coverImage: "space:1",
-    coverImageAlt: "دو تکواندوکار در مسابقه و اجرای ضربه پا به حریف",
+    coverImage: "uploads/2027/01/article-dollyo-mistakes.webp",
+    coverImageAlt: "تمرین اصلاح دولیو چاگی با مربی و میت",
   },
   "poomsae-taeguk-one-guide": {
-    coverImage: "space:3",
-    coverImageAlt: "تکواندوکار در حال اجرای پومسه با دوبوک سفید و کمربند مشکی",
+    coverImage: "uploads/2027/01/article-poomsae-taegeuk-one.webp",
+    coverImageAlt: "تکواندوکار در حال اجرای تگوک ایل جانگ",
   },
   "olympic-rules-2026-changes": {
-    coverImage: "space:2",
-    coverImageAlt: "دو تکواندوکار زن با دوبوک قرمز و آبی در مسابقه المپیک",
+    coverImage: "uploads/2027/01/article-olympic-rules.webp",
+    coverImageAlt: "مسابقه رسمی تکواندو با داور کنار تشک",
   },
   "home-flexibility-routine": {
-    coverImage: "space:2",
-    coverImageAlt: "ضربه پای بلند در مسابقه تکواندو",
+    coverImage: "uploads/2027/01/article-home-flexibility.webp",
+    coverImageAlt: "تکواندوکار در تمرین کشش و انعطاف در خانه",
   },
   "competition-mindset-stress-control": {
-    coverImage: "space:4",
-    coverImageAlt: "مبارزه کیوروگی و ضربه پا به هوگوی حریف",
+    coverImage: "uploads/2027/01/article-competition-mindset.webp",
+    coverImageAlt: "تکواندوکار آرام و متمرکز پیش از مسابقه",
   },
 };
 
@@ -284,12 +281,12 @@ async function fillLegacyArticleCovers(prisma: PrismaClient) {
       where: { slug },
       select: { id: true, coverImage: true, coverImageAlt: true },
     });
-    if (!existing || existing.coverImage) continue;
+    if (!existing || (existing.coverImage && !existing.coverImage.startsWith("space:"))) continue;
     await prisma.post.update({
       where: { id: existing.id },
       data: {
         coverImage: cover.coverImage,
-        coverImageAlt: existing.coverImageAlt ?? cover.coverImageAlt,
+        coverImageAlt: cover.coverImageAlt,
       },
     });
   }

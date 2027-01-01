@@ -15,8 +15,8 @@ export const HOME_ARTICLE_FALLBACK: HomeArticle[] = [
     excerpt: "دولیو چاگی را اصولی یاد بگیرید: اجرای گام به گام، چرخش لگن، چهار اشتباه رایج و تمرین اصلاحی.",
     category: "تکنیک ها",
     readTimeMinutes: 6,
-    coverImage: "space:1",
-    coverImageAlt: "دو تکواندوکار در مسابقه و اجرای ضربه پا به حریف",
+    coverImage: "uploads/2027/01/article-dollyo-chagi.webp",
+    coverImageAlt: "تکواندوکار در حال اجرای دولیو چاگی به میت",
   },
   {
     slug: "belt-test-preparation-guide",
@@ -24,8 +24,8 @@ export const HOME_ARTICLE_FALLBACK: HomeArticle[] = [
     excerpt: "از گرفتن سرفصل دقیق تا شبیه سازی آزمون و روز آزمون؛ برنامه ای روشن برای آماده شدن بدون عجله.",
     category: "آموزش تکواندو",
     readTimeMinutes: 8,
-    coverImage: "space:6",
-    coverImageAlt: "اجرای فن تکواندو در تمرین",
+    coverImage: "uploads/2027/01/article-belt-test.webp",
+    coverImageAlt: "هنرجو در آزمون کمربند تکواندو روبه روی مربی",
   },
   {
     slug: "kyorugi-basics-for-beginners",
@@ -33,7 +33,7 @@ export const HOME_ARTICLE_FALLBACK: HomeArticle[] = [
     excerpt: "امتیاز ضربه ها، فاصله درست و گارد امن را بشناسید تا اولین مسابقه را با برنامه وارد شوید.",
     category: "کیوروگی",
     readTimeMinutes: 8,
-    coverImage: "space:4",
-    coverImageAlt: "مبارزه کیوروگی و ضربه پا به هوگوی حریف",
+    coverImage: "uploads/2027/01/article-kyorugi-basics.webp",
+    coverImageAlt: "دو تکواندوکار با هوگو در مبارزه کیوروگی",
   },
 ];

@@ -8,7 +8,7 @@ import { ChevronLeft } from "lucide-react";
 import { ReferenceCta, ReferenceHero } from "@/components/reference/reference-ui";
 import { getBeltPages } from "@/lib/belts";
 import { BELTS_PAGE } from "@/data/reference/pages";
-import { FAMILY_IMAGES } from "@/lib/media/reference-images";
+import { BELTS_IMAGE } from "@/lib/media/reference-images";
 import { toFaDigits } from "@/lib/utils";
 
 
@@ -44,7 +44,7 @@ export default async function BeltsPage() {
           { value: "۹", label: "فرم تا کوریو" },
           { value: "۳۰", label: "حرکت پومسه کوریو" },
         ]}
-        image={FAMILY_IMAGES.poomsae}
+        image={BELTS_IMAGE}
       />
       <ol className="belt-page-grid">
         {belts.map((belt, index) => (

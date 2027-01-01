@@ -113,7 +113,7 @@ export function PostLoadingSkeleton() {
           <Skeleton className="mx-auto mt-6 h-4 w-64 max-w-full" />
         </div>
 
-        <Skeleton className="ref-cover aspect-[16/8.4] w-full" />
+        <Skeleton className="ref-cover aspect-[3/2] w-full" />
 
         <div className={cn("mt-10 grid gap-8 lg:gap-x-10", POST_LAYOUT.postColumns)}>
           <div className="ref-card grid min-w-0 gap-3">

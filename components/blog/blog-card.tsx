@@ -23,8 +23,8 @@ export function BlogCard({ post, titleAs: Title = "h3" }: BlogCardProps) {
         <Image
           src={cover}
           alt={post.coverImageAlt || post.title}
-          width={800}
-          height={475}
+          width={960}
+          height={640}
           unoptimized
           sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 380px"
         />
