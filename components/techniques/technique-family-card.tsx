@@ -11,29 +11,24 @@ export function TechniqueFamilyCard({ family }: { family: TechniqueFamilyData })
     family.group === TECHNIQUE_CARD_TEXT.formGroup
       ? TECHNIQUE_CARD_TEXT.formUnit
       : TECHNIQUE_CARD_TEXT.techniqueUnit;
+  const examples = family.items.slice(0, 3).map((item) => item.name).join(" · ");
 
   return (
-    <Link href={`/techniques/${family.slug}`} className="ref-card h-full">
+    <Link href={`/techniques/${family.slug}`} className="ref-card ref-family-card h-full">
       <span className="flex items-start justify-between gap-3">
         <ReferenceName as="h2" name={family.name} korean={family.korean} />
         <span className="ref-tag shrink-0">
           {toFaDigits(family.items.length)} {unitLabel}
         </span>
       </span>
-      <span className="ref-meta">{family.group}</span>
-      <p className="flex-1">{family.description}</p>
-      {family.items.length > 0 ? (
-        <span className="ref-chips">
-          {family.items.slice(0, 4).map((item) => (
-            <span key={item.slug} className="ref-tag">
-              {item.name}
-            </span>
-          ))}
-        </span>
+      <span className="ref-meta" title={family.group}>{family.group}</span>
+      <p title={family.description}>{family.description}</p>
+      {examples ? (
+        <span className="ref-family-examples" title={examples}>{examples}</span>
       ) : null}
-      <span className="mt-1 inline-flex items-center gap-1 font-extrabold text-[var(--red)]">
+      <span className="ref-family-action">
         {TECHNIQUE_CARD_TEXT.familyLinkLabel} {family.name}
-        <ChevronLeft aria-hidden="true" className="size-4" />
+        <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
       </span>
     </Link>
   );
