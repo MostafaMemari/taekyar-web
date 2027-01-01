@@ -24,23 +24,27 @@ export function TechniqueCard({
   isNew = false,
   hideKorean = false,
   hideUses = false,
+  hideGroup = false,
 }: {
   entry: TechniqueCardItem;
   showFamily?: boolean;
   isNew?: boolean;
   hideKorean?: boolean;
   hideUses?: boolean;
+  hideGroup?: boolean;
 }) {
   const { item, familySlug, familyName, familyGroup } = entry;
 
   return (
     <Link href={`/techniques/${familySlug}/${item.slug}`} className="ref-card technique-card h-full">
+      {isNew ? <span className="technique-new-ribbon">جدید</span> : null}
       <span className="flex items-start justify-between gap-3">
         <ReferenceName name={item.name} korean={hideKorean ? undefined : item.korean} />
-        <span className="flex shrink-0 items-center gap-2">
-          {isNew ? <span className="technique-new-label">تازه این مرحله</span> : null}
-          <span className="ref-tag">{showFamily ? familyName : familyGroup}</span>
-        </span>
+        {hideGroup ? null : (
+          <span className="flex shrink-0 items-center gap-2">
+            <span className="ref-tag">{showFamily ? familyName : familyGroup}</span>
+          </span>
+        )}
       </span>
       <span className="ref-meta">
         <span dir="ltr">{item.latin}</span>

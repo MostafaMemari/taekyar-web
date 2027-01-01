@@ -46,10 +46,10 @@ function movementValue(text: string, label: string): string {
 }
 
 const NEW_TECHNIQUE_GROUPS = [
-  { slug: "chagi", title: "ضربه های پا" },
-  { slug: "maki", title: "دفاع ها" },
-  { slug: "jirugi", title: "ضربه های دست" },
-  { slug: "seogi", title: "نشست ها" },
+  { slug: "chagi", title: "چاگی (ضربات پا)" },
+  { slug: "maki", title: "ماکی (دفاع ها)" },
+  { slug: "jirugi", title: "جیروگی و چیگی" },
+  { slug: "seogi", title: "سوگی (ایستادن ها)" },
 ] as const;
 
 function newTechniqueGroups(movements: TechniqueMovement[]) {

@@ -66,12 +66,15 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
     .filter((record) => record !== undefined)
     .map(toEntry);
   const entries = [...poomsaeEntries, ...techniqueEntries];
-  const techniqueGroups = ["ضربات پا", "دفاع ها", "ضربه های دست", "ایستادن ها"]
-    .map((group) => ({
-      group: group === "ضربات پا" ? "ضربه های پا" : group,
-      items: techniqueEntries.filter((entry) => entry.familyGroup === group),
-    }))
-    .filter((section) => section.items.length > 0);
+  const isChigi = (entry: (typeof techniqueEntries)[number]) =>
+    entry.familySlug === "jirugi" && (entry.item.slug.includes("chigi") || entry.item.name.includes("چیگی"));
+  const techniqueGroups = [
+    { group: "چاگی (ضربات پا)", items: techniqueEntries.filter((entry) => entry.familySlug === "chagi") },
+    { group: "ماکی (دفاع ها)", items: techniqueEntries.filter((entry) => entry.familySlug === "maki") },
+    { group: "جیروگی (ضربه های دست)", items: techniqueEntries.filter((entry) => entry.familySlug === "jirugi" && !isChigi(entry)) },
+    { group: "چیگی", items: techniqueEntries.filter(isChigi) },
+    { group: "سوگی (ایستادن ها)", items: techniqueEntries.filter((entry) => entry.familySlug === "seogi") },
+  ].filter((section) => section.items.length > 0);
   const conditionColor = belt.color.toLowerCase() === "#ffffff" || belt.color.toLowerCase() === "#fff" ? "#94a3b8" : belt.color;
   const conditionIconColor = belt.color.toLowerCase() === "#ffffff" || belt.color.toLowerCase() === "#fff" ? "#1f2937" : belt.color;
 
@@ -101,10 +104,6 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
         ]}
         image={FAMILY_IMAGES.poomsae}
       />
-      <section className="ref-note">
-        <h2>{BELT_DETAIL_TEXT.goalTitle}</h2>
-        <p>{belt.goal}</p>
-      </section>
       <section aria-label={BELT_DETAIL_TEXT.conditionsTitle} className="belt-conditions">
         <h2>{BELT_DETAIL_TEXT.conditionsTitle}</h2>
         <div className="belt-conditions-grid">
@@ -131,7 +130,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
           <ul className="ref-grid m-0 list-none p-0">
             {poomsaeEntries.map((entry) => (
               <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
-                <TechniqueCard entry={entry} hideKorean hideUses />
+                <TechniqueCard entry={entry} hideKorean hideUses hideGroup />
               </li>
             ))}
           </ul>
@@ -151,7 +150,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
             <ul className="ref-grid m-0 list-none p-0">
               {section.items.map((entry) => (
                 <li key={`${entry.familySlug}/${entry.item.slug}`} className="min-w-0">
-                  <TechniqueCard entry={entry} isNew={entry.isNew} hideKorean hideUses />
+                  <TechniqueCard entry={entry} isNew={entry.isNew} hideKorean hideUses hideGroup />
                 </li>
               ))}
             </ul>
