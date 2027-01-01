@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { TechniqueCard } from "@/components/techniques/technique-card";
 import { BELT_DETAIL_TEXT, BELT_PAGES, getBeltPage } from "@/data/reference/belts";
 import { BELTS_PAGE } from "@/data/reference/pages";
-import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
+import { beltJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { FAMILY_IMAGES } from "@/lib/media/reference-images";
 import { buildStaticMetadata } from "@/lib/seo/seo";
 import { getTechniqueFamilies } from "@/lib/techniques";
@@ -27,10 +27,10 @@ export async function generateMetadata({ params }: BeltPageProps): Promise<Metad
   const belt = getBeltPage(slug);
   if (!belt) return { title: "کمربند یافت نشد", robots: { index: false, follow: false } };
   return buildStaticMetadata({
-    title: `کمربند ${belt.name} تکواندو`,
-    description: belt.goal,
+    title: belt.seoTitle,
+    description: belt.seoDescription,
     path: `/belts/${belt.slug}`,
-    keywords: `کمربند ${belt.name} تکواندو, پومسه ${belt.poomsae}, فن های کمربند ${belt.name}`,
+    keywords: belt.keywords,
   });
 }
 
@@ -57,6 +57,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
 
   return (
     <div className="wrap ref-page">
+      <JsonLd data={beltJsonLd(belt, entries)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "خانه", path: "/" },
@@ -90,6 +91,22 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
           ))}
         </div>
       </section>
+      <section aria-label={belt.learningPathTitle} className="ref-note">
+        <h2>{belt.learningPathTitle}</h2>
+        <p>{belt.learningPathDescription}</p>
+        <div className="ref-chips" style={{ marginTop: "14px" }}>
+          {poomsaeEntries.map((entry) => (
+            <Link key={`${entry.familySlug}/${entry.item.slug}`} className="ref-tag" href={`/techniques/${entry.familySlug}/${entry.item.slug}`}>
+              {belt.slug === "white" ? BELT_DETAIL_TEXT.formLinkLabel : `${BELT_DETAIL_TEXT.techniqueLinkPrefix} ${entry.item.name}`}
+            </Link>
+          ))}
+          {techniqueEntries.map((entry) => (
+            <Link key={`${entry.familySlug}/${entry.item.slug}`} className="ref-tag" href={`/techniques/${entry.familySlug}/${entry.item.slug}`}>
+              {BELT_DETAIL_TEXT.techniqueLinkPrefix} {entry.item.name}
+            </Link>
+          ))}
+        </div>
+      </section>
       <section aria-label={BELT_DETAIL_TEXT.poomsaeTitle} className="ref-section">
         <ReferenceSectionHead eyebrow={BELT_DETAIL_TEXT.eyebrow} title={BELT_DETAIL_TEXT.poomsaeTitle} />
         {poomsaeEntries.length > 0 ? (
@@ -118,6 +135,19 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
           ))}
         </ul>
       </section>
+      {belt.faq.length > 0 ? (
+        <section aria-label={BELT_DETAIL_TEXT.faqTitle} className="ref-section">
+          <ReferenceSectionHead eyebrow={BELT_DETAIL_TEXT.eyebrow} title={BELT_DETAIL_TEXT.faqTitle} />
+          <div className="grid gap-3">
+            {belt.faq.map((entry) => (
+              <article key={entry.question} className="ref-note">
+                <h3>{entry.question}</h3>
+                <p>{entry.answer}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
       <section className="ref-note">
         <h2>یک نکته مهم درباره آزمون</h2>
         <p>{BELTS_PAGE.note}</p>

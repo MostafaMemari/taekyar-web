@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ChevronLeft, Play, Trash2 } from "lucide-react";
@@ -14,7 +13,6 @@ import {
   readTodayPractice,
   writeTodayPractice,
 } from "@/lib/techniques/today-practice";
-import { resolveTechniqueImage } from "@/lib/media/cover-image";
 import { toFaDigits } from "@/lib/utils";
 import { TechniqueMovements } from "@/components/techniques/technique-movements";
 
@@ -76,7 +74,6 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     () => "[]",
   );
   const checkedMastery = new Set<string>(parseStoredList(masterySnapshot).filter((entry): entry is string => typeof entry === "string"));
-  const techniqueImage = resolveTechniqueImage(family.slug, item.slug, item.image, item.imageAlt, item.name);
   const phases = detail.phases;
   const activePhase = phases[Math.min(phase, phases.length - 1)];
 
@@ -152,15 +149,11 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     </div>
 
     {item.videoUrl ? (
-      <a className="media-panel" id="videoPanel" href={item.videoUrl} target="_blank" rel="noopener" style={{border: "0", padding: "0", width: "100%"}} aria-label={`پخش ویدیوی آموزش ${item.name}`}>
-        <Image src={techniqueImage.src} alt={techniqueImage.alt} width={960} height={960} unoptimized={!techniqueImage.isFallback} />
-        <span className="play"><i><Play aria-hidden="true" className="size-8" fill="currentColor" /></i><b>ویدیوی آموزش چندزاویه</b><span>نمای روبه رو و کنار · اجرای آهسته · نمای نزدیک مسیر حرکت</span></span>
+      <a className="btn btn-red" href={item.videoUrl} target="_blank" rel="noopener" aria-label={`پخش ویدیوی آموزش ${item.name}`}>
+        <Play aria-hidden="true" className="size-5" fill="currentColor" />
+        ویدیوی آموزش {item.name}
       </a>
-    ) : (
-      <figure className="media-panel" id="videoPanel" style={{border: "0", padding: "0", width: "100%", margin: "0"}}>
-        <Image src={techniqueImage.src} alt={techniqueImage.alt} width={960} height={960} unoptimized={!techniqueImage.isFallback} />
-      </figure>
-    )}
+    ) : null}
     </div>
 
     {phases.length > 0 ? <><div className="phases" id="phaseTabs">

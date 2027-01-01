@@ -3,7 +3,6 @@
 import { useState, useTransition } from "react";
 import { LoaderCircle, Save } from "lucide-react";
 
-import { CoverImageField, type CoverImageValue } from "@/components/dashboard/shared/cover-image-field";
 import { SeoFieldsGroup } from "@/components/dashboard/shared/seo-fields-group";
 import { FieldError } from "@/components/shared/form-controls";
 import { Button } from "@/components/ui/button";
@@ -38,7 +37,6 @@ interface TechniqueFormProps {
   currentId?: number;
   families: TechniqueFamilyOption[];
   initial: TechniqueInput;
-  initialCoverUrl?: string | null;
 }
 
 function lines(value: string): string[] {
@@ -52,7 +50,7 @@ function parts(line: string): string[] {
   return line.split("|").map((part) => part.trim());
 }
 
-export function TechniqueForm({ mode, currentId, families, initial, initialCoverUrl }: TechniqueFormProps) {
+export function TechniqueForm({ mode, currentId, families, initial }: TechniqueFormProps) {
   const [fields, setFields] = useState({
     name: initial.name,
     korean: initial.korean,
@@ -63,7 +61,6 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
     uses: initial.uses.join("، "),
     hint: initial.hint,
     summary: initial.summary ?? "",
-    imageUrl: initial.image ?? "",
     videoUrl: initial.videoUrl ?? "",
     sortOrder: String(initial.sortOrder),
     phases: initial.phases
@@ -99,21 +96,11 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
     initial.familyId > 0 ? String(initial.familyId) : families[0] ? String(families[0].id) : "",
   );
   const [status, setStatus] = useState<TechniquePublishStatus>(initial.status);
-  const [coverImage, setCoverImage] = useState<CoverImageValue>({
-    key: initial.image ?? null,
-    url: initialCoverUrl ?? null,
-    alt: initial.imageAlt ?? "",
-  });
   const [fieldErrors, setFieldErrors] = useState<TechniqueFieldErrors>({});
   const [isPending, startTransition] = useTransition();
 
   function setField<K extends keyof typeof fields>(key: K, value: string) {
     setFields((previous) => ({ ...previous, [key]: value }));
-  }
-
-  function handleCoverChange(value: CoverImageValue) {
-    setCoverImage(value);
-    setField("imageUrl", value.key ?? "");
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -132,8 +119,8 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
         .filter((use) => use.length > 0),
       hint: fields.hint,
       summary: fields.summary.trim() || null,
-      image: fields.imageUrl.trim() || coverImage.key,
-      imageAlt: coverImage.alt.trim() || null,
+      image: null,
+      imageAlt: null,
       videoUrl: fields.videoUrl.trim() || null,
       phases: lines(fields.phases).map((line) => {
         const [title = "", subtitle = "", ...rest] = parts(line);
@@ -337,28 +324,11 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
         </div>
 
         <div className="min-w-0 space-y-5">
-          <CoverImageField
-            value={coverImage}
-            onChange={handleCoverChange}
-            labels={{
-              title: TECHNIQUE_LABELS.sections.media,
-              description: TECHNIQUE_LABELS.sections.mediaDescription,
-            }}
-          />
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-bold">نشانی عکس و ویدیو</CardTitle>
+              <CardTitle className="text-sm font-bold">نشانی ویدیو</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {textField("imageUrl", TECHNIQUE_LABELS.fields.imageUrl, {
-                dir: "ltr",
-                onChange: (value) =>
-                  setCoverImage((previous) => ({
-                    key: value.trim() || null,
-                    url: value.trim() || null,
-                    alt: previous.alt,
-                  })),
-              })}
               {textField("videoUrl", TECHNIQUE_LABELS.fields.videoUrl, { dir: "ltr" })}
             </CardContent>
           </Card>

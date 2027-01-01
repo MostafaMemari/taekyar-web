@@ -108,8 +108,8 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
     level: row.level,
     uses: asStringArray(row.uses),
     hint: row.hint,
-    image: row.image,
-    imageAlt: row.imageAlt,
+    image: null,
+    imageAlt: null,
     videoUrl: row.videoUrl,
   };
   const fallback = TECHNIQUE_CONTENT[`${family.slug}/${item.slug}`]?.detail;
@@ -182,8 +182,8 @@ const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
         level: row.level,
         uses: asStringArray(row.uses),
         hint: row.hint,
-        image: row.image,
-        imageAlt: row.imageAlt,
+        image: null,
+        imageAlt: null,
         videoUrl: row.videoUrl,
       }));
       itemsByFamily.set(row.family.slug, list);

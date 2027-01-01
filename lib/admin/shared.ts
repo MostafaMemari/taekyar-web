@@ -448,10 +448,8 @@ export function normalizeTechniqueInput(input: TechniqueInput): TechniqueValidat
       uses: cleanStringList(input.uses, 12),
       hint: cleanText(input.hint, 2000),
       summary: normalizeOptionalText(cleanText(input.summary, 8000)),
-      image: normalizeStoredMediaValue(
-        String(input.image ?? "").trim().slice(0, 2000),
-      ),
-      imageAlt: normalizeOptionalText(cleanText(input.imageAlt, 500)),
+      image: null,
+      imageAlt: null,
       videoUrl: normalizeOptionalRaw(String(input.videoUrl ?? "").trim().slice(0, 2000)),
       phases: (Array.isArray(input.phases) ? input.phases : [])
         .map((phase) => ({

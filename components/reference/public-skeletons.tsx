@@ -387,41 +387,47 @@ export function TechniqueSkeleton() {
   return (
     <main aria-hidden="true" className="view on">
       <div className="wrap">
-        <Skeleton className="my-6 h-4 w-80 max-w-full" />
-        <div className="tech-head">
-          <div className="grid gap-3">
-            <Skeleton className="h-4 w-44" />
-            <Skeleton className="h-12 w-64 max-w-full" />
-            <Skeleton className="h-5 w-52" />
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton key={index} className="h-10 w-36 rounded-full" />
-            ))}
+        <div className="crumbs">
+          <Skeleton className="h-4 w-72 max-w-full" />
+        </div>
+        <div className="tech-hero">
+          <div className="tech-hero-text">
+            <div className="tech-head">
+              <div className="grid gap-3">
+                <Skeleton className="h-4 w-44 max-w-full" />
+                <Skeleton className="h-12 w-64 max-w-full" />
+                <Skeleton className="h-5 w-52 max-w-full" />
+              </div>
+              <div className="meta-chips">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <Skeleton key={index} className="h-10 w-36 max-w-full rounded-full" />
+                ))}
+              </div>
+            </div>
+            <div className="grid w-full gap-2.5 pb-6">
+              <Lines widths={["w-full", "w-full", "w-3/5"]} />
+            </div>
           </div>
         </div>
-        <div className="grid w-full gap-2.5 pb-6">
-          <Lines widths={["w-full", "w-4/5"]} />
-        </div>
-        <Skeleton className="aspect-[16/8.2] w-full rounded-[26px] max-[760px]:aspect-[4/3]" />
         <div className="phases">
           {Array.from({ length: 4 }).map((_, index) => (
-            <Skeleton key={index} className="h-[76px] rounded-2xl" />
+            <Skeleton key={index} className="h-[86px] rounded-2xl" />
           ))}
         </div>
-        <Skeleton className="h-[72px] rounded-2xl" />
+        <Skeleton className="phase-note h-[72px]" />
         <div className="tech-grid">
           <div className="grid gap-5">
             <CardSkeleton lines={6} />
             <CardSkeleton lines={5} />
             <CardSkeleton lines={4} />
           </div>
-          <aside className="grid gap-5">
+          <aside className="grid content-start gap-5">
             <CardSkeleton lines={5} />
             <CardSkeleton lines={4} />
             <CardSkeleton lines={4} />
           </aside>
         </div>
+        <Skeleton className="h-[92px] rounded-[22px] max-[760px]:h-[132px]" />
       </div>
     </main>
   );

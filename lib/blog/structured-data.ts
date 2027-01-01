@@ -4,6 +4,7 @@ import { r2PublicUrl } from "@/lib/media/r2-url";
 import { SITE_NAME, SITE_URL } from "@/lib/site/site";
 import type { SiteSettings } from "@/lib/site/site-settings";
 import type { TechniqueRecord } from "@/lib/techniques";
+import type { BeltPageData } from "@/data/reference/belts";
 
 export interface BreadcrumbEntry {
   name: string;
@@ -115,8 +116,45 @@ export function websiteJsonLd(settings: SiteSettings) {
   };
 }
 
+export function beltJsonLd(
+  belt: BeltPageData,
+  entries: readonly { item: { name: string; slug: string }; familySlug: string }[],
+) {
+  const page = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: belt.seoTitle,
+    description: belt.seoDescription,
+    url: absoluteUrl(`/belts/${belt.slug}`),
+    inLanguage: "fa-IR",
+    about: { "@type": "Thing", name: `کمربند ${belt.name} تکواندو` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: entries.length,
+      itemListElement: entries.map((entry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: entry.item.name,
+        url: absoluteUrl(`/techniques/${entry.familySlug}/${entry.item.slug}`),
+      })),
+    },
+  };
+  if (belt.faq.length === 0) return page;
+  return [
+    page,
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: belt.faq.map((entry) => ({
+        "@type": "Question",
+        name: entry.question,
+        acceptedAnswer: { "@type": "Answer", text: entry.answer },
+      })),
+    },
+  ];
+}
+
 export function techniqueJsonLd(record: TechniqueRecord) {
-  const image = record.item.image ? r2PublicUrl(record.item.image) : "";
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -124,7 +162,6 @@ export function techniqueJsonLd(record: TechniqueRecord) {
     description: record.detail.summary,
     url: absoluteUrl(record.href),
     inLanguage: "fa-IR",
-    ...(image ? { image } : {}),
     ...(record.item.videoUrl ? { video: { "@type": "VideoObject", name: record.item.name, contentUrl: record.item.videoUrl } } : {}),
     step: record.detail.steps.map((step, index) => ({
       "@type": "HowToStep",

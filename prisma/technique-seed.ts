@@ -41,7 +41,7 @@ export async function seedTechniques(prisma: PrismaClient) {
 
     const existing = await prisma.technique.findUnique({
       where: { familyId_slug: { familyId, slug: seed.item.slug } },
-      select: { extras: true, image: true, imageAlt: true },
+      select: { extras: true },
     });
     const existingExtras =
       existing?.extras && typeof existing.extras === "object" && !Array.isArray(existing.extras)
@@ -79,17 +79,15 @@ export async function seedTechniques(prisma: PrismaClient) {
         },
     };
 
-    const imageKey = `uploads/2027/01/technique-${seed.family.slug}-${seed.item.slug}-studio.webp`;
-    const imageUpdate = existing?.image && !existing.image.endsWith(`technique-${seed.family.slug}-${seed.item.slug}.webp`) ? {} : { image: imageKey, imageAlt: existing?.imageAlt ?? `تصویر اجرای ${seed.item.name} در تکواندو` };
     await prisma.technique.upsert({
       where: { familyId_slug: { familyId, slug: seed.item.slug } },
-      update: { ...(shouldUpdateContent ? content : {}), ...imageUpdate },
+      update: { ...(shouldUpdateContent ? content : {}), image: null, imageAlt: null },
       create: {
         slug: seed.item.slug,
         familyId,
         ...content,
-        image: imageKey,
-        imageAlt: `تصویر اجرای ${seed.item.name} در تکواندو`,
+        image: null,
+        imageAlt: null,
         sortOrder: seed.sortOrder,
         status: "PUBLISHED",
       },

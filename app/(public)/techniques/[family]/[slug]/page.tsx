@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: TechniquePageProps): Promise<
     ...seo,
     keywords: seo.keywords ?? `${record.item.name}, آموزش ${record.item.name}, ${record.item.latin}, فن تکواندو, ${record.family.name}`,
     path: record.href,
-    imageUrl: record.item.image,
-    imageAlt: record.item.imageAlt ?? record.item.name,
+    imageUrl: null,
+    imageAlt: null,
     modifiedTime: record.updatedAt,
   });
 }
