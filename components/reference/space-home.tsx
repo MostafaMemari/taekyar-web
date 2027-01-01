@@ -8,6 +8,7 @@ import { ArrowLeft } from "lucide-react";
 import { SPACE_BELTS, SPACE_TECHNIQUES } from "@/data/reference/space";
 import type { TechniqueSearchItem } from "@/lib/techniques";
 import { SPACE_IMAGE_1, SPACE_IMAGE_2 } from "@/data/reference/space-images";
+import { APP_SCREEN_IMAGE } from "@/data/reference/app-screen-image";
 import { HOME_ARTICLE_FALLBACK, type HomeArticle } from "@/data/blog/home-articles";
 import { resolveCoverImage } from "@/lib/media/cover-image";
 import { toFaDigits } from "@/lib/utils";
@@ -187,15 +188,9 @@ export function SpaceHome({
           </div>
           {appDownloadUrl ? <a className="btn btn-red" href={appDownloadUrl} target="_blank" rel="noopener">دانلود اپ تک یار</a> : <Link className="btn btn-red" href="/app">معرفی اپ تک یار</Link>}
         </div>
-        <div className="phone" aria-hidden="true">
+        <div className="phone">
           <div className="scr">
-            <small>تمرین امروز · کمربند آبی</small>
-            <h4>سلام، آماده ای؟</h4>
-            <div className="bar"><i></i></div>
-            <div className="task done"><b>گرم کردن و کشش لگن</b><span>۱۰ دقیقه · انجام شد</span></div>
-            <div className="task done"><b>آپ چاگی هر دو پا</b><span>۳ ست × ۱۲ تکرار · انجام شد</span></div>
-            <div className="task"><b>دولیو چاگی روی میت</b><span>۴ ست × ۱۰ تکرار · هر پا</span></div>
-            <div className="task"><b>پومسه تگوک ۵</b><span>۳ اجرای کامل با ریتم مسابقه</span></div>
+            <Image src={APP_SCREEN_IMAGE} alt="صفحه ورود اپ تک یار با انتخاب هنرجو و مربی" width={560} height={1103} unoptimized />
           </div>
         </div>
       </div>

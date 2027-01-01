@@ -8,13 +8,13 @@ import {
 } from "@/components/blog/loading-skeletons";
 import {
   AboutSkeleton,
-  CardGridSkeleton,
+  AppSkeleton,
+  BeltsSkeleton,
   CollabSkeleton,
   ContactSkeleton,
   DbPageSkeleton,
   FaqSkeleton,
   FamilySkeleton,
-  HeroSkeleton,
   HomeSkeleton,
   LoadingLabel,
   TechniqueSkeleton,
@@ -99,20 +99,18 @@ export function PublicRouteLoading() {
   }
   if (pathname === "/belts") {
     return (
-      <div className="wrap ref-page">
+      <>
         <LoadingLabel label="در حال بارگذاری کمربندها…" />
-        <HeroSkeleton stats={3} />
-        <CardGridSkeleton count={6} />
-      </div>
+        <BeltsSkeleton />
+      </>
     );
   }
   if (pathname === "/app") {
     return (
-      <div className="wrap ref-page">
+      <>
         <LoadingLabel label="در حال بارگذاری اپ تک یار…" />
-        <HeroSkeleton actions />
-        <CardGridSkeleton count={4} gridClassName="ref-grid-2" />
-      </div>
+        <AppSkeleton />
+      </>
     );
   }
   return (
