@@ -34,7 +34,7 @@ export const BLOG_INDEX_LABELS = {
 
 export const BLOG_SEARCH = {
   label: "جستجوی مقاله",
-  placeholder: "نام فن، موضوع یا کلمه ای از مقاله را بنویس",
+  placeholder: "جستجوی مقاله یا موضوع",
   submit: "جستجو",
   clear: "پاک کردن جستجو",
 } as const;

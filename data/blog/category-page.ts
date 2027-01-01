@@ -3,7 +3,7 @@ export const CATEGORY_PAGE_LABELS = {
   headingPrefix: "مقالات",
   allPostsChip: "همه مقاله ها",
   chipsNav: "دسته بندی مقاله ها",
-  searchPlaceholder: "در مقاله های این دسته بندی جستجو کن",
+  searchPlaceholder: "جستجو در این دسته",
   emptyTitle: "در این دسته بندی هنوز مقاله ای نیست",
   emptyState: "مقاله های این دسته بندی به زودی منتشر می شود؛ تا آن زمان بقیه مجله را بخوان.",
   subcategoriesEyebrow: "زیر دسته ها",

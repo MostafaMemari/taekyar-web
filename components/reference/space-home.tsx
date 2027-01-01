@@ -76,7 +76,7 @@ export function SpaceHome({
         <p className="lead">از اولین چاگی تا آزمون دان؛ فن ها، فرم ها و پومسه، کمربندها و برنامه تمرین را قدم به قدم یاد بگیر و تمرین روزانه ات را با اپ تک یار ادامه بده.</p>
         <form id="technique-search" className="searchbox scroll-mt-24" onSubmit={(e) => { e.preventDefault(); submitSearch(); }} onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }}>
           <div className="field">
-            <input id="searchInput" type="search" placeholder="دنبال کدام فن یا مقاله ای؟ مثلا آپ چاگی…" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
+            <input id="searchInput" type="search" placeholder="جستجوی فن یا مقاله" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
             <button className="btn btn-ink" id="searchBtn" type="submit">جستجو</button>
           </div>
           <div className={`results${searchOpen && query.trim() ? " show" : ""}`} id="searchResults">
