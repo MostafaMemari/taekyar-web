@@ -1,6 +1,7 @@
 import { AwsClient } from "aws4fetch";
 
 import { MEDIA_MAX_BYTES } from "@/lib/media/media";
+import { normalizeMediaKey } from "@/lib/media/r2-url";
 
 const ALLOWED_IMAGE_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -134,7 +135,8 @@ export async function listObjects(prefix = ""): Promise<R2Object[]> {
   return objects;
 }
 
-export async function deleteImage(key: string): Promise<void> {
+export async function deleteImage(value: string): Promise<void> {
+  const key = normalizeMediaKey(value);
   const bucket = getRequiredEnv("R2_BUCKET_NAME");
   const client = createR2Client();
   const response = await client.fetch(`${getEndpoint()}/${bucket}/${key}`, {

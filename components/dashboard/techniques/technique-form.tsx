@@ -113,7 +113,7 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
 
   function handleCoverChange(value: CoverImageValue) {
     setCoverImage(value);
-    setField("imageUrl", value.key ?? value.url ?? "");
+    setField("imageUrl", value.key ?? "");
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -132,7 +132,7 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
         .filter((use) => use.length > 0),
       hint: fields.hint,
       summary: fields.summary.trim() || null,
-      image: fields.imageUrl.trim() || coverImage.url,
+      image: fields.imageUrl.trim() || coverImage.key,
       imageAlt: coverImage.alt.trim() || null,
       videoUrl: fields.videoUrl.trim() || null,
       phases: lines(fields.phases).map((line) => {

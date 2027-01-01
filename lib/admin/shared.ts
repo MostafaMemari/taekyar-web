@@ -18,7 +18,11 @@ import type {
   TechniqueInput,
 } from "@/lib/admin/types";
 import { resolveSlug } from "@/lib/blog/slug";
-import { sanitizePostHtml } from "@/lib/blog/post-content";
+import {
+  normalizeMediaUrlsForStorage,
+  sanitizePostHtml,
+} from "@/lib/blog/post-content";
+import { normalizeStoredMediaValue } from "@/lib/media/r2-url";
 import { normalizePersianText, normalizePersianValue } from "@/lib/text/normalize";
 
 export async function requireSession() {
@@ -191,9 +195,11 @@ export function normalizeTaxonomyInput(input: TaxonomyInput): TaxonomyValidation
       name,
       slug: slugResolution.ok ? slugResolution.slug : "",
       parentId,
-      image: normalizeOptionalRaw(input.image),
+      image: normalizeStoredMediaValue(String(input.image ?? "")),
       imageAlt: normalizeOptionalText(input.imageAlt),
-      description: description ? sanitizePostHtml(description) : null,
+      description: description
+        ? normalizeMediaUrlsForStorage(sanitizePostHtml(description))
+        : null,
       seo: normalizeSeoInput(input),
     },
   };
@@ -273,8 +279,11 @@ export type PostValidationResult =
       categoryIds,
       tagIds,
       readTimeMinutes,
-      content: rawContent.length > 0 ? sanitizePostHtml(rawContent) : null,
-      coverImage: normalizeOptionalRaw(input.coverImage),
+      content:
+        rawContent.length > 0
+          ? normalizeMediaUrlsForStorage(sanitizePostHtml(rawContent))
+          : null,
+      coverImage: normalizeStoredMediaValue(String(input.coverImage ?? "")),
       coverImageAlt: normalizeOptionalText(input.coverImageAlt),
       quickSummary: normalizeOptionalText(input.quickSummary),
       coachTip: normalizeOptionalText(input.coachTip),
@@ -324,8 +333,11 @@ export function normalizePageInput(input: PageInput): PageValidationResult {
     data: {
       title,
       slug: slugResolution.ok ? slugResolution.slug : "",
-      content: rawContent.length > 0 ? sanitizePostHtml(rawContent) : null,
-      coverImage: normalizeOptionalRaw(input.coverImage),
+      content:
+        rawContent.length > 0
+          ? normalizeMediaUrlsForStorage(sanitizePostHtml(rawContent))
+          : null,
+      coverImage: normalizeStoredMediaValue(String(input.coverImage ?? "")),
       coverImageAlt: normalizeOptionalText(input.coverImageAlt),
       seo: normalizeSeoInput(input),
       status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
@@ -436,7 +448,9 @@ export function normalizeTechniqueInput(input: TechniqueInput): TechniqueValidat
       uses: cleanStringList(input.uses, 12),
       hint: cleanText(input.hint, 2000),
       summary: normalizeOptionalText(cleanText(input.summary, 8000)),
-      image: normalizeOptionalRaw(String(input.image ?? "").trim().slice(0, 2000)),
+      image: normalizeStoredMediaValue(
+        String(input.image ?? "").trim().slice(0, 2000),
+      ),
       imageAlt: normalizeOptionalText(cleanText(input.imageAlt, 500)),
       videoUrl: normalizeOptionalRaw(String(input.videoUrl ?? "").trim().slice(0, 2000)),
       phases: (Array.isArray(input.phases) ? input.phases : [])

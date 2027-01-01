@@ -1,4 +1,4 @@
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { normalizeMediaKey, r2PublicUrl } from "@/lib/media/r2-url";
 import { normalizePersianText } from "@/lib/text/normalize";
 
 export interface TocItem {
@@ -85,8 +85,31 @@ export function legacyBlocksToHtml(blocks: LegacyBlock[]): string {
   return blocks.map(legacyBlockToHtml).filter(Boolean).join("\n");
 }
 
+function rewriteImageSources(
+  html: string,
+  resolve: (src: string) => string,
+): string {
+  return html.replace(
+    /(<img\b[^>]*\ssrc\s*=\s*)("([^"]*)"|'([^']*)')/gi,
+    (match, prefix: string, _quoted: string, double?: string, single?: string) => {
+      const src = (double ?? single ?? "").trim();
+      if (!src) return match;
+      const quote = double !== undefined ? '"' : "'";
+      return `${prefix}${quote}${escapeAttr(resolve(src))}${quote}`;
+    },
+  );
+}
+
+export function normalizeMediaUrlsForStorage(html: string): string {
+  return rewriteImageSources(html, (src) => normalizeMediaKey(src));
+}
+
 export function parsePostHtml(value: unknown): string {
-  if (typeof value === "string") return normalizePersianText(value);
+  if (typeof value === "string") {
+    return rewriteImageSources(normalizePersianText(value), (src) =>
+      r2PublicUrl(src),
+    );
+  }
   if (Array.isArray(value)) return legacyBlocksToHtml(value as LegacyBlock[]);
   return "";
 }
@@ -131,14 +154,17 @@ export function getHeadings(html: string): TocItem[] {
 }
 
 export function sanitizePostHtml(html: string): string {
-  return normalizePersianText(
-    html
+  return rewriteImageSources(
+    normalizePersianText(
+      html
     .replaceAll(/<(script|style|iframe|form|object|embed|link|meta|base)[\s\S]*?<\/\1>/gi, "")
     .replaceAll(/<(script|style|iframe|form|object|embed|link|meta|base|input|button)[^>]*\/?>/gi, "")
     .replaceAll(/\son\w+\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "")
     .replaceAll(/\sstyle\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "")
     .replaceAll(/(href|src)\s*=\s*("|')\s*(javascript|data:text\/html|vbscript):[^"']*\2/gi, '$1="#"')
-    .replace(/&zwnj;/gi, " "),
+      .replace(/&zwnj;/gi, " "),
+    ),
+    (src) => r2PublicUrl(src),
   );
 }
 

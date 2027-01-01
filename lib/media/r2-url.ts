@@ -5,6 +5,8 @@ const STALE_R2_PUBLIC_HOSTS = new Set([
   "pub-f07405f15bf04dfba4ea504b0bbf6bc1.r2.dev",
 ]);
 
+const UPLOAD_KEY_PATTERN = /^uploads\/\d{4}\/\d{2}\/[^/]+$/;
+
 function normalizePublicBase(value: string | undefined): string | null {
   const trimmed = value?.trim().replace(/\/+$/, "");
   if (!trimmed) return null;
@@ -28,19 +30,80 @@ export function r2PublicBase(): string {
   );
 }
 
-export function r2PublicUrl(key: string): string {
-  if (key.startsWith("space:")) return "";
-  if (/^(data:|\/)/.test(key)) return key;
-  if (/^https?:\/\//i.test(key)) {
+function decodePath(pathname: string): string {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return pathname;
+  }
+}
+
+function keyFromPathname(pathname: string): string | null {
+  const path = decodePath(pathname).replace(/^\/+/, "");
+  if (UPLOAD_KEY_PATTERN.test(path)) return path;
+  const marker = path.indexOf("uploads/");
+  if (marker > 0) {
+    const key = path.slice(marker);
+    if (UPLOAD_KEY_PATTERN.test(key)) return key;
+  }
+  return null;
+}
+
+export function normalizeMediaKey(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return trimmed;
+  if (trimmed.startsWith("space:") || trimmed.startsWith("data:")) {
+    return trimmed;
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
     try {
-      const url = new URL(key);
-      if (STALE_R2_PUBLIC_HOSTS.has(url.hostname.toLowerCase())) {
-        return `${r2PublicBase()}${url.pathname}${url.search}`;
+      const url = new URL(trimmed);
+      const host = url.hostname.toLowerCase();
+      const key = keyFromPathname(url.pathname);
+      if (key) return key;
+      if (host.endsWith(".r2.dev") || STALE_R2_PUBLIC_HOSTS.has(host)) {
+        return decodePath(url.pathname).replace(/^\/+/, "");
+      }
+      const base = new URL(r2PublicBase());
+      if (host === base.hostname.toLowerCase()) {
+        const basePath = base.pathname.replace(/\/+$/, "");
+        const path = decodePath(url.pathname);
+        if (basePath && path.startsWith(`${basePath}/`)) {
+          return path.slice(basePath.length + 1);
+        }
+        return path.replace(/^\/+/, "");
       }
     } catch {
-      return key;
+      return trimmed;
     }
-    return key;
+    return trimmed;
   }
-  return `${r2PublicBase()}/${key.replace(/^\//, "")}`;
+  const key = keyFromPathname(trimmed);
+  if (key) return key;
+  return trimmed;
+}
+
+export function normalizeStoredMediaValue(
+  value: string | null | undefined,
+): string | null {
+  const trimmed = String(value ?? "").trim();
+  if (!trimmed) return null;
+  return normalizeMediaKey(trimmed);
+}
+
+export function r2PublicUrl(value: string): string {
+  const normalized = normalizeMediaKey(value);
+  if (!normalized || normalized.startsWith("space:")) return "";
+  if (
+    normalized.startsWith("data:") ||
+    normalized.startsWith("/") ||
+    /^https?:\/\//i.test(normalized)
+  ) {
+    return normalized;
+  }
+  const encodedKey = normalized
+    .split("/")
+    .map((segment) => encodeURIComponent(segment))
+    .join("/");
+  return `${r2PublicBase()}/${encodedKey}`;
 }

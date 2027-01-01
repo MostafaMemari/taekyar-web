@@ -5,6 +5,7 @@ import { SETTINGS_LABELS } from "@/data/dashboard/settings";
 import type { SiteSettingsFieldErrors, SiteSettingsInput } from "@/lib/admin/types";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "./shared";
+import { normalizeStoredMediaValue } from "@/lib/media/r2-url";
 import { normalizePersianText } from "@/lib/text/normalize";
 
 export interface SiteSettingsFormState {
@@ -64,10 +65,6 @@ function normalizeSettingsInput(input: SiteSettingsInput): {
     const text = normalizeSiteName(value);
     return text.length > 0 ? text : null;
   };
-  const optionalRaw = (value: unknown) => {
-    const text = String(value ?? "").trim();
-    return text.length > 0 ? text : null;
-  };
 
   return {
     ok: true,
@@ -77,10 +74,12 @@ function normalizeSettingsInput(input: SiteSettingsInput): {
       siteDescription,
       defaultSeoTitle: optionalText(input.defaultSeoTitle),
       defaultSeoDescription: optionalText(input.defaultSeoDescription),
-      logoImage: optionalRaw(input.logoImage),
+      logoImage: normalizeStoredMediaValue(String(input.logoImage ?? "")),
       logoImageAlt: optionalText(input.logoImageAlt),
-      faviconImage: optionalRaw(input.faviconImage),
-      defaultOgImage: optionalRaw(input.defaultOgImage),
+      faviconImage: normalizeStoredMediaValue(String(input.faviconImage ?? "")),
+      defaultOgImage: normalizeStoredMediaValue(
+        String(input.defaultOgImage ?? ""),
+      ),
       defaultOgImageAlt: optionalText(input.defaultOgImageAlt),
       telegramUrl: socials.telegramUrl === "invalid" ? null : socials.telegramUrl,
       instagramUrl: socials.instagramUrl === "invalid" ? null : socials.instagramUrl,
