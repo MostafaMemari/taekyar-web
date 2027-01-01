@@ -2,15 +2,18 @@ import { cache } from "react";
 import type { Category, Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { normalizePersianText, normalizePersianValue } from "@/lib/text/normalize";
 
 export type CategoryWithSeo = Prisma.CategoryGetPayload<{ include: { seo: true } }>;
 
 export const getCategories = cache(async () => {
   try {
-    return await prisma.category.findMany({
-      orderBy: { name: "asc" },
-      include: { _count: { select: { posts: true } } },
-    });
+    return normalizePersianValue(
+      await prisma.category.findMany({
+        orderBy: { name: "asc" },
+        include: { _count: { select: { posts: true } } },
+      }),
+    );
   } catch {
     return [];
   }
@@ -19,6 +22,7 @@ export const getCategories = cache(async () => {
 export interface PublicCategoryNode {
   id: number;
   name: string;
+  slug: string;
   path: string;
   image: string | null;
   postCount: number;
@@ -27,31 +31,55 @@ export interface PublicCategoryNode {
 
 export const getCategoryTree = cache(async (): Promise<PublicCategoryNode[]> => {
   try {
-    const rows = await prisma.category.findMany({
-      orderBy: { name: "asc" },
-      include: { _count: { select: { posts: true } } },
-    });
+    const [rows, publishedPosts] = await Promise.all([
+      prisma.category.findMany({ orderBy: { name: "asc" } }),
+      prisma.post.findMany({
+        where: { status: "PUBLISHED", deletedAt: null },
+        select: { id: true, categories: { select: { id: true } } },
+      }),
+    ]);
 
-    const rowById = new Map(rows.map((row) => [row.id, row]));
-    const postCounts = new Map(rows.map((row) => [row.id, row._count.posts]));
-
-    for (const row of rows) {
-      let parent = row.parentId !== null ? rowById.get(row.parentId) : undefined;
-      while (parent) {
-        postCounts.set(parent.id, (postCounts.get(parent.id) ?? 0) + row._count.posts);
-        const nextId = parent.parentId;
-        parent = nextId !== null ? rowById.get(nextId) : undefined;
+    const directPostIds = new Map<number, Set<number>>(
+      rows.map((row: { id: number }) => [row.id, new Set<number>()]),
+    );
+    for (const post of publishedPosts) {
+      for (const category of post.categories) {
+        directPostIds.get(category.id)?.add(post.id);
       }
     }
+
+    const childrenByParent = new Map<number, number[]>();
+    for (const row of rows) {
+      if (row.parentId === null) continue;
+      const siblings = childrenByParent.get(row.parentId) ?? [];
+      siblings.push(row.id);
+      childrenByParent.set(row.parentId, siblings);
+    }
+
+    const subtreePostIds = new Map<number, Set<number>>();
+    const collectSubtree = (id: number, seen: Set<number>): Set<number> => {
+      const cached = subtreePostIds.get(id);
+      if (cached) return cached;
+      if (seen.has(id)) return new Set();
+      seen.add(id);
+      const result = new Set(directPostIds.get(id) ?? []);
+      for (const childId of childrenByParent.get(id) ?? []) {
+        for (const postId of collectSubtree(childId, seen)) result.add(postId);
+      }
+      seen.delete(id);
+      subtreePostIds.set(id, result);
+      return result;
+    };
 
     const nodeById = new Map<number, PublicCategoryNode>();
     for (const row of rows) {
       nodeById.set(row.id, {
         id: row.id,
-        name: row.name,
+        name: normalizePersianText(row.name),
+        slug: row.slug,
         path: row.path,
         image: row.image,
-        postCount: postCounts.get(row.id) ?? row._count.posts,
+        postCount: collectSubtree(row.id, new Set()).size,
         children: [],
       });
     }
@@ -185,10 +213,12 @@ export const getCategoryAncestorsByPath = cache(async (path: string): Promise<Ca
     .map((_, index) => segments.slice(0, index + 1).join("/"));
 
   try {
-    return await prisma.category.findMany({
-      where: { path: { in: prefixes } },
-      orderBy: { path: "asc" },
-    });
+    return normalizePersianValue(
+      await prisma.category.findMany({
+        where: { path: { in: prefixes } },
+        orderBy: { path: "asc" },
+      }),
+    );
   } catch {
     return [];
   }
@@ -207,17 +237,17 @@ export const resolveCategoryPath = cache(async (segments: string[]): Promise<Res
     const category = await prisma.category.findUnique({ where: { path }, include: { seo: true } });
     if (category) {
       const ancestors = await getCategoryAncestorsByPath(category.path);
-      return { status: "found", category, ancestors };
+      return { status: "found", category: normalizePersianValue(category), ancestors };
     }
 
     const bySlug = await prisma.category.findUnique({
       where: { slug: segments[segments.length - 1] },
       include: { seo: true },
     });
-    if (bySlug) return { status: "redirect", category: bySlug };
+    if (bySlug) return { status: "redirect", category: normalizePersianValue(bySlug) };
 
     return { status: "missing" };
-  } catch {
-    return { status: "missing" };
+  } catch (error) {
+    throw error;
   }
 });

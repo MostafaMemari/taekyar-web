@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { FileText, Pencil, Trash2 } from "lucide-react";
 
 import { TrashPostButton } from "@/components/dashboard/posts/trash-post-button";
@@ -11,6 +10,7 @@ import {
   DashboardTableCell,
   DashboardTableRow,
 } from "@/components/dashboard/shared/dashboard-table";
+import { DashboardThumbnail } from "@/components/dashboard/shared/dashboard-thumbnail";
 import { ForwardIcon } from "@/components/dashboard/shared/directional-icons";
 import { PaginationNav } from "@/components/dashboard/shared/pagination-nav";
 import { RowActionButton } from "@/components/dashboard/shared/row-action-button";
@@ -20,7 +20,7 @@ import { Card } from "@/components/ui/card";
 import { POSTS_TABLE_LABELS } from "@/data/dashboard/ui";
 import { prisma } from "@/lib/prisma";
 import { postHref } from "@/lib/routes";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 import { formatFaDate, toFaDigits } from "@/lib/utils";
 
 interface PostsPageProps {
@@ -152,7 +152,7 @@ function PostsTable({ posts }: PostsTableProps) {
   return (
     <DashboardTable
       caption={POSTS_TABLE_LABELS.title}
-      minWidth="min-w-[760px]"
+      minWidth="min-w-full md:min-w-[760px]"
       hiddenOnMobile={[2, 4]}
       headers={[
         POSTS_TABLE_LABELS.columnTitle,
@@ -166,24 +166,7 @@ function PostsTable({ posts }: PostsTableProps) {
         <DashboardTableRow key={post.id}>
           <DashboardTableCell className="max-w-[22rem]">
             <div className="flex items-center gap-3">
-              {post.coverImage ? (
-                <Image
-                  src={r2PublicUrl(post.coverImage)}
-                  alt=""
-                  aria-hidden="true"
-                  width={40}
-                  height={40}
-                  unoptimized
-                  className="size-10 shrink-0 rounded-lg object-cover ring-1 ring-border"
-                />
-              ) : (
-                <span
-                  className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-[11px] font-bold text-muted-foreground ring-1 ring-border"
-                  aria-hidden="true"
-                >
-                  {post.title.trim().charAt(0) || "—"}
-                </span>
-              )}
+              <DashboardThumbnail src={resolveCoverImage(post.coverImage)} fallbackText={post.title} />
               <div className="min-w-0">
                 {post.status === "PUBLISHED" ? (
                   <Link

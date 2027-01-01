@@ -21,6 +21,7 @@ interface MediaDetailsPanelProps {
 
 export function MediaDetailsPanel({ item, variant = "panel" }: MediaDetailsPanelProps) {
   const [dimensions, setDimensions] = useState<string | null>(null);
+  const [imageFailed, setImageFailed] = useState(false);
   const embedded = variant === "embedded";
 
   if (!item) {
@@ -48,7 +49,7 @@ export function MediaDetailsPanel({ item, variant = "panel" }: MediaDetailsPanel
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(url);
-      toast({ tone: "success", title: MEDIA_LABELS.copyUrl });
+      toast({ tone: "success", title: MEDIA_LABELS.copiedUrl });
     } catch {
       toast({ tone: "error", title: MEDIA_LABELS.copyError });
     }
@@ -57,6 +58,11 @@ export function MediaDetailsPanel({ item, variant = "panel" }: MediaDetailsPanel
   const body = (
     <div className={cn("p-3 sm:p-4", embedded && "pt-4")}>
       <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-muted">
+        {imageFailed ? (
+          <div className="flex h-full items-center justify-center px-4 text-center text-xs font-bold leading-5 text-muted-foreground">
+            پیش نمایش این فایل در دسترس نیست.
+          </div>
+        ) : (
         <Image
           src={item.url}
           alt=""
@@ -65,6 +71,10 @@ export function MediaDetailsPanel({ item, variant = "panel" }: MediaDetailsPanel
           sizes="(max-width: 1024px) 100vw, 280px"
           className="object-contain"
           unoptimized
+          onError={() => {
+            setDimensions(null);
+            setImageFailed(true);
+          }}
           onLoad={(event) => {
             const { naturalWidth, naturalHeight } = event.currentTarget;
             if (naturalWidth > 0 && naturalHeight > 0) {
@@ -72,6 +82,7 @@ export function MediaDetailsPanel({ item, variant = "panel" }: MediaDetailsPanel
             }
           }}
         />
+        )}
       </div>
 
       <dl className="mt-2 divide-y divide-border">
@@ -140,7 +151,7 @@ function MetaRow({ label, value, dir }: { label: string; value: string; dir?: "l
   return (
     <div className="flex items-start justify-between gap-3 py-2">
       <dt className="shrink-0 text-[11px] font-semibold text-muted-foreground">{label}</dt>
-      <dd dir={dir} className="min-w-0 truncate text-[12px] font-medium text-foreground">
+      <dd dir={dir} title={value} className="min-w-0 truncate text-[12px] font-medium text-foreground">
         {value}
       </dd>
     </div>

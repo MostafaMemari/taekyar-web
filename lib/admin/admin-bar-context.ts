@@ -16,6 +16,7 @@ function decodeSegment(segment: string): string {
 }
 
 export async function resolveAdminBarEditContext(pathname: string): Promise<AdminBarEdit | null> {
+  try {
   if (!pathname.startsWith("/blog/") || pathname === "/blog/") return null;
 
   const rest = decodeSegment(pathname.slice("/blog/".length));
@@ -36,4 +37,7 @@ export async function resolveAdminBarEditContext(pathname: string): Promise<Admi
 
   const post = await getPostBySlug(rest);
   return post ? { href: postEditHref(post.slug), label: ADMIN_BAR_LABELS.editPost } : null;
+  } catch {
+    return null;
+  }
 }

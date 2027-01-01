@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import type { PostComment } from "@/data/blog/comments";
+import { normalizePersianValue } from "@/lib/text/normalize";
 
 export const getPostComments = cache(
   async (slug: string): Promise<PostComment[]> => {
@@ -22,7 +23,7 @@ export const getPostComments = cache(
         },
       });
 
-      return comments.map((comment) => ({
+      return normalizePersianValue(comments.map((comment) => ({
         id: comment.id,
         author: comment.author,
         role: comment.role,
@@ -37,7 +38,7 @@ export const getPostComments = cache(
           date: reply.date,
           message: reply.message,
         })),
-      }));
+      })));
     } catch {
       return [];
     }

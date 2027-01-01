@@ -2,11 +2,11 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-const sectionVariants = cva("theme-light relative isolate", {
+const sectionVariants = cva("relative isolate", {
   variants: {
     tone: {
       default: "text-foreground",
-      soft: "border-y border-[#E0A800]/15 bg-[#E0A800]/[0.05] text-foreground",
+      soft: "text-foreground",
     },
     spacing: {
       default: "py-12 sm:py-16 lg:py-20",
@@ -43,7 +43,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section id={id} className={cn(sectionVariants({ tone, spacing }), id && "scroll-mt-20", className)}>
-      <div className={cn("relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8", containerClassName)}>{children}</div>
+      <div className={cn("wrap relative", containerClassName)}>{children}</div>
     </section>
   );
 }

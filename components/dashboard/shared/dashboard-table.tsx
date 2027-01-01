@@ -26,7 +26,7 @@ export function DashboardTable({
   caption,
   headers,
   children,
-  minWidth = "min-w-[720px]",
+  minWidth = "min-w-full md:min-w-[720px]",
   hiddenOnMobile = [],
 }: DashboardTableProps) {
   return (

@@ -1,8 +1,10 @@
 import { r2PublicUrl } from "@/lib/media/r2-url";
+import { normalizePersianText } from "@/lib/text/normalize";
 
 export interface TocItem {
   id: string;
   text: string;
+  level: number;
 }
 
 export function headingId(index: number): string {
@@ -33,7 +35,7 @@ interface LegacyBlock {
 }
 
 function legacyBlockToHtml(block: LegacyBlock): string {
-  const text = String(block.text ?? "").trim();
+  const text = normalizePersianText(String(block.text ?? "")).trim();
 
   switch (block.type) {
     case "paragraph":
@@ -47,7 +49,7 @@ function legacyBlockToHtml(block: LegacyBlock): string {
     }
     case "list": {
       const items = (Array.isArray(block.items) ? block.items : [])
-        .map((item) => String(item).trim())
+        .map((item) => normalizePersianText(String(item)).trim())
         .filter(Boolean);
       if (items.length === 0) return "";
       const tag = block.ordered ? "ol" : "ul";
@@ -68,8 +70,8 @@ function legacyBlockToHtml(block: LegacyBlock): string {
     case "image": {
       const src = String(block.src ?? "").trim();
       if (!src) return "";
-      const alt = escapeAttr(String(block.alt ?? ""));
-      const caption = String(block.caption ?? "").trim();
+      const alt = escapeAttr(normalizePersianText(String(block.alt ?? "")));
+      const caption = normalizePersianText(String(block.caption ?? "")).trim();
       return `<figure><img src="${escapeAttr(r2PublicUrl(src))}" alt="${alt}" loading="lazy" decoding="async" />${
         caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""
       }</figure>`;
@@ -84,17 +86,33 @@ export function legacyBlocksToHtml(blocks: LegacyBlock[]): string {
 }
 
 export function parsePostHtml(value: unknown): string {
-  if (typeof value === "string") return value;
+  if (typeof value === "string") return normalizePersianText(value);
   if (Array.isArray(value)) return legacyBlocksToHtml(value as LegacyBlock[]);
   return "";
 }
 
 export function injectHeadingIds(html: string): string {
   let index = 0;
-  return html.replace(/<h([1-4])(\s[^>]*)?>/g, (match) => {
+  return html.replace(/<h([1-4])(\s[^>]*)?>/g, (match, level: string, attrs = "") => {
     const id = headingId(index++);
-    return match.replace(/>$/, ` id="${id}">`);
+    const cleanAttrs = attrs.replace(/\sid\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i, "");
+    return `<h${level}${cleanAttrs} id="${id}">`;
   });
+}
+
+function decodeHeadingText(value: string): string {
+  return normalizePersianText(value)
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&zwnj;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function getHeadings(html: string): TocItem[] {
@@ -104,23 +122,28 @@ export function getHeadings(html: string): TocItem[] {
   let index = 0;
 
   while ((match = pattern.exec(html)) !== null) {
-    const text = match[2].replace(/<[^>]*>/g, "").trim();
-    if (text) items.push({ id: headingId(index++), text });
+    const id = headingId(index++);
+    const text = decodeHeadingText(match[2]);
+    if (text) items.push({ id, text, level: Number(match[1]) });
   }
 
   return items;
 }
 
 export function sanitizePostHtml(html: string): string {
-  return html
-    .replaceAll(/<script[\s\S]*?<\/script>/gi, "")
-    .replaceAll(/<script[^>]*\/?>/gi, "")
+  return normalizePersianText(
+    html
+    .replaceAll(/<(script|style|iframe|form|object|embed|link|meta|base)[\s\S]*?<\/\1>/gi, "")
+    .replaceAll(/<(script|style|iframe|form|object|embed|link|meta|base|input|button)[^>]*\/?>/gi, "")
     .replaceAll(/\son\w+\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "")
-    .replaceAll(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi, '$1="#"');
+    .replaceAll(/\sstyle\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "")
+    .replaceAll(/(href|src)\s*=\s*("|')\s*(javascript|data:text\/html|vbscript):[^"']*\2/gi, '$1="#"')
+    .replace(/&zwnj;/gi, " "),
+  );
 }
 
 export function htmlToPlainText(html: string): string {
-  return html
+  return normalizePersianText(html)
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")

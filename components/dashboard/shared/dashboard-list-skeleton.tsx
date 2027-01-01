@@ -7,7 +7,7 @@ export function DashboardListSkeleton() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-2">
           <Skeleton className="h-8 w-40" />
-          <Skeleton className="h-6 w-72" />
+          <Skeleton className="h-6 w-72 max-w-full" />
         </div>
         <Skeleton className="h-10 w-36 rounded-lg" />
       </div>
@@ -31,7 +31,7 @@ export function DashboardFormSkeleton() {
     <div className="space-y-5">
       <div className="space-y-2">
         <Skeleton className="h-8 w-48" />
-        <Skeleton className="h-6 w-80" />
+        <Skeleton className="h-6 w-80 max-w-full" />
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-3">

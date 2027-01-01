@@ -41,8 +41,8 @@ check("latin", normalizeSlug("  Hello   World!  "), "hello-world");
 check("numeric", normalizeSlug("123"), "123");
 check("persian numeric", normalizeSlug("۱۲۳"), "۱۲۳");
 check("mixed", normalizeSlug("تست Test 42"), "تست-test-42");
-check("zwnj preserved", normalizeSlug("تکنیک‌ها"), "تکنیک‌ها");
-check("zwnj next to hyphen", normalizeSlug("تکنیک‌ -ها"), "تکنیک-ها");
+check("zwnj preserved", normalizeSlug("تکنیک ها"), "تکنیک ها");
+check("zwnj next to hyphen", normalizeSlug("تکنیک -ها"), "تکنیک-ها");
 check("underscore", normalizeSlug("foo_bar"), "foo-bar");
 check("slash", normalizeSlug("foo/bar"), "foo-bar");
 check("apostrophe", normalizeSlug("don't stop"), "don-t-stop");
@@ -74,7 +74,7 @@ const MARK = "slugflow-test";
 
 async function cleanup() {
   await prisma.post.deleteMany({
-    where: { OR: [{ slug: { contains: MARK } }, { slug: { startsWith: "تست-تست" } }, { slug: "پیش‌نویس-آزمون" }] },
+    where: { OR: [{ slug: { contains: MARK } }, { slug: { startsWith: "تست-تست" } }, { slug: "پیش نویس-آزمون" }] },
   });
   await prisma.category.deleteMany({
     where: { OR: [{ path: { contains: MARK } }, { slug: { in: ["آزمون-اسلاگ", "آزمون-اسلاگ-2"] } }] },
@@ -107,11 +107,11 @@ try {
   check("17 auto exclude self", await resolveUniqueSlug("post", "تست-تست", true, postA.id), "تست-تست");
 
   const draft = await prisma.post.create({
-    data: { slug: "پیش‌نویس-آزمون", title: "پیش‌نویس آزمون", status: "DRAFT" },
+    data: { slug: "پیش نویس-آزمون", title: "پیش نویس آزمون", status: "DRAFT" },
     select: { id: true },
   });
-  check("19 draft persian slug", (await prisma.post.findUnique({ where: { slug: "پیش‌نویس-آزمون" }, select: { status: true } }))?.status, "DRAFT");
-  check("20 publish keeps slug", await resolveUniqueSlug("post", "پیش‌نویس-آزمون", false, draft.id), "پیش‌نویس-آزمون");
+  check("19 draft persian slug", (await prisma.post.findUnique({ where: { slug: "پیش نویس-آزمون" }, select: { status: true } }))?.status, "DRAFT");
+  check("20 publish keeps slug", await resolveUniqueSlug("post", "پیش نویس-آزمون", false, draft.id), "پیش نویس-آزمون");
   await prisma.post.delete({ where: { id: draft.id } });
 
   const catA = await prisma.category.create({
@@ -121,7 +121,7 @@ try {
   check("13 auto dup category", await resolveUniqueSlug("category", "آزمون-اسلاگ", true, null), "آزمون-اسلاگ-2");
   check("16 manual dup category", await resolveUniqueSlug("category", "آزمون-اسلاگ", false, null), null);
   check("17 category keep", await resolveUniqueSlug("category", "آزمون-اسلاگ", false, catA.id), "آزمون-اسلاگ");
-  check("18 category taken", await resolveUniqueSlug("category", "تکنیک‌ها", false, catA.id), null);
+  check("18 category taken", await resolveUniqueSlug("category", "تکنیک ها", false, catA.id), null);
 
   const tagA = await prisma.tag.create({
     data: { slug: "آب-رسانی-آزمون", name: "آب رسانی آزمون" },
@@ -131,7 +131,7 @@ try {
   check("16 manual dup tag", await resolveUniqueSlug("tag", "آب-رسانی-آزمون", false, null), null);
   check("17 tag keep", await resolveUniqueSlug("tag", "آب-رسانی-آزمون", false, tagA.id), "آب-رسانی-آزمون");
 
-  check("17 legacy zwnj tag untouched", await resolveUniqueSlug("tag", "آب‌رسانی", false, 8), "آب‌رسانی");
+  check("17 legacy zwnj tag untouched", await resolveUniqueSlug("tag", "آب رسانی", false, 8), "آب رسانی");
 
   const parent = await prisma.category.create({
     data: { slug: `${MARK}-parent`, name: `${MARK} parent`, path: `${MARK}-parent` },

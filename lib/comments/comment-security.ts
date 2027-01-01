@@ -1,11 +1,13 @@
 import { createHash } from "crypto";
 
+import { normalizePersianText } from "@/lib/text/normalize";
+
 function pepper(): string {
   return process.env.COMMENT_IP_PEPPER ?? "taekyar-comment-ip-pepper";
 }
 
 export function sanitizeCommentText(value: string): string {
-  return value
+  return normalizePersianText(value)
     .replace(/<[^>]*>/g, "")
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .replace(/\s+/g, " ")

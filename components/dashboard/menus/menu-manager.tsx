@@ -59,7 +59,8 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
   const [editing, setEditing] = useState<MenuItemRowDto | null>(null);
   const [parentOfNew, setParentOfNew] = useState<MenuItemRowDto | null>(null);
 
-  const roots = items.filter((item) => item.parentId === null);
+  const itemIds = new Set(items.map((item) => item.id));
+  const roots = items.filter((item) => item.parentId === null || !itemIds.has(item.parentId));
   const childrenOf = (parentId: number) => items.filter((item) => item.parentId === parentId);
 
   function openCreate(parent: MenuItemRowDto | null) {
@@ -77,19 +78,24 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
   function move(id: number, direction: "up" | "down") {
     startTransition(async () => {
       const result = await moveMenuItem(id, direction);
-      if (!result.ok) toast({ tone: "error", title: MENUS_LABELS.moveUpError });
+      if (!result.ok) {
+        toast({
+          tone: "error",
+          title: direction === "up" ? MENUS_LABELS.moveUpError : MENUS_LABELS.moveDownError,
+        });
+      }
     });
   }
 
-  function remove(id: number) {
-    startTransition(async () => {
-      const result = await deleteMenuItem(id);
-      if (result.ok) toast({ tone: "success", title: MENUS_LABELS.deleted });
-      else toast({ tone: "error", title: MENUS_LABELS.deleteError });
-    });
+  async function remove(id: number): Promise<boolean> {
+    const result = await deleteMenuItem(id);
+    if (result.ok) toast({ tone: "success", title: MENUS_LABELS.deleted });
+    else toast({ tone: "error", title: MENUS_LABELS.deleteError });
+    return result.ok;
   }
 
-  function renderRow(item: MenuItemRowDto, depth: number) {
+  function renderRow(item: MenuItemRowDto, depth: number, siblings: MenuItemRowDto[] = roots) {
+    const siblingIndex = siblings.findIndex((sibling) => sibling.id === item.id);
     const children = childrenOf(item.id);
 
     return (
@@ -105,7 +111,7 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
                 {MENUS_LABELS.types[item.type]}
               </span>
             </div>
-            <span dir="ltr" className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+            <span dir={item.type === "CUSTOM" ? "ltr" : "rtl"} title={targetName(item, targets)} className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-muted-foreground">
               <Link2 className="size-3 shrink-0" aria-hidden="true" />
               {targetName(item, targets)}
             </span>
@@ -116,8 +122,8 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
               variant="ghost"
               size="icon-sm"
               aria-label={MENUS_LABELS.moveUp}
-              disabled={isPending}
-              className="size-8 rounded-lg"
+              disabled={isPending || siblingIndex <= 0}
+              className="size-9 rounded-lg"
               onClick={() => move(item.id, "up")}
             >
               <ChevronDown className="size-4 rotate-180" aria-hidden="true" />
@@ -126,8 +132,8 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
               variant="ghost"
               size="icon-sm"
               aria-label={MENUS_LABELS.moveDown}
-              disabled={isPending}
-              className="size-8 rounded-lg"
+              disabled={isPending || siblingIndex === siblings.length - 1}
+              className="size-9 rounded-lg"
               onClick={() => move(item.id, "down")}
             >
               <ChevronDown className="size-4" aria-hidden="true" />
@@ -136,7 +142,7 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
               variant="ghost"
               size="icon-sm"
               aria-label={MENUS_LABELS.editItem}
-              className="size-8 rounded-lg"
+              className="size-9 rounded-lg"
               onClick={() => openEdit(item)}
             >
               <Pencil className="size-4" aria-hidden="true" />
@@ -146,7 +152,7 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
                 variant="ghost"
                 size="icon-sm"
                 aria-label={MENUS_LABELS.addChild}
-                className="size-8 rounded-lg"
+                className="size-9 rounded-lg"
                 onClick={() => openCreate(item)}
               >
                 <Plus className="size-4" aria-hidden="true" />
@@ -157,13 +163,13 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
               title={MENUS_LABELS.deleteTitle}
               description={MENUS_LABELS.deleteConfirm}
               confirmLabel={MENUS_LABELS.delete}
-              onConfirm={async () => remove(item.id)}
+              onConfirm={() => remove(item.id)}
               trigger={
                 <Button
                   variant="ghost"
                   size="icon-sm"
                   aria-label={MENUS_LABELS.delete}
-                  className="size-8 rounded-lg text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  className="size-9 rounded-lg text-destructive hover:bg-destructive/10 hover:text-destructive"
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
                 </Button>
@@ -172,7 +178,7 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
           </div>
         </div>
 
-        {children.length > 0 ? <ul className="mt-1.5 space-y-1.5">{children.map((child) => renderRow(child, depth + 1))}</ul> : null}
+        {children.length > 0 ? <ul className="mt-1.5 space-y-1.5">{children.map((child) => renderRow(child, depth + 1, children))}</ul> : null}
       </li>
     );
   }
@@ -207,7 +213,7 @@ export function MenuManager({ location, items, targets }: MenuManagerProps) {
         location={location}
         targets={targets}
         editing={editing}
-        parentId={parentOfNew?.id ?? null}
+        parentId={editing ? editing.parentId : (parentOfNew?.id ?? null)}
         parentTitle={parentOfNew?.title ?? null}
       />
     </Card>
@@ -399,6 +405,11 @@ function MenuItemDialog({ open, onOpenChange, location, targets, editing, parent
                   ))}
                 </SelectContent>
               </Select>
+              {optionsFor(draft.type).length === 0 ? (
+                <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs leading-5 text-muted-foreground">
+                  {MENUS_LABELS.targetEmpty}
+                </p>
+              ) : null}
               <FieldError errorId={`${idPrefix}-target-error`} message={fieldErrors.target} />
             </div>
           )}

@@ -27,7 +27,7 @@ interface CommentEntry {
 }
 
 interface CommentRow extends CommentEntry {
-  post: { title: string; slug: string };
+  post: { title: string; slug: string; status: string; deletedAt: Date | null };
   replies: CommentEntry[];
 }
 
@@ -39,28 +39,32 @@ export default async function DashboardCommentsPage({ searchParams }: CommentsPa
   const { status, page } = await searchParams;
   const statusFilter = STATUS_FILTERS.find((candidate) => candidate === status);
 
-  const where = { parentId: null, ...(statusFilter ? { status: statusFilter } : {}) };
+  const where = statusFilter
+    ? {
+        parentId: null,
+        OR: [{ status: statusFilter }, { replies: { some: { status: statusFilter } } }],
+      }
+    : { parentId: null };
 
-  const [counts, total, comments] = await Promise.all([
+  const [counts, total] = await Promise.all([
     prisma.comment.groupBy({ by: ["status"], _count: { _all: true } }),
     prisma.comment.count({ where }),
-    prisma.comment.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip: (Math.max(Number(page) || 1, 1) - 1) * COMMENTS_PER_PAGE,
-      take: COMMENTS_PER_PAGE,
-      include: {
-        post: { select: { title: true, slug: true } },
-        replies: {
-          orderBy: { createdAt: "asc" },
-          ...(statusFilter ? { where: { status: statusFilter } } : {}),
-        },
-      },
-    }),
   ]);
-
   const totalPages = Math.max(1, Math.ceil(total / COMMENTS_PER_PAGE));
   const currentPage = Math.min(Math.max(Number(page) || 1, 1), totalPages);
+  const comments = await prisma.comment.findMany({
+    where,
+    orderBy: { createdAt: "desc" },
+    skip: (currentPage - 1) * COMMENTS_PER_PAGE,
+    take: COMMENTS_PER_PAGE,
+    include: {
+      post: { select: { title: true, slug: true, status: true, deletedAt: true } },
+      replies: {
+        orderBy: { createdAt: "asc" },
+        ...(statusFilter ? { where: { status: statusFilter } } : {}),
+      },
+    },
+  });
 
   const countByStatus = new Map(counts.map((entry) => [entry.status, entry._count._all]));
   const totalCount = STATUS_FILTERS.reduce((sum, key) => sum + (countByStatus.get(key) ?? 0), 0);
@@ -162,7 +166,7 @@ function CommentRowItem({ comment }: { comment: CommentRow }) {
 
           {comment.replies.length > 0 ? (
             <div className="mt-4 rounded-lg border border-border bg-surface-muted p-3">
-              <p className="pb-2 text-[11px] font-semibold tracking-wide text-muted-foreground">
+              <p className="pb-2 text-[11px] font-semibold text-muted-foreground">
                 {COMMENTS_ADMIN_LABELS.repliesLabel} · {toFaDigits(comment.replies.length)} پاسخ
               </p>
               <ul className="space-y-2">
@@ -186,7 +190,7 @@ function CommentBody({
   variant = "comment",
 }: {
   comment: CommentEntry;
-  post: { title: string; slug: string };
+  post: { title: string; slug: string; status: string; deletedAt: Date | null };
   variant?: "comment" | "reply";
 }) {
   return (
@@ -203,6 +207,7 @@ function CommentBody({
             "max-w-full truncate text-[13px] font-bold leading-5 text-foreground",
             comment.isTeamAuthor && "text-primary",
           )}
+        title={comment.author}
         >
           {comment.author}
         </h3>
@@ -216,18 +221,29 @@ function CommentBody({
         </time>
       </div>
 
-      <p className="mt-3 text-pretty text-[13.5px] leading-7 text-foreground/80">{comment.message}</p>
+      <p className="mt-3 break-words text-pretty text-[13.5px] leading-7 text-foreground/80 [overflow-wrap:anywhere]">{comment.message}</p>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-        <Link
-          href={`/blog/${post.slug}`}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-[12px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 motion-reduce:transition-none"
-        >
-          <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
-          <span className="truncate">
-            {COMMENTS_ADMIN_LABELS.onPost}: {post.title}
+        {post.status === "PUBLISHED" && !post.deletedAt ? (
+          <Link
+            href={`/blog/${post.slug}`}
+            target="_blank"
+            rel="noreferrer"
+            title={post.title}
+            className="inline-flex h-9 min-w-0 items-center gap-1.5 rounded-lg px-2 text-[12px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 motion-reduce:transition-none"
+          >
+            <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">
+              {COMMENTS_ADMIN_LABELS.onPost}: {post.title}
+            </span>
+          </Link>
+        ) : (
+          <span title={post.title} className="inline-flex h-9 min-w-0 items-center px-2 text-[12px] font-semibold text-muted-foreground">
+            <span className="truncate">
+              {COMMENTS_ADMIN_LABELS.onPost}: {post.title} (منتشر نشده)
+            </span>
           </span>
-        </Link>
+        )}
 
         <CommentActions id={comment.id} status={comment.status} />
       </div>

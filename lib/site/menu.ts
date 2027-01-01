@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { categoryHref, pageHref, postHref, tagHref } from "@/lib/routes";
+import { normalizePersianText } from "@/lib/text/normalize";
 
 export type MenuLocation = "HEADER_DESKTOP" | "HEADER_MOBILE" | "FOOTER_QUICK" | "FOOTER_BLOG";
 
@@ -61,7 +62,7 @@ function buildMenuTree(rows: MenuItemRow[]): MenuItemNode[] {
   for (const row of rows) {
     const href = resolveHref(row);
     if (!href) continue;
-    nodesById.set(row.id, { id: row.id, title: row.title, href, children: [] });
+    nodesById.set(row.id, { id: row.id, title: normalizePersianText(row.title), href, children: [] });
   }
 
   for (const row of rows) {

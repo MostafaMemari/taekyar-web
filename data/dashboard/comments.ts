@@ -1,8 +1,8 @@
 import type { CommentStatus } from "@/lib/admin/types";
 
 export const COMMENTS_ADMIN_LABELS = {
-  title: "مدیریت دیدگاه‌ها",
-  description: "بررسی، تأیید یا رد دیدگاه‌های کاربران.",
+  title: "مدیریت دیدگاه ها",
+  description: "بررسی، تأیید یا رد دیدگاه های کاربران.",
   filterAll: "همه",
   replyTag: "پاسخ",
   onPost: "روی مقاله",
@@ -16,7 +16,7 @@ export const COMMENTS_ADMIN_LABELS = {
   error: "انجام نشد.",
   confirmDelete: "این دیدگاه حذف شود؟",
   deleteTitle: "حذف دیدگاه",
-  repliesLabel: "پاسخ‌ها",
+  repliesLabel: "پاسخ ها",
   prevPage: "صفحه قبل",
   nextPage: "صفحه بعد",
   pageInfoSuffix: "صفحه",

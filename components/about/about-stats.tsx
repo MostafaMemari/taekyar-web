@@ -1,17 +1,16 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { ABOUT_STATS } from "@/data/about";
+import { ABOUT_STATS_META, type AboutStatId } from "@/data/about";
+import { toFaDigits } from "@/lib/utils";
 
-export function AboutStats() {
+export function AboutStats({ values }: { values: Record<AboutStatId, number> }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-4">
-      {ABOUT_STATS.map((stat) => (
-        <li key={stat.label} className="h-full">
-          <Card className="h-full p-0">
-            <CardContent className="flex flex-col items-center gap-1 p-4 text-center sm:py-6">
-              <span className="text-xl font-black tabular-nums text-primary sm:text-2xl">{stat.value}</span>
-              <span className="text-xs font-medium text-muted-foreground sm:text-[13px]">{stat.label}</span>
-            </CardContent>
-          </Card>
+    <ul className="ref-grid-4 about-equal-grid">
+      {ABOUT_STATS_META.map((stat) => (
+        <li key={stat.id} className="ref-card">
+          <span className="text-[1.7rem] font-black leading-[1.2] text-[var(--red)]">
+            {toFaDigits(values[stat.id])}
+          </span>
+          <h2 className="text-[1.05rem]">{stat.label}</h2>
+          <p>{stat.hint}</p>
         </li>
       ))}
     </ul>

@@ -15,7 +15,7 @@ const BELTS = [
 
 export function Belts() {
   return (
-    <Section id="belts" tone="default" className="bg-[#f5f1ea]">
+    <Section id="belts" tone="default" className="bg-[#F3F5F8]">
       
         <div className="max-w-2xl">
           <h2 className="text-balance text-2xl font-heading leading-snug text-[#1b2330] sm:text-4xl sm:leading-snug">
@@ -65,7 +65,7 @@ export function Belts() {
           {BELTS_SECTION.captionLead}{" "}
           <Link
             href="/blog"
-            className="font-extrabold text-[#c79500] underline decoration-[#E0A800]/40 underline-offset-4 transition-colors hover:text-[#a37800]"
+            className="font-extrabold text-[#B42332] underline decoration-[#CD2E3A]/40 underline-offset-4 transition-colors hover:text-[#A61E2B]"
           >
             {BELTS_SECTION.captionLinkLabel}
           </Link>{" "}

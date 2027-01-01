@@ -1,6 +1,6 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { FAQ_LABELS, POST_FORM_LABELS, PAGES_FORM_LABELS, TAXONOMY_LABELS } from "@/data/dashboard/ui";
+import { FAQ_LABELS, POST_FORM_LABELS, PAGES_FORM_LABELS, TAXONOMY_LABELS, TECHNIQUE_LABELS } from "@/data/dashboard/ui";
 import { getSession } from "@/lib/auth/auth";
 import type {
   FaqFieldErrors,
@@ -12,9 +12,14 @@ import type {
   PostPublishStatus,
   TaxonomyFieldErrors,
   TaxonomyInput,
+  TechniqueFamilyFieldErrors,
+  TechniqueFamilyInput,
+  TechniqueFieldErrors,
+  TechniqueInput,
 } from "@/lib/admin/types";
 import { resolveSlug } from "@/lib/blog/slug";
 import { sanitizePostHtml } from "@/lib/blog/post-content";
+import { normalizePersianText, normalizePersianValue } from "@/lib/text/normalize";
 
 export async function requireSession() {
   const session = await getSession();
@@ -22,7 +27,17 @@ export async function requireSession() {
   return session;
 }
 
+export function revalidateSitemapPaths() {
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/sitemap/pages.xml");
+  revalidatePath("/sitemap/blog.xml");
+  revalidatePath("/sitemap/categories.xml");
+  revalidatePath("/sitemap/tags.xml");
+  revalidatePath("/robots.txt");
+}
+
 export function revalidatePostPaths(slug: string) {
+  revalidateSitemapPaths();
   revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath(`/blog/${slug}`);
@@ -43,6 +58,7 @@ export function revalidateCommentTargets(slug: string) {
 }
 
 export function revalidateTaxonomy(kind: "categories" | "tags") {
+  revalidateSitemapPaths();
   revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath(`/dashboard/${kind}`);
@@ -57,7 +73,9 @@ export function revalidateMedia() {
 }
 
 export function revalidatePagePaths(slug: string) {
+  revalidateSitemapPaths();
   revalidatePath("/");
+  revalidatePath(`/${slug}`);
   revalidatePath(`/dashboard/pages`);
   revalidateTag("pages", "max");
   revalidateTag(`page-${slug}`, "max");
@@ -65,6 +83,7 @@ export function revalidatePagePaths(slug: string) {
 
 export function revalidateFaqPaths(slug?: string) {
   revalidatePath("/");
+  revalidatePath("/faq");
   revalidatePath("/dashboard/faqs");
   revalidatePath("/dashboard");
   revalidateTag("faqs", "max");
@@ -75,6 +94,11 @@ export function revalidateFaqPaths(slug?: string) {
 }
 
 export function normalizeOptionalText(value: unknown): string | null {
+  const text = normalizePersianText(String(value ?? "")).trim();
+  return text.length > 0 ? text : null;
+}
+
+function normalizeOptionalRaw(value: unknown): string | null {
   const text = String(value ?? "").trim();
   return text.length > 0 ? text : null;
 }
@@ -108,8 +132,8 @@ export function normalizeSeoInput(input: {
     seoTitle: normalizeOptionalText(input.seoTitle),
     seoDescription: normalizeOptionalText(input.seoDescription),
     keywords: normalizeOptionalText(input.keywords),
-    canonical: normalizeOptionalText(input.canonical),
-    robotsTags: normalizeOptionalText(input.robotsTags),
+    canonical: normalizeOptionalRaw(input.canonical),
+    robotsTags: normalizeOptionalRaw(input.robotsTags),
   };
 }
 
@@ -130,7 +154,7 @@ export type TaxonomyValidationResult =
 export function normalizeTaxonomyInput(input: TaxonomyInput): TaxonomyValidationResult {
   const fieldErrors: TaxonomyFieldErrors = {};
 
-  const name = String(input.name ?? "").trim();
+  const name = normalizePersianText(String(input.name ?? "")).trim();
   if (!name) fieldErrors.name = TAXONOMY_LABELS.nameRequired;
 
   const slugResolution = resolveSlug(String(input.slug ?? ""), name);
@@ -167,7 +191,7 @@ export function normalizeTaxonomyInput(input: TaxonomyInput): TaxonomyValidation
       name,
       slug: slugResolution.ok ? slugResolution.slug : "",
       parentId,
-      image: normalizeOptionalText(input.image),
+      image: normalizeOptionalRaw(input.image),
       imageAlt: normalizeOptionalText(input.imageAlt),
       description: description ? sanitizePostHtml(description) : null,
       seo: normalizeSeoInput(input),
@@ -185,6 +209,11 @@ export interface NormalizedPost {
   content: string | null;
   coverImage: string | null;
   coverImageAlt: string | null;
+  quickSummary: string | null;
+  coachTip: string | null;
+  keyPoints: string[];
+  safetyNote: string | null;
+  practicePlan: string | null;
   seo: NormalizedSeo;
   status: PostPublishStatus;
   faqs?: FaqInput[];
@@ -195,7 +224,7 @@ export type PostValidationResult =
   | { ok: false; fieldErrors: PostFieldErrors };export function normalizePostInput(input: PostInput): PostValidationResult {
   const errors: PostFieldErrors = {};
 
-  const title = String(input.title ?? "").trim();
+  const title = normalizePersianText(String(input.title ?? "")).trim();
   if (!title) errors.title = POST_FORM_LABELS.titleRequired;
 
   const slugResolution = resolveSlug(String(input.slug ?? ""), title);
@@ -231,7 +260,7 @@ export type PostValidationResult =
 
   if (Object.keys(errors).length > 0) return { ok: false, fieldErrors: errors };
 
-  const excerpt = String(input.excerpt ?? "").trim();
+  const excerpt = normalizePersianText(String(input.excerpt ?? "")).trim();
   const rawContent = String(input.content ?? "").trim();
 
   return {
@@ -245,8 +274,13 @@ export type PostValidationResult =
       tagIds,
       readTimeMinutes,
       content: rawContent.length > 0 ? sanitizePostHtml(rawContent) : null,
-      coverImage: normalizeOptionalText(input.coverImage),
+      coverImage: normalizeOptionalRaw(input.coverImage),
       coverImageAlt: normalizeOptionalText(input.coverImageAlt),
+      quickSummary: normalizeOptionalText(input.quickSummary),
+      coachTip: normalizeOptionalText(input.coachTip),
+      keyPoints: Array.isArray(input.keyPoints) ? input.keyPoints.map((item) => normalizePersianText(String(item)).trim()).filter(Boolean).slice(0, 12) : [],
+      safetyNote: normalizeOptionalText(input.safetyNote),
+      practicePlan: normalizeOptionalText(input.practicePlan),
       seo: normalizeSeoInput(input),
       status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
       faqs: input.faqs === undefined ? undefined : normalizePostFaqs(input.faqs),
@@ -271,7 +305,7 @@ export type PageValidationResult =
 export function normalizePageInput(input: PageInput): PageValidationResult {
   const errors: PageFieldErrors = {};
 
-  const title = String(input.title ?? "").trim();
+  const title = normalizePersianText(String(input.title ?? "")).trim();
   if (!title) errors.title = PAGES_FORM_LABELS.titleRequired;
 
   const slugResolution = resolveSlug(String(input.slug ?? ""), title);
@@ -291,7 +325,7 @@ export function normalizePageInput(input: PageInput): PageValidationResult {
       title,
       slug: slugResolution.ok ? slugResolution.slug : "",
       content: rawContent.length > 0 ? sanitizePostHtml(rawContent) : null,
-      coverImage: normalizeOptionalText(input.coverImage),
+      coverImage: normalizeOptionalRaw(input.coverImage),
       coverImageAlt: normalizeOptionalText(input.coverImageAlt),
       seo: normalizeSeoInput(input),
       status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
@@ -308,8 +342,8 @@ export type FaqValidationResult =
 
 export function normalizeFaqInput(input: FaqInput): FaqValidationResult {
   const fieldErrors: FaqFieldErrors = {};
-  const question = String(input.question ?? "").trim();
-  const answer = String(input.answer ?? "").trim();
+  const question = normalizePersianText(String(input.question ?? "")).trim();
+  const answer = normalizePersianText(String(input.answer ?? "")).trim();
 
   if (!question) {
     fieldErrors.question = FAQ_LABELS.questionRequired;
@@ -339,4 +373,164 @@ export function normalizePostFaqs(value: unknown): FaqInput[] {
     if (result.ok) faqs.push(result.data);
   }
   return faqs.slice(0, 30);
+}
+
+
+export function revalidateTechniquePaths(familySlug?: string, slug?: string) {
+  revalidateSitemapPaths();
+  revalidatePath("/");
+  revalidatePath("/techniques");
+  if (familySlug) revalidatePath(`/techniques/${familySlug}`);
+  if (familySlug && slug) revalidatePath(`/techniques/${familySlug}/${slug}`);
+  revalidatePath("/dashboard/techniques");
+  revalidatePath("/dashboard");
+}
+
+export type TechniqueValidationResult =
+  | { ok: true; data: TechniqueInput }
+  | { ok: false; fieldErrors: TechniqueFieldErrors };
+
+function cleanText(value: unknown, maxLength = 2000): string {
+  return normalizePersianText(String(value ?? "")).trim().slice(0, maxLength);
+}
+
+function cleanStringList(value: unknown, maxItems = 40): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => cleanText(item, 1000))
+    .filter((item) => item.length > 0)
+    .slice(0, maxItems);
+}
+
+export function normalizeTechniqueInput(input: TechniqueInput): TechniqueValidationResult {
+  const fieldErrors: TechniqueFieldErrors = {};
+  const name = cleanText(input.name, 200);
+  if (!name) fieldErrors.name = TECHNIQUE_LABELS.nameRequired;
+
+  const familyId = Number(input.familyId);
+  if (!Number.isInteger(familyId) || familyId <= 0) {
+    fieldErrors.familyId = TECHNIQUE_LABELS.familyRequired;
+  }
+
+  const slug = cleanText(input.slug, 200).toLowerCase();
+  if (!slug) {
+    fieldErrors.slug = TECHNIQUE_LABELS.slugRequired;
+  } else if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    fieldErrors.slug = TECHNIQUE_LABELS.slugInvalid;
+  }
+
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+
+  const sortOrderRaw = Number(input.sortOrder);
+  return {
+    ok: true,
+    data: {
+      ...normalizeSeoInput(input),
+      familyId,
+      name,
+      korean: cleanText(input.korean, 200),
+      latin: cleanText(input.latin, 200),
+      slug,
+      belt: cleanText(input.belt, 200),
+      level: cleanText(input.level, 200),
+      uses: cleanStringList(input.uses, 12),
+      hint: cleanText(input.hint, 2000),
+      summary: normalizeOptionalText(cleanText(input.summary, 8000)),
+      image: normalizeOptionalRaw(String(input.image ?? "").trim().slice(0, 2000)),
+      imageAlt: normalizeOptionalText(cleanText(input.imageAlt, 500)),
+      videoUrl: normalizeOptionalRaw(String(input.videoUrl ?? "").trim().slice(0, 2000)),
+      phases: (Array.isArray(input.phases) ? input.phases : [])
+        .map((phase) => ({
+          title: cleanText(phase?.title, 300),
+          subtitle: cleanText(phase?.subtitle, 300) || undefined,
+          description: cleanText(phase?.description, 3000),
+        }))
+        .filter((phase) => phase.title || phase.description)
+        .slice(0, 12),
+      steps: (Array.isArray(input.steps) ? input.steps : [])
+        .map((step) => ({
+          title: cleanText(step?.title, 300) || undefined,
+          description: cleanText(step?.description, 3000),
+        }))
+        .filter((step) => step.description)
+        .slice(0, 30),
+      coachPoints: cleanStringList(input.coachPoints),
+      mistakes: (Array.isArray(input.mistakes) ? input.mistakes : [])
+        .map((mistake) => ({
+          title: cleanText(mistake?.title, 300),
+          description: cleanText(mistake?.description, 2000) || undefined,
+          fix: cleanText(mistake?.fix, 3000),
+          drill: cleanText(mistake?.drill, 2000) || undefined,
+        }))
+        .filter((mistake) => mistake.title || mistake.fix)
+        .slice(0, 20),
+      dose: (Array.isArray(input.dose) ? input.dose : [])
+        .map((dose) => ({
+          level: cleanText(dose?.level, 200),
+          prescription: cleanText(dose?.prescription, 1000),
+        }))
+        .filter((dose) => dose.level || dose.prescription)
+        .slice(0, 12),
+      combinations: (Array.isArray(input.combinations) ? input.combinations : [])
+        .map((combination) =>
+          Array.isArray(combination)
+            ? cleanStringList(combination, 8)
+            : cleanText(combination, 1000),
+        )
+        .filter((combination) =>
+          Array.isArray(combination) ? combination.length > 0 : combination.length > 0,
+        )
+        .slice(0, 20),
+      mastery: cleanStringList(input.mastery),
+      extras: {
+        ...(input.extras && typeof input.extras === "object" && !Array.isArray(input.extras)
+          ? normalizePersianValue(input.extras)
+          : {}),
+        manualContent: true,
+        contentVersion: Math.max(
+          typeof input.extras?.contentVersion === "number" ? input.extras.contentVersion : 0,
+          4,
+        ),
+      },
+      sortOrder: Number.isInteger(sortOrderRaw) ? sortOrderRaw : 0,
+      status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
+    },
+  };
+}
+
+
+export type TechniqueFamilyValidationResult =
+  | { ok: true; data: TechniqueFamilyInput & { seo: NormalizedSeo } }
+  | { ok: false; fieldErrors: TechniqueFamilyFieldErrors };
+
+export function normalizeTechniqueFamilyInput(input: TechniqueFamilyInput): TechniqueFamilyValidationResult {
+  const fieldErrors: TechniqueFamilyFieldErrors = {};
+  const name = cleanText(input.name, 200);
+  const description = cleanText(input.description, 4000);
+  if (!name) fieldErrors.name = "نام خانواده فن را بنویسید.";
+  if (!description) fieldErrors.description = "توضیح خانواده فن را بنویسید.";
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+  const sortOrder = Number(input.sortOrder);
+  return {
+    ok: true,
+    data: {
+      ...normalizeSeoInput(input),
+      seo: normalizeSeoInput(input),
+      name,
+      korean: cleanText(input.korean, 200),
+      group: cleanText(input.group, 200),
+      description,
+      sortOrder: Number.isInteger(sortOrder) ? sortOrder : 0,
+    },
+  };
+}
+
+export function revalidateTechniqueFamilyPaths(slug?: string) {
+  revalidateSitemapPaths();
+  revalidatePath("/");
+  revalidatePath("/techniques");
+  if (slug) revalidatePath(`/techniques/${slug}`);
+  revalidatePath("/dashboard/techniques");
+  revalidatePath("/dashboard/techniques/families");
+  revalidatePath("/dashboard");
 }

@@ -1,8 +1,10 @@
 import { createHash, randomBytes, randomInt, timingSafeEqual } from "crypto";
-import { existsSync } from "fs";
+import { existsSync, writeFileSync } from "fs";
+import { tmpdir } from "os";
 import { join } from "path";
 import { create, loadFont } from "svg-captcha";
 
+import { DASTKHAT_REGULAR_TTF_BASE64 } from "../fonts/dastkhat-regular";
 import { prisma } from "../prisma";
 import { cleanupExpiredRateLimits } from "./rate-limit";
 
@@ -21,7 +23,7 @@ const IMAGE_WIDTH = 200;
 const IMAGE_HEIGHT = 72;
 const FONT_SIZE = 48;
 
-const FONT_PATH = join(process.cwd(), "fonts/vazirmatn/Vazirmatn-Regular.ttf");
+const FONT_PATH = join(tmpdir(), "taekyar-dastkhat-regular.ttf");
 
 export type CaptchaVerifyResult = "ok" | "wrong" | "expired";
 
@@ -56,7 +58,10 @@ let fontLoaded = false;
 
 function ensureFont(): void {
   if (fontLoaded) return;
-  if (existsSync(FONT_PATH)) loadFont(FONT_PATH);
+  if (!existsSync(FONT_PATH)) {
+    writeFileSync(FONT_PATH, Buffer.from(DASTKHAT_REGULAR_TTF_BASE64, "base64"));
+  }
+  loadFont(FONT_PATH);
   fontLoaded = true;
 }
 

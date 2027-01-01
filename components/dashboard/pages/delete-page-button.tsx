@@ -26,6 +26,7 @@ export function DeletePageButton({ slug }: { slug: string }) {
         } else {
           toast({ tone: "error", title: PAGES_TABLE_LABELS.deleteError });
         }
+        return result.ok;
       }}
       trigger={
         <RowActionButton

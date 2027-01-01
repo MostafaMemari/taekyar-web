@@ -33,6 +33,7 @@ export function DeleteTaxonomyButton({ kind, id }: DeleteTaxonomyButtonProps) {
         } else {
           toast({ tone: "error", title: TAXONOMY_LABELS.deleteError });
         }
+        return result.ok;
       }}
       trigger={
         <RowActionButton aria-label={TAXONOMY_LABELS.deleteLabel} title={TAXONOMY_LABELS.deleteLabel} className={ROW_ACTION_DESTRUCTIVE_CLASS}>

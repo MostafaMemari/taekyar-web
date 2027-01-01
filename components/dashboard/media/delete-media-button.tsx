@@ -30,6 +30,7 @@ export function DeleteMediaButton({ mediaKey }: DeleteMediaButtonProps) {
         } else {
           toast({ tone: "error", title: MEDIA_LABELS.deleteError });
         }
+        return result.ok;
       }}
       trigger={
         <Button

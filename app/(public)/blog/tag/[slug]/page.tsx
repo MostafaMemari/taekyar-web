@@ -4,22 +4,30 @@ import { Tag } from "lucide-react";
 
 import { TaxonomyArchive } from "@/components/blog/taxonomy-archive";
 import { JsonLd } from "@/components/shared/json-ld";
-import { BLOG_PAGINATION } from "@/data/blog/index-page";
+import { BLOG_INDEX_LABELS, BLOG_PAGINATION } from "@/data/blog/index-page";
 import { TAG_PAGE_LABELS } from "@/data/blog/tag-page";
 import { archiveJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
-import { getPaginatedPostsByTag, getTagBySlug, getTags } from "@/lib/blog";
+import {
+  buildArchiveHref,
+  getPaginatedPostsByTag,
+  getTagBySlug,
+  getTags,
+  normalizeBlogQuery,
+  resolveArchivePage,
+} from "@/lib/blog";
 import { buildPageMetadata } from "@/lib/seo/seo";
 import { resolveSeo } from "@/lib/seo/seo-resolve";
 import { htmlToPlainText } from "@/lib/blog/post-content";
 import { tagHref } from "@/lib/routes";
 import { SITE_NAME } from "@/lib/site/site";
+import { getSiteSettings } from "@/lib/site/site-settings";
 import { toFaDigits } from "@/lib/utils";
 
 export const revalidate = 60;
 
 interface TagPageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; q?: string }>;
 }
 
 function decodeSegment(segment: string): string {
@@ -30,84 +38,103 @@ function decodeSegment(segment: string): string {
   }
 }
 
-function resolvePage(value?: string): number {
-  const parsed = Number(value);
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
-}
-
-function pageHref(basePath: string, page: number): string {
-  return page > 1 ? `${basePath}?page=${page}` : basePath;
-}
-
-export async function generateMetadata({ params, searchParams }: TagPageProps): Promise<Metadata> {
-  const [{ slug }, { page }] = await Promise.all([params, searchParams]);
+export async function generateMetadata({
+  params,
+  searchParams,
+}: TagPageProps): Promise<Metadata> {
+  const [{ slug }, { page, q }] = await Promise.all([params, searchParams]);
   const tag = await getTagBySlug(decodeSegment(slug));
 
   if (!tag) return { title: "برچسب یافت نشد" };
 
-  const requestedPage = resolvePage(page);
+  const query = normalizeBlogQuery(q);
+  const requestedPage = resolveArchivePage(page);
   const basePath = tagHref(tag.slug);
-  const { totalCount } = await getPaginatedPostsByTag(
-    tag.id,
-    { page: requestedPage, perPage: BLOG_PAGINATION.postsPerPage },
-  );
+  const { totalCount } = await getPaginatedPostsByTag(tag.id, {
+    page: requestedPage,
+    perPage: BLOG_PAGINATION.postsPerPage,
+    query,
+  });
   const totalPages = Math.max(1, Math.ceil(totalCount / BLOG_PAGINATION.postsPerPage));
   const currentPage = Math.min(requestedPage, totalPages);
 
   const plainDescription = tag.description ? htmlToPlainText(tag.description) : null;
 
   const seo = resolveSeo(tag.seo, {
-    title: currentPage > 1 ? `${tag.name} · صفحه ${toFaDigits(currentPage)}` : tag.name,
+    title: query
+      ? `${BLOG_INDEX_LABELS.searchResultsPrefix} «${query}» در ${tag.name}`
+      : currentPage > 1
+        ? `${tag.name} · صفحه ${toFaDigits(currentPage)}`
+        : tag.name,
     description: plainDescription,
-    defaultDescription: `مقالات و آموزش‌های مرتبط با «${tag.name}» در وبلاگ ${SITE_NAME}.`,
+    defaultDescription: `مقاله های مرتبط با «${tag.name}» در مجله ${SITE_NAME}.`,
     canonicalPath: basePath,
   });
 
-  const paginatedPath = pageHref(basePath, currentPage);
+  const paginatedPath = buildArchiveHref(basePath, { page: currentPage });
 
-  return buildPageMetadata({
-    ...seo,
-    ...(currentPage > 1 && !tag.seo?.canonical?.trim()
-      ? { canonical: paginatedPath }
-      : {}),
-    path: paginatedPath,
-    imageUrl: tag.image,
-    imageAlt: tag.imageAlt ?? tag.name,
-  });
+  return {
+    ...(await buildPageMetadata({
+      ...seo,
+      ...(currentPage > 1 && !query && !tag.seo?.canonical?.trim()
+        ? { canonical: paginatedPath }
+        : {}),
+      path: paginatedPath,
+      imageUrl: tag.image,
+      imageAlt: tag.imageAlt ?? tag.name,
+    })),
+    ...(query ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function TagPage({ params, searchParams }: TagPageProps) {
-  const [{ slug }, { page }] = await Promise.all([params, searchParams]);
+  const [{ slug }, { page, q }] = await Promise.all([params, searchParams]);
   const tag = await getTagBySlug(decodeSegment(slug));
   if (!tag) notFound();
 
   const basePath = tagHref(tag.slug);
-  const requestedPage = resolvePage(page);
-  const firstFetch = await getPaginatedPostsByTag(
-    tag.id,
-    { page: requestedPage, perPage: BLOG_PAGINATION.postsPerPage },
+  const query = normalizeBlogQuery(q);
+  const requestedPage = resolveArchivePage(page);
+  const [firstFetch, tags, settings] = await Promise.all([
+    getPaginatedPostsByTag(tag.id, {
+      page: requestedPage,
+      perPage: BLOG_PAGINATION.postsPerPage,
+      query,
+    }),
+    getTags(),
+    getSiteSettings(),
+  ]);
+  const totalPages = Math.max(
+    1,
+    Math.ceil(firstFetch.totalCount / BLOG_PAGINATION.postsPerPage),
   );
-  const totalPages = Math.max(1, Math.ceil(firstFetch.totalCount / BLOG_PAGINATION.postsPerPage));
   const currentPage = Math.min(requestedPage, totalPages);
   const { posts: visiblePosts } =
     currentPage === requestedPage
       ? firstFetch
-      : await getPaginatedPostsByTag(
-          tag.id,
-          { page: currentPage, perPage: BLOG_PAGINATION.postsPerPage },
-        );
+      : await getPaginatedPostsByTag(tag.id, {
+          page: currentPage,
+          perPage: BLOG_PAGINATION.postsPerPage,
+          query,
+        });
   const totalCount = firstFetch.totalCount;
   const breadcrumbs = [
-    { name: "وبلاگ", path: "/blog" },
+    { name: "خانه", path: "/" },
+    { name: "مجله تک یار", path: "/blog" },
     { name: tag.name, path: basePath },
   ];
-  const tags = await getTags();
-  const chips = tags
-    .filter((t) => t._count.posts > 0)
-    .map((t) => ({
-      name: t.name,
-      path: tagHref(t.slug),
-    }));
+  const sortedTags = tags
+    .filter((item: (typeof tags)[number]) => item._count.posts > 0 || item.id === tag.id)
+    .sort((a: (typeof tags)[number], b: (typeof tags)[number]) => b._count.posts - a._count.posts);
+  const visibleTags = sortedTags.slice(0, 12);
+  if (!visibleTags.some((item: (typeof tags)[number]) => item.id === tag.id)) {
+    const activeTag = sortedTags.find((item: (typeof tags)[number]) => item.id === tag.id);
+    if (activeTag) visibleTags.push(activeTag);
+  }
+  const chips = visibleTags.map((item: (typeof tags)[number]) => ({
+    name: item.name,
+    path: buildArchiveHref(tagHref(item.slug), { query }),
+  }));
   const plainDescription = tag.description ? htmlToPlainText(tag.description) : null;
 
   return (
@@ -116,7 +143,7 @@ export default async function TagPage({ params, searchParams }: TagPageProps) {
       <JsonLd
         data={archiveJsonLd({
           name: tag.name,
-          path: pageHref(basePath, currentPage),
+          path: buildArchiveHref(basePath, { page: currentPage }),
           description: plainDescription,
           imageUrl: tag.image,
           posts: visiblePosts,
@@ -124,21 +151,35 @@ export default async function TagPage({ params, searchParams }: TagPageProps) {
         })}
       />
       <TaxonomyArchive
+        eyebrow={TAG_PAGE_LABELS.eyebrow}
         title={tag.name}
         description={tag.description}
+        fallbackDescription={TAG_PAGE_LABELS.fallbackDescription}
         imageUrl={tag.image}
         imageAlt={tag.imageAlt}
         placeholderIcon={Tag}
         posts={visiblePosts}
+        totalCount={totalCount}
         breadcrumbs={breadcrumbs}
+        basePath={basePath}
+        query={query}
+        searchPlaceholder={TAG_PAGE_LABELS.searchPlaceholder}
+        emptyTitle={TAG_PAGE_LABELS.emptyTitle}
+        emptyState={TAG_PAGE_LABELS.emptyState}
         pagination={{
           currentPage,
           totalPages,
-          hrefFor: (targetPage) => pageHref(basePath, targetPage),
+          hrefFor: (targetPage) =>
+            buildArchiveHref(basePath, { query, page: targetPage }),
         }}
         chips={chips}
+        chipsLabel={TAG_PAGE_LABELS.chipsNav}
         chipActivePath={basePath}
-        allChip={{ name: TAG_PAGE_LABELS.allPostsChip, path: "/blog" }}
+        allChip={{
+          name: TAG_PAGE_LABELS.allPostsChip,
+          path: buildArchiveHref("/blog", { query }),
+        }}
+        appDownloadUrl={settings.appDownloadUrl}
       />
     </>
   );

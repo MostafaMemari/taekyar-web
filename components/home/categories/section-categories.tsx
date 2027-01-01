@@ -46,8 +46,8 @@ function buildCards(categories: PublicCategoryNode[]): SectionCard[] {
       key: "blog",
       href: "/blog",
       Icon: BookOpen,
-      accent: "#E0A800",
-      pillTint: "bg-[#FDF3D7] text-[#8a6a00]",
+      accent: "#CD2E3A",
+      pillTint: "bg-[#FFE4E6] text-[#A61E2B]",
       title: "مقالات آموزشی",
       pill: `${toFaDigits(total)} مقاله`,
       description:
@@ -66,7 +66,7 @@ function buildCards(categories: PublicCategoryNode[]): SectionCard[] {
       pillTint: meta.pillTint,
       title: category.name,
       pill: `${toFaDigits(category.postCount)} مقاله`,
-      description: "مقاله‌های همین بخش را از اول تا آخر بخوان و تمرینت را کامل کن.",
+      description: "مقاله های همین بخش را از اول تا آخر بخوان و تمرینت را کامل کن.",
     });
   });
 
@@ -79,18 +79,18 @@ function buildCards(categories: PublicCategoryNode[]): SectionCard[] {
       pillTint: "bg-[#EDE7FD] text-[#6d28d9]",
       title: "سوالات متداول",
       pill: "پرتکرارها",
-      description: "هر چیزی که شروع‌کننده‌ها می‌پرسند؛ یک‌جا و کوتاه.",
+      description: "هر چیزی که شروع کننده ها می پرسند؛ یک جا و کوتاه.",
     },
     {
       key: "download",
-      href: "#download",
+      href: "/app",
       Icon: Download,
-      accent: "#E0A800",
-      pillTint: "bg-[#FDF3D7] text-[#8a6a00]",
+      accent: "#CD2E3A",
+      pillTint: "bg-[#FFE4E6] text-[#A61E2B]",
       title: "دانلود اپلیکیشن",
       pill: "رایگان",
       description:
-        "تک‌یار را نصب کن؛ برنامه هفتگی‌ات ساخته می‌شود و مسیر کمربندت همیشه جلوی چشمت است.",
+        "تک یار را نصب کن؛ برنامه هفتگی ات ساخته می شود و مسیر کمربندت همیشه جلوی چشمت است.",
       wide: true,
     },
     {
@@ -158,7 +158,7 @@ export function SectionCategories({ categories }: { categories: PublicCategoryNo
 
                 <p className="text-[13px] leading-7 text-black/55">{card.description}</p>
 
-                <span className="mt-auto flex items-center justify-between gap-3 border-t border-black/[0.06] pt-4 text-sm font-extrabold text-[#c79500]">
+                <span className="mt-auto flex items-center justify-between gap-3 border-t border-black/[0.06] pt-4 text-sm font-extrabold text-[#B42332]">
                   ورود به بخش
                   <span
                     className="flex size-7 items-center justify-center rounded-full text-white transition-transform duration-200 group-hover:-translate-x-0.5"

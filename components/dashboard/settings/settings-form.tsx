@@ -51,6 +51,8 @@ function SettingsImageField({
   onChange,
   onAltChange,
 }: SettingsImageFieldProps) {
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+
   function handleSelect(selection: { key: string; src: string }) {
     onChange({ key: selection.key, url: selection.src });
   }
@@ -73,14 +75,21 @@ function SettingsImageField({
                 aria-label={`${label} — ${SETTINGS_LABELS.imageChange}`}
                 className="group relative block cursor-pointer overflow-hidden rounded-xl bg-muted/40 ring-1 ring-border/60 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 hover:ring-primary/40 motion-reduce:transition-none"
               >
+                {failedUrl === value.url ? (
+                  <span className="flex h-[76px] w-[136px] items-center justify-center bg-muted px-3 text-center text-[11px] font-bold leading-5 text-muted-foreground">
+                    پیش نمایش در دسترس نیست
+                  </span>
+                ) : (
                 <Image
                   src={value.url}
                   alt={withAlt && alt ? alt : label}
                   width={192}
                   height={108}
-                  className="h-[76px] w-[136px] object-cover transition-opacity group-hover:opacity-90 motion-reduce:transition-none"
+                  className="h-[76px] w-[136px] bg-muted/40 object-contain p-2 transition-opacity group-hover:opacity-90 motion-reduce:transition-none"
                   unoptimized
+                  onError={() => setFailedUrl(value.url)}
                 />
+                )}
               </button>
             }
             onSelect={handleSelect}
@@ -109,7 +118,7 @@ function SettingsImageField({
               </span>
               <span className="min-w-0">
                 <span className="block text-[13px] font-bold text-foreground">{label}</span>
-                <span className="mt-0.5 block truncate text-xs text-muted-foreground">{hint}</span>
+                <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">{hint}</span>
               </span>
             </button>
           }

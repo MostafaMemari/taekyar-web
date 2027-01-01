@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { CornerDownLeft, Loader2, PenLine } from "lucide-react";
 
 import {
@@ -35,7 +35,8 @@ export function CommentDialog({ postSlug, parentId, parentAuthor, trigger }: Com
   const { draft, errors, honeypot, setHoneypot, isSubmitting, captcha, handleFieldChange, handleSubmit } =
     useCommentSubmission({ postSlug, parentId, onSuccess: () => setOpen(false) });
 
-  const idPrefix = isReply ? "comment-reply" : "comment";
+  const uid = useId().replaceAll(":", "");
+  const idPrefix = `${isReply ? "comment-reply" : "comment"}-${uid}`;
   const title = isReply ? COMMENT_REPLY_LABELS.replyButton : COMMENTS_LABELS.formTitle;
   const description = isReply
     ? `${COMMENT_REPLY_LABELS.replyToPrefix} «${parentAuthor}»`
@@ -46,7 +47,7 @@ export function CommentDialog({ postSlug, parentId, parentAuthor, trigger }: Com
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-lg rounded-[22px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {isReply ? (
@@ -97,7 +98,7 @@ export function CommentDialog({ postSlug, parentId, parentAuthor, trigger }: Com
               type="button"
               variant="outline"
               disabled={isSubmitting}
-              className="h-10 rounded-xl border-border px-5 text-sm font-bold"
+              className="h-11 rounded-xl border-border px-5 text-sm font-bold"
               onClick={() => setOpen(false)}
             >
               {COMMENT_REPLY_LABELS.cancel}
@@ -105,7 +106,7 @@ export function CommentDialog({ postSlug, parentId, parentAuthor, trigger }: Com
             <Button
               type="submit"
               disabled={isSubmitting || !captcha.isReady}
-              className="h-10 gap-2 rounded-xl px-6 text-sm font-bold shadow-lg shadow-primary/25 hover:bg-primary/90"
+              className="h-11 gap-2 rounded-xl px-6 text-sm font-bold hover:bg-primary/90"
             >
               {isSubmitting ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />

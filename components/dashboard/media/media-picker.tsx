@@ -51,6 +51,7 @@ export function MediaPicker({
   const showAlt = fields?.alt ?? true;
   const showCaption = fields?.caption ?? true;
   const [mediaPage, setMediaPage] = useState<MediaPage | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [alt, setAlt] = useState("");
@@ -61,8 +62,14 @@ export function MediaPicker({
   const selected = mediaPage?.items.find((item) => item.key === selectedKey) ?? null;
 
   const load = useCallback(async (nextQuery: string, nextPage = 1) => {
-    const result = await listMediaAction({ query: nextQuery, page: nextPage });
-    setMediaPage(result);
+    setLoadFailed(false);
+    try {
+      const result = await listMediaAction({ query: nextQuery, page: nextPage });
+      setMediaPage(result);
+    } catch {
+      setMediaPage(null);
+      setLoadFailed(true);
+    }
   }, []);
 
   function reset() {
@@ -79,8 +86,9 @@ export function MediaPicker({
   }
 
   function handleUploaded(keys: string[]) {
+    setQuery("");
     setSelectedKey(keys[0] ?? null);
-    void load(query, 1);
+    void load("", 1);
   }
 
   function handleSearch(event: React.FormEvent) {
@@ -231,7 +239,14 @@ export function MediaPicker({
             </div>
 
             <div className="mt-4 min-h-64">
-              {!mediaPage ? (
+              {loadFailed ? (
+                <div className="flex flex-col items-center justify-center py-10 text-center">
+                  <p className="text-[13px] font-bold text-destructive">{MEDIA_LABELS.pickerLoadError}</p>
+                  <Button type="button" variant="outline" className="mt-3 h-9 rounded-lg px-4 text-[12px] font-bold" onClick={() => void load(query, 1)}>
+                    تلاش دوباره
+                  </Button>
+                </div>
+              ) : !mediaPage ? (
                 <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
                   {Array.from({ length: 8 }).map((_, index) => (
                     <li key={index}>

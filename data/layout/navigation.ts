@@ -4,11 +4,10 @@ export interface NavLink {
 }
 
 export const navLinks: NavLink[] = [
-  { href: "/", label: "خانه" },
-  { href: "/#download", label: "دانلود اپلیکیشن" },
-  { href: "/blog", label: "وبلاگ" },
+  { href: "/techniques", label: "فن ها و پومسه" },
+  { href: "/belts", label: "کمربندها" },
+  { href: "/blog", label: "مجله" },
   { href: "/about", label: "درباره ما" },
-  { href: "/contact", label: "تماس با ما" },
 ];
 
 export const MOBILE_NAV_FALLBACK = navLinks.map(({ href, label }) => ({

@@ -1,10 +1,10 @@
-export const SITE_NAME = "تک‌یار";
+export const SITE_NAME = "تک یار";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://taekyar.ir";
 
 export const FALLBACK_SITE_SETTINGS = {
   siteName: SITE_NAME,
-  siteTitle: "تک‌یار | همراه تمرینی تکواندو",
+  siteTitle: "تک یار | مرجع تکواندو",
   siteDescription:
-    "تک‌یار اپلیکیشن همراه تمرین تکواندوست؛ برنامه تمرین شخصی، آموزش گام‌به‌گام فن‌ها و پیگیری ارتقای کمربند، از کمربند سفید تا مشکی",
+    "مرجع فارسی تکواندو؛ آموزش فن ها و پومسه، مسیر کمربندها، مقاله های آموزشی و معرفی اپ تک یار برای هنرجو و مربی.",
 } as const;

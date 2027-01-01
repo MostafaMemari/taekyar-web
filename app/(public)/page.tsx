@@ -1,43 +1,24 @@
-import { Hero } from "@/components/home/hero/hero";
-import { Steps } from "@/components/home/steps/steps";
-import { Belts } from "@/components/home/belts/belts";
-import { SectionCategories } from "@/components/home/categories/section-categories";
-import { TechniquesEncyclopedia } from "@/components/home/techniques/techniques-encyclopedia";
-import { AppCard } from "@/components/home/app-card/app-card";
-import { TechniqueShuffle } from "@/components/home/techniques/technique-shuffle";
-import { BlogPreview } from "@/components/home/blog-preview/blog-preview";
-import { Values } from "@/components/home/values/values";
-import { Roadmap } from "@/components/home/roadmap/roadmap";
-import { Checklist } from "@/components/home/checklist/checklist";
-import { Faq } from "@/components/home/faq/faq";
-import { CtaSection } from "@/components/home/cta/cta";
-import { getCategoryTree } from "@/lib/blog";
+import type { Metadata } from "next";
+import { buildStaticMetadata } from "@/lib/seo/seo";
+
+import { SpaceHome } from "@/components/reference/space-home";
+import { SpaceShell } from "@/components/reference/space-shell";
 import { getSiteSettings } from "@/lib/site/site-settings";
+import { getMenuTree } from "@/lib/site/menu";
+import { getTechniqueSearchItems } from "@/lib/techniques";
+import { getLatestBlogPosts } from "@/lib/blog/posts";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildStaticMetadata({ title: "مرجع تکواندو", description: "مرجع فارسی تکواندو؛ آموزش فن ها و پومسه، مسیر کمربندها، مقاله های آموزشی و معرفی اپ تک یار.", path: "/", keywords: "تکواندو, آموزش تکواندو, فن های تکواندو, پومسه, کمربند تکواندو" });
+}
 
 export default async function Home() {
-  const settings = await getSiteSettings();
-  const categories = await getCategoryTree();
-  const techniqueCategoryPath = categories.find((c) => c.name === "تکنیک‌ها")?.path ?? null;
-
+  const [settings, searchItems, latestPosts, headerMenu, mobileMenu, footerQuickMenu, footerBlogMenu] = await Promise.all([getSiteSettings(), getTechniqueSearchItems(), getLatestBlogPosts(3), getMenuTree("HEADER_DESKTOP"), getMenuTree("HEADER_MOBILE"), getMenuTree("FOOTER_QUICK"), getMenuTree("FOOTER_BLOG")]);
+  const articles = latestPosts?.map((post) => ({ slug: post.slug, title: post.title, excerpt: post.excerpt, category: post.category, readTimeMinutes: post.readTimeMinutes, coverImage: post.coverImage ?? post.categoryImage, coverImageAlt: post.coverImageAlt })) ?? null;
+  const appDownloadUrl = settings.appDownloadUrl ?? "";
   return (
-    <>
-      <Hero
-        appDownloadUrl={settings.appDownloadUrl}
-        postsCount={categories.reduce((sum, category) => sum + category.postCount, 0)}
-        categoriesCount={categories.length}
-      />
-      <Steps />
-      <Belts />
-      <SectionCategories categories={categories} />
-      <TechniquesEncyclopedia techniqueCategoryPath={techniqueCategoryPath} />
-      <AppCard appDownloadUrl={settings.appDownloadUrl} />
-      <TechniqueShuffle techniqueCategoryPath={techniqueCategoryPath} />
-      <BlogPreview />
-      <Values />
-      <Roadmap />
-      <Checklist />
-      <Faq />
-      <CtaSection appDownloadUrl={settings.appDownloadUrl} />
-    </>
+    <SpaceShell appDownloadUrl={appDownloadUrl} siteName={settings.siteName} siteDescription={settings.siteDescription} logoUrl={settings.logo.url} logoAlt={settings.logo.alt} socials={settings.socials} headerMenu={headerMenu} mobileMenu={mobileMenu} footerQuickMenu={footerQuickMenu} footerBlogMenu={footerBlogMenu}>
+      <SpaceHome appDownloadUrl={appDownloadUrl} searchItems={searchItems} articles={articles} />
+    </SpaceShell>
   );
 }

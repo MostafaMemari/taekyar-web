@@ -17,7 +17,7 @@ interface AppBackgroundProps {
 export function AppBackground({ variant, children }: AppBackgroundProps) {
   return (
     <>
-      <div aria-hidden="true" className="theme-light pointer-events-none fixed inset-0 -z-10 bg-warm-dots" />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-[#fbfbfc]" />
 
       {variant && <div aria-hidden="true" className={cn("pointer-events-none fixed inset-0 -z-10", APP_BACKGROUND_STYLES[variant])} />}
 

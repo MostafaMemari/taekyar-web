@@ -15,6 +15,7 @@ import { MainInfoFields } from "./post-form/form-fields";
 import { PostFaqEditor } from "./post-form/post-faq-editor";
 import { PostSidebarFields } from "./post-form/post-sidebar-fields";
 import { SeoFields } from "./post-form/seo-fields";
+import { ArticleExtrasFields } from "./post-form/article-extras-fields";
 import type { FieldDraft } from "./post-form/types";
 
 interface PostFormProps {
@@ -37,6 +38,11 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
     keywords: initial.keywords ?? "",
     canonical: initial.canonical ?? "",
     robotsTags: initial.robotsTags ?? "",
+    quickSummary: initial.quickSummary ?? "",
+    coachTip: initial.coachTip ?? "",
+    keyPoints: initial.keyPoints.join("\n"),
+    safetyNote: initial.safetyNote ?? "",
+    practicePlan: initial.practicePlan ?? "",
   });
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>(initial.categoryIds);
   const [selectedTagIds, setSelectedTagIds] = useState<number[]>(initial.tagIds);
@@ -69,7 +75,8 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
-    const status = submitter?.getAttribute("value") === "draft" ? "DRAFT" : "PUBLISHED";
+    const intent = submitter?.getAttribute("value");
+    const status = intent === "draft" ? "DRAFT" : intent === "publish" ? "PUBLISHED" : initial.status;
 
     const input: PostInput = {
       title: fields.title,
@@ -86,6 +93,11 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
       keywords: fields.keywords.trim() || null,
       canonical: fields.canonical.trim() || null,
       robotsTags: fields.robotsTags.trim() || null,
+      quickSummary: fields.quickSummary.trim() || null,
+      coachTip: fields.coachTip.trim() || null,
+      keyPoints: fields.keyPoints.split("\n").map((item) => item.trim()).filter(Boolean),
+      safetyNote: fields.safetyNote.trim() || null,
+      practicePlan: fields.practicePlan.trim() || null,
       status,
       faqs: mode === "create" ? faqs : undefined,
     };
@@ -98,10 +110,17 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
           : await createPost({ status: "idle" }, input);
 
       if (result.status === "error") {
-        setFieldErrors(result.fieldErrors ?? {});
-        if (result.message) {
-          toast({ tone: "error", title: POST_FORM_LABELS.errorToastTitle, description: result.message });
-        }
+        const errors = result.fieldErrors ?? {};
+        setFieldErrors(errors);
+        toast({
+          tone: "error",
+          title: POST_FORM_LABELS.errorToastTitle,
+          description: result.message ?? Object.values(errors).find(Boolean) ?? POST_FORM_LABELS.error,
+        });
+        requestAnimationFrame(() => {
+          document.querySelector<HTMLElement>('[aria-invalid="true"]')?.scrollIntoView({ block: "center", behavior: "smooth" });
+          document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus({ preventScroll: true });
+        });
       }
     });
   }
@@ -112,6 +131,7 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
         <div className="order-1 min-w-0 space-y-5 lg:col-span-2">
           <MainInfoFields fields={fields} onFieldChange={setField} fieldErrors={fieldErrors} />
           <RichContentEditor initialContent={content} onChange={setContent} error={fieldErrors.content} />
+          <ArticleExtrasFields fields={fields} onFieldChange={setField} />
           {mode === "create" ? (
             <PostFaqEditor mode="create" value={faqs} onChange={setFaqs} />
           ) : (
@@ -149,6 +169,8 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
       <div className="flex flex-wrap items-center gap-3">
         <Button
           type="submit"
+          name="intent"
+          value="publish"
           disabled={isPending}
           aria-busy={isPending}
           className="h-10 gap-2 rounded-lg px-6 text-[13px] font-bold"
@@ -156,7 +178,9 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
           {isPending
             ? POST_FORM_LABELS.saving
             : mode === "edit"
-              ? POST_FORM_LABELS.submitUpdate
+              ? initial.status === "DRAFT"
+                ? POST_FORM_LABELS.submitPublishUpdate
+                : POST_FORM_LABELS.submitUpdate
               : POST_FORM_LABELS.submitCreate}
         </Button>
         <Button

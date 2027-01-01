@@ -4,6 +4,9 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { PostPublishStatus } from "@/lib/admin/types";
 import { parsePostHtml } from "@/lib/blog/post-content";
+import { normalizePersianValue } from "@/lib/text/normalize";
+import { parseRobotsTags } from "@/lib/seo/seo";
+import { SITE_URL } from "@/lib/site/site";
 
 export type PageWithSeo = Prisma.PageGetPayload<{ include: { seo: true } }>;
 
@@ -28,7 +31,7 @@ export interface PageWithContent extends PageData {
 }
 
 function toPageData(page: PageWithSeo): PageData {
-  return {
+  return normalizePersianValue({
     id: page.id,
     slug: page.slug,
     title: page.title,
@@ -38,7 +41,7 @@ function toPageData(page: PageWithSeo): PageData {
     publishedAt: page.publishedAt,
     createdAt: page.createdAt,
     updatedAt: page.updatedAt,
-  };
+  });
 }
 
 export const getPublishedPageBySlug = cache(async (slug: string): Promise<PageWithContent | null> => {
@@ -49,8 +52,8 @@ export const getPublishedPageBySlug = cache(async (slug: string): Promise<PageWi
     });
     if (!page || page.status !== "PUBLISHED") return null;
     return { ...toPageData(page), content: parsePostHtml(page.content) };
-  } catch {
-    return null;
+  } catch (error) {
+    throw error;
   }
 });
 
@@ -89,11 +92,19 @@ export const getPageSitemapEntries = cache(
       const pages = await prisma.page.findMany({
         where: PUBLIC_PAGE_WHERE,
         orderBy: { id: "asc" },
-        select: { slug: true, updatedAt: true },
+        select: { slug: true, updatedAt: true, seo: { select: { canonical: true, robotsTags: true } } },
         skip,
         take,
       });
-      return pages.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+      return pages
+        .filter((page) => {
+          if (parseRobotsTags(page.seo?.robotsTags)?.index === false) return false;
+          const canonical = page.seo?.canonical?.trim();
+          if (!canonical) return true;
+          const canonicalPath = canonical.startsWith(SITE_URL) ? canonical.slice(SITE_URL.length) || "/" : canonical;
+          return canonicalPath === `/${page.slug}`;
+        })
+        .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
     } catch {
       return [];
     }

@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { FileText } from "lucide-react";
 
 import { JsonLd } from "@/components/shared/json-ld";
-import { ImagePlaceholder } from "@/components/shared/image-placeholder";
-import { Reveal } from "@/components/shared/reveal";
-import { Section } from "@/components/shared/section";
+import { ReferenceCrumbs } from "@/components/reference/reference-ui";
 import { getPublishedPageBySlug, pageMetaDescriptionFallback } from "@/lib/site/pages";
-import { parsePostHtml } from "@/lib/blog/post-content";
+import { htmlToPlainText, parsePostHtml, sanitizePostHtml } from "@/lib/blog/post-content";
 import { buildPageMetadata } from "@/lib/seo/seo";
 import { resolveSeo } from "@/lib/seo/seo-resolve";
 import { pageHref } from "@/lib/routes";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 import { SITE_NAME } from "@/lib/site/site";
+import { formatFaDate } from "@/lib/utils";
 
 interface StaticPageProps {
   params: Promise<{ slug: string }>;
@@ -56,7 +54,7 @@ export default async function StaticPage({ params }: StaticPageProps) {
 
   if (!page) notFound();
 
-  const content = parsePostHtml(page.content);
+  const content = sanitizePostHtml(parsePostHtml(page.content));
 
   return (
     <>
@@ -66,51 +64,44 @@ export default async function StaticPage({ params }: StaticPageProps) {
           "@type": "WebPage",
           name: page.title,
           url: pageHref(page.slug),
-          ...(page.coverImage ? { image: r2PublicUrl(page.coverImage) } : {}),
+          ...(page.coverImage ? { image: resolveCoverImage(page.coverImage) ?? "" } : {}),
           datePublished: (page.publishedAt ?? page.createdAt).toISOString(),
           dateModified: page.updatedAt.toISOString(),
           publisher: { "@type": "Organization", name: SITE_NAME },
         }}
       />
-      <Section spacing="none" containerClassName="pt-6 sm:pt-8">
-        <Reveal>
-          <div className="mx-auto max-w-3xl">
-            <header className="border-b border-border/60 pb-5 sm:pb-6">
-              <h1 className="text-balance font-heading text-[1.65rem] leading-[1.4] tracking-tight sm:text-[2rem] sm:leading-[1.35] lg:text-[2.35rem]">
-                {page.title}
-              </h1>
-            </header>
-          </div>
-        </Reveal>
-      </Section>
-
-      <Section spacing="none" containerClassName="pb-10 pt-8 sm:pb-14 sm:pt-10">
+      <div className="wrap ref-page">
         <div className="mx-auto max-w-3xl">
-          <div className="relative aspect-[16/7] w-full overflow-hidden rounded-2xl shadow-md shadow-black/[0.07] ring-1 ring-border/60">
-            {page.coverImage ? (
+          <ReferenceCrumbs items={[{ name: "خانه", path: "/" }, { name: page.title }]} />
+          <span className="eyebrow">برگه تک یار</span>
+          <h1 className="text-balance">{page.title}</h1>
+          <p className="ref-meta">
+            آخرین به روزرسانی:{" "}
+            <time dateTime={page.updatedAt.toISOString()}>{formatFaDate(page.updatedAt)}</time>
+          </p>
+
+          {resolveCoverImage(page.coverImage) ? (
+            <div className="ref-cover">
               <Image
-                src={r2PublicUrl(page.coverImage)}
+                src={resolveCoverImage(page.coverImage) ?? ""}
                 alt={page.coverImageAlt || page.title}
-                fill
+                width={980}
+                height={464}
                 priority
                 unoptimized
-                className="object-cover"
-              />
-            ) : (
-              <ImagePlaceholder icon={FileText} label={page.title} className="rounded-2xl" iconClassName="size-16 sm:size-20" />
-            )}
-          </div>
-
-          <Reveal delay={80}>
-            <div className="mt-6 rounded-2xl bg-card p-4 shadow-sm shadow-black/[0.04] ring-1 ring-border/50 sm:p-6 lg:p-10">
-              <article
-                className="article-content"
-                dangerouslySetInnerHTML={{ __html: content }}
               />
             </div>
-          </Reveal>
+          ) : null}
+
+          <div className="ref-card mt-7">
+            {htmlToPlainText(content).trim() ? (
+              <article className="ref-prose" dangerouslySetInnerHTML={{ __html: content }} />
+            ) : (
+              <p className="ref-meta">متن این برگه هنوز کامل نشده است؛ به زودی به روز می شود.</p>
+            )}
+          </div>
         </div>
-      </Section>
+      </div>
     </>
   );
 }

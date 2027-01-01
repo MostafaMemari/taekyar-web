@@ -1,6 +1,6 @@
 const SLUG_INVISIBLE = /[\u200B\u200D\u200E\u200F\uFEFF]/g;
-const SLUG_DISALLOWED = /[^\p{L}\p{N}\u200C-]+/gu;
-const SLUG_EDGE = /^[\u200C-]+|[\u200C-]+$/g;
+const SLUG_DISALLOWED = /[^\p{L}\p{N}-]+/gu;
+const SLUG_EDGE = /^-+|-+$/g;
 
 export function normalizeSlug(value: string): string {
   return value
@@ -12,9 +12,7 @@ export function normalizeSlug(value: string): string {
     .replace(SLUG_DISALLOWED, " ")
     .trim()
     .replace(/\s+/g, "-")
-    .replace(/\u200C*-\u200C*/g, "-")
     .replace(/-{2,}/g, "-")
-    .replace(/\u200C{2,}/g, "\u200C")
     .replace(SLUG_EDGE, "");
 }
 

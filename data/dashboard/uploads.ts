@@ -1,5 +1,5 @@
 export const UPLOAD_ERROR_LABELS = {
-  unsupportedType: "فرمت تصویر پشتیبانی نمی‌شود (JPG، PNG یا WebP).",
+  unsupportedType: "فرمت تصویر پشتیبانی نمی شود (JPG، PNG یا WebP).",
   fileTooLarge: "حجم تصویر نباید بیشتر از ۱ مگابایت باشد.",
   uploadError: "آپلود انجام نشد؛ دوباره تلاش کنید.",
 } as const;

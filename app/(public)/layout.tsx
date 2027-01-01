@@ -1,44 +1,31 @@
 import { Suspense } from "react";
 import { AdminBar } from "@/components/layout/admin-bar";
-import { Footer } from "@/components/layout/footer/footer";
-import { Header } from "@/components/layout/header/header";
-import { ScrollReset } from "@/components/layout/scroll-reset";
-import { ReadingProgress } from "@/components/shared/reading-progress";
 import { Toaster } from "@/components/ui/toast";
-import { getMenuTree } from "@/lib/site/menu";
-import { MOBILE_NAV_FALLBACK } from "@/data/layout/navigation";
+import { PublicShell } from "@/components/layout/public-shell";
 import { getSiteSettings } from "@/lib/site/site-settings";
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/blog/structured-data";
+import { getMenuTree } from "@/lib/site/menu";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const [settings, desktopItems, mobileItems] = await Promise.all([
+  const [settings, headerMenu, mobileMenu, footerQuickMenu, footerBlogMenu] = await Promise.all([
     getSiteSettings(),
     getMenuTree("HEADER_DESKTOP"),
     getMenuTree("HEADER_MOBILE"),
+    getMenuTree("FOOTER_QUICK"),
+    getMenuTree("FOOTER_BLOG"),
   ]);
-
-  const mobileNav = mobileItems.length > 0 ? mobileItems : MOBILE_NAV_FALLBACK;
 
   return (
     <>
-      <Suspense fallback={null}>
-        <ScrollReset />
-      </Suspense>
-      <ReadingProgress />
+      <JsonLd data={organizationJsonLd(settings)} />
+      <JsonLd data={websiteJsonLd(settings)} />
       <Suspense fallback={null}>
         <AdminBar />
       </Suspense>
-      <div className="flex min-h-full flex-1 flex-col">
-        <Header
-          siteName={settings.siteName}
-          logoImage={settings.logo.url}
-          logoImageAlt={settings.logo.alt}
-          appDownloadUrl={settings.appDownloadUrl}
-          navItems={desktopItems}
-          mobileNavItems={mobileNav}
-        />
-        <main className="theme-light flex-1 text-foreground">{children}</main>
-      </div>
-      <Footer />
+      <PublicShell appDownloadUrl={settings.appDownloadUrl ?? ""} siteName={settings.siteName} siteDescription={settings.siteDescription} logoUrl={settings.logo.url} logoAlt={settings.logo.alt} socials={settings.socials} headerMenu={headerMenu} mobileMenu={mobileMenu} footerQuickMenu={footerQuickMenu} footerBlogMenu={footerBlogMenu}>
+        {children}
+      </PublicShell>
       <Toaster />
     </>
   );

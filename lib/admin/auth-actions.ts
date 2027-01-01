@@ -23,7 +23,7 @@ export async function login(_previousState: LoginState, formData: FormData): Pro
     return { error: captchaResult === "wrong" ? "captcha_wrong" : "captcha_expired" };
   }
 
-  if (!username || !password) return {};
+  if (!username || !password) return { error: "invalid" };
 
   const admin = await prisma.admin.findUnique({ where: { username } });
   if (!admin || !verifyPassword(password, admin.passwordHash)) {
@@ -31,7 +31,8 @@ export async function login(_previousState: LoginState, formData: FormData): Pro
   }
 
   await startSession(username);
-  redirect("/dashboard");
+  const next = String(formData.get("next") ?? "");
+  redirect(next.startsWith("/dashboard") && !next.startsWith("//") ? next : "/dashboard");
 }
 
 export async function logout(): Promise<void> {

@@ -5,11 +5,16 @@ import { SETTINGS_LABELS } from "@/data/dashboard/settings";
 import type { SiteSettingsFieldErrors, SiteSettingsInput } from "@/lib/admin/types";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "./shared";
+import { normalizePersianText } from "@/lib/text/normalize";
 
 export interface SiteSettingsFormState {
   status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: SiteSettingsFieldErrors;
+}
+
+function normalizeSiteName(value: unknown): string {
+  return normalizePersianText(String(value ?? "")).trim();
 }
 
 function normalizeUrl(value: unknown): string | null | "invalid" {
@@ -33,9 +38,9 @@ function normalizeSettingsInput(input: SiteSettingsInput): {
 } {
   const errors: SiteSettingsFieldErrors = {};
 
-  const siteName = String(input.siteName ?? "").trim();
-  const siteTitle = String(input.siteTitle ?? "").trim();
-  const siteDescription = String(input.siteDescription ?? "").trim();
+  const siteName = normalizeSiteName(input.siteName);
+  const siteTitle = normalizeSiteName(input.siteTitle);
+  const siteDescription = normalizeSiteName(input.siteDescription);
   if (!siteName) errors.siteName = SETTINGS_LABELS.required;
   if (!siteTitle) errors.siteTitle = SETTINGS_LABELS.required;
   if (!siteDescription) errors.siteDescription = SETTINGS_LABELS.required;
@@ -56,6 +61,10 @@ function normalizeSettingsInput(input: SiteSettingsInput): {
   if (Object.keys(errors).length > 0) return { ok: false, fieldErrors: errors };
 
   const optionalText = (value: unknown) => {
+    const text = normalizeSiteName(value);
+    return text.length > 0 ? text : null;
+  };
+  const optionalRaw = (value: unknown) => {
     const text = String(value ?? "").trim();
     return text.length > 0 ? text : null;
   };
@@ -68,10 +77,10 @@ function normalizeSettingsInput(input: SiteSettingsInput): {
       siteDescription,
       defaultSeoTitle: optionalText(input.defaultSeoTitle),
       defaultSeoDescription: optionalText(input.defaultSeoDescription),
-      logoImage: optionalText(input.logoImage),
+      logoImage: optionalRaw(input.logoImage),
       logoImageAlt: optionalText(input.logoImageAlt),
-      faviconImage: optionalText(input.faviconImage),
-      defaultOgImage: optionalText(input.defaultOgImage),
+      faviconImage: optionalRaw(input.faviconImage),
+      defaultOgImage: optionalRaw(input.defaultOgImage),
       defaultOgImageAlt: optionalText(input.defaultOgImageAlt),
       telegramUrl: socials.telegramUrl === "invalid" ? null : socials.telegramUrl,
       instagramUrl: socials.instagramUrl === "invalid" ? null : socials.instagramUrl,

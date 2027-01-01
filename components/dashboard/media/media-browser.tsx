@@ -41,7 +41,7 @@ export function MediaBrowser({ items }: MediaBrowserProps) {
             <SheetTitle className="text-[13px] font-bold">{MEDIA_LABELS.detailsTitle}</SheetTitle>
             <SheetDescription className="sr-only">{MEDIA_LABELS.selectPrompt}</SheetDescription>
           </SheetHeader>
-          <MediaDetailsPanel variant="embedded" item={selected} />
+          <MediaDetailsPanel key={selected?.key ?? "empty"} variant="embedded" item={selected} />
         </SheetContent>
       </Sheet>
     </div>

@@ -87,6 +87,7 @@ export function HomepageFaqManager({ initialFaqs }: { initialFaqs: HomepageFaqIt
     } else {
       toast({ tone: "error", title: FAQ_LABELS.deleteError });
     }
+    return result.ok;
   }
 
   return (
@@ -207,6 +208,7 @@ export function HomepageFaqManager({ initialFaqs }: { initialFaqs: HomepageFaqIt
       )}
 
       <FaqDialog
+        key={`${dialogOpen}-${editingFaq?.id ?? "new"}`}
         open={dialogOpen}
         onOpenChange={handleDialogChange}
         faqId={editingFaq?.id ?? null}

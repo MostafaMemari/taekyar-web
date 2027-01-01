@@ -2,63 +2,10 @@
 
 import { CornerDownLeft } from "lucide-react";
 
-import type { PostComment } from "@/data/blog/comments";
-import { COMMENT_AVATAR_TINTS, COMMENT_REPLY_LABELS } from "@/data/blog/comments";
+import { CommentAvatar, CommentRole } from "@/components/blog/comments/comment-avatar";
 import { CommentDialog } from "@/components/blog/comments/comment-dialog";
 import { ReplyItem } from "@/components/blog/comments/reply-item";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
-
-function CommentAvatar({ author }: { author: string }) {
-  const initial = author.trim().charAt(0);
-  const tintIndex =
-    [...author].reduce((sum, char) => sum + char.charCodeAt(0), 0) %
-    COMMENT_AVATAR_TINTS.length;
-
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "flex size-10 shrink-0 select-none items-center justify-center rounded-full text-base font-black ring-1 ring-border/60",
-        COMMENT_AVATAR_TINTS[tintIndex],
-      )}
-    >
-      {initial}
-    </span>
-  );
-}
-
-function RoleBadge({ role, accent }: { role: string; accent?: boolean }) {
-  return (
-    <Badge
-      variant={accent ? "default" : "secondary"}
-      className={cn(
-        "text-[10.5px] leading-none",
-        accent && "border-none bg-primary/10 font-bold text-primary",
-      )}
-    >
-      {role}
-    </Badge>
-  );
-}
-
-function ReplyThread({ replies }: { replies: PostComment[] }) {
-  return (
-    <section
-      aria-label={COMMENT_REPLY_LABELS.threadLabel}
-      className="mt-4 rounded-xl bg-muted/70 p-1 sm:p-1.5"
-    >
-      <ul>
-        {replies.map((reply) => (
-          <li key={reply.id}>
-            <ReplyItem reply={reply} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+import { COMMENT_REPLY_LABELS, type PostComment } from "@/data/blog/comments";
 
 interface CommentItemProps {
   comment: PostComment;
@@ -69,49 +16,43 @@ export function CommentItem({ comment, postSlug }: CommentItemProps) {
   const hasReplies = Boolean(comment.replies?.length);
 
   return (
-    <Card asChild className="p-0 transition-shadow duration-300 hover:shadow-md hover:shadow-black/[0.06]">
-      <article>
-        <CardContent className="p-4 sm:p-5">
-      <header className="flex items-center gap-3">
+    <article className="ref-card">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <CommentAvatar author={comment.author} />
-
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-          <h3 className="max-w-full truncate text-sm font-extrabold leading-6 sm:text-[15px]">
-            {comment.author}
-          </h3>
-          <RoleBadge role={comment.role} accent={comment.isTeamAuthor} />
-        </div>
-
-        <div className="ms-auto flex shrink-0 items-center gap-2 sm:gap-2.5">
-          <time className="whitespace-nowrap text-[11px] font-medium leading-5 text-muted-foreground sm:text-xs">
-            {comment.date}
-          </time>
-          <span aria-hidden="true" className="hidden h-4 w-px bg-border sm:block" />
-          <CommentDialog
-            postSlug={postSlug}
-            parentId={comment.id}
-            parentAuthor={comment.author}
-            trigger={
-              <button
-                type="button"
-                className="-me-1.5 inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-bold text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-              >
-                <CornerDownLeft className="size-3.5" aria-hidden="true" />
-                {COMMENT_REPLY_LABELS.replyButton}
-              </button>
-            }
-          />
-        </div>
+        <h3 className="min-w-0 max-w-full truncate text-[15px]">{comment.author}</h3>
+        <CommentRole role={comment.role} team={comment.isTeamAuthor} />
+        <span className="ref-meta ms-auto">{comment.date}</span>
+        <CommentDialog
+          postSlug={postSlug}
+          parentId={comment.id}
+          parentAuthor={comment.author}
+          trigger={
+            <button type="button" className="ref-tag gap-1.5">
+              <CornerDownLeft aria-hidden="true" className="size-3.5" />
+              {COMMENT_REPLY_LABELS.replyButton}
+            </button>
+          }
+        />
       </header>
 
-      <p className="mt-3 border-t border-border/50 pt-3 text-pretty text-[14px] leading-7 text-foreground/85 sm:mt-3.5 sm:pt-3.5 sm:text-[15px] sm:leading-8">
+      <div className="border-t border-[var(--line)] pt-3 text-[15px] leading-8">
         {comment.message}
-      </p>
+      </div>
 
-      {hasReplies ? <ReplyThread replies={comment.replies!} /> : null}
-        </CardContent>
-      </article>
-    </Card>
+      {hasReplies ? (
+        <section
+          aria-label={COMMENT_REPLY_LABELS.threadLabel}
+          className="rounded-2xl bg-[var(--surface2)] p-2"
+        >
+          <ul className="grid gap-1">
+            {comment.replies!.map((reply) => (
+              <li key={reply.id} className="min-w-0">
+                <ReplyItem reply={reply} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </article>
   );
 }
-

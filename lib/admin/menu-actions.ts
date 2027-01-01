@@ -9,9 +9,10 @@ import type {
 } from "@/lib/admin/types";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "./shared";
+import { normalizePersianText } from "@/lib/text/normalize";
 
 function revalidateMenus() {
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/blog");
   revalidatePath("/dashboard/menus");
   revalidateTag("menus", "max");
@@ -52,7 +53,7 @@ function normalizedData(input: MenuItemInput, title: string) {
 export async function createMenuItem(input: MenuItemInput): Promise<MenuItemFormState> {
   await requireSession();
 
-  const title = String(input.title ?? "").trim();
+  const title = normalizePersianText(String(input.title ?? "")).trim();
   if (!title) return { status: "error", fieldErrors: { title: MENUS_LABELS.titleRequired } };
   const fieldErrors = targetFieldErrors(input);
   if (fieldErrors) return { status: "error", fieldErrors };
@@ -86,7 +87,7 @@ export async function createMenuItem(input: MenuItemInput): Promise<MenuItemForm
 export async function updateMenuItem(id: number, input: MenuItemInput): Promise<MenuItemFormState> {
   await requireSession();
 
-  const title = String(input.title ?? "").trim();
+  const title = normalizePersianText(String(input.title ?? "")).trim();
   if (!title) return { status: "error", fieldErrors: { title: MENUS_LABELS.titleRequired } };
   const fieldErrors = targetFieldErrors(input);
   if (fieldErrors) return { status: "error", fieldErrors };

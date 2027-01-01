@@ -54,7 +54,7 @@ export function RichContentEditor({ initialContent, onChange, error }: RichConte
   );
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card">
+    <div className="rounded-xl border border-border bg-card">
       {editor ? <EditorToolbar editor={editor} imagePicker={imagePicker} /> : null}
 
       <EditorContent editor={editor} dir="rtl" />

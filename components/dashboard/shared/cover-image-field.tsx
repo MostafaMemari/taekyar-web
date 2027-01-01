@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { ImagePlus, X } from "lucide-react";
 
@@ -54,6 +55,7 @@ interface CoverImageFieldProps {
 
 export function CoverImageField({ value, onChange, labels, error, altError }: CoverImageFieldProps) {
   const t = { ...DEFAULT_LABELS, ...labels };
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   function handleSelect({ key, src, alt }: MediaPickerSelection) {
     onChange({ key, url: src, alt });
@@ -81,6 +83,11 @@ export function CoverImageField({ value, onChange, labels, error, altError }: Co
                   aria-label={t.change}
                   className="group relative block w-full cursor-pointer overflow-hidden rounded-xl bg-card ring-1 ring-border/60 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 hover:ring-primary/40 hover:shadow-md motion-reduce:transition-none"
                 >
+                  {failedUrl === value.url ? (
+                    <span className="flex aspect-[16/9] w-full items-center justify-center bg-muted px-4 text-center text-xs font-bold leading-5 text-muted-foreground">
+                      پیش نمایش تصویر در دسترس نیست؛ برای تغییر کلیک کنید.
+                    </span>
+                  ) : (
                   <Image
                     src={value.url}
                     alt={value.alt || t.fallbackAlt}
@@ -88,7 +95,9 @@ export function CoverImageField({ value, onChange, labels, error, altError }: Co
                     height={360}
                     className="aspect-[16/9] w-full object-cover transition-opacity group-hover:opacity-90 motion-reduce:transition-none"
                     unoptimized
+                    onError={() => setFailedUrl(value.url)}
                   />
+                  )}
                   <span
                     aria-hidden="true"
                     className="absolute inset-0 flex items-center justify-center bg-foreground/0 transition-colors group-hover:bg-foreground/15 motion-reduce:transition-none"
@@ -124,7 +133,6 @@ export function CoverImageField({ value, onChange, labels, error, altError }: Co
                   <ImagePlus className="size-6" aria-hidden="true" />
                 </span>
                 <p className="mt-3 text-[13px] font-bold">{t.select}</p>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">{t.description}</p>
               </button>
             }
             onSelect={handleSelect}

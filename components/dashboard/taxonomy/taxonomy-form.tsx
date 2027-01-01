@@ -100,10 +100,18 @@ export function TaxonomyForm({
     startTransition(async () => {
       const result = await saveTaxonomy(kind, mode === "edit" ? currentId ?? null : null, input);
       if (result.status === "error") {
-        setFieldErrors(result.fieldErrors ?? {});
-        if (result.message) {
-          toast({ tone: "error", title: TAXONOMY_LABELS.errorTitle, description: result.message });
-        }
+        const errors = result.fieldErrors ?? {};
+        setFieldErrors(errors);
+        toast({
+          tone: "error",
+          title: TAXONOMY_LABELS.errorTitle,
+          description: result.message ?? Object.values(errors).find(Boolean) ?? "فیلدهای مشخص شده را بررسی کنید.",
+        });
+        requestAnimationFrame(() => {
+          const invalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+          invalid?.scrollIntoView({ block: "center", behavior: "smooth" });
+          invalid?.focus({ preventScroll: true });
+        });
       }
     });
   }
@@ -245,6 +253,7 @@ export function TaxonomyForm({
               dialogTitle: TAXONOMY_LABELS.mediaDialogTitle,
               insert: TAXONOMY_LABELS.mediaInsertLabel,
               fallbackAlt: TAXONOMY_LABELS.imageLabel,
+              altPlaceholder: "مثلا: تصویر شاخص این دسته بندی یا برچسب",
             }}
           />
         </aside>

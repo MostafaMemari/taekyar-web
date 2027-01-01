@@ -114,7 +114,7 @@ export function CommentCaptcha({
           <span aria-hidden="true" className="mx-1.5">
             ·
           </span>
-          <span className="text-muted-foreground/80">{COMMENT_FORM_LABELS.captchaClickHint}</span>
+          <span className="text-muted-foreground">{COMMENT_FORM_LABELS.captchaClickHint}</span>
         </p>
       )}
     </div>

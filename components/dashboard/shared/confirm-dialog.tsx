@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { LoaderCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { toast } from "@/hooks/use-toast";
 import {
   Dialog,
   DialogContent,
@@ -21,7 +22,7 @@ interface ConfirmDialogProps {
   confirmLabel: string;
   cancelLabel?: string;
   destructive?: boolean;
-  onConfirm: () => Promise<void>;
+  onConfirm: () => Promise<boolean | void>;
 }
 
 export function ConfirmDialog({
@@ -38,8 +39,12 @@ export function ConfirmDialog({
 
   function handleConfirm() {
     startTransition(async () => {
-      await onConfirm();
-      setOpen(false);
+      try {
+        const result = await onConfirm();
+        if (result !== false) setOpen(false);
+      } catch {
+        toast({ tone: "error", title: "انجام نشد", description: "دوباره تلاش کنید." });
+      }
     });
   }
 

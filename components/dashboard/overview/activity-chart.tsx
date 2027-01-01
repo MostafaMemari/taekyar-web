@@ -28,6 +28,15 @@ export function ActivityChart({ buckets, total }: ActivityChartProps) {
         </ul>
       </div>
 
+      {total === 0 ? (
+        <p className="mt-3 rounded-lg bg-muted/50 px-3 py-2 text-center text-xs font-bold text-muted-foreground">
+          هنوز فعالیتی در این بازه ثبت نشده است.
+        </p>
+      ) : (
+        <p className="mt-3 text-center text-xs font-bold text-muted-foreground">
+          مجموع: {toFaDigits(total)} {OVERVIEW_LABELS.activityTotalSuffix}
+        </p>
+      )}
       <div className="mt-2 flex items-center justify-between text-[11px] font-medium text-muted-foreground">
         <span>{OVERVIEW_LABELS.activityOldest}</span>
         <span>{OVERVIEW_LABELS.activityNewest}</span>

@@ -2,6 +2,8 @@ import type { BlogPost } from "./types";
 import { postHref } from "@/lib/routes";
 import { r2PublicUrl } from "@/lib/media/r2-url";
 import { SITE_NAME, SITE_URL } from "@/lib/site/site";
+import type { SiteSettings } from "@/lib/site/site-settings";
+import type { TechniqueRecord } from "@/lib/techniques";
 
 export interface BreadcrumbEntry {
   name: string;
@@ -36,7 +38,7 @@ interface ArchiveJsonLdInput {
 }
 
 export function archiveJsonLd({ name, path, description, imageUrl, posts, totalCount }: ArchiveJsonLdInput) {
-  const image = imageUrl ? r2PublicUrl(imageUrl) : undefined;
+  const image = imageUrl ? r2PublicUrl(imageUrl) || undefined : undefined;
 
   return {
     "@context": "https://schema.org",
@@ -61,14 +63,14 @@ export function archiveJsonLd({ name, path, description, imageUrl, posts, totalC
 export function articleJsonLd(post: BlogPost) {
   const image = post.coverImage ?? post.categoryImage;
   const keywords = post.seo?.keywords?.trim() || post.tags.map((tag) => tag.name).join("، ");
-  const description = post.seo?.seoDescription?.trim() || post.excerpt;
+  const description = post.seo?.seoDescription?.trim() || post.quickSummary || post.excerpt;
 
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     ...(description ? { description } : {}),
-    ...(image ? { image: r2PublicUrl(image) } : {}),
+    ...(image && r2PublicUrl(image) ? { image: r2PublicUrl(image) } : {}),
     datePublished: (post.date ?? post.createdAt).toISOString(),
     dateModified: post.updatedAt.toISOString(),
     author: { "@type": "Organization", name: SITE_NAME },
@@ -76,5 +78,82 @@ export function articleJsonLd(post: BlogPost) {
     mainEntityOfPage: absoluteUrl(postHref(post.slug)),
     ...(post.category ? { articleSection: post.category } : {}),
     ...(keywords ? { keywords } : {}),
+    ...(post.quickSummary ? { abstract: post.quickSummary } : {}),
+    inLanguage: "fa-IR",
+    isAccessibleForFree: true,
+  };
+}
+
+export function organizationJsonLd(settings: SiteSettings) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: settings.siteName,
+    url: SITE_URL,
+    description: settings.siteDescription,
+    ...(settings.logo.url ? { logo: settings.logo.url } : {}),
+    ...(settings.socials.length > 0 ? { sameAs: settings.socials.map((social) => social.href) } : {}),
+  };
+}
+
+export function websiteJsonLd(settings: SiteSettings) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: settings.siteName,
+    url: SITE_URL,
+    description: settings.siteDescription,
+    inLanguage: "fa-IR",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/blog?q={search_term_string}` },
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
+
+export function techniqueJsonLd(record: TechniqueRecord) {
+  const image = record.item.image ? r2PublicUrl(record.item.image) : "";
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `آموزش ${record.item.name}`,
+    description: record.detail.summary,
+    url: absoluteUrl(record.href),
+    inLanguage: "fa-IR",
+    ...(image ? { image } : {}),
+    ...(record.item.videoUrl ? { video: { "@type": "VideoObject", name: record.item.name, contentUrl: record.item.videoUrl } } : {}),
+    step: record.detail.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      ...(step.title ? { name: step.title } : {}),
+      text: step.description,
+      url: `${absoluteUrl(record.href)}#step-${index + 1}`,
+    })),
+    ...(record.updatedAt ? { dateModified: record.updatedAt.toISOString() } : {}),
+  };
+}
+
+export function techniqueFamilyJsonLd(family: TechniqueRecord["family"], records: TechniqueRecord[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `${family.name} (${family.group})`,
+    description: family.description,
+    url: absoluteUrl(`/techniques/${family.slug}`),
+    inLanguage: "fa-IR",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: records.length,
+      itemListElement: records.map((record, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: record.item.name,
+        url: absoluteUrl(record.href),
+      })),
+    },
   };
 }

@@ -31,7 +31,7 @@ const staticQuickLinks: MenuItemNode[] = [
     children: [],
   })),
   { id: -101, title: "درباره ما", href: "/about", children: [] },
-  { id: -103, title: "دانشنامه فن‌ها", href: "/techniques", children: [] },
+  { id: -103, title: "دانشنامه فن ها", href: "/techniques", children: [] },
   { id: -104, title: "سوالات متداول", href: "/faq", children: [] },
   { id: -105, title: "همکاری با ما", href: "/collab", children: [] },
 ].filter((link, index, all) => all.findIndex((item) => item.href === link.href) === index);
@@ -68,7 +68,7 @@ function CategoryLinks({ nodes }: { nodes: PublicCategoryNode[] }) {
   const items = flattenPublicCategoryTree(nodes);
 
   return (
-    <nav aria-label="دسته‌بندی‌های وبلاگ" className="space-y-3">
+    <nav aria-label="دسته بندی های وبلاگ" className="space-y-3">
       <p className="text-sm font-bold text-foreground">موضوعات وبلاگ</p>
       <ul className="space-y-2.5">
         {items.map(({ item, depth }) => (
@@ -123,7 +123,7 @@ export async function Footer() {
               {settings.siteName}
               <span
                 aria-hidden="true"
-                className="ms-1.5 inline-block size-1.5 rounded-[2px] bg-[#E0A800] align-middle"
+                className="ms-1.5 inline-block size-1.5 rounded-[2px] bg-[#CD2E3A] align-middle"
               />
             </p>
             <p className="max-w-xs text-sm leading-7 text-muted-foreground">
@@ -133,7 +133,7 @@ export async function Footer() {
               <Button
                 asChild
                 size="lg"
-                className="mt-2 h-11 gap-2 rounded-xl bg-gradient-to-bl from-[#E0A800] via-[#C99416] to-[#9A6D00] px-5 text-sm font-extrabold text-[#2A1F00] shadow-md shadow-black/25 hover:from-[#EFAF0A] hover:via-[#D0A018] hover:to-[#A87800]"
+                className="mt-2 h-11 gap-2 rounded-xl bg-gradient-to-bl from-[#CD2E3A] via-[#B42332] to-[#8F1D2C] px-5 text-sm font-extrabold text-[#FFFFFF] shadow-md shadow-black/25 hover:from-[#D93A46] hover:via-[#B42332] hover:to-[#8F1D2C]"
               >
                 <a href={settings.appDownloadUrl} target="_blank" rel="noopener noreferrer">
                   <Download className="!size-4" />
@@ -156,7 +156,7 @@ export async function Footer() {
           <FooterMenuColumn
             title="موضوعات وبلاگ"
             links={blogLinks}
-            ariaLabel="دسته‌بندی‌های وبلاگ"
+            ariaLabel="دسته بندی های وبلاگ"
             fallback={<CategoryLinks nodes={categoryTree} />}
           />
 

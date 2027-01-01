@@ -1,13 +1,25 @@
 import Link from "next/link";
-import { ChevronLeft, type LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-import { PostGrid } from "@/components/blog/post-grid";
+import { ArchiveChips } from "@/components/blog/archive-chips";
+import { BlogHeroAside } from "@/components/blog/blog-hero-aside";
 import { BlogPagination } from "@/components/blog/pagination";
+import { BlogSearch } from "@/components/blog/blog-search";
+import { CategoryCards } from "@/components/blog/category-cards";
 import { PaginationScrollTop } from "@/components/blog/pagination-scroll-top";
+import { PostGrid } from "@/components/blog/post-grid";
 import { TaxonomySeoContent } from "@/components/blog/taxonomy-seo-content";
-import { Reveal } from "@/components/shared/reveal";
-import { Section } from "@/components/shared/section";
+import {
+  ReferenceCta,
+  ReferenceHero,
+  ReferenceSectionHead,
+} from "@/components/reference/reference-ui";
+import { BLOG_INDEX_LABELS, BLOG_SEARCH } from "@/data/blog/index-page";
+import { BLOG_APP_CTA } from "@/data/blog/post-config";
 import type { BlogPost } from "@/lib/blog";
+import type { PublicCategoryNode } from "@/lib/blog/categories";
+import { htmlToPlainText } from "@/lib/blog/post-content";
+import { toFaDigits } from "@/lib/utils";
 
 export interface TaxonomyBreadcrumb {
   name: string;
@@ -26,137 +38,208 @@ export interface TaxonomyChip {
 }
 
 interface TaxonomyArchiveProps {
+  eyebrow: string;
   title: string;
   titlePrefix?: string;
   description?: string | null;
+  fallbackDescription: string;
   imageUrl?: string | null;
   imageAlt?: string | null;
   placeholderIcon?: LucideIcon;
   posts: BlogPost[];
+  totalCount: number;
   breadcrumbs: TaxonomyBreadcrumb[];
+  basePath: string;
+  query: string;
+  searchPlaceholder: string;
+  emptyTitle: string;
+  emptyState: string;
   pagination?: TaxonomyPagination;
   chips?: TaxonomyChip[];
+  chipsLabel: string;
   chipActivePath?: string;
   allChip?: { name: string; path: string };
+  subcategories?: PublicCategoryNode[];
+  subcategoriesEyebrow?: string;
+  subcategoriesTitle?: string;
+  appDownloadUrl?: string | null;
 }
 
-const CHIP_IDLE =
-  "inline-flex items-center rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-bold text-[#1b2330] shadow-[0_2px_10px_-6px_rgba(15,23,42,0.25)] transition-all duration-200 hover:border-[#E0A800]/50 hover:text-[#8a6a00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
-const CHIP_ACTIVE =
-  "inline-flex items-center rounded-full border border-transparent bg-gradient-to-bl from-[#E0A800] via-[#C99416] to-[#9A6D00] px-4 py-2 text-[13px] font-extrabold text-[#2A1F00] shadow-[0_8px_18px_-8px_rgba(154,109,0,0.7)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
+const HERO_DESCRIPTION_LIMIT = 220;
 
 export function TaxonomyArchive({
+  eyebrow,
   title,
   titlePrefix,
   description,
+  fallbackDescription,
   imageUrl,
   imageAlt,
   placeholderIcon,
   posts,
+  totalCount,
   breadcrumbs,
+  basePath,
+  query,
+  searchPlaceholder,
+  emptyTitle,
+  emptyState,
   pagination,
   chips,
+  chipsLabel,
   chipActivePath,
   allChip,
+  subcategories,
+  subcategoriesEyebrow,
+  subcategoriesTitle,
+  appDownloadUrl,
 }: TaxonomyArchiveProps) {
   const heading = titlePrefix ? `${titlePrefix} ${title}` : title;
+  const seenPaths = new Set<string>();
+  const chipItems = [
+    ...(allChip ? [{ ...allChip, active: false }] : []),
+    ...(chips ?? []).map((chip) => ({
+      ...chip,
+      active:
+        chipActivePath !== undefined &&
+        (chip.path === chipActivePath || chip.path.startsWith(`${chipActivePath}?`)),
+    })),
+  ].filter((chip) => {
+    if (seenPaths.has(chip.path)) return false;
+    seenPaths.add(chip.path);
+    return true;
+  });
+
+  const plainDescription = description ? htmlToPlainText(description) : "";
+  const heroDescription =
+    plainDescription.length > HERO_DESCRIPTION_LIMIT
+      ? `${plainDescription.slice(0, HERO_DESCRIPTION_LIMIT).trim()}…`
+      : plainDescription || fallbackDescription;
+  const showSeoContent = plainDescription.length > HERO_DESCRIPTION_LIMIT;
+  const visibleSubcategories = (subcategories ?? []).filter(
+    (category) => category.postCount > 0,
+  );
 
   return (
-    <div className="bg-warm-dots">
-      <Section spacing="none" containerClassName="pb-10 pt-8 sm:pt-10 lg:pt-12" id="archive-top">
-        <PaginationScrollTop targetId="archive-top" />
-        <Reveal>
-          <nav
-            aria-label="مسیر"
-            className="flex flex-wrap items-center justify-center gap-1.5 text-[12px] font-medium text-black/45"
-          >
-            {breadcrumbs.map((crumb, index) => {
-              const last = index === breadcrumbs.length - 1;
+    <div id="archive-top" className="wrap ref-page scroll-mt-24">
+      <PaginationScrollTop targetId="archive-top" />
 
-              return (
-                <span key={crumb.path} className="flex items-center gap-1.5">
-                  {index > 0 ? (
-                    <ChevronLeft aria-hidden="true" className="size-3.5 text-black/25" />
-                  ) : null}
-                  {last ? (
-                    <span aria-current="page" className="font-bold text-[#1b2330]">{crumb.name}</span>
-                  ) : (
-                    <Link
-                      href={crumb.path}
-                      className="rounded-sm transition-colors hover:text-[#a37800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-                    >
-                      {crumb.name}
-                    </Link>
-                  )}
-                </span>
-              );
-            })}
-          </nav>
+      <ReferenceHero
+        eyebrow={eyebrow}
+        title={heading}
+        description={heroDescription}
+        crumbs={breadcrumbs}
+        aside={
+          posts[0] ? (
+            <BlogHeroAside
+              featuredPost={posts[0]}
+              categories={visibleSubcategories}
+              eyebrow="تازه ترین مقاله این بخش"
+            />
+          ) : undefined
+        }
+        stats={
+          totalCount > 0
+            ? [
+                {
+                  value: toFaDigits(totalCount),
+                  label: BLOG_INDEX_LABELS.resultsSuffix,
+                },
+              ]
+            : undefined
+        }
+      >
+        <BlogSearch
+          action={basePath}
+          query={query}
+          placeholder={searchPlaceholder}
+          variant="hero"
+        />
+      </ReferenceHero>
 
-          <h1 className="mt-4 text-center text-balance font-heading text-[2rem] leading-[1.4] text-[#c79500] sm:text-[2.75rem] sm:leading-[1.3] lg:text-[3.25rem] lg:leading-[1.25]">
-            {heading}
-          </h1>
-
-          <div aria-hidden="true" className="mx-auto mt-5 flex w-56 items-center gap-2">
-            <span className="h-px flex-1 bg-gradient-to-l from-[#E0A800] to-transparent" />
-            <span className="size-1.5 rotate-45 bg-[#E0A800]" />
-            <span className="h-px flex-1 bg-gradient-to-r from-[#E0A800] to-transparent" />
-          </div>
-
-          {allChip || (chips && chips.length > 0) ? (
-            <ul className="mt-7 flex flex-wrap justify-center gap-2.5" role="navigation" aria-label={heading}>
-              {allChip ? (
-                <li>
-                  <Link href={allChip.path} className={CHIP_IDLE}>
-                    {allChip.name}
-                  </Link>
-                </li>
-              ) : null}
-              {chips?.map((chip) => {
-                const active = chip.path === chipActivePath;
-
-                return (
-                  <li key={chip.path}>
-                    <Link
-                      href={chip.path}
-                      aria-current={active ? "page" : undefined}
-                      className={active ? CHIP_ACTIVE : CHIP_IDLE}
-                    >
-                      {chip.name}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+      <div className="ref-toolbar">
+        {chipItems.length > 0 ? (
+          <ArchiveChips label={chipsLabel} chips={chipItems} />
+        ) : null}
+        <p className="ref-meta" role="status">
+          {query ? (
+            <>
+              {BLOG_INDEX_LABELS.searchResultsPrefix} «{query}» ·{" "}
+            </>
           ) : null}
-        </Reveal>
-      </Section>
+          {toFaDigits(totalCount)} {BLOG_INDEX_LABELS.resultsSuffix}
+          {pagination && pagination.totalPages > 1 ? (
+            <>
+              {" · "}
+              {BLOG_INDEX_LABELS.pageLabel} {toFaDigits(pagination.currentPage)}{" "}
+              {BLOG_INDEX_LABELS.pageOfLabel} {toFaDigits(pagination.totalPages)}
+            </>
+          ) : null}
+          {query ? (
+            <>
+              {" · "}
+              <Link href={basePath} className="ref-meta-link">
+                {BLOG_SEARCH.clear}
+              </Link>
+            </>
+          ) : null}
+        </p>
+      </div>
 
-      <Section spacing="none" containerClassName="pb-12 sm:pb-14">
-        <PostGrid posts={posts} />
-      </Section>
+      <PostGrid
+        posts={posts}
+        titleAs="h2"
+        emptyTitle={query ? BLOG_INDEX_LABELS.searchEmptyTitle : emptyTitle}
+        emptyDescription={query ? BLOG_INDEX_LABELS.searchEmptyState : emptyState}
+        emptyAction={
+          query ? (
+            <>
+              <Link href={basePath} className="btn btn-ink">
+                {BLOG_SEARCH.clear}
+              </Link>
+              <Link href="/blog" className="btn btn-ghost">
+                {BLOG_INDEX_LABELS.allCategories}
+              </Link>
+            </>
+          ) : (
+            <Link href="/blog" className="btn btn-ink">
+              {BLOG_INDEX_LABELS.allCategories}
+            </Link>
+          )
+        }
+      />
 
-      {pagination && pagination.totalPages > 1 ? (
-        <Section spacing="compact">
-          <BlogPagination
-            currentPage={pagination.currentPage}
-            totalPages={pagination.totalPages}
-            hrefFor={pagination.hrefFor}
-          />
-        </Section>
+      {pagination ? (
+        <BlogPagination
+          currentPage={pagination.currentPage}
+          totalPages={pagination.totalPages}
+          hrefFor={pagination.hrefFor}
+        />
       ) : null}
 
-      {description ? (
-        <Section spacing="compact">
-          <TaxonomySeoContent
-            title={title}
-            content={description}
-            imageUrl={imageUrl}
-            imageAlt={imageAlt}
-            placeholderIcon={placeholderIcon}
-          />
-        </Section>
+      {visibleSubcategories.length > 0 && subcategoriesTitle ? (
+        <section className="ref-section">
+          <ReferenceSectionHead eyebrow={subcategoriesEyebrow} title={subcategoriesTitle} />
+          <CategoryCards categories={visibleSubcategories} query={query} />
+        </section>
       ) : null}
+
+      {(showSeoContent || imageUrl) && description ? (
+        <TaxonomySeoContent
+          title={title}
+          content={description}
+          imageUrl={imageUrl}
+          imageAlt={imageAlt}
+          placeholderIcon={showSeoContent ? placeholderIcon : undefined}
+        />
+      ) : null}
+
+      <ReferenceCta
+        title={BLOG_APP_CTA.title}
+        description={BLOG_APP_CTA.description}
+        actionLabel={BLOG_APP_CTA.actionLabel}
+        actionHref={appDownloadUrl ?? BLOG_APP_CTA.fallbackHref}
+      />
     </div>
   );
 }

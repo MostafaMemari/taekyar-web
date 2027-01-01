@@ -6,7 +6,7 @@ import { DashboardPageHeader } from "@/components/dashboard/shared/dashboard-pag
 import { POST_FORM_LABELS } from "@/data/dashboard/ui";
 import { getCategories, getPostBySlugForAdmin, getTags } from "@/lib/blog";
 import { toCategorySelectOptions } from "@/lib/blog/categories";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +53,11 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
     keywords: post.seo?.keywords ?? null,
     canonical: post.seo?.canonical ?? null,
     robotsTags: post.seo?.robotsTags ?? null,
+    quickSummary: post.quickSummary,
+    coachTip: post.coachTip,
+    keyPoints: post.keyPoints,
+    safetyNote: post.safetyNote,
+    practicePlan: post.practicePlan,
     status: post.status,
     faqs: post.faqs.map((faq) => ({ question: faq.question, answer: faq.answer })),
   };
@@ -65,7 +70,7 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
         <PostForm
           mode="edit"
           initial={initial}
-          initialCoverUrl={post.coverImage ? r2PublicUrl(post.coverImage) : null}
+          initialCoverUrl={post.coverImage ? resolveCoverImage(post.coverImage) ?? "" : null}
           currentSlug={post.slug}
           categories={categoryOptions}
           tags={tags}

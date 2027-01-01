@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Search } from "lucide-react";
+import Link from "next/link";
+import { Search, X } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { cn, toFaDigits } from "@/lib/utils";
@@ -24,6 +25,7 @@ interface DashboardSearchFieldProps {
   defaultValue?: string;
   name?: string;
   className?: string;
+  hiddenFields?: Record<string, string | undefined>;
 }
 
 export function DashboardSearchField({
@@ -33,6 +35,7 @@ export function DashboardSearchField({
   defaultValue,
   name = "q",
   className,
+  hiddenFields,
 }: DashboardSearchFieldProps) {
   return (
     <form
@@ -41,6 +44,9 @@ export function DashboardSearchField({
       action={action}
       className={cn("relative min-w-[12rem] flex-1", className)}
     >
+      {Object.entries(hiddenFields ?? {}).map(([key, value]) =>
+        value ? <input key={key} type="hidden" name={key} value={value} /> : null,
+      )}
       <Search
         aria-hidden="true"
         className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
@@ -51,8 +57,18 @@ export function DashboardSearchField({
         defaultValue={defaultValue}
         placeholder={placeholder}
         aria-label={label}
-        className="h-10 rounded-lg border-border bg-background ps-9 pe-3 text-sm"
+        className="h-10 rounded-lg border-border bg-background ps-9 pe-10 text-sm"
       />
+      {defaultValue ? (
+        <Link
+          href={action}
+          aria-label="پاک کردن جستجو"
+          title="پاک کردن جستجو"
+          className="absolute end-1.5 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+        >
+          <X className="size-4" aria-hidden="true" />
+        </Link>
+      ) : null}
     </form>
   );
 }

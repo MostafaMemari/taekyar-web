@@ -22,7 +22,7 @@ export const FAQ_LABELS = {
   createTitle: "سوال جدید",
   createDescription: "سوال و پاسخ جدید برای صفحه اصلی اضافه کنید.",
   editTitle: "ویرایش سوال",
-  editDescription: "متن سوال و پاسخ را به‌روزرسانی کنید.",
+  editDescription: "متن سوال و پاسخ را به روزرسانی کنید.",
   deleteTitle: "حذف سوال",
   deleteConfirm: "این سوال برای همیشه حذف شود؟",
   created: "سوال جدید اضافه شد.",
@@ -43,7 +43,7 @@ export const FAQ_LABELS = {
 
 export const POST_FAQ_LABELS = {
   sectionTitle: "سوالات متداول مقاله",
-  sectionDescription: "سوالاتی که انتهای این مقاله نمایش داده می‌شوند.",
+  sectionDescription: "سوالاتی که انتهای این مقاله نمایش داده می شوند.",
   addItem: "افزودن سوال",
   empty: "هنوز سوالی برای این مقاله ثبت نشده است.",
   emptyHint: "اولین سوال مقاله را اضافه کنید تا انتهای صفحه مقاله نمایش داده شود.",

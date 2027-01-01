@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 
 import { ErrorContent } from "@/components/shared/error-content";
-import { Section } from "@/components/shared/section";
 
 export default function PublicError({
   error,
@@ -19,8 +18,8 @@ export default function PublicError({
   }, [error]);
 
   return (
-    <Section>
+    <div className="wrap ref-page">
       <ErrorContent onRetry={reset} />
-    </Section>
+    </div>
   );
 }

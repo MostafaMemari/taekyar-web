@@ -1,27 +1,43 @@
-import { CheckCircle2, Clock3, FileText, XCircle } from "lucide-react";
+import { Clock3, FileText, Images, Swords } from "lucide-react";
 
 export const OVERVIEW_LABELS = {
   title: "نمای کلی",
-  description: "وضعیت محتوای تک‌یار در یک نگاه.",
+  description: "مرجع فن ها، مجله و رسانه تک یار در یک نگاه؛ همه از دیتابیس و باکت رسانه.",
   postsCount: "مقاله منتشرشده",
+  techniquesCount: "فن منتشرشده در مرجع",
+  mediaCount: "فایل رسانه",
+  newTechnique: "فن جدید",
+  recentTechniquesTitle: "آخرین فن ها",
+  recentTechniquesHint: "تازه ترین فن های ثبت شده در مرجع",
+  emptyTechniques: "هنوز فنی ثبت نشده",
+  emptyTechniquesHint: "اولین فن را بسازید تا در مرجع نمایش داده شود.",
+  viewAllTechniques: "همه فن ها",
+  systemTitle: "وضعیت سامانه",
+  systemHint: "اتصال دیتابیس و رسانه Cloudflare R2",
+  databaseOk: "دیتابیس متصل است",
+  databaseError: "اتصال دیتابیس برقرار نشد",
+  mediaOk: "رسانه R2 در دسترس است",
+  mediaError: "رسانه R2 در دسترس نیست",
+  dbErrorTitle: "داشبورد به دیتابیس وصل نشد",
+  dbErrorHint: "اتصال دیتابیس را بررسی کنید و دوباره صفحه را باز کنید؛ خطای واقعی در لاگ سرور ثبت شد.",
   approvedComments: "دیدگاه تأییدشده",
   pendingComments: "دیدگاه در انتظار بررسی",
   rejectedComments: "دیدگاه ردشده",
-  pendingTitle: "دیدگاه‌های در انتظار بررسی",
+  pendingTitle: "دیدگاه های در انتظار بررسی",
   emptyPending: "دیدگاه جدیدی در صف بررسی نیست.",
-  manageComments: "مدیریت دیدگاه‌ها",
+  manageComments: "مدیریت دیدگاه ها",
   newPost: "مقاله جدید",
-  recentPostsTitle: "آخرین مقاله‌ها",
+  recentPostsTitle: "آخرین مقاله ها",
   onPostSuffix: "روی مقاله:",
-  pendingHint: "دیدگاه‌هایی که پیش از انتشار نیاز به تأیید دارند",
-  emptyPendingHint: "همه دیدگاه‌ها بررسی شده‌اند — مورد جدیدی در صف نیست.",
-  recentPostsHint: "آخرین مقاله‌های منتشرشده — برای ویرایش سریع انتخاب کنید",
-  emptyPosts: "هنوز مقاله‌ای نیست",
+  pendingHint: "دیدگاه هایی که پیش از انتشار نیاز به تأیید دارند",
+  emptyPendingHint: "همه دیدگاه ها بررسی شده اند — مورد جدیدی در صف نیست.",
+  recentPostsHint: "آخرین مقاله های منتشرشده و پیش نویس — برای ویرایش سریع انتخاب کنید",
+  emptyPosts: "هنوز مقاله ای نیست",
   emptyPostsHint: "اولین مقاله را بسازید تا اینجا نمایش داده شود.",
-  viewAllPosts: "همه مقاله‌ها",
-  activityTitle: "فعالیت دیدگاه‌ها",
-  activityHint: "دیدگاه‌های ثبت‌شده در ۱۲ هفته اخیر",
-  activityChartLabel: "نمودار ستونی دیدگاه‌های ۱۲ هفته اخیر",
+  viewAllPosts: "همه مقاله ها",
+  activityTitle: "فعالیت دیدگاه ها",
+  activityHint: "دیدگاه های ثبت شده در ۱۲ هفته اخیر",
+  activityChartLabel: "نمودار ستونی دیدگاه های ۱۲ هفته اخیر",
   activityOldest: "۱۲ هفته پیش",
   activityNewest: "امروز",
   activityTotalSuffix: "دیدگاه",
@@ -30,7 +46,7 @@ export const OVERVIEW_LABELS = {
 export type OverviewStatTone = "brand" | "warning" | "success" | "neutral";
 
 export interface OverviewStatCard {
-  key: "posts" | "approved" | "pending" | "rejected";
+  key: "techniques" | "posts" | "media" | "pending";
   label: string;
   icon: typeof FileText;
   tone: OverviewStatTone;
@@ -39,18 +55,25 @@ export interface OverviewStatCard {
 
 export const OVERVIEW_STAT_CARDS: OverviewStatCard[] = [
   {
+    key: "techniques",
+    label: OVERVIEW_LABELS.techniquesCount,
+    icon: Swords,
+    tone: "brand",
+    href: "/dashboard/techniques",
+  },
+  {
     key: "posts",
     label: OVERVIEW_LABELS.postsCount,
     icon: FileText,
-    tone: "brand",
+    tone: "success",
     href: "/dashboard/posts",
   },
   {
-    key: "approved",
-    label: OVERVIEW_LABELS.approvedComments,
-    icon: CheckCircle2,
-    tone: "success",
-    href: "/dashboard/comments?status=APPROVED",
+    key: "media",
+    label: OVERVIEW_LABELS.mediaCount,
+    icon: Images,
+    tone: "neutral",
+    href: "/dashboard/media",
   },
   {
     key: "pending",
@@ -58,13 +81,6 @@ export const OVERVIEW_STAT_CARDS: OverviewStatCard[] = [
     icon: Clock3,
     tone: "warning",
     href: "/dashboard/comments?status=PENDING",
-  },
-  {
-    key: "rejected",
-    label: OVERVIEW_LABELS.rejectedComments,
-    icon: XCircle,
-    tone: "neutral",
-    href: "/dashboard/comments?status=REJECTED",
   },
 ];
 

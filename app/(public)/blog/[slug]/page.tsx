@@ -2,25 +2,35 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ArticleContent } from "@/components/blog/article-content";
+import { ArticleExtrasSection, ArticleQuickSummary } from "@/components/blog/article-extras";
 import { CommentsSection } from "@/components/blog/comments/comments-section";
 import { PostCover } from "@/components/blog/post-cover";
+import { PostFaq } from "@/components/blog/post-faq";
 import { PostFooter } from "@/components/blog/post-footer";
 import { PostHeader } from "@/components/blog/post-header";
-import { POST_CONTACT_CTA, POST_FAQ_COPY, POST_LAYOUT, RELATED_POSTS_COUNT } from "@/data/blog/post-config";
-import { FaqSection } from "@/components/faq/faq-section";
 import { RelatedPosts } from "@/components/blog/related-posts";
+import {
+  findRelatedTechnique,
+  RelatedTechnique,
+} from "@/components/blog/related-technique";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 import { TocCollapse } from "@/components/blog/toc-collapse";
-import { ContactBanner } from "@/components/shared/contact-banner";
 import { JsonLd } from "@/components/shared/json-ld";
-import { Section } from "@/components/shared/section";
-import { getPostComments, getBlogPosts, getPostBySlug, getCategoryAncestorsByPath } from "@/lib/blog";
-import { articleJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
+import { ReferenceCta } from "@/components/reference/reference-ui";
+import { BLOG_APP_CTA, POST_LAYOUT, RELATED_POSTS_COUNT } from "@/data/blog/post-config";
+import {
+  getCategoryAncestorsByPath,
+  getPostBySlug,
+  getPostComments,
+  getRelatedBlogPosts,
+} from "@/lib/blog";
 import { getHeadings } from "@/lib/blog/post-content";
-import { getRelatedPosts } from "@/lib/blog/related";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
+import { categoryHref, postHref } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/seo";
 import { resolveSeo } from "@/lib/seo/seo-resolve";
-import { categoryHref, postHref } from "@/lib/routes";
+import { getSiteSettings } from "@/lib/site/site-settings";
+import { getTechniqueRecords } from "@/lib/techniques";
 import { cn } from "@/lib/utils";
 
 interface PostPageProps {
@@ -41,11 +51,11 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const { slug } = await params;
   const post = await getPostBySlug(decodeParam(slug));
 
-  if (!post) return { title: "مقاله یافت نشد" };
+  if (!post) return { title: "مقاله یافت نشد", robots: { index: false, follow: false } };
 
   const seo = resolveSeo(post.seo, {
     title: post.title,
-    description: post.excerpt,
+    description: post.quickSummary ?? post.excerpt,
     canonicalPath: postHref(post.slug),
   });
 
@@ -55,6 +65,10 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     imageUrl: post.coverImage ?? post.categoryImage,
     imageAlt: post.coverImageAlt ?? post.title,
     publishedTime: post.date ?? post.createdAt,
+    modifiedTime: post.updatedAt,
+    authors: ["تک یار"],
+    section: post.category ?? undefined,
+    tags: post.tags.map((tag) => tag.name),
   });
 }
 
@@ -64,14 +78,16 @@ export default async function PostPage({ params }: PostPageProps) {
 
   if (!post) notFound();
 
-  const content = post.content;
-  const headings = getHeadings(content);
-  const [allPosts, comments, categoryAncestors] = await Promise.all([
-    getBlogPosts(),
-    getPostComments(post.slug),
-    getCategoryAncestorsByPath(post.categoryPath ?? ""),
-  ]);
-  const relatedPosts = getRelatedPosts(allPosts, post.slug, post.category, RELATED_POSTS_COUNT);
+  const headings = getHeadings(post.content);
+  const [relatedPosts, comments, categoryAncestors, techniqueRecords, settings] =
+    await Promise.all([
+      getRelatedBlogPosts(post, RELATED_POSTS_COUNT),
+      getPostComments(post.slug),
+      getCategoryAncestorsByPath(post.categoryPath ?? ""),
+      getTechniqueRecords(),
+      getSiteSettings(),
+    ]);
+  const relatedTechnique = findRelatedTechnique(post, techniqueRecords);
   const categoryTrail =
     post.category && post.categoryPath
       ? [
@@ -84,66 +100,63 @@ export default async function PostPage({ params }: PostPageProps) {
       : [];
 
   return (
-    <>
+    <div className="wrap ref-page">
       <JsonLd data={articleJsonLd(post)} />
       <JsonLd
-        data={breadcrumbJsonLd([{ name: "وبلاگ", path: "/blog" }, ...categoryTrail, { name: post.title, path: postHref(post.slug) }])}
+        data={breadcrumbJsonLd([
+          { name: "مجله تک یار", path: "/blog" },
+          ...categoryTrail,
+          { name: post.title, path: postHref(post.slug) },
+        ])}
       />
-      <Section spacing="none" containerClassName="pt-6 sm:pt-10">
-        <PostHeader post={post} trail={categoryTrail} />
 
-        <div className="mt-10 sm:mt-12">
-          <PostCover post={post} />
+      <PostHeader post={post} trail={categoryTrail} />
+      <PostCover post={post} />
+
+      <div
+        className={cn(
+          "mt-10 grid gap-8 lg:gap-x-10",
+          headings.length > 0 ? POST_LAYOUT.postColumns : "mx-auto max-w-3xl",
+        )}
+      >
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <TocCollapse items={headings} />
+
+          <article>
+            <ArticleQuickSummary post={post} />
+            <ArticleContent post={post} content={post.content} />
+            <ArticleExtrasSection post={post} />
+          </article>
+
+          {relatedTechnique ? <RelatedTechnique record={relatedTechnique} /> : null}
+
+          <PostFaq faqs={post.faqs} />
+
+          <PostFooter slug={post.slug} title={post.title} />
+
+          <CommentsSection comments={comments} postSlug={post.slug} />
         </div>
 
-        <div
-          className={cn(
-            "mt-10 grid gap-8 sm:mt-12 lg:gap-x-10 xl:gap-x-14",
-            POST_LAYOUT.postColumns,
-          )}
-        >
-          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-            <TocCollapse items={headings} />
-            <article className="mt-5 sm:mt-6 lg:mt-0">
-              <ArticleContent post={post} content={content} />
-            </article>
-
-            {post.faqs.length > 0 ? (
-              <div className="mt-10 sm:mt-12">
-                <FaqSection faqs={post.faqs} {...POST_FAQ_COPY} />
-              </div>
-            ) : null}
-
-            <CommentsSection comments={comments} postSlug={post.slug} />
-
-            <PostFooter slug={post.slug} title={post.title} />
-          </div>
-
+        {headings.length > 0 ? (
           <aside
             aria-label="ابزارهای مقاله"
-            className="min-w-0 lg:col-start-2 lg:row-start-1"
+            className="hidden min-w-0 lg:col-start-2 lg:row-start-1 lg:block"
           >
-            <div className="hidden lg:sticky lg:top-[96px] lg:block">
+            <div className="sticky top-24">
               <TableOfContents items={headings} />
             </div>
           </aside>
-        </div>
-      </Section>
+        ) : null}
+      </div>
 
-      <Section spacing="compact">
-        <div>
-          <RelatedPosts posts={relatedPosts} />
-        </div>
+      <RelatedPosts posts={relatedPosts} />
 
-        <div className="mt-8 sm:mt-10">
-          <ContactBanner
-            title={POST_CONTACT_CTA.title}
-            description={POST_CONTACT_CTA.description}
-            actionLabel={POST_CONTACT_CTA.actionLabel}
-            actionHref={POST_CONTACT_CTA.actionHref}
-          />
-        </div>
-      </Section>
-    </>
+      <ReferenceCta
+        title={BLOG_APP_CTA.title}
+        description={BLOG_APP_CTA.description}
+        actionLabel={BLOG_APP_CTA.actionLabel}
+        actionHref={settings.appDownloadUrl ?? BLOG_APP_CTA.fallbackHref}
+      />
+    </div>
   );
 }

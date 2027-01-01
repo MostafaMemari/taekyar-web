@@ -5,7 +5,7 @@ import { DashboardPageHeader } from "@/components/dashboard/shared/dashboard-pag
 import { TAXONOMY_LABELS } from "@/data/dashboard/ui";
 import type { TaxonomyInput } from "@/lib/admin/types";
 import { prisma } from "@/lib/prisma";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 
 interface EditTagPageProps {
   params: Promise<{ id: string }>;
@@ -13,7 +13,8 @@ interface EditTagPageProps {
 
 export async function generateMetadata({ params }: EditTagPageProps) {
   const { id } = await params;
-  const tag = await prisma.tag.findUnique({ where: { id: Number(id) }, include: { seo: true } });
+  const numericId = Number(id);
+  const tag = Number.isInteger(numericId) && numericId > 0 ? await prisma.tag.findUnique({ where: { id: numericId }, include: { seo: true } }) : null;
   return {
     title: tag
       ? `${TAXONOMY_LABELS.kinds.tag.editTitle} — ${tag.name}`
@@ -23,7 +24,9 @@ export async function generateMetadata({ params }: EditTagPageProps) {
 
 export default async function EditTagPage({ params }: EditTagPageProps) {
   const { id } = await params;
-  const tag = await prisma.tag.findUnique({ where: { id: Number(id) }, include: { seo: true } });
+  const numericId = Number(id);
+  if (!Number.isInteger(numericId) || numericId <= 0) notFound();
+  const tag = await prisma.tag.findUnique({ where: { id: numericId }, include: { seo: true } });
   if (!tag) notFound();
 
   const initial: TaxonomyInput = {
@@ -52,7 +55,7 @@ export default async function EditTagPage({ params }: EditTagPageProps) {
           kind="tag"
           mode="edit"
           initial={initial}
-          initialImageUrl={tag.image ? r2PublicUrl(tag.image) : null}
+          initialImageUrl={tag.image ? resolveCoverImage(tag.image) : null}
           currentId={tag.id}
         />
       </div>

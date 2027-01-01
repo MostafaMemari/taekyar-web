@@ -1,22 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 
-function scrollToTopInstantly() {
-  const root = document.documentElement;
-  const previousBehavior = root.style.scrollBehavior;
-
-  root.style.scrollBehavior = "auto";
-  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  root.style.scrollBehavior = previousBehavior;
+function scrollToTopSmoothly() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, left: 0, behavior: reducedMotion ? "auto" : "smooth" });
 }
 
 export function ScrollReset() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const isHistoryNavigation = useRef(false);
-  const previous = useRef<{ pathname: string; page: string } | null>(null);
+  const previousPathname = useRef<string | null>(null);
 
   useEffect(() => {
     const markHistoryNavigation = () => {
@@ -28,34 +23,20 @@ export function ScrollReset() {
   }, []);
 
   useEffect(() => {
-    const snapshot = { pathname, page: searchParams.get("page") ?? "" };
+    const previous = previousPathname.current;
+    previousPathname.current = pathname;
 
     if (isHistoryNavigation.current) {
       isHistoryNavigation.current = false;
-      previous.current = snapshot;
       return;
     }
 
-    if (window.location.hash) {
-      previous.current = snapshot;
-      return;
-    }
+    if (previous === null || previous === pathname) return;
 
-    const prev = previous.current;
-    previous.current = snapshot;
+    if (window.location.hash) return;
 
-    if (prev && prev.pathname === snapshot.pathname && prev.page !== snapshot.page) {
-      return;
-    }
-
-    scrollToTopInstantly();
-
-    const frame = requestAnimationFrame(() => {
-      if (!window.location.hash && window.scrollY !== 0) scrollToTopInstantly();
-    });
-
-    return () => cancelAnimationFrame(frame);
-  }, [pathname, searchParams]);
+    scrollToTopSmoothly();
+  }, [pathname]);
 
   return null;
 }

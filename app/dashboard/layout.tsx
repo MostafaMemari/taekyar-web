@@ -10,13 +10,17 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "پیشخوان مدیریت",
+  robots: { index: false, follow: false },
 };
 
 export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   const [session, settings, pendingCount] = await Promise.all([
     requireAdmin(),
     getSiteSettings(),
-    prisma.comment.count({ where: { status: "PENDING" } }),
+    prisma.comment.count({ where: { status: "PENDING" } }).catch((error: unknown) => {
+      console.error("Failed to load pending comment count", error);
+      return 0;
+    }),
   ]);
 
   const brand = {

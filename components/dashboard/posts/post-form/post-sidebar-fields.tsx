@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Check } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -70,7 +71,14 @@ export function PostSidebarFields({
             aria-label={POST_FORM_LABELS.categoryLabel}
             className="space-y-0.5 rounded-xl border border-border/60 bg-muted/25 p-1.5"
           >
-            {categories.map((category) => (
+            {categories.length === 0 ? (
+              <div className="px-3 py-5 text-center">
+                <p className="text-[13px] font-medium text-muted-foreground">هنوز دسته بندی ساخته نشده است.</p>
+                <Link href="/dashboard/categories/new" className="mt-2 inline-flex h-9 items-center rounded-lg px-3 text-[12px] font-bold text-primary hover:bg-card">
+                  ساخت دسته بندی
+                </Link>
+              </div>
+            ) : categories.map((category) => (
               <CategoryCheckbox
                 key={category.id}
                 label={category.name}

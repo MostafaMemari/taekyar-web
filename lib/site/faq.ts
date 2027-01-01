@@ -1,6 +1,7 @@
 import { cache } from "react";
 
 import { prisma } from "@/lib/prisma";
+import { normalizePersianValue } from "@/lib/text/normalize";
 
 export interface PublicFaq {
   id: number;
@@ -15,7 +16,7 @@ export const getHomepageFaqs = cache(async (): Promise<PublicFaq[]> => {
       orderBy: [{ order: "asc" }, { id: "asc" }],
       select: { id: true, question: true, answer: true },
     });
-    return faqs;
+    return normalizePersianValue(faqs);
   } catch {
     return [];
   }
@@ -28,7 +29,7 @@ export const getPostFaqs = cache(async (postId: number): Promise<PublicFaq[]> =>
       orderBy: [{ order: "asc" }, { id: "asc" }],
       select: { id: true, question: true, answer: true },
     });
-    return faqs;
+    return normalizePersianValue(faqs);
   } catch {
     return [];
   }

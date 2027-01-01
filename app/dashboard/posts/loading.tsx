@@ -1,5 +1,5 @@
-import { DashboardListSkeleton } from "@/components/dashboard/shared/dashboard-list-skeleton";
+import { DashboardRouteLoading } from "@/components/dashboard/shared/dashboard-route-loading";
 
 export default function Loading() {
-  return <DashboardListSkeleton />;
+  return <DashboardRouteLoading />;
 }

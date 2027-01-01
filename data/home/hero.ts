@@ -2,13 +2,13 @@ import { ClipboardList, Play, ShieldCheck, Tag, type LucideIcon } from "lucide-r
 
 export const HERO_CONTENT = {
   title: {
-    line1: "تک‌یار، کامل‌ترین",
+    line1: "تک یار، کامل ترین",
     line2: "همراه تمرین",
     line3: "تکواندو",
   },
   descriptionLead: "تکواندو",
   description:
-    "یعنی ساختن بدن و ذهن با سه چیز: تمرین منظم، فرم درست و استمرار. هر سه را همین‌جا از صفر یاد می‌گیری. مقالات آموزشی، برنامه هفتگی شخصی‌سازی‌شده و مسیر کمربند از سفید تا مشکی. رایگان و بدون عضویت.",
+    "یعنی ساختن بدن و ذهن با سه چیز: تمرین منظم، فرم درست و استمرار. هر سه را همین جا از صفر یاد می گیری. مقالات آموزشی، برنامه هفتگی شخصی سازی شده و مسیر کمربند از سفید تا مشکی. رایگان و بدون عضویت.",
 };
 
 export interface HeroBullet {
@@ -18,9 +18,9 @@ export interface HeroBullet {
 
 export const HERO_BULLETS: HeroBullet[] = [
   { Icon: Tag, label: "رایگان و بدون عضویت" },
-  { Icon: Play, label: "فن‌ها با آموزش ویدیویی" },
-  { Icon: ClipboardList, label: "۶ کمربند، دسته‌بندی‌شده" },
-  { Icon: ShieldCheck, label: "بازخورد مستقیم مربی" },
+  { Icon: Play, label: "صفحه اختصاصی هر فن" },
+  { Icon: ClipboardList, label: "۶ کمربند، دسته بندی شده" },
+  { Icon: ShieldCheck, label: "مسیر روشن تا کمربند مشکی" },
 ];
 
 export interface HeroCta {
@@ -31,7 +31,7 @@ export interface HeroCta {
 
 export const HERO_PRIMARY_CTA: HeroCta = {
   label: "برنامه تمرین بگیر",
-  href: "#download",
+  href: "/app",
   Icon: ClipboardList,
 };
 
@@ -44,11 +44,11 @@ export const HERO_SECONDARY_CTA: HeroCta = {
 export const HERO_MASCOT = {
   training: {
     src: "/hero/01.webp",
-    alt: "شخصیت تک‌یار با لباس تمرین و کمربند سفید",
+    alt: "شخصیت تک یار با لباس تمرین و کمربند سفید",
   },
   sparring: {
     src: "/hero/02.webp",
-    alt: "شخصیت تک‌یار با تجهیزات مسابقه، کلاه و محافظ سینه",
+    alt: "شخصیت تک یار با تجهیزات مسابقه، کلاه و محافظ سینه",
   },
 };
 

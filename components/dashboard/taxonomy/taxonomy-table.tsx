@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CornerDownRight, Pencil } from "lucide-react";
 
@@ -8,10 +7,11 @@ import {
   DashboardTableCell,
   DashboardTableRow,
 } from "@/components/dashboard/shared/dashboard-table";
+import { DashboardThumbnail } from "@/components/dashboard/shared/dashboard-thumbnail";
 import { DeleteTaxonomyButton } from "@/components/dashboard/taxonomy/delete-taxonomy-button";
 import { TAXONOMY_LABELS } from "@/data/dashboard/ui";
 import { buildCategoryTree, flattenCategoryTree } from "@/lib/blog/categories";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 import { categoryHref, tagHref } from "@/lib/routes";
 import { toFaDigits } from "@/lib/utils";
 
@@ -48,7 +48,7 @@ function CategoryTable({ rows }: { rows: CategoryTableRow[] }) {
   return (
     <DashboardTable
       caption={TAXONOMY_LABELS.kinds.category.title}
-      minWidth="min-w-[720px]"
+      minWidth="min-w-full md:min-w-[720px]"
       hiddenOnMobile={[2]}
       headers={[
         TAXONOMY_LABELS.nameLabel,
@@ -97,7 +97,7 @@ function TagTable({ rows }: { rows: TagTableRow[] }) {
   return (
     <DashboardTable
       caption={TAXONOMY_LABELS.kinds.tag.title}
-      minWidth="min-w-[720px]"
+      minWidth="min-w-full md:min-w-[720px]"
       hiddenOnMobile={[2]}
       headers={[
         TAXONOMY_LABELS.nameLabel,
@@ -135,24 +135,7 @@ function TagTable({ rows }: { rows: TagTableRow[] }) {
 function RowIdentity({ name, image, href }: { name: string; image: string | null; href: string }) {
   return (
     <div className="flex items-center gap-3">
-      {image ? (
-        <Image
-          src={r2PublicUrl(image)}
-          alt=""
-          aria-hidden="true"
-          width={40}
-          height={40}
-          unoptimized
-          className="size-10 shrink-0 rounded-lg object-cover ring-1 ring-border"
-        />
-      ) : (
-        <span
-          className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-[11px] font-bold text-muted-foreground ring-1 ring-border"
-          aria-hidden="true"
-        >
-          {name.trim().charAt(0) || "—"}
-        </span>
-      )}
+      <DashboardThumbnail src={resolveCoverImage(image)} fallbackText={name} />
       <Link
         href={href}
         target="_blank"

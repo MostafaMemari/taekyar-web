@@ -3,15 +3,11 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { Card, CardContent } from "@/components/ui/card";
 import { ABOUT_MOTTO_CARD } from "@/data/about";
 import { cn, toFaDigits } from "@/lib/utils";
 
-const SHEET =
-  "pointer-events-none absolute inset-0 -z-10 rounded-2xl bg-card shadow-sm shadow-black/[0.05] ring-1 ring-border/50";
-
 const NAV_BUTTON =
-  "flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+  "flex size-10 cursor-pointer items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--muted-text)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 export function MottoCard() {
   const { quotes, navLabels } = ABOUT_MOTTO_CARD;
@@ -21,47 +17,36 @@ export function MottoCard() {
   const moveTo = (step: number) => setActive((previous) => (previous + step + count) % count);
 
   return (
-    <Card asChild className="overflow-visible">
-      <figure className="relative">
-        <span aria-hidden="true" className={cn(SHEET, "rotate-[1.6deg]")} />
-        <span aria-hidden="true" className={cn(SHEET, "-rotate-[1.6deg]")} />
-
-        <CardContent className="p-6 sm:p-7">
-          <div aria-live="polite" className="grid py-2 sm:py-3">
+    <figure className="ref-card m-0">
+      <span aria-hidden="true" className="ref-kr text-[var(--red)]">«</span>
+      <div aria-live="polite" className="grid">
         {quotes.map((item, index) => (
           <blockquote
-            key={item.author}
+            key={item.quote}
             aria-hidden={index !== active}
             className={cn(
-              "[grid-area:1/1] text-balance text-lg font-extrabold leading-9 transition-all duration-300 ease-out sm:text-xl sm:leading-10 motion-reduce:transition-none",
+              "m-0 [grid-area:1/1] text-balance text-lg font-extrabold leading-9 transition-all duration-300 ease-out motion-reduce:transition-none",
               index === active ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1.5 opacity-0",
             )}
           >
-            «{item.quote}»
+            {item.quote}
           </blockquote>
         ))}
       </div>
-
-      <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t border-border/60 pt-4">
-        <span className="flex items-center gap-2 text-xs font-bold text-foreground sm:text-[13px]">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
-          {current.author}
-        </span>
-
+      <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t border-[var(--line)] pt-4">
+        <span className="ref-meta">{current.author}</span>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => moveTo(-1)} aria-label={navLabels.prev} className={NAV_BUTTON}>
-            <ArrowRight className="size-4" />
+            <ArrowRight className="size-4" aria-hidden="true" />
           </button>
-          <span className="min-w-9 text-center text-xs font-medium tabular-nums text-muted-foreground" aria-hidden="true">
+          <span className="min-w-9 text-center text-xs font-bold tabular-nums text-[var(--muted-text)]" aria-hidden="true">
             {toFaDigits(active + 1)} / {toFaDigits(count)}
           </span>
           <button type="button" onClick={() => moveTo(1)} aria-label={navLabels.next} className={NAV_BUTTON}>
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="size-4" aria-hidden="true" />
           </button>
         </div>
       </figcaption>
-        </CardContent>
-      </figure>
-    </Card>
+    </figure>
   );
 }

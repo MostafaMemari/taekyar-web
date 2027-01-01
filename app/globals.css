@@ -4,11 +4,19 @@
 
 @custom-variant dark (&:is(.dark *):not(:where(.theme-admin, .theme-admin *, .theme-light, .theme-light *)));
 
+@font-face {
+  font-family: "Dastkhat";
+  src: url("/api/fonts/dastkhat") format("woff2-variations");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-vazirmatn);
-  --font-heading: var(--font-lalezar), var(--font-vazirmatn);
+  --font-sans: "Dastkhat", Tahoma, system-ui, sans-serif;
+  --font-heading: "Dastkhat", Tahoma, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -61,8 +69,8 @@
 }
 
 :root {
-  --brand: #c79500;
-  --brand-foreground: #2a1f00;
+  --brand: #cd2e3a;
+  --brand-foreground: #ffffff;
 
   --background: #0b1220;
   --foreground: #f8fafc;
@@ -151,7 +159,7 @@
   --secondary-foreground: #0f172a;
 
   --muted: #f1f5f9;
-  --muted-foreground: #64748b;
+  --muted-foreground: #526174;
 
   --accent: color-mix(in srgb, var(--brand) 15%, #ffffff);
   --accent-foreground: color-mix(in srgb, var(--brand) 40%, #241a00);
@@ -169,8 +177,8 @@
 .theme-admin {
   color-scheme: light;
 
-  --background: #f7f8fa;
-  --foreground: #0f1419;
+  --background: #fbfbfc;
+  --foreground: #101114;
 
   --card: #ffffff;
   --card-foreground: #0f1419;
@@ -185,14 +193,14 @@
   --secondary-foreground: #0f1419;
 
   --muted: #f4f5f7;
-  --muted-foreground: #5c6672;
+  --muted-foreground: #5b5f6a;
 
   --accent: color-mix(in srgb, var(--brand) 15%, #ffffff);
   --accent-foreground: color-mix(in srgb, var(--brand) 40%, #241a00);
 
   --destructive: #c81e24;
 
-  --border: #e4e7ec;
+  --border: #e4e6ec;
   --input: #d5dae0;
   --ring: var(--brand);
 
@@ -207,12 +215,12 @@
   --warning-foreground: #ffffff;
   --warning-subtle: #fdf4e5;
 
-  --info: #1d5fa8;
+  --info: #0047a0;
   --info-foreground: #ffffff;
   --info-subtle: #eaf2fb;
 
   --chart-1: var(--brand);
-  --chart-2: #0e7490;
+  --chart-2: #0047a0;
   --chart-3: #1c7a4b;
   --chart-4: #8a5400;
   --chart-5: #5c6672;
@@ -289,8 +297,8 @@
 }
 
 @utility bg-warm-dots {
-  background-color: #faf3e6;
-  background-image: radial-gradient(rgba(166, 124, 0, 0.13) 1px, transparent 1.4px);
+  background-color: #f8fafc;
+  background-image: radial-gradient(rgba(0, 71, 160, 0.10) 1px, transparent 1.4px);
   background-size: 22px 22px;
 }
 
@@ -411,7 +419,7 @@
 .article-content li::marker {
   color: #a37800;
   font-weight: 700;
-  font-family: var(--font-vazirmatn);
+  font-family: var(--font-sans);
 }
 .article-content a {
   color: #a37800;
@@ -563,5 +571,26 @@
 }
 .editor-figcaption:empty::before {
   content: "زیرنویس تصویر (اختیاری)";
-  opacity: 0.6;
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+html[data-taekyar-theme="dark"] .theme-light:not(.theme-admin) {
+  --background: #0d0e11;
+  --foreground: #f2f3f6;
+  --card: #16181d;
+  --card-foreground: #f2f3f6;
+  --popover: #16181d;
+  --popover-foreground: #f2f3f6;
+  --secondary: #1e2128;
+  --secondary-foreground: #f2f3f6;
+  --muted: #1e2128;
+  --muted-foreground: #a6abb8;
+  --accent: #262a33;
+  --accent-foreground: #f2f3f6;
+  --border: #262a33;
+  --input: #343945;
+}
+html[data-taekyar-theme="dark"] [data-slot="toast"] {
+  background: #16181d;
 }
