@@ -83,7 +83,7 @@ function buildCards(categories: PublicCategoryNode[]): SectionCard[] {
     },
     {
       key: "download",
-      href: "#download",
+      href: "/app",
       Icon: Download,
       accent: "#CD2E3A",
       pillTint: "bg-[#FFE4E6] text-[#A61E2B]",

@@ -26,7 +26,7 @@ export async function buildLlmsTxt(): Promise<string> {
     getBlogPosts(),
   ]);
 
-  const appUrl = settings.appDownloadUrl ?? absolute("/#download");
+  const appUrl = settings.appDownloadUrl ?? absolute("/app");
   const lines: string[] = [];
 
   lines.push("# تک یار (TaekYar)");

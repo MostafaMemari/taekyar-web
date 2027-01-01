@@ -31,7 +31,7 @@ export interface HeroCta {
 
 export const HERO_PRIMARY_CTA: HeroCta = {
   label: "برنامه تمرین بگیر",
-  href: "#download",
+  href: "/app",
   Icon: ClipboardList,
 };
 

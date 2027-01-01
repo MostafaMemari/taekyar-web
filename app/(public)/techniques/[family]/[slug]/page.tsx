@@ -43,7 +43,7 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
           { name: record.item.name, path: record.href },
         ])}
       />
-      <SpaceShell appDownloadUrl={settings.appDownloadUrl ?? ""} siteName={settings.siteName} logoUrl={settings.logo.url} logoAlt={settings.logo.alt}>
+      <SpaceShell appDownloadUrl={settings.appDownloadUrl ?? ""} siteName={settings.siteName} logoUrl={settings.logo.url} logoAlt={settings.logo.alt} socials={settings.socials}>
         <SpaceTechnique record={record} />
       </SpaceShell>
     </>

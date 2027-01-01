@@ -39,7 +39,7 @@ export function HeaderActions({
           <Search aria-hidden="true" className="size-5" />
         </Link>
       </Button>
-      <DownloadAppButton href={appDownloadUrl ?? "/#download"} external={Boolean(appDownloadUrl)} />
+      <DownloadAppButton href={appDownloadUrl ?? "/app"} external={Boolean(appDownloadUrl)} />
       <MobileMenu
         open={menuOpen}
         onOpenChange={onMenuOpenChange}

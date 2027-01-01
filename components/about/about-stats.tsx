@@ -3,7 +3,7 @@ import { toFaDigits } from "@/lib/utils";
 
 export function AboutStats({ values }: { values: Record<AboutStatId, number> }) {
   return (
-    <ul className="ref-grid-4">
+    <ul className="ref-grid-4 about-equal-grid">
       {ABOUT_STATS_META.map((stat) => (
         <li key={stat.id} className="ref-card">
           <span className="text-[1.7rem] font-black leading-[1.2] text-[var(--red)]">

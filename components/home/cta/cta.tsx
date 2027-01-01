@@ -3,7 +3,7 @@ import { Download, Users } from "lucide-react";
 import { CTA_CONTENT } from "@/data/home/cta";
 
 export function CtaSection({ appDownloadUrl }: { appDownloadUrl?: string | null }) {
-  const downloadHref = appDownloadUrl ?? "#download";
+  const downloadHref = appDownloadUrl ?? "/app";
 
   return (
     <section id="download" className="relative isolate scroll-mt-20 overflow-hidden">

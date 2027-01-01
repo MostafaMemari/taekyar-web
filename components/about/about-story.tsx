@@ -4,7 +4,7 @@ import { ReferenceSectionHead } from "@/components/reference/reference-ui";
 
 export function AboutStory() {
   return (
-    <div className="ref-grid-2 items-start">
+    <div className="ref-grid-2 about-story-grid">
       <div className="ref-card">
         <ReferenceSectionHead eyebrow={ABOUT_STORY.eyebrow} title={ABOUT_STORY.title} />
         <div className="ref-prose">

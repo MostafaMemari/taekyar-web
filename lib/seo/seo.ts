@@ -92,17 +92,20 @@ export async function buildPageMetadata({
       : settings.ogImage.alt ?? undefined
     : undefined;
   const canonicalUrl = canonical ?? path;
+  const cleanTitle = title
+    .replace(new RegExp(`\\s*[|\\-–—]\\s*${settings.siteName}\\s*$`), "")
+    .trim() || title;
   const shared = {
     url: path,
     siteName: settings.siteName,
     locale: "fa_IR",
-    title,
+    title: cleanTitle,
     description: description ?? undefined,
     images: image ? [{ url: image, ...(resolvedImageAlt ? { alt: resolvedImageAlt } : {}) }] : undefined,
   };
 
   return {
-    title,
+    title: cleanTitle,
     description: description ?? undefined,
     keywords: keywords ?? undefined,
     alternates: { canonical: canonicalUrl },

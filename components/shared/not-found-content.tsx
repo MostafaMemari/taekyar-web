@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { Search } from "lucide-react";
 
 interface NotFoundContentProps {
   hint?: string;
@@ -24,6 +25,13 @@ export function NotFoundContent({ hint = "ممکن است نشانی تغییر 
         {variant === "dashboard" ? "این بخش در پیشخوان پیدا نشد" : "صفحه ای که دنبالش بودی پیدا نشد"}
       </h1>
       <p className="mt-3 max-w-sm text-pretty text-sm leading-7 text-muted-foreground">{hint}</p>
+      {variant === "public" ? (
+        <form action="/techniques" method="get" className="not-found-search" role="search">
+          <label htmlFor="not-found-query" className="sr-only">جستجوی فن</label>
+          <input id="not-found-query" name="q" type="search" placeholder="نام فن را بنویس؛ مثلا دولیو چاگی" autoComplete="off" />
+          <button type="submit"><Search aria-hidden="true" className="size-4" /> جستجو</button>
+        </form>
+      ) : null}
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Button asChild className="h-12 rounded-[14px] px-7 text-sm font-extrabold">
           <Link href={variant === "dashboard" ? "/dashboard" : "/"}>{variant === "dashboard" ? "بازگشت به پیشخوان" : "صفحه اصلی"}</Link>
@@ -36,6 +44,14 @@ export function NotFoundContent({ hint = "ممکن است نشانی تغییر 
           <Link href={variant === "dashboard" ? "/dashboard/techniques" : "/techniques"}>{variant === "dashboard" ? "مدیریت فن ها" : "فن ها و پومسه"}</Link>
         </Button>
       </div>
+      {variant === "public" ? (
+        <nav aria-label="صفحه های پیشنهادی" className="not-found-links">
+          <Link href="/belts">کمربندها</Link>
+          <Link href="/blog">مجله تک یار</Link>
+          <Link href="/app">اپ تک یار</Link>
+          <Link href="/faq">پرسش های متداول</Link>
+        </nav>
+      ) : null}
     </div>
   );
 }

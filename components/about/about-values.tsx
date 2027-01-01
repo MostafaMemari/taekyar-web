@@ -14,7 +14,7 @@ export function AboutValues() {
   return (
     <div>
       <ReferenceSectionHead eyebrow="ارزش های ما" title="چه چیزی تک یار را می سازد" />
-      <ul className="ref-grid-4">
+      <ul className="ref-grid-4 about-equal-grid">
         {ABOUT_VALUES.map(({ id, title, description, iconName }) => {
           const Icon = ABOUT_ICONS[iconName];
           return (

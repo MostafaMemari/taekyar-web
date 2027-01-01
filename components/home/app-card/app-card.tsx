@@ -4,7 +4,7 @@ import { Section } from "@/components/shared/section";
 import { APP_CARD } from "@/data/home/landing";
 
 export function AppCard({ appDownloadUrl }: { appDownloadUrl?: string | null }) {
-  const href = appDownloadUrl ?? "#download";
+  const href = appDownloadUrl ?? "/app";
 
   return (
     <Section tone="default" className="bg-[#F3F5F8]">

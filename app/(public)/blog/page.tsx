@@ -78,7 +78,7 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
       : baseTitle;
 
   return {
-    title,
+    title: { absolute: title.endsWith("تک یار") ? title : `${title} | تک یار` },
     description:
       "مقاله های آموزشی تکواندو در مجله تک یار؛ فن، پومسه، آمادگی جسمانی و مسابقه.",
     alternates: {

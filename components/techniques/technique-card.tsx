@@ -5,6 +5,12 @@ import type { TechniqueItem } from "@/data/techniques";
 import { TECHNIQUE_CARD_TEXT } from "@/data/techniques";
 import { ReferenceName } from "@/components/reference/reference-ui";
 
+function shortBeltLabel(value: string): string {
+  const dan = value.match(/مشکی دان [۰-۹0-9]+/);
+  if (dan) return dan[0];
+  return ["سفید", "زرد", "سبز", "آبی", "قرمز", "مشکی"].find((belt) => value.includes(belt)) ?? value;
+}
+
 export interface TechniqueCardItem {
   item: TechniqueItem;
   familySlug: string;
@@ -22,7 +28,7 @@ export function TechniqueCard({
   const { item, familySlug, familyName, familyGroup } = entry;
 
   return (
-    <Link href={`/techniques/${familySlug}/${item.slug}`} className="ref-card h-full">
+    <Link href={`/techniques/${familySlug}/${item.slug}`} className="ref-card technique-card h-full">
       <span className="flex items-start justify-between gap-3">
         <ReferenceName name={item.name} korean={item.korean} />
         <span className="ref-tag shrink-0">{showFamily ? familyName : familyGroup}</span>
@@ -30,21 +36,21 @@ export function TechniqueCard({
       <span className="ref-meta">
         <span dir="ltr">{item.latin}</span>
         {" · "}
-        {TECHNIQUE_CARD_TEXT.beltLabel} {item.belt}
+        {TECHNIQUE_CARD_TEXT.beltLabel} {shortBeltLabel(item.belt)}
         {" · "}
         {TECHNIQUE_CARD_TEXT.levelLabel} {item.level}
       </span>
       <p className="flex-1">{item.hint}</p>
       {item.uses.length > 0 ? (
         <span className="ref-chips">
-          {item.uses.map((use) => (
+          {item.uses.slice(0, 3).map((use) => (
             <span key={use} className="ref-tag">
               {use}
             </span>
           ))}
         </span>
       ) : null}
-      <span className="mt-1 inline-flex items-center gap-1 font-extrabold text-[var(--red)]">
+      <span className="technique-card-action mt-auto inline-flex min-h-11 items-center gap-1 pt-2 font-extrabold text-[var(--red)]">
         {TECHNIQUE_CARD_TEXT.fullPageLabel}
         <ChevronLeft aria-hidden="true" className="size-4" />
       </span>

@@ -52,7 +52,7 @@ export function Checklist() {
             کمربندها
           </Link>
           <Link
-            href="#download"
+            href="/app"
             className="rounded-full border border-[#CD2E3A]/35 bg-[#FFF1F2] px-4 py-2 text-[13px] font-bold text-[#A61E2B] transition-colors duration-200 hover:border-[#CD2E3A]/60"
           >
             دانلود اپلیکیشن

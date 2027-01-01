@@ -184,7 +184,7 @@ export function SpaceHome({
             <div>مسیر کمربند<span>فن های هر مرحله و آمادگی آزمون</span></div>
             <div>پیگیری پیشرفت<span>تمرین های انجام شده و رکوردها</span></div>
           </div>
-          {appDownloadUrl ? <a className="btn btn-red" href={appDownloadUrl} target="_blank" rel="noopener">دانلود اپ تک یار</a> : <Link className="btn btn-red" href="/blog">خواندن مجله تک یار</Link>}
+          {appDownloadUrl ? <a className="btn btn-red" href={appDownloadUrl} target="_blank" rel="noopener">دانلود اپ تک یار</a> : <Link className="btn btn-red" href="/app">معرفی اپ تک یار</Link>}
         </div>
         <div className="phone" aria-hidden="true">
           <div className="scr">

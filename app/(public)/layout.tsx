@@ -16,7 +16,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <Suspense fallback={null}>
         <AdminBar />
       </Suspense>
-      <PublicShell appDownloadUrl={settings.appDownloadUrl ?? ""} siteName={settings.siteName} logoUrl={settings.logo.url} logoAlt={settings.logo.alt}>
+      <PublicShell appDownloadUrl={settings.appDownloadUrl ?? ""} siteName={settings.siteName} logoUrl={settings.logo.url} logoAlt={settings.logo.alt} socials={settings.socials}>
         {children}
       </PublicShell>
       <Toaster />

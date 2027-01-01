@@ -15,7 +15,7 @@ export const BLOG_APP_CTA = {
   description:
     "اپ تک یار برای تمرین روزانه، پیگیری مسیر کمربند و مدیریت هنرجوها ساخته شده است.",
   actionLabel: "دانلود اپ تک یار",
-  fallbackHref: "/#app",
+  fallbackHref: "/app",
 } as const;
 
 export const POST_FAQ_COPY = {

@@ -6,7 +6,7 @@ import { Search, X } from "lucide-react";
 import { ReferenceEmpty } from "@/components/reference/reference-ui";
 import { TechniqueCard, type TechniqueCardItem } from "@/components/techniques/technique-card";
 import { TECHNIQUE_EXPLORER_TEXT } from "@/data/techniques";
-import { cn, toFaDigits } from "@/lib/utils";
+import { toFaDigits } from "@/lib/utils";
 
 const BELT_ORDER = [
   "سفید",
@@ -52,7 +52,13 @@ function orderedValues(values: string[], order: string[]): string[] {
   });
 }
 
-function FilterRow({
+function shortBeltLabel(value: string): string {
+  const dan = value.match(/مشکی دان [۰-۹0-9]+/);
+  if (dan) return dan[0];
+  return BELT_ORDER.find((belt) => value.includes(belt)) ?? value;
+}
+
+function FilterSelect({
   label,
   options,
   value,
@@ -63,31 +69,24 @@ function FilterRow({
   value: string | null;
   onChange: (value: string | null) => void;
 }) {
+  const selectId = useId();
   if (options.length < 2) return null;
 
   return (
-    <div className="ref-filter-row" role="group" aria-label={label}>
-      <span className="ref-filter-label">{label}</span>
-      <button
-        type="button"
-        aria-pressed={value === null}
-        onClick={() => onChange(null)}
-        className={cn("ref-tag", value === null && "ref-tag-active")}
+    <label className="ref-filter-select" htmlFor={selectId}>
+      <span>{label}</span>
+      <select
+        id={selectId}
+        value={value ?? ""}
+        onChange={(event) => onChange(event.target.value || null)}
+        aria-label={label}
       >
-        {TECHNIQUE_EXPLORER_TEXT.allLabel}
-      </button>
-      {options.map((option) => (
-        <button
-          key={option}
-          type="button"
-          aria-pressed={value === option}
-          onClick={() => onChange(value === option ? null : option)}
-          className={cn("ref-tag", value === option && "ref-tag-active")}
-        >
-          {option}
-        </button>
-      ))}
-    </div>
+        <option value="">{TECHNIQUE_EXPLORER_TEXT.allLabel}</option>
+        {options.map((option) => (
+          <option key={option} value={option}>{option}</option>
+        ))}
+      </select>
+    </label>
   );
 }
 
@@ -110,11 +109,11 @@ export function TechniqueExplorer({
 }) {
   const searchId = useId();
   const [query, setQuery] = useState(initialQuery);
-  const [belt, setBelt] = useState<string | null>(initialBelt);
+  const [belt, setBelt] = useState<string | null>(initialBelt ? shortBeltLabel(initialBelt) : null);
   const [level, setLevel] = useState<string | null>(null);
 
   const belts = useMemo(
-    () => orderedValues(entries.map((entry) => entry.item.belt), BELT_ORDER),
+    () => orderedValues(entries.map((entry) => shortBeltLabel(entry.item.belt)), BELT_ORDER),
     [entries],
   );
   const levels = useMemo(
@@ -129,7 +128,7 @@ export function TechniqueExplorer({
   const results = useMemo(() => {
     if (waitingForQuery) return [];
     return entries.filter((entry) => {
-      if (belt !== null && !normalize(entry.item.belt).includes(normalize(belt))) return false;
+      if (belt !== null && shortBeltLabel(entry.item.belt) !== belt) return false;
       if (level !== null && entry.item.level !== level) return false;
       if (normalizedQuery.length === 0) return true;
       const haystack = normalize(
@@ -157,7 +156,7 @@ export function TechniqueExplorer({
 
   return (
     <div>
-      <div className="ref-toolbar">
+      <div className="ref-toolbar technique-toolbar">
         <div className="ref-search">
           <Search aria-hidden="true" className="size-5 shrink-0 opacity-60" />
           <label htmlFor={searchId} className="sr-only">
@@ -183,22 +182,22 @@ export function TechniqueExplorer({
           ) : null}
         </div>
         {showFilters ? (
-          <>
-            <FilterRow
+          <div className="technique-filter-grid">
+            <FilterSelect
               label={TECHNIQUE_EXPLORER_TEXT.beltLabel}
               options={belts}
               value={belt}
               onChange={setBelt}
             />
-            <FilterRow
+            <FilterSelect
               label={TECHNIQUE_EXPLORER_TEXT.levelLabel}
               options={levels}
               value={level}
               onChange={setLevel}
             />
-          </>
+          </div>
         ) : null}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="technique-result-row">
           <p aria-live="polite" className="ref-meta m-0">
             {waitingForQuery
               ? `${toFaDigits(entries.length)} ${TECHNIQUE_EXPLORER_TEXT.searchableCountLabel}`

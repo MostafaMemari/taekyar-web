@@ -4,7 +4,7 @@ export const REFERENCE_HERO = {
   description:
     "فن ها، پومسه ها و مسیر کمربندها را با اسم فارسی و کره ای، نکته مربی و تمرین مشخص پیدا کن؛ بعد تمرین امروزت را در اپ تک یار ادامه بده.",
   primaryCta: { label: "دانشنامه فن ها", href: "/techniques" },
-  secondaryCta: { label: "مسیر کمربندها", href: "#belts" },
+  secondaryCta: { label: "مسیر کمربندها", href: "/belts" },
   searchPlaceholder: "جستجوی فن؛ مثلا دولیو، چاگی یا Dollyeo",
   searchLabel: "جستجوی فن تکواندو",
   emptySearch: " فنی با این نام پیدا نشد؛ اسم فارسی، کره ای یا لاتین را امتحان کن.",
@@ -26,7 +26,7 @@ export const STUDY_PATHS = [
   {
     title: "مسیر آزمون کمربند",
     description: "فن ها و پومسه هر کمربند را ببین و برای آزمون بعدی چک لیست داشته باش.",
-    href: "/#belts",
+    href: "/belts",
     label: "دیدن مسیر کمربندها",
   },
   {

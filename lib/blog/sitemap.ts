@@ -63,7 +63,7 @@ export const getSitemapIndexEntries = cache(async (): Promise<SitemapIndexEntry[
       blog: blog._max.updatedAt,
       categories: categories._max.updatedAt,
       tags: tags._max.updatedAt,
-      "static-pages": pages._max.updatedAt,
+      pages: pages._max.updatedAt,
     };
     return buildSitemapSectionIds(counts).map((id) => ({ id, lastmod: lastmods[id.split("-")[0]] ?? null }));
   } catch {
@@ -136,8 +136,12 @@ export const SITEMAP_PAGES = [
     })),
   ]),
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/belts", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/app", changeFrequency: "weekly", priority: 0.8 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/collab", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/faq", changeFrequency: "weekly", priority: 0.8 },
 ] as const;
 
 export const getSitemapPages = cache(async () => {
@@ -154,7 +158,11 @@ export const getSitemapPages = cache(async () => {
       })),
     ]),
     { path: "/blog", changeFrequency: "weekly" as const, priority: 0.8 },
+    { path: "/belts", changeFrequency: "weekly" as const, priority: 0.8 },
+    { path: "/app", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/collab", changeFrequency: "monthly" as const, priority: 0.7 },
+    { path: "/faq", changeFrequency: "weekly" as const, priority: 0.8 },
   ];
 });

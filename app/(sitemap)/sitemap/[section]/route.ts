@@ -53,7 +53,7 @@ export async function GET(
     ]);
     entries = [
       ...staticEntries,
-      ...dbEntries.map((page) => ({
+      ...dbEntries.filter((page) => !sitemapPages.some((entry) => entry.path === pageHref(page.slug))).map((page) => ({
         loc: `${SITE_URL}${pageHref(page.slug)}`,
         lastmod: page.updatedAt,
         changeFrequency: "monthly" as const,

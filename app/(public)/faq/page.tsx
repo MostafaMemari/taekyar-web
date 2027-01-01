@@ -39,7 +39,7 @@ export default async function FaqPage() {
         />
 
         {faqs.length > 0 ? (
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto w-full max-w-4xl">
             <FaqSection
               faqs={faqs}
               eyebrow="پاسخ ها"
@@ -47,7 +47,7 @@ export default async function FaqPage() {
             />
           </div>
         ) : (
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto w-full max-w-4xl">
             <ReferenceEmpty
               title="هنوز پرسشی ثبت نشده است"
               description="پرسش های متداول به زودی در این صفحه قرار می گیرند. تا آن زمان، سوالت را از صفحه تماس بپرس."
