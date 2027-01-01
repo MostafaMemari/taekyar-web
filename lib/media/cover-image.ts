@@ -5,7 +5,7 @@ import {
   SPACE_IMAGE_4,
   SPACE_IMAGE_5,
   SPACE_IMAGE_6,
-} from "@/data/reference/space-images";
+} from "@/lib/media/reference-images";
 import { r2PublicUrl } from "@/lib/media/r2-url";
 
 const SPACE_COVERS: Record<string, string> = {
