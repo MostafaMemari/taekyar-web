@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { ArrowLeft, Check, ChevronLeft, Play } from "lucide-react";
 import type { TechniqueRecord } from "@/lib/techniques";
-import { SPACE_IMAGE_6 } from "@/data/reference/space-images";
+import { resolveTechniqueImage } from "@/lib/media/cover-image";
 import { useSpaceToast } from "./space-shell";
 
 export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
@@ -27,6 +27,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     },
     () => false,
   );
+  const techniqueImage = resolveTechniqueImage(family.slug, item.image, item.imageAlt, item.name);
   const phases = detail.phases;
   const activePhase = phases[Math.min(phase, phases.length - 1)];
   function addToday() {
@@ -62,12 +63,12 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
 
     {item.videoUrl ? (
       <a className="media-panel" id="videoPanel" href={item.videoUrl} target="_blank" rel="noopener" style={{border: "0", padding: "0", width: "100%"}} aria-label={`پخش ویدیوی آموزش ${item.name}`}>
-        <Image src={item.image ?? SPACE_IMAGE_6} alt={item.image ? item.imageAlt ?? `اجرای ${item.name} در تکواندو` : "تصویر تمرینی تکواندو"} width={960} height={640} unoptimized={Boolean(item.image)} />
+        <Image src={techniqueImage.src} alt={techniqueImage.alt} width={960} height={640} unoptimized={!techniqueImage.isFallback} />
         <span className="play"><i><Play aria-hidden="true" className="size-8" fill="currentColor" /></i><b>ویدیوی آموزش چندزاویه</b><span>نمای روبه رو و کنار · اجرای آهسته · نمای نزدیک مسیر حرکت</span></span>
       </a>
     ) : (
       <figure className="media-panel" id="videoPanel" style={{border: "0", padding: "0", width: "100%", margin: "0"}}>
-        <Image src={item.image ?? SPACE_IMAGE_6} alt={item.image ? item.imageAlt ?? `اجرای ${item.name} در تکواندو` : "تصویر تمرینی تکواندو"} width={960} height={640} unoptimized={Boolean(item.image)} />
+        <Image src={techniqueImage.src} alt={techniqueImage.alt} width={960} height={640} unoptimized={!techniqueImage.isFallback} />
       </figure>
     )}
 

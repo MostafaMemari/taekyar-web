@@ -238,8 +238,8 @@ export const SEED_ARTICLES: SeedArticle[] = [
 <p>آمادگی آزمون یعنی سرفصل روشن، تمرین متمرکز، شبیه سازی و آرامش در اجرا. چون برنامه باشگاه ها و مقررات فدراسیون ها یکسان نیست، هیچ فهرست عمومی نمی تواند جای دستور مربی شما را بگیرد. برای مرور فن های پایه از <a href="/techniques/poomsae/taegeuk-il-jang">تگوک ایل جانگ</a>، <a href="/techniques/chagi/ap-chagi">آپ چاگی</a> و <a href="/techniques/maki/arae-maki">آرائه ماکی</a> در تک یار شروع کنید.</p>
 <p>منابع بررسی این مقاله: کتاب آموزشی کوکی وان (Kukkiwon Textbook)، راهنمای داوری پومسه ورلد تکواندو (World Taekwondo) و قوانین مسابقه کیوروگی ورلد تکواندو برای بخش های مبارزه. شرایط ثبت و قبولی آزمون تابع باشگاه و فدراسیون برگزار کننده است.</p>`,
     readTimeMinutes: 8,
-    coverImage: "space:6",
-    coverImageAlt: "اجرای فن تکواندو در تمرین",
+    coverImage: "space:3",
+    coverImageAlt: "تکواندوکار در حال اجرای پومسه با دوبوک سفید و کمربند مشکی",
     categories: [
       {
         name: "آموزش تکواندو",

@@ -167,6 +167,9 @@ async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
       if (!existing.coverImage) {
         data.coverImage = article.coverImage;
         if (!existing.coverImageAlt) data.coverImageAlt = article.coverImageAlt;
+      } else if (article.slug === "belt-test-preparation-guide" && existing.coverImage === "space:6") {
+        data.coverImage = article.coverImage;
+        data.coverImageAlt = article.coverImageAlt;
       }
       if (Object.keys(data).length > 0) {
         await prisma.post.update({ where: { id: existing.id }, data });
@@ -252,11 +255,52 @@ async function mergeTechniqueCategories(prisma: PrismaClient) {
   });
 }
 
+const LEGACY_ARTICLE_COVERS: Record<string, { coverImage: string; coverImageAlt: string }> = {
+  "dollyo-chagki-common-mistakes": {
+    coverImage: "space:1",
+    coverImageAlt: "دو تکواندوکار در مسابقه و اجرای ضربه پا به حریف",
+  },
+  "poomsae-taeguk-one-guide": {
+    coverImage: "space:3",
+    coverImageAlt: "تکواندوکار در حال اجرای پومسه با دوبوک سفید و کمربند مشکی",
+  },
+  "olympic-rules-2026-changes": {
+    coverImage: "space:2",
+    coverImageAlt: "دو تکواندوکار زن با دوبوک قرمز و آبی در مسابقه المپیک",
+  },
+  "home-flexibility-routine": {
+    coverImage: "space:2",
+    coverImageAlt: "ضربه پای بلند در مسابقه تکواندو",
+  },
+  "competition-mindset-stress-control": {
+    coverImage: "space:4",
+    coverImageAlt: "مبارزه کیوروگی و ضربه پا به هوگوی حریف",
+  },
+};
+
+async function fillLegacyArticleCovers(prisma: PrismaClient) {
+  for (const [slug, cover] of Object.entries(LEGACY_ARTICLE_COVERS)) {
+    const existing = await prisma.post.findUnique({
+      where: { slug },
+      select: { id: true, coverImage: true, coverImageAlt: true },
+    });
+    if (!existing || existing.coverImage) continue;
+    await prisma.post.update({
+      where: { id: existing.id },
+      data: {
+        coverImage: cover.coverImage,
+        coverImageAlt: existing.coverImageAlt ?? cover.coverImageAlt,
+      },
+    });
+  }
+}
+
 export async function seedReferenceArticles(prisma: PrismaClient) {
   await mergeTechniqueCategories(prisma);
   const seeded = [];
   for (const article of [LEGACY_ARTICLE, ...SEED_ARTICLES]) {
     seeded.push(await seedArticle(prisma, article));
   }
+  await fillLegacyArticleCovers(prisma);
   return seeded;
 }
