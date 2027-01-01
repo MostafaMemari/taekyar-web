@@ -258,7 +258,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     </div>
 
     <div className="sticky-cta">
-      <div className="sticky-cta-text"><b>{item.name} را امروز تمرین کن</b>{added ? <span>این فن در فهرست تمرین امروز همین مرورگر است؛ <Link href="/today" className="font-extrabold text-white underline underline-offset-4">فهرست تمرین امروز را ببین</Link> یا اگر نمی خواهی، حذفش کن.</span> : null}</div>
+      <div className="sticky-cta-text"><b>{item.name} را امروز تمرین کن</b></div>
       <button className="btn btn-red" id="addToday" onClick={toggleToday} aria-pressed={added}>{added ? <><Trash2 aria-hidden="true" className="size-5" /> از تمرین امروز حذف کن</> : "به تمرین امروز اضافه کن"}</button>
     </div>
   </div>

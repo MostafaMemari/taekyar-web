@@ -15,6 +15,20 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildStaticMetadata({ title: "کمربندهای تکواندو", description: BELTS_PAGE.description, path: "/belts", keywords: "کمربند تکواندو, کمربندهای تکواندو, آزمون کمربند" });
 }
 
+const BELT_TAG_HREFS: Record<string, string> = {
+  "تگوک ایل جانگ": "/techniques/poomsae/taegeuk-il-jang",
+  "تگوک ایی جانگ": "/techniques/poomsae/taegeuk-ee-jang",
+  "آپ سوگی": "/techniques/seogi/ap-seogi",
+  "آره ماکی": "/techniques/maki/arae-maki",
+  "اولگول جیروگی": "/techniques/jirugi/eolgul-jirugi",
+  "مرور فرم یک": "/techniques/poomsae/taegeuk-il-jang",
+};
+
+const BELT_POOMSAE_HREFS: Record<string, string> = {
+  white: "/techniques/poomsae/taegeuk-il-jang",
+  yellow: "/techniques/poomsae/taegeuk-ee-jang",
+};
+
 export default function BeltsPage() {
   return (
     <div className="wrap ref-page">
@@ -27,8 +41,8 @@ export default function BeltsPage() {
         crumbs={[{ name: "خانه", path: "/" }, { name: "کمربندها" }]}
         stats={[
           { value: toFaDigits(BELT_PAGES.length), label: "مرحله کمربند" },
-          { value: "۸", label: "فرم تگوک در مسیر" },
-          { value: "۸", label: "فن و فرم ثبت شده فرم یک" },
+          { value: "۸", label: "فرم تگوک" },
+          { value: "۸", label: "فن فرم یک" },
         ]}
         image={FAMILY_IMAGES.poomsae}
       />
@@ -41,10 +55,10 @@ export default function BeltsPage() {
                 <h2>کمربند {belt.name}</h2>
                 <span className="ref-tag">مرحله {toFaDigits(index + 1)}</span>
               </div>
-              <p className="belt-page-poomsae">{belt.poomsae}</p>
+              <p className="belt-page-poomsae"><Link href={BELT_POOMSAE_HREFS[belt.slug] ?? `/belts/${belt.slug}`}>{belt.poomsae}</Link></p>
               <p>{belt.goal}</p>
               <div className="ref-chips">
-                {belt.tags.map((tag) => <span key={tag} className="ref-tag">{tag}</span>)}
+                {belt.tags.map((tag) => <Link key={tag} className="ref-tag" href={BELT_TAG_HREFS[tag] ?? `/belts/${belt.slug}`}>{tag}</Link>)}
               </div>
               <Link className="belt-page-action" href={`/belts/${belt.slug}`}>
                 فن های این کمربند
