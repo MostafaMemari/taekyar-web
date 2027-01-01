@@ -324,9 +324,10 @@ html[data-taekyar-theme="dark"] .space-ref,.space-ref[data-theme="dark"]{--muted
 .space-ref .ref-tag,.space-ref .chip,.space-ref .ref-chips a{min-height:44px}
 .space-ref a:focus-visible,.space-ref button:focus-visible,.space-ref input:focus-visible,.space-ref summary:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 34%,transparent);outline-offset:2px}
 @media(max-width:1020px){.space-ref .belt-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.space-ref .foot-grid{grid-template-columns:1.4fr 1fr 1fr}.space-ref .foot-brand{grid-column:1/-1}}
+@media(max-width:920px){.space-ref .hero-grid>div:first-child{width:100%;min-width:0}.space-ref .hero h1,.space-ref .hero .lead{width:100%;max-width:none}.space-ref .hero .searchbox{width:100%;max-width:none}.space-ref .hero .searchbox .field{width:100%}.space-ref .hero .chips{width:100%}.space-ref .hero .stats{width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.space-ref .app-step-grid{grid-template-columns:1fr}.space-ref .technique-filter-grid{grid-template-columns:1fr}.space-ref .stats{gap:10px}.space-ref .stats>div{padding-inline-start:9px}}
 @media(max-width:640px){.space-ref .belt-page-grid,.space-ref .app-feature-grid{grid-template-columns:1fr}.space-ref .foot-grid{grid-template-columns:1fr 1fr;gap:24px}.space-ref .foot-brand{grid-column:1/-1}.space-ref .foot-bottom{justify-content:center;text-align:center}.space-ref .not-found-search{flex-direction:column}.space-ref .not-found-search button{width:100%}.space-ref .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.space-ref .stats b{font-size:1.35rem}.space-ref .stats span{font-size:.78rem}}
-@media(max-width:420px){.space-ref .foot-grid{grid-template-columns:1fr}.space-ref .stats{grid-template-columns:1fr 1fr}.space-ref .stats>div:last-child{grid-column:1/-1}}
+@media(max-width:420px){.space-ref .foot-grid{grid-template-columns:1fr}.space-ref .stats{gap:8px}.space-ref .stats>div{padding-inline-start:8px}.space-ref .stats b{font-size:1.2rem}.space-ref .stats span{font-size:.72rem}}
 .space-ref .about-equal-grid{list-style:none;margin:0;padding:0;align-items:stretch}
 .space-ref .about-equal-grid>li{height:100%;min-width:0}
 .space-ref .about-equal-grid p{margin-top:auto}
