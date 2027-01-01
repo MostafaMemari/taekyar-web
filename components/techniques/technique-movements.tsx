@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { TechniqueMovement } from "@/data/techniques";
 
 export function TechniqueMovements({
@@ -20,6 +22,15 @@ export function TechniqueMovements({
                 {movement.isNew ? <span className="ref-tag" style={{ marginInlineStart: "8px" }}>جدید</span> : null}
               </b>
               <p>{movement.stance}؛ {movement.description}</p>
+              {movement.links && movement.links.length > 0 ? (
+                <div className="ref-chips" style={{ marginTop: "8px" }}>
+                  {movement.links.map((link) => (
+                    <Link key={link.href} className="ref-tag" href={link.href}>
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </li>
         ))}

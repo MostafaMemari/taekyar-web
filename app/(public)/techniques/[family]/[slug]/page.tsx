@@ -24,13 +24,13 @@ export async function generateMetadata({ params }: TechniquePageProps): Promise<
   const record = await getTechnique(family, slug);
   if (!record) return { title: "فن یافت نشد", robots: { index: false, follow: false } };
   const seo = resolveSeo(record.seo, {
-    title: `${record.item.name} | آموزش فن تکواندو`,
+    title: record.family.slug === "poomsae" ? `${record.item.name} | آموزش فرم تکواندو کمربند ${record.item.belt}` : `${record.item.name} | آموزش فن تکواندو`,
     description: record.detail.summary,
     canonicalPath: record.href,
   });
   return buildPageMetadata({
     ...seo,
-    keywords: seo.keywords ?? `${record.item.name}, آموزش ${record.item.name}, ${record.item.latin}, فن تکواندو, ${record.family.name}`,
+    keywords: seo.keywords ?? `${record.item.name}, آموزش ${record.item.name}, ${record.item.latin}, ${record.family.slug === "poomsae" ? "آموزش پومسه, فرم تکواندو" : "فن تکواندو"}, کمربند ${record.item.belt} تکواندو, ${record.family.name}`,
     path: record.href,
     imageUrl: null,
     imageAlt: null,

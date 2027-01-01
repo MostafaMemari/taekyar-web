@@ -41,6 +41,7 @@ export interface TechniqueMovement {
   stance: string;
   description: string;
   isNew?: boolean;
+  links?: { label: string; href: string }[];
 }
 
 export interface TechniqueDetail {
@@ -107,6 +108,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
       "مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.",
     items: [
       { slug: "ap-jumeok-jirugi", name: "مومتونگ جیروگی", korean: "몸통지르기", latin: "Momtong Jirugi", belt: "سفید", level: "مبتدی", uses: ["پومسه", "آزمون کمربند"], hint: "ضربه مشت مستقیم از کنار کمر؛ شانه بالا نمی آید و بازو کاملا باز نمی شود." },
+      { slug: "eolgul-jirugi", name: "اولگول جیروگی", korean: "얼굴지르기", latin: "Eolgul Jirugi", belt: "زرد", level: "مبتدی", uses: ["پومسه", "تگوک ایی جانگ", "آزمون کمربند"], hint: "مشت مستقیم در سطح صورت؛ در حرکت های هشت و ده فرم دو با آپ چاگی و آپ کوبی سوگی آمده است." },
     ],
   },
   {
@@ -115,9 +117,10 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
     korean: "품새",
     group: "فرم ها",
     description:
-      "فرم های تگوک با مسیر اجرا و حرکت های هر فرم؛ فعلا فرم یک کامل ثبت شده است.",
+      "فرم های تگوک با مسیر اجرا و حرکت های هر فرم؛ فرم یک و فرم دو کامل ثبت شده اند.",
     items: [
       { slug: "taegeuk-il-jang", name: "تگوک ایل جانگ", korean: "태극 1장", latin: "Taegeuk Il Jang", belt: "سفید", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "فرم یک کمربند سفید؛ نشانه آن KEON یعنی آسمان و نور است و ۱۸ حرکت دارد." },
+      { slug: "taegeuk-ee-jang", name: "تگوک ایی جانگ", korean: "태극 2장", latin: "Taegeuk Ee Jang", belt: "زرد", level: "مبتدی", uses: ["پومسه", "آزمون کمربند"], hint: "فرم دو کمربند زرد؛ نشانه آن TAE یعنی شادی و نشاط است و ۱۸ حرکت دارد." },
     ],
   },
   {
