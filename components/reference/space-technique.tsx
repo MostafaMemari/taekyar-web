@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
+import { ArrowLeft, Check, ChevronLeft, Play } from "lucide-react";
 import type { TechniqueRecord } from "@/lib/techniques";
 import { SPACE_IMAGE_6 } from "@/data/reference/space-images";
 import { useSpaceToast } from "./space-shell";
@@ -43,7 +44,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
 <main id="viewTech" className="view on">
   <div className="wrap">
     <div className="crumbs">
-      <Link href="/">خانه</Link><span>›</span><Link href="/techniques">فن ها و پومسه</Link><span>›</span><Link href={`/techniques/${family.slug}`}>{family.name}</Link><span>›</span><b style={{color: "var(--ink)"}}>{item.name}</b>
+      <Link href="/">خانه</Link><ChevronLeft aria-hidden="true" className="size-4 opacity-50" /><Link href="/techniques">فن ها و پومسه</Link><ChevronLeft aria-hidden="true" className="size-4 opacity-50" /><Link href={`/techniques/${family.slug}`}>{family.name}</Link><ChevronLeft aria-hidden="true" className="size-4 opacity-50" /><b style={{color: "var(--ink)"}}>{item.name}</b>
     </div>
     <div className="tech-head">
       <div>
@@ -62,7 +63,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     {item.videoUrl ? (
       <a className="media-panel" id="videoPanel" href={item.videoUrl} target="_blank" rel="noopener" style={{border: "0", padding: "0", width: "100%"}} aria-label={`پخش ویدیوی آموزش ${item.name}`}>
         <Image src={item.image ?? SPACE_IMAGE_6} alt={item.image ? item.imageAlt ?? `اجرای ${item.name} در تکواندو` : "تصویر تمرینی تکواندو"} width={960} height={640} unoptimized={Boolean(item.image)} />
-        <span className="play"><i>▶</i><b>ویدیوی آموزش چندزاویه</b><span>نمای روبه رو و کنار · اجرای آهسته · نمای نزدیک مسیر حرکت</span></span>
+        <span className="play"><i><Play aria-hidden="true" className="size-8" fill="currentColor" /></i><b>ویدیوی آموزش چندزاویه</b><span>نمای روبه رو و کنار · اجرای آهسته · نمای نزدیک مسیر حرکت</span></span>
       </a>
     ) : (
       <figure className="media-panel" id="videoPanel" style={{border: "0", padding: "0", width: "100%", margin: "0"}}>
@@ -103,7 +104,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
               <div className="combo" key={parts.join("-")}>
                 {parts.map((part, index) => (
                   <span key={`${part}-${index}`} style={{ display: "contents" }}>
-                    {index > 0 ? <i>←</i> : null}
+                    {index > 0 ? <i><ArrowLeft aria-hidden="true" className="size-4" /></i> : null}
                     <span>{part}</span>
                   </span>
                 ))}
@@ -140,7 +141,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
           <h3>فن های مرتبط</h3>
           <div className="related">
             {(detail.related ?? []).map((related) => (
-              <Link key={related.href} href={related.href}><span><span className="related-name"><b>{related.name}</b><span className="kr-faint" dir="ltr">{related.korean}</span></span><br /><span className="kr">{related.subtitle}</span></span><span className="arr">←</span></Link>
+              <Link key={related.href} href={related.href}><span><span className="related-name"><b>{related.name}</b><span className="kr-faint" dir="ltr">{related.korean}</span></span><br /><span className="kr">{related.subtitle}</span></span><span className="arr"><ArrowLeft aria-hidden="true" className="size-5" /></span></Link>
             ))}
           </div>
         </div> : null}
@@ -149,7 +150,7 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
 
     <div className="sticky-cta">
       <div><b>{item.name} را امروز تمرین کن</b><span>در فهرست تمرین امروز همین مرورگر نگهش دار تا در باشگاه مرور کنی.</span></div>
-      <button className="btn btn-red" id="addToday" onClick={addToday}>{added ? "به تمرین امروز اضافه شد ✓" : "به تمرین امروز اضافه کن"}</button>
+      <button className="btn btn-red" id="addToday" onClick={addToday}>{added ? <><Check aria-hidden="true" className="size-5" /> به تمرین امروز اضافه شد</> : "به تمرین امروز اضافه کن"}</button>
     </div>
   </div>
 </main>

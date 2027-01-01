@@ -139,8 +139,8 @@ export function SpaceShell({
               })}
             </nav>
             <div className="header-actions">
-              <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
               {appDownloadUrl ? <a className="btn btn-red header-cta" href={appDownloadUrl} target="_blank" rel="noopener noreferrer">دانلود تک یار</a> : <Link className="btn btn-red header-cta" href="/app">دانلود تک یار</Link>}
+              <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
               <button className="burger" type="button" aria-label={menuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={menuOpen} aria-controls="mainNav" onClick={() => setMenuOpen((v) => !v)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
             </div>
           </div>
@@ -161,7 +161,10 @@ export function SpaceShell({
               );
             })}
           </div>
-          {appDownloadUrl ? <a className="btn btn-red mobile-nav-cta" href={appDownloadUrl} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? undefined : -1}>دانلود تک یار</a> : <Link className="btn btn-red mobile-nav-cta" href="/app" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? undefined : -1}>دانلود تک یار</Link>}
+          <div className="mobile-nav-actions">
+            {appDownloadUrl ? <a className="btn btn-red mobile-nav-cta" href={appDownloadUrl} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? undefined : -1}>دانلود تک یار</a> : <Link className="btn btn-red mobile-nav-cta" href="/app" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? undefined : -1}>دانلود تک یار</Link>}
+            <button className="theme-toggle mobile-nav-theme" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme} tabIndex={menuOpen ? undefined : -1}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
+          </div>
         </nav>
         {children}
         <footer className="site-footer">
