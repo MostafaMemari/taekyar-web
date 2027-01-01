@@ -48,7 +48,8 @@ export function PageForm({ mode, initial, initialCoverUrl, currentSlug }: PageFo
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
-    const status = submitter?.getAttribute("value") === "draft" ? "DRAFT" : "PUBLISHED";
+    const intent = submitter?.getAttribute("value");
+    const status = intent === "draft" ? "DRAFT" : intent === "publish" ? "PUBLISHED" : initial.status;
 
     const input: PageInput = {
       title: fields.title,
@@ -72,10 +73,17 @@ export function PageForm({ mode, initial, initialCoverUrl, currentSlug }: PageFo
           : await createPage({ status: "idle" }, input);
 
       if (result.status === "error") {
-        setFieldErrors(result.fieldErrors ?? {});
-        if (result.message) {
-          toast({ tone: "error", title: PAGES_FORM_LABELS.errorToastTitle, description: result.message });
-        }
+        const errors = result.fieldErrors ?? {};
+        setFieldErrors(errors);
+        toast({
+          tone: "error",
+          title: PAGES_FORM_LABELS.errorToastTitle,
+          description: result.message ?? Object.values(errors).find(Boolean) ?? PAGES_FORM_LABELS.error,
+        });
+        requestAnimationFrame(() => {
+          document.querySelector<HTMLElement>('[aria-invalid="true"]')?.scrollIntoView({ block: "center", behavior: "smooth" });
+          document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus({ preventScroll: true });
+        });
       }
     });
   }
@@ -103,6 +111,7 @@ export function PageForm({ mode, initial, initialCoverUrl, currentSlug }: PageFo
               remove: PAGES_FORM_LABELS.coverImageRemove,
               dialogTitle: PAGES_FORM_LABELS.coverImageDialogTitle,
               insert: PAGES_FORM_LABELS.coverImageInsert,
+              altPlaceholder: "مثلا: تصویر شاخص این برگه",
             }}
           />
         </aside>
@@ -129,6 +138,8 @@ export function PageForm({ mode, initial, initialCoverUrl, currentSlug }: PageFo
       <div className="flex flex-wrap items-center gap-3">
         <Button
           type="submit"
+          name="intent"
+          value="publish"
           disabled={isPending}
           aria-busy={isPending}
           className="h-10 gap-2 rounded-lg px-6 text-[13px] font-bold"
@@ -136,7 +147,9 @@ export function PageForm({ mode, initial, initialCoverUrl, currentSlug }: PageFo
           {isPending
             ? PAGES_FORM_LABELS.saving
             : mode === "edit"
-              ? PAGES_FORM_LABELS.submitUpdate
+              ? initial.status === "DRAFT"
+                ? PAGES_FORM_LABELS.submitPublishUpdate
+                : PAGES_FORM_LABELS.submitUpdate
               : PAGES_FORM_LABELS.submitCreate}
         </Button>
         <Button

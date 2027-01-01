@@ -25,6 +25,7 @@ export function DeleteTechniqueButton({ id }: { id: number }) {
             ? { tone: "success", title: TECHNIQUE_LABELS.deleted }
             : { tone: "error", title: TECHNIQUE_LABELS.deleteError },
         );
+        return result.ok;
       }}
       trigger={
         <RowActionButton

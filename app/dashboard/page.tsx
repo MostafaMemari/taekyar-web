@@ -30,14 +30,14 @@ async function loadDashboardData() {
   const activityStart = getActivityWindowStart(OVERVIEW_ACTIVITY_WEEKS);
   const [techniquesCount, postsCount, pendingCount, pendingComments, recentPosts, recentTechniques, activityComments] =
     await Promise.all([
-      prisma.technique.count(),
+      prisma.technique.count({ where: { status: "PUBLISHED" } }),
       prisma.post.count({ where: { deletedAt: null, status: "PUBLISHED" } }),
       prisma.comment.count({ where: { status: "PENDING" } }),
       prisma.comment.findMany({
         where: { status: "PENDING" },
         orderBy: { createdAt: "desc" },
         take: OVERVIEW_PENDING_LIMIT,
-        include: { post: { select: { title: true, slug: true } } },
+        include: { post: { select: { title: true, slug: true, status: true, deletedAt: true } } },
       }),
       prisma.post.findMany({
         where: { deletedAt: null },
@@ -109,8 +109,8 @@ export default async function DashboardOverviewPage() {
             <h1 className="mt-2 text-3xl font-black leading-tight sm:text-4xl">داشبورد مرجع تکواندو</h1>
             <p className="mt-2 text-sm leading-7 text-white/70">{OVERVIEW_LABELS.description}</p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
-              <span className="rounded-full bg-white/10 px-3 py-1.5">{toFaDigits(data.techniquesCount)} فن</span>
-              <span className="rounded-full bg-white/10 px-3 py-1.5">{toFaDigits(data.postsCount)} مقاله</span>
+              <span className="rounded-full bg-white/10 px-3 py-1.5">{toFaDigits(data.techniquesCount)} فن منتشرشده</span>
+              <span className="rounded-full bg-white/10 px-3 py-1.5">{toFaDigits(data.postsCount)} مقاله منتشرشده</span>
               <span className="rounded-full bg-white/10 px-3 py-1.5">{toFaDigits(mediaPage.total)} رسانه</span>
             </div>
           </div>
@@ -224,7 +224,12 @@ export default async function DashboardOverviewPage() {
                     className="group flex items-center justify-between gap-3 px-3 py-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-bold leading-5 text-foreground group-hover:text-primary">{post.title}</span>
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span title={post.title} className="min-w-0 truncate text-[13px] font-bold leading-5 text-foreground group-hover:text-primary">{post.title}</span>
+                        <Badge variant={post.status === "PUBLISHED" ? "default" : "secondary"}>
+                          {post.status === "PUBLISHED" ? "منتشرشده" : "پیش‌نویس"}
+                        </Badge>
+                      </span>
                       <span className="mt-0.5 block text-[11px] leading-4 tabular-nums text-muted-foreground">{formatFaDate(post.createdAt)}</span>
                     </span>
                     <ForwardIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -305,9 +310,15 @@ export default async function DashboardOverviewPage() {
                     <StatusBadge tone={resolveCommentTone(comment.status)}>{COMMENT_STATUS_META[comment.status].label}</StatusBadge>
                     <span className="ms-auto flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
                       {OVERVIEW_LABELS.onPostSuffix}
-                      <Link href="/dashboard/comments?status=PENDING" className="max-w-40 truncate rounded-sm font-bold text-primary underline-offset-2 hover:underline">
-                        {comment.post.title}
-                      </Link>
+                      {comment.post.status === "PUBLISHED" && !comment.post.deletedAt ? (
+                        <Link href={`/blog/${comment.post.slug}`} target="_blank" rel="noreferrer" title={comment.post.title} className="max-w-40 truncate rounded-sm font-bold text-primary underline-offset-2 hover:underline">
+                          {comment.post.title}
+                        </Link>
+                      ) : (
+                        <span title={comment.post.title} className="max-w-40 truncate font-bold text-muted-foreground">
+                          {comment.post.title}
+                        </span>
+                      )}
                     </span>
                   </div>
                   <p className="mt-2 line-clamp-2 text-[13px] leading-6 text-muted-foreground">{comment.message}</p>

@@ -21,7 +21,7 @@ export default async function AboutPage() {
     techniques: records.length,
     families: new Set(records.map((record) => record.family.slug)).size,
     poomsae: records.filter((record) => record.family.slug === "poomsae").length,
-    belts: new Set(records.map((record) => record.item.belt)).size,
+    belts: new Set(records.flatMap((record) => ["سفید", "زرد", "سبز", "آبی", "قرمز", "مشکی"].filter((color) => record.item.belt.includes(color)))).size,
   };
 
   return (

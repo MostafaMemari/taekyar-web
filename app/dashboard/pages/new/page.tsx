@@ -17,7 +17,7 @@ export default function NewPageView() {
     keywords: null,
     canonical: null,
     robotsTags: null,
-    status: "PUBLISHED",
+    status: "DRAFT",
   };
 
   return (

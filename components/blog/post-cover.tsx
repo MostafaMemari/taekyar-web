@@ -2,16 +2,17 @@ import Image from "next/image";
 import { Newspaper } from "lucide-react";
 
 import type { BlogPost } from "@/lib/blog";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 
 export function PostCover({ post }: { post: BlogPost }) {
-  const cover = post.coverImage ?? post.categoryImage;
+  const cover = resolveCoverImage(post.coverImage ?? post.categoryImage);
 
+  if (!cover) return null;
   return (
     <figure className="ref-cover">
       {cover ? (
         <Image
-          src={r2PublicUrl(cover)}
+          src={cover}
           alt={post.coverImageAlt || post.title}
           width={1280}
           height={672}

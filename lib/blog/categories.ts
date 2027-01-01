@@ -242,7 +242,7 @@ export const resolveCategoryPath = cache(async (segments: string[]): Promise<Res
     if (bySlug) return { status: "redirect", category: bySlug };
 
     return { status: "missing" };
-  } catch {
-    return { status: "missing" };
+  } catch (error) {
+    throw error;
   }
 });

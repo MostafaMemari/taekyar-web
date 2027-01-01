@@ -72,6 +72,7 @@ export function CommentActions({ id, status }: CommentActionsProps) {
           } else {
             toast({ tone: "error", title: COMMENTS_ADMIN_LABELS.error });
           }
+          return result.ok;
         }}
         trigger={
           <RowActionButton

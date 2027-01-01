@@ -119,15 +119,22 @@ export default async function TagPage({ params, searchParams }: TagPageProps) {
         });
   const totalCount = firstFetch.totalCount;
   const breadcrumbs = [
+    { name: "خانه", path: "/" },
     { name: "مجله تک یار", path: "/blog" },
     { name: tag.name, path: basePath },
   ];
-  const chips = tags
+  const sortedTags = tags
     .filter((item: (typeof tags)[number]) => item._count.posts > 0 || item.id === tag.id)
-    .map((item: (typeof tags)[number]) => ({
-      name: item.name,
-      path: buildArchiveHref(tagHref(item.slug), { query }),
-    }));
+    .sort((a: (typeof tags)[number], b: (typeof tags)[number]) => b._count.posts - a._count.posts);
+  const visibleTags = sortedTags.slice(0, 12);
+  if (!visibleTags.some((item: (typeof tags)[number]) => item.id === tag.id)) {
+    const activeTag = sortedTags.find((item: (typeof tags)[number]) => item.id === tag.id);
+    if (activeTag) visibleTags.push(activeTag);
+  }
+  const chips = visibleTags.map((item: (typeof tags)[number]) => ({
+    name: item.name,
+    path: buildArchiveHref(tagHref(item.slug), { query }),
+  }));
   const plainDescription = tag.description ? htmlToPlainText(tag.description) : null;
 
   return (

@@ -9,11 +9,16 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith("/dashboard") && !session) {
-    return NextResponse.redirect(new URL("/login", request.url));
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
+    return NextResponse.redirect(loginUrl);
   }
 
   if (pathname === "/login" && session) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    const next = request.nextUrl.searchParams.get("next");
+    const destination =
+      next && next.startsWith("/dashboard") && !next.startsWith("//") ? next : "/dashboard";
+    return NextResponse.redirect(new URL(destination, request.url));
   }
 
   const requestHeaders = new Headers(request.headers);

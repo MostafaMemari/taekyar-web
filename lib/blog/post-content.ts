@@ -131,10 +131,14 @@ export function getHeadings(html: string): TocItem[] {
 
 export function sanitizePostHtml(html: string): string {
   return html
-    .replaceAll(/<script[\s\S]*?<\/script>/gi, "")
-    .replaceAll(/<script[^>]*\/?>/gi, "")
+    .replaceAll(/<(script|style|iframe|form|object|embed|link|meta|base)[\s\S]*?<\/\1>/gi, "")
+    .replaceAll(/<(script|style|iframe|form|object|embed|link|meta|base|input|button)[^>]*\/?>/gi, "")
     .replaceAll(/\son\w+\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "")
-    .replaceAll(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi, '$1="#"');
+    .replaceAll(/\sstyle\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "")
+    .replaceAll(/(href|src)\s*=\s*("|')\s*(javascript|data:text\/html|vbscript):[^"']*\2/gi, '$1="#"')
+    .replaceAll("تک‌یار", "تک یار")
+    .replaceAll("هٔ", "ه")
+    .replaceAll("اً", "ا");
 }
 
 export function htmlToPlainText(html: string): string {

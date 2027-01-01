@@ -16,7 +16,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <Suspense fallback={null}>
         <AdminBar />
       </Suspense>
-      <PublicShell appDownloadUrl={settings.appDownloadUrl ?? "https://taekyar-web.vercel.app"}>
+      <PublicShell appDownloadUrl={settings.appDownloadUrl ?? ""} siteName={settings.siteName} logoUrl={settings.logo.url} logoAlt={settings.logo.alt}>
         {children}
       </PublicShell>
       <Toaster />

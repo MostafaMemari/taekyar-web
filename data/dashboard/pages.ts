@@ -48,6 +48,7 @@ export const PAGES_FORM_LABELS = {
   contentHint: "محتوای برگه را در یک ویرایشگر بنویسید؛ مثل وردپرس.",
   submitCreate: "انتشار برگه",
   submitUpdate: "ذخیره تغییرات",
+  submitPublishUpdate: "ذخیره و انتشار برگه",
   submitDraftCreate: "ذخیره پیش‌نویس",
   submitDraftUpdate: "ذخیره به‌عنوان پیش‌نویس",
   saving: "در حال ذخیره…",

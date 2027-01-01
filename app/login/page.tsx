@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Shield } from "lucide-react";
+import { ArrowRight, Shield } from "lucide-react";
 
 import { LoginForm } from "@/components/dashboard/auth/login-form";
 import { BeltDivider } from "@/components/shared/belt-divider";
@@ -10,7 +10,13 @@ export const metadata: Metadata = {
   title: "ورود به پیشخوان",
 };
 
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
+  const nextPath = next && next.startsWith("/dashboard") && !next.startsWith("//") ? next : undefined;
   return (
     <div className="theme-admin relative flex min-h-screen items-center justify-center bg-background px-4 py-8 text-foreground sm:p-6">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.035]" />
@@ -51,7 +57,7 @@ export default function LoginPage() {
                   مدیریت محتوا
                 </h2>
                 <p className="mt-3 max-w-xs font-sans text-[13px] leading-6 text-muted-foreground">
-                  انتشار مقاله، مدیریت دسته‌بندی و بررسی دیدگاه‌ها — همه در یک پیشخوان یکپارچه با هویت تک یار.
+                  مدیریت فن ها، مجله، دسته بندی ها، دیدگاه ها، رسانه و تنظیمات — همه در یک پیشخوان یکپارچه با هویت تک یار.
                 </p>
               </div>
             </div>
@@ -83,14 +89,14 @@ export default function LoginPage() {
               <p className="mt-2 font-sans text-[13px] leading-6 text-muted-foreground">{LOGIN_LABELS.description}</p>
             </div>
 
-            <LoginForm />
+            <LoginForm nextPath={nextPath} />
 
             <div className="mt-6 flex items-center justify-center gap-2 border-t border-border/60 pt-4">
               <Link
                 href="/"
                 className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 motion-reduce:transition-none"
               >
-                <ArrowLeft className="size-4" aria-hidden="true" />
+                <ArrowRight className="size-4" aria-hidden="true" />
                 بازگشت به سایت
               </Link>
             </div>

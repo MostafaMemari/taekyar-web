@@ -96,8 +96,8 @@ function MessageField({ draft, errors, onFieldChange }: FieldProps) {
   );
 }
 
-export function ContactForm() {
-  const [draft, setDraft] = useState<ContactMessageDraft>(EMPTY_CONTACT_DRAFT);
+export function ContactForm({ initialSubject }: { initialSubject?: string }) {
+  const [draft, setDraft] = useState<ContactMessageDraft>(() => ({ ...EMPTY_CONTACT_DRAFT, subject: SUBJECT_OPTIONS.includes(initialSubject as typeof SUBJECT_OPTIONS[number]) ? initialSubject as typeof SUBJECT_OPTIONS[number] : EMPTY_CONTACT_DRAFT.subject }));
   const [errors, setErrors] = useState<ContactDraftErrors>({});
   const [sent, setSent] = useState(false);
 
@@ -121,16 +121,14 @@ export function ContactForm() {
   }
 
   function handleReset() {
-    setDraft(EMPTY_CONTACT_DRAFT);
+    setDraft((previous) => ({ ...EMPTY_CONTACT_DRAFT, subject: previous.subject }));
     setErrors({});
     setSent(false);
   }
 
   return (
     <div className="ref-card h-full">
-      {sent ? (
-        <SubmissionSuccess onReset={handleReset} />
-      ) : (
+      {sent ? <SubmissionSuccess onReset={handleReset} /> : null}
         <>
           <h2>{FORM_LABELS.legend}</h2>
           <form noValidate onSubmit={handleSubmit} className="mt-4 space-y-5">
@@ -153,7 +151,6 @@ export function ContactForm() {
             </div>
           </form>
         </>
-      )}
     </div>
   );
 }

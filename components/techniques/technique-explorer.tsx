@@ -97,16 +97,20 @@ export function TechniqueExplorer({
   showFamily = false,
   showFilters = false,
   requireQuery = false,
+  initialQuery = "",
+  initialBelt = null,
 }: {
   entries: TechniqueCardItem[];
   searchPlaceholder: string;
   showFamily?: boolean;
   showFilters?: boolean;
   requireQuery?: boolean;
+  initialQuery?: string;
+  initialBelt?: string | null;
 }) {
   const searchId = useId();
-  const [query, setQuery] = useState("");
-  const [belt, setBelt] = useState<string | null>(null);
+  const [query, setQuery] = useState(initialQuery);
+  const [belt, setBelt] = useState<string | null>(initialBelt);
   const [level, setLevel] = useState<string | null>(null);
 
   const belts = useMemo(
@@ -125,7 +129,7 @@ export function TechniqueExplorer({
   const results = useMemo(() => {
     if (waitingForQuery) return [];
     return entries.filter((entry) => {
-      if (belt !== null && entry.item.belt !== belt) return false;
+      if (belt !== null && !normalize(entry.item.belt).includes(normalize(belt))) return false;
       if (level !== null && entry.item.level !== level) return false;
       if (normalizedQuery.length === 0) return true;
       const haystack = normalize(

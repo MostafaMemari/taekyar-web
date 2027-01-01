@@ -1,7 +1,7 @@
 import { ArchiveChips } from "@/components/blog/archive-chips";
 import { POST_LABELS } from "@/data/blog/post-config";
 import type { BlogPost } from "@/lib/blog";
-import { injectHeadingIds, sanitizePostHtml } from "@/lib/blog/post-content";
+import { htmlToPlainText, injectHeadingIds, sanitizePostHtml } from "@/lib/blog/post-content";
 import { tagHref } from "@/lib/routes";
 
 export function TagPills({ tags }: { tags: BlogPost["tags"] }) {
@@ -32,13 +32,19 @@ interface ArticleContentProps {
 }
 
 export function ArticleContent({ post, content }: ArticleContentProps) {
+  const sanitized = sanitizePostHtml(content);
+  const hasContent = htmlToPlainText(sanitized).trim().length > 0;
   return (
     <div>
       <div className="ref-card">
-        <div
-          className="ref-prose [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_h4]:scroll-mt-24 [&_iframe]:max-w-full [&_video]:max-w-full"
-          dangerouslySetInnerHTML={{ __html: injectHeadingIds(sanitizePostHtml(content)) }}
-        />
+        {hasContent ? (
+          <div
+            className="ref-prose [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_h4]:scroll-mt-24 [&_iframe]:max-w-full [&_video]:max-w-full"
+            dangerouslySetInnerHTML={{ __html: injectHeadingIds(sanitized) }}
+          />
+        ) : (
+          <p className="ref-meta">متن این مقاله هنوز کامل نشده است؛ به زودی به روز می شود.</p>
+        )}
       </div>
       <PostTags tags={post.tags} />
     </div>

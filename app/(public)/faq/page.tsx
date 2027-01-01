@@ -9,7 +9,7 @@ import {
   ReferenceHero,
 } from "@/components/reference/reference-ui";
 import { getHomepageFaqs } from "@/lib/site/faq";
-import { FAQ_INTRO, CONTACT_CARD } from "@/data/home/faq";
+import { FAQ_INTRO, CONTACT_CARD, FAQS } from "@/data/home/faq";
 
 export const metadata: Metadata = {
   title: FAQ_INTRO.title,
@@ -18,7 +18,8 @@ export const metadata: Metadata = {
 };
 
 export default async function FaqPage() {
-  const faqs = await getHomepageFaqs();
+  const dbFaqs = await getHomepageFaqs();
+  const faqs = dbFaqs.length > 0 ? dbFaqs : FAQS.map((faq, index) => ({ id: -(index + 1), ...faq }));
 
   return (
     <>

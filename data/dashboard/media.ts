@@ -23,6 +23,7 @@ export const MEDIA_LABELS = {
   fieldUploadedAt: "تاریخ آپلود",
   fieldUrl: "نشانی فایل",
   copyUrl: "کپی نشانی",
+  copiedUrl: "نشانی کپی شد.",
   copied: "نشانی کپی شد.",
   copyError: "کپی انجام نشد.",
   openInNewTab: "مشاهده در تب جدید",

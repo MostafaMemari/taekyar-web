@@ -62,13 +62,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       dir="rtl"
       data-scroll-behavior="smooth"
       className={cn(
-        "h-full antialiased dark font-sans",
+        "h-full antialiased font-sans",
         vazirmatn.variable,
         lalezar.variable,
         geistMono.variable,
       )}
     >
       <body className="flex min-h-full flex-col">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{document.documentElement.dataset.taekyarTheme=localStorage.getItem('taekyar-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.taekyarTheme='light'}",
+          }}
+        />
         <AppBackground>{children}</AppBackground>
       </body>
     </html>

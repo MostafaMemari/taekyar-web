@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { CornerDownLeft, Loader2, PenLine } from "lucide-react";
 
 import {
@@ -35,7 +35,8 @@ export function CommentDialog({ postSlug, parentId, parentAuthor, trigger }: Com
   const { draft, errors, honeypot, setHoneypot, isSubmitting, captcha, handleFieldChange, handleSubmit } =
     useCommentSubmission({ postSlug, parentId, onSuccess: () => setOpen(false) });
 
-  const idPrefix = isReply ? "comment-reply" : "comment";
+  const uid = useId().replaceAll(":", "");
+  const idPrefix = `${isReply ? "comment-reply" : "comment"}-${uid}`;
   const title = isReply ? COMMENT_REPLY_LABELS.replyButton : COMMENTS_LABELS.formTitle;
   const description = isReply
     ? `${COMMENT_REPLY_LABELS.replyToPrefix} «${parentAuthor}»`

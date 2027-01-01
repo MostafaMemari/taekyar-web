@@ -42,7 +42,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: "telegram",
     title: "تلگرام",
-    value: "TaekyarApp@",
+    value: "@TaekyarApp",
     hint: "پیام در تلگرام",
     href: "https://t.me/TaekyarApp",
     isExternal: true,
@@ -51,7 +51,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: "instagram",
     title: "اینستاگرام",
-    value: "taekyar.app@",
+    value: "@taekyar.app",
     hint: "صفحه اینستاگرام تک یار",
     href: "https://instagram.com/taekyar.app",
     isExternal: true,
@@ -112,7 +112,7 @@ export const FORM_LABELS = {
   formHint: "با ارسال فرم، پیامت به صورت ایمیل برای ما باز می شود و ارسال نهایی در اپ ایمیل خودت انجام می شود.",
   successTitle: "پیامت آماده ارسال است",
   successDescription:
-    "اپ ایمیل باز شد؛ فقط کافی است دکمه ارسال را بزنی. اگر باز نشد، مستقیم به آدرس ایمیل بالای صفحه پیام بفرست.",
+    "اگر اپ ایمیل باز شد، دکمه ارسال را بزن. متن پیامت همین جا مانده است؛ اگر باز نشد، آن را کپی کن و مستقیم به آدرس ایمیل بالای صفحه بفرست.",
   resetAction: "نوشتن پیام دیگر",
 } as const;
 

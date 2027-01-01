@@ -59,7 +59,7 @@ export function DashboardTopbar({
 
           <SheetContent
             side="right"
-            className="theme-admin w-[300px] gap-0 bg-card p-0 sm:w-[320px] lg:hidden"
+            className="theme-admin w-[min(300px,92vw)] gap-0 bg-card p-0 sm:w-[320px] lg:hidden"
             aria-label={DASHBOARD_LABELS.sectionLabel}
           >
             <SheetHeader className="sr-only">
@@ -96,7 +96,7 @@ export function DashboardTopbar({
                 <MessagesSquare className="size-4" aria-hidden="true" />
                 <span
                   aria-hidden="true"
-                  className="absolute end-1 top-1 flex size-4 items-center justify-center rounded-full bg-warning text-[10px] font-bold tabular-nums text-warning-foreground"
+                  className="absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-warning px-1 text-[10px] font-bold tabular-nums text-warning-foreground"
                 >
                   {toFaDigits(pendingCount)}
                 </span>

@@ -119,6 +119,7 @@ getTechniqueFamilyOptions(),
             label={TECHNIQUE_LABELS.searchPlaceholder}
             placeholder={TECHNIQUE_LABELS.searchPlaceholder}
             defaultValue={query}
+            hiddenFields={{ family: familySlug, status: statusFilter }}
           />
           <form action="/dashboard/techniques" className="flex flex-wrap items-center gap-2">
             {query ? <input type="hidden" name="q" value={query} /> : null}
@@ -183,11 +184,11 @@ getTechniqueFamilyOptions(),
               <TableHeader>
                 <TableRow>
                   <TableHead>{TECHNIQUE_LABELS.columns.name}</TableHead>
-                  <TableHead>{TECHNIQUE_LABELS.columns.family}</TableHead>
-                  <TableHead>{TECHNIQUE_LABELS.columns.belt}</TableHead>
-                  <TableHead>{TECHNIQUE_LABELS.columns.level}</TableHead>
+                  <TableHead className="hidden md:table-cell">{TECHNIQUE_LABELS.columns.family}</TableHead>
+                  <TableHead className="hidden md:table-cell">{TECHNIQUE_LABELS.columns.belt}</TableHead>
+                  <TableHead className="hidden md:table-cell">{TECHNIQUE_LABELS.columns.level}</TableHead>
                   <TableHead>{TECHNIQUE_LABELS.columns.status}</TableHead>
-                  <TableHead>{TECHNIQUE_LABELS.columns.order}</TableHead>
+                  <TableHead className="hidden md:table-cell">{TECHNIQUE_LABELS.columns.order}</TableHead>
                   <TableHead className="text-left">{TECHNIQUE_LABELS.columns.actions}</TableHead>
                 </TableRow>
               </TableHeader>
@@ -200,9 +201,9 @@ getTechniqueFamilyOptions(),
                         {row.korean} · <span dir="ltr">{row.latin}</span>
                       </span>
                     </TableCell>
-                    <TableCell className="text-sm">{row.family.name}</TableCell>
-                    <TableCell className="text-sm">{row.belt}</TableCell>
-                    <TableCell className="text-sm">{row.level}</TableCell>
+                    <TableCell className="hidden text-sm md:table-cell">{row.family.name}</TableCell>
+                    <TableCell className="hidden text-sm md:table-cell">{row.belt}</TableCell>
+                    <TableCell className="hidden text-sm md:table-cell">{row.level}</TableCell>
                     <TableCell>
                       <Badge variant={row.status === "PUBLISHED" ? "default" : "secondary"}>
                         {row.status === "PUBLISHED"
@@ -210,18 +211,28 @@ getTechniqueFamilyOptions(),
                           : TECHNIQUE_LABELS.draft}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-sm tabular-nums">{toFaDigits(row.sortOrder)}</TableCell>
+                    <TableCell className="hidden text-sm tabular-nums md:table-cell">{toFaDigits(row.sortOrder)}</TableCell>
                     <TableCell>
                       <div className="flex items-center justify-end gap-1">
-                        <RowActionButton
-                          asChild
-                          aria-label={TECHNIQUE_LABELS.view}
-                          title={TECHNIQUE_LABELS.view}
-                        >
-                          <Link href={`/techniques/${row.family.slug}/${row.slug}`} target="_blank">
+                        {row.status === "PUBLISHED" ? (
+                          <RowActionButton
+                            asChild
+                            aria-label={TECHNIQUE_LABELS.view}
+                            title={TECHNIQUE_LABELS.view}
+                          >
+                            <Link href={`/techniques/${row.family.slug}/${row.slug}`} target="_blank" rel="noreferrer">
+                              <ExternalLink className="size-4" aria-hidden="true" />
+                            </Link>
+                          </RowActionButton>
+                        ) : (
+                          <RowActionButton
+                            disabled
+                            aria-label="پیش نمایش عمومی برای فن پیش نویس فعال نیست"
+                            title="فن پیش نویس در سایت عمومی دیده نمی شود"
+                          >
                             <ExternalLink className="size-4" aria-hidden="true" />
-                          </Link>
-                        </RowActionButton>
+                          </RowActionButton>
+                        )}
                         <RowActionButton
                           asChild
                           aria-label={TECHNIQUE_LABELS.edit}

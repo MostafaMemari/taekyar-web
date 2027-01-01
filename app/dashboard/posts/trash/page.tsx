@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { FileText } from "lucide-react";
 
 import { RestorePostButton, PermanentDeleteButton } from "@/components/dashboard/posts/trash-post-actions";
@@ -11,11 +10,12 @@ import {
   DashboardTableCell,
   DashboardTableRow,
 } from "@/components/dashboard/shared/dashboard-table";
+import { DashboardThumbnail } from "@/components/dashboard/shared/dashboard-thumbnail";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { POSTS_TABLE_LABELS } from "@/data/dashboard/ui";
 import { prisma } from "@/lib/prisma";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 import { formatFaDate, toFaDigits } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -74,7 +74,7 @@ function TrashTable({ posts }: TrashTableProps) {
   return (
     <DashboardTable
       caption={POSTS_TABLE_LABELS.trashTitle}
-      minWidth="min-w-[720px]"
+      minWidth="min-w-full md:min-w-[720px]"
       hiddenOnMobile={[2, 4]}
       headers={[
         POSTS_TABLE_LABELS.columnTitle,
@@ -88,24 +88,7 @@ function TrashTable({ posts }: TrashTableProps) {
         <DashboardTableRow key={post.id}>
           <DashboardTableCell className="max-w-[22rem]">
             <div className="flex items-center gap-3">
-              {post.coverImage ? (
-                <Image
-                  src={r2PublicUrl(post.coverImage)}
-                  alt=""
-                  aria-hidden="true"
-                  width={40}
-                  height={40}
-                  unoptimized
-                  className="size-10 shrink-0 rounded-lg object-cover opacity-70 ring-1 ring-border"
-                />
-              ) : (
-                <span
-                  className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-[11px] font-bold text-muted-foreground ring-1 ring-border"
-                  aria-hidden="true"
-                >
-                  {post.title.trim().charAt(0) || "—"}
-                </span>
-              )}
+              <DashboardThumbnail src={resolveCoverImage(post.coverImage)} fallbackText={post.title} />
               <div className="min-w-0">
                 <span className="block truncate text-[13px] font-bold leading-5 text-foreground">{post.title}</span>
                 <span

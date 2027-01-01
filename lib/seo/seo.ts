@@ -85,7 +85,7 @@ export async function buildPageMetadata({
 }: PageSeoInput): Promise<Metadata> {
   const settings = await getSiteSettings();
   const resolvedImageKey = imageUrl ?? settings.ogImage.key;
-  const image = resolvedImageKey ? r2PublicUrl(resolvedImageKey) : undefined;
+  const image = (resolvedImageKey ? r2PublicUrl(resolvedImageKey) : "") || (settings.ogImage.key ? r2PublicUrl(settings.ogImage.key) : undefined);
   const resolvedImageAlt = image
     ? imageUrl
       ? imageAlt ?? undefined

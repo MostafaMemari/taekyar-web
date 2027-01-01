@@ -4,7 +4,7 @@ export const TAXONOMY_LABELS = {
   kinds: {
     category: {
       title: "دسته‌بندی‌ها",
-      description: "مدیریت دسته‌بندی‌های مقالات وبلاگ.",
+      description: "مدیریت دسته‌بندی‌های مقالات مجله.",
       new: "دسته‌بندی جدید",
       newTitle: "دسته‌بندی جدید",
       newDescription: "یک دسته‌بندی برای مقالات بسازید.",
@@ -20,7 +20,7 @@ export const TAXONOMY_LABELS = {
     },
     tag: {
       title: "برچسب‌ها",
-      description: "مدیریت برچسب‌های مقالات وبلاگ.",
+      description: "مدیریت برچسب‌های مقالات مجله.",
       new: "برچسب جدید",
       newTitle: "برچسب جدید",
       newDescription: "یک برچسب برای مقالات بسازید.",
@@ -75,7 +75,7 @@ export const TAXONOMY_LABELS = {
   seoKeywordsLabel: "کلمات کلیدی",
   seoKeywordsPlaceholder: "کلمات کلیدی، جدا‌شده با ویرگول",
   seoCanonicalLabel: "نشانی canonical",
-  seoCanonicalPlaceholder: "Leave empty to use the official page URL",
+  seoCanonicalPlaceholder: "خالی بگذارید تا نشانی رسمی همین صفحه استفاده شود",
   seoRobotsLabel: "دستورات ربات‌ها",
   seoRobotsHint: "پیش‌فرض: index,follow — بدون تغییر، رفتار پیش‌فرض سایت اعمال می‌شود.",
   seoRobotsIndexingLabel: "ایندکس",

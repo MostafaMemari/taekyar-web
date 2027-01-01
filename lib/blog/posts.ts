@@ -66,6 +66,22 @@ export const getBlogPosts = cache(async (): Promise<BlogPost[]> => {
   }
 });
 
+export const getLatestBlogPosts = cache(
+  async (limit: number): Promise<BlogPost[] | null> => {
+    try {
+      const posts = await prisma.post.findMany({
+        where: PUBLIC_POST_WHERE,
+        orderBy: POST_ORDER,
+        include: POST_INCLUDE,
+        take: limit,
+      });
+      return toPostRows(posts);
+    } catch {
+      return null;
+    }
+  },
+);
+
 export const getBlogPostsCount = cache(
   async (category: BlogCategoryName | null): Promise<number> => {
     const where = category
@@ -116,8 +132,8 @@ export const getPaginatedBlogPosts = cache(
     );
     try {
       return await paginatePosts(where, { page, perPage });
-    } catch {
-      return { posts: [], totalCount: 0 };
+    } catch (error) {
+      throw error;
     }
   },
 );
@@ -132,8 +148,8 @@ export const getPostBySlug = cache(
       if (!post || post.status !== "PUBLISHED" || post.deletedAt) return null;
       const blogPost = toBlogPost(post);
       return { ...blogPost, content: parsePostHtml(post.content) };
-    } catch {
-      return null;
+    } catch (error) {
+      throw error;
     }
   },
 );
@@ -211,8 +227,8 @@ export const getPaginatedPostsByCategory = cache(
         query,
       );
       return await paginatePosts(where, { page, perPage });
-    } catch {
-      return { posts: [], totalCount: 0 };
+    } catch (error) {
+      throw error;
     }
   },
 );
@@ -228,8 +244,8 @@ export const getPaginatedPostsByTag = cache(
     );
     try {
       return await paginatePosts(where, { page, perPage });
-    } catch {
-      return { posts: [], totalCount: 0 };
+    } catch (error) {
+      throw error;
     }
   },
 );

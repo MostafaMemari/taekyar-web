@@ -5,7 +5,7 @@ import { PageForm } from "@/components/dashboard/pages/page-form";
 import { DashboardPageHeader } from "@/components/dashboard/shared/dashboard-page-header";
 import { PAGES_FORM_LABELS } from "@/data/dashboard/ui";
 import { getPageBySlugForAdmin } from "@/lib/site/pages";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 
 export const dynamic = "force-dynamic";
 
@@ -54,7 +54,7 @@ export default async function EditPageView({ params }: EditPageViewProps) {
         <PageForm
           mode="edit"
           initial={initial}
-          initialCoverUrl={page.coverImage ? r2PublicUrl(page.coverImage) : null}
+          initialCoverUrl={page.coverImage ? resolveCoverImage(page.coverImage) : null}
           currentSlug={page.slug}
         />
       </div>

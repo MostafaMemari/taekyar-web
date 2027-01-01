@@ -20,7 +20,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/techniques" },
 };
 
-export default async function TechniquesPage() {
+export default async function TechniquesPage({ searchParams }: { searchParams: Promise<{ q?: string; belt?: string }> }) {
+  const { q = "", belt = "" } = await searchParams;
   const families = await getTechniqueFamilies();
   const entries = families.flatMap((family) =>
     family.items.map((item) => ({
@@ -45,7 +46,7 @@ export default async function TechniquesPage() {
           { name: TECHNIQUES_PAGE.title, path: "/techniques" },
         ])}
       />
-      <main className="wrap ref-page">
+      <div className="wrap ref-page">
         <ReferenceHero
           eyebrow={TECHNIQUES_PAGE.eyebrow}
           title={TECHNIQUES_PAGE.title}
@@ -77,7 +78,7 @@ export default async function TechniquesPage() {
           </ul>
         </section>
 
-        <section aria-label={TECHNIQUES_PAGE.searchHead.title} className="ref-section">
+        <section id="technique-search" aria-label={TECHNIQUES_PAGE.searchHead.title} className="ref-section scroll-mt-24">
           <ReferenceSectionHead
             eyebrow={TECHNIQUES_PAGE.searchHead.eyebrow}
             title={TECHNIQUES_PAGE.searchHead.title}
@@ -87,7 +88,10 @@ export default async function TechniquesPage() {
             entries={entries}
             searchPlaceholder={TECHNIQUES_PAGE.searchPlaceholder}
             showFamily
-            requireQuery
+            showFilters
+            requireQuery={!q && !belt}
+            initialQuery={q}
+            initialBelt={belt || null}
           />
         </section>
 
@@ -102,7 +106,7 @@ export default async function TechniquesPage() {
           actionLabel={TECHNIQUES_PAGE.cta.label}
           actionHref={TECHNIQUES_PAGE.cta.href}
         />
-      </main>
+      </div>
     </>
   );
 }

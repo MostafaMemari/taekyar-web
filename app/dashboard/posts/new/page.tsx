@@ -28,7 +28,7 @@ export default async function NewPostPage() {
     keywords: null,
     canonical: null,
     robotsTags: null,
-    status: "PUBLISHED",
+    status: "DRAFT",
     faqs: [],
   };
 

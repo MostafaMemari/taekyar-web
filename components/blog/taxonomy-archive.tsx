@@ -214,13 +214,13 @@ export function TaxonomyArchive({
         </section>
       ) : null}
 
-      {showSeoContent && description ? (
+      {(showSeoContent || imageUrl) && description ? (
         <TaxonomySeoContent
           title={title}
           content={description}
           imageUrl={imageUrl}
           imageAlt={imageAlt}
-          placeholderIcon={placeholderIcon}
+          placeholderIcon={showSeoContent ? placeholderIcon : undefined}
         />
       ) : null}
 

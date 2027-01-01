@@ -51,11 +51,11 @@ export async function SupportInfo() {
         <ArrowLeft className="size-4" aria-hidden="true" />
       </Link>
 
-      {settings.socials.length > 0 ? (
+      {settings.socials.filter((social) => social.iconName !== "telegram" && social.iconName !== "instagram").length > 0 ? (
         <div className="mt-4 border-t border-[var(--line)] pt-5">
           <span className="block font-bold">{FOLLOW_TITLE}</span>
           <div className="mt-3 flex flex-wrap items-center gap-2.5">
-            {settings.socials.map(({ label, href, iconName }) => {
+            {settings.socials.filter((social) => social.iconName !== "telegram" && social.iconName !== "instagram").map(({ label, href, iconName }) => {
               const Icon = SOCIAL_ICONS[iconName];
               return (
                 <a

@@ -36,7 +36,7 @@ interface ArchiveJsonLdInput {
 }
 
 export function archiveJsonLd({ name, path, description, imageUrl, posts, totalCount }: ArchiveJsonLdInput) {
-  const image = imageUrl ? r2PublicUrl(imageUrl) : undefined;
+  const image = imageUrl ? r2PublicUrl(imageUrl) || undefined : undefined;
 
   return {
     "@context": "https://schema.org",
@@ -68,7 +68,7 @@ export function articleJsonLd(post: BlogPost) {
     "@type": "BlogPosting",
     headline: post.title,
     ...(description ? { description } : {}),
-    ...(image ? { image: r2PublicUrl(image) } : {}),
+    ...(image && r2PublicUrl(image) ? { image: r2PublicUrl(image) } : {}),
     datePublished: (post.date ?? post.createdAt).toISOString(),
     dateModified: post.updatedAt.toISOString(),
     author: { "@type": "Organization", name: SITE_NAME },

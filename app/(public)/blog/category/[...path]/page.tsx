@@ -142,6 +142,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         );
   const totalCount = firstFetch.totalCount;
   const breadcrumbs = [
+    { name: "خانه", path: "/" },
     { name: "مجله تک یار", path: "/blog" },
     ...ancestors.map((ancestor) => ({
       name: ancestor.name,
@@ -150,20 +151,12 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     { name: category.name, path: basePath },
   ];
   const children = findCategoryNode(categoryTree, category.path)?.children ?? [];
-  const chips = [
-    ...categoryTree
-      .filter((node) => node.postCount > 0 || node.path === category.path)
-      .map((node) => ({
-        name: node.name,
-        path: buildArchiveHref(categoryHref(node.path), { query }),
-      })),
-    ...children
-      .filter((child) => child.postCount > 0)
-      .map((child) => ({
-        name: child.name,
-        path: buildArchiveHref(categoryHref(child.path), { query }),
-      })),
-  ];
+  const chips = categoryTree
+    .filter((node) => node.postCount > 0 || node.path === category.path)
+    .map((node) => ({
+      name: node.name,
+      path: buildArchiveHref(categoryHref(node.path), { query }),
+    }));
   const plainDescription = category.description
     ? htmlToPlainText(category.description)
     : null;

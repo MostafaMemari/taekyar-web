@@ -5,11 +5,11 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/shared/json-ld";
 import { ReferenceCrumbs } from "@/components/reference/reference-ui";
 import { getPublishedPageBySlug, pageMetaDescriptionFallback } from "@/lib/site/pages";
-import { parsePostHtml } from "@/lib/blog/post-content";
+import { htmlToPlainText, parsePostHtml, sanitizePostHtml } from "@/lib/blog/post-content";
 import { buildPageMetadata } from "@/lib/seo/seo";
 import { resolveSeo } from "@/lib/seo/seo-resolve";
 import { pageHref } from "@/lib/routes";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 import { SITE_NAME } from "@/lib/site/site";
 import { formatFaDate } from "@/lib/utils";
 
@@ -54,7 +54,7 @@ export default async function StaticPage({ params }: StaticPageProps) {
 
   if (!page) notFound();
 
-  const content = parsePostHtml(page.content);
+  const content = sanitizePostHtml(parsePostHtml(page.content));
 
   return (
     <>
@@ -64,7 +64,7 @@ export default async function StaticPage({ params }: StaticPageProps) {
           "@type": "WebPage",
           name: page.title,
           url: pageHref(page.slug),
-          ...(page.coverImage ? { image: r2PublicUrl(page.coverImage) } : {}),
+          ...(page.coverImage ? { image: resolveCoverImage(page.coverImage) ?? "" } : {}),
           datePublished: (page.publishedAt ?? page.createdAt).toISOString(),
           dateModified: page.updatedAt.toISOString(),
           publisher: { "@type": "Organization", name: SITE_NAME },
@@ -80,10 +80,10 @@ export default async function StaticPage({ params }: StaticPageProps) {
             <time dateTime={page.updatedAt.toISOString()}>{formatFaDate(page.updatedAt)}</time>
           </p>
 
-          {page.coverImage ? (
+          {resolveCoverImage(page.coverImage) ? (
             <div className="ref-cover">
               <Image
-                src={r2PublicUrl(page.coverImage)}
+                src={resolveCoverImage(page.coverImage) ?? ""}
                 alt={page.coverImageAlt || page.title}
                 width={980}
                 height={464}
@@ -94,7 +94,11 @@ export default async function StaticPage({ params }: StaticPageProps) {
           ) : null}
 
           <div className="ref-card mt-7">
-            <article className="ref-prose" dangerouslySetInnerHTML={{ __html: content }} />
+            {htmlToPlainText(content).trim() ? (
+              <article className="ref-prose" dangerouslySetInnerHTML={{ __html: content }} />
+            ) : (
+              <p className="ref-meta">متن این برگه هنوز کامل نشده است؛ به زودی به روز می شود.</p>
+            )}
           </div>
         </div>
       </div>

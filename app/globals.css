@@ -566,3 +566,23 @@
   color: var(--muted-foreground);
   opacity: 1;
 }
+
+html[data-taekyar-theme="dark"] .theme-light:not(.theme-admin) {
+  --background: #0d0e11;
+  --foreground: #f2f3f6;
+  --card: #16181d;
+  --card-foreground: #f2f3f6;
+  --popover: #16181d;
+  --popover-foreground: #f2f3f6;
+  --secondary: #1e2128;
+  --secondary-foreground: #f2f3f6;
+  --muted: #1e2128;
+  --muted-foreground: #a6abb8;
+  --accent: #262a33;
+  --accent-foreground: #f2f3f6;
+  --border: #262a33;
+  --input: #343945;
+}
+html[data-taekyar-theme="dark"] [data-slot="toast"] {
+  background: #16181d;
+}

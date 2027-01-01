@@ -1,6 +1,6 @@
 export const POSTS_TABLE_LABELS = {
   title: "مقالات",
-  description: "ایجاد، ویرایش و حذف مقالات وبلاگ.",
+  description: "ایجاد، ویرایش و حذف مقالات مجله.",
   newPost: "مقاله جدید",
   trash: "حذف‌شده‌ها",
   trashTitle: "حذف‌شده‌ها",
@@ -42,7 +42,7 @@ export const POSTS_TABLE_LABELS = {
 
 export const POST_FORM_LABELS = {
   newTitle: "مقاله جدید",
-  newDescription: "مقاله‌ای برای وبلاگ تک یار بنویسید.",
+  newDescription: "مقاله‌ای برای مجله تک یار بنویسید.",
   editTitle: "ویرایش مقاله",
   editDescription: "محتوای مقاله را به‌روزرسانی کنید.",
   titleLabel: "عنوان",
@@ -72,7 +72,7 @@ export const POST_FORM_LABELS = {
   imageDialogTitle: "درج تصویر در مقاله",
   imageInsert: "درج در مقاله",
   imageAltLabel: "توضیح تصویر برای موتورهای جستجو",
-  imageAltPlaceholder: "مثلا: ضربه پا دایره‌ای در تکواندو",
+  imageAltPlaceholder: "مثلا: اجرای فن تکواندو در باشگاه",
   imageCaptionLabel: "زیرنویس کوتاه زیر تصویر",
   imageCaptionPlaceholder: "مثلا: اجرای ضربه در تمرین گروهی",
   coverImageLabel: "تصویر شاخص",
@@ -91,6 +91,7 @@ export const POST_FORM_LABELS = {
   cancel: "انصراف",
   submitCreate: "انتشار مقاله",
   submitUpdate: "ذخیره تغییرات",
+  submitPublishUpdate: "ذخیره و انتشار مقاله",
   submitDraftCreate: "ذخیره پیش‌نویس",
   submitDraftUpdate: "ذخیره به‌عنوان پیش‌نویس",
   saving: "در حال ذخیره…",

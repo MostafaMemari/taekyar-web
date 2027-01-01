@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { FileText, Pencil } from "lucide-react";
 
 import { DeletePageButton } from "@/components/dashboard/pages/delete-page-button";
@@ -11,6 +10,7 @@ import {
   DashboardTableCell,
   DashboardTableRow,
 } from "@/components/dashboard/shared/dashboard-table";
+import { DashboardThumbnail } from "@/components/dashboard/shared/dashboard-thumbnail";
 import {
   DashboardCountChip,
   DashboardSearchField,
@@ -24,7 +24,7 @@ import { Card } from "@/components/ui/card";
 import { PAGES_TABLE_LABELS } from "@/data/dashboard/ui";
 import { prisma } from "@/lib/prisma";
 import { pageHref } from "@/lib/routes";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 import { formatFaDate } from "@/lib/utils";
 
 interface PagesPageProps {
@@ -139,7 +139,7 @@ function PagesTable({ pages }: PagesTableProps) {
   return (
     <DashboardTable
       caption={PAGES_TABLE_LABELS.title}
-      minWidth="min-w-[720px]"
+      minWidth="min-w-full md:min-w-[720px]"
       hiddenOnMobile={[3]}
       headers={[
         PAGES_TABLE_LABELS.columnTitle,
@@ -152,24 +152,7 @@ function PagesTable({ pages }: PagesTableProps) {
         <DashboardTableRow key={page.id}>
           <DashboardTableCell className="max-w-[24rem]">
             <div className="flex items-center gap-3">
-              {page.coverImage ? (
-                <Image
-                  src={r2PublicUrl(page.coverImage)}
-                  alt=""
-                  aria-hidden="true"
-                  width={40}
-                  height={40}
-                  unoptimized
-                  className="size-10 shrink-0 rounded-lg object-cover ring-1 ring-border"
-                />
-              ) : (
-                <span
-                  className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground ring-1 ring-border"
-                  aria-hidden="true"
-                >
-                  <FileText className="size-4" />
-                </span>
-              )}
+              <DashboardThumbnail src={resolveCoverImage(page.coverImage)} fallbackText={page.title} />
               <div className="min-w-0">
                 {page.status === "PUBLISHED" ? (
                   <Link

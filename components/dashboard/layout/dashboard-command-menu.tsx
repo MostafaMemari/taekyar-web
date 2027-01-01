@@ -30,7 +30,7 @@ export function DashboardCommandMenu() {
     function handleShortcut(event: KeyboardEvent) {
       if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
       const target = event.target as HTMLElement | null;
-      if (target?.isContentEditable) return;
+      if (target?.isContentEditable || target?.closest("input, textarea, select")) return;
       event.preventDefault();
       setOpen((previous) => !previous);
     }
@@ -157,6 +157,9 @@ function CommandSearch({
                     <li key={item.href}>
                       <button
                         type="button"
+                        ref={(node) => {
+                          if (active) node?.scrollIntoView({ block: "nearest" });
+                        }}
                         onClick={() => goTo(item)}
                         onMouseEnter={() => setActiveIndex(itemIndex)}
                         className={cn(

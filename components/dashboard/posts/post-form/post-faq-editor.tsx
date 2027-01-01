@@ -48,19 +48,27 @@ export function PostFaqEditor(props: PostFaqEditorProps) {
 
   const faqs = mode === "create" ? props.value : optimisticFaqs;
 
-  function commit(next: FaqInput[]) {
+  function commit(next: FaqInput[]): Promise<boolean> {
     if (props.mode === "create") {
       props.onChange(next);
-      return;
+      return Promise.resolve(true);
     }
-    startTransition(async () => {
-      setOptimisticFaqs(next);
-      const result = await savePostFaqs(props.postSlug, next);
-      if (result.ok) {
-        toast({ tone: "success", title: POST_FAQ_LABELS.saved });
-      } else {
-        toast({ tone: "error", title: POST_FAQ_LABELS.saveError });
-      }
+    return new Promise((resolve) => {
+      startTransition(async () => {
+        setOptimisticFaqs(next);
+        try {
+          const result = await savePostFaqs(props.postSlug, next);
+          toast(
+            result.ok
+              ? { tone: "success", title: POST_FAQ_LABELS.saved }
+              : { tone: "error", title: POST_FAQ_LABELS.saveError },
+          );
+          resolve(result.ok);
+        } catch {
+          toast({ tone: "error", title: POST_FAQ_LABELS.saveError });
+          resolve(false);
+        }
+      });
     });
   }
 
@@ -96,7 +104,7 @@ export function PostFaqEditor(props: PostFaqEditorProps) {
     setDialogOpen(next);
   }
 
-  function handleSave(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSave(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     event.stopPropagation();
     const trimmedQuestion = question.trim();
@@ -113,8 +121,7 @@ export function PostFaqEditor(props: PostFaqEditorProps) {
     } else {
       next[editingIndex] = { question: trimmedQuestion, answer: trimmedAnswer };
     }
-    commit(next);
-    setDialogOpen(false);
+    if (await commit(next)) setDialogOpen(false);
   }
 
   function handleMove(index: number, direction: -1 | 1) {
@@ -126,9 +133,10 @@ export function PostFaqEditor(props: PostFaqEditorProps) {
     setExpandedIndex(null);
   }
 
-  function handleDelete(index: number) {
-    commit(faqs.filter((_, itemIndex) => itemIndex !== index));
-    setExpandedIndex(null);
+  async function handleDelete(index: number) {
+    const result = await commit(faqs.filter((_, itemIndex) => itemIndex !== index));
+    if (result) setExpandedIndex(null);
+    return result;
   }
 
   return (
@@ -229,7 +237,7 @@ export function PostFaqEditor(props: PostFaqEditorProps) {
                       description={POST_FAQ_LABELS.deleteConfirm}
                       confirmLabel={POST_FAQ_LABELS.deleteItem}
                       cancelLabel={POST_FAQ_LABELS.cancel}
-                      onConfirm={async () => handleDelete(index)}
+                      onConfirm={() => handleDelete(index)}
                       trigger={
                         <Button
                           type="button"

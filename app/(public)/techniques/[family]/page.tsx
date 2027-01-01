@@ -48,7 +48,7 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
   if (!family) notFound();
 
   const categoryTree = await getCategoryTree();
-  const techniqueCategoryPath = categoryTree.find((node) => node.name === "تکنیک‌ها")?.path ?? null;
+  const techniqueCategoryPath = categoryTree.find((node) => node.slug === "techniques" || node.path === "techniques")?.path ?? null;
   const magazineHref = techniqueCategoryPath ? categoryHref(techniqueCategoryPath) : "/blog";
 
   const entries = family.items.map((item) => ({
@@ -77,13 +77,13 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
           { name: family.name, path: `/techniques/${family.slug}` },
         ])}
       />
-      <main className="wrap ref-page">
+      <div className="wrap ref-page">
         <ReferenceHero
           eyebrow={family.group}
           title={
             <>
               {TECHNIQUE_FAMILY_PAGE.listHead.titlePrefix} {family.name}{" "}
-              <span dir="ltr" className="align-middle text-[0.55em] font-black opacity-60">
+              <span dir="ltr" className="align-middle text-[0.42em] font-bold opacity-35">
                 {family.korean}
               </span>
             </>
@@ -149,7 +149,7 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
           actionLabel={TECHNIQUE_FAMILY_PAGE.magazineCta.label}
           actionHref={magazineHref}
         />
-      </main>
+      </div>
     </>
   );
 }

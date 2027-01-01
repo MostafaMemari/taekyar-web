@@ -51,10 +51,9 @@ function findActiveCategory(
 ): PublicCategoryNode | null {
   if (!value) return null;
   return (
-    categories.find(
-      (category) =>
-        category.name === value || category.slug === value || category.path === value,
-    ) ?? null
+    categories.find((category) => category.path === value || category.slug === value) ??
+    categories.find((category) => category.name === value) ??
+    null
   );
 }
 
@@ -145,7 +144,7 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
       .filter((node) => node.postCount > 0 || node.id === activeCategory?.id)
       .map((node) => ({
         name: node.name,
-        path: buildArchiveHref("/blog", { query, category: node.name }),
+        path: buildArchiveHref("/blog", { query, category: node.path }),
         active: activeCategory?.id === node.id,
       })),
   ];
@@ -163,6 +162,7 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
 
   const showFeatured = featuredPost !== null && currentPage === 1;
   const hideEmptyGrid = showFeatured && visiblePosts.length === 0 && totalCount === 0;
+  const displayCount = totalCount + (showFeatured ? 1 : 0);
   const rootCategories = categoryTree.filter((node) => node.postCount > 0);
 
   return (
@@ -192,7 +192,7 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
         <BlogSearch
           action="/blog"
           query={query}
-          category={activeCategory?.name}
+          category={activeCategory?.path}
           variant="hero"
         />
         <div className="ref-actions">
@@ -230,7 +230,7 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
         <div className="ref-toolbar">
           <ArchiveChips label={BLOG_INDEX_LABELS.filterNav} chips={chips} />
           <p className="ref-meta" role="status">
-            {toFaDigits(totalCount)} {BLOG_INDEX_LABELS.resultsSuffix}
+            {toFaDigits(displayCount)} {BLOG_INDEX_LABELS.resultsSuffix}
             {activeCategory ? <> · {activeCategory.name}</> : null}
             {totalPages > 1 ? (
               <>
@@ -243,7 +243,7 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
               <>
                 {" · "}
                 <Link
-                  href={buildArchiveHref("/blog", { category: activeCategory?.name })}
+                  href={buildArchiveHref("/blog", { category: activeCategory?.path })}
                   className="ref-meta-link"
                 >
                   {BLOG_SEARCH.clear}
@@ -276,7 +276,7 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
                   {query ? (
                     <Link
                       href={buildArchiveHref("/blog", {
-                        category: activeCategory?.name,
+                        category: activeCategory?.path,
                       })}
                       className="btn btn-ink"
                     >
@@ -298,7 +298,7 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
           hrefFor={(targetPage) =>
             buildArchiveHref("/blog", {
               query,
-              category: activeCategory?.name,
+              category: activeCategory?.path,
               page: targetPage,
             })
           }

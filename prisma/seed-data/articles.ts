@@ -12,6 +12,8 @@ export interface SeedArticle {
   excerpt: string;
   content: string;
   readTimeMinutes: number;
+  coverImage: string;
+  coverImageAlt: string;
   categories: SeedArticleCategory[];
   tags: string[];
   seoTitle: string;
@@ -70,6 +72,8 @@ export const SEED_ARTICLES: SeedArticle[] = [
 <p>مسیر سفید تا زرد یعنی ساختن ایستادن، دفاع، مشت، آپ چاگی و اولین فرم تگوک با نظم و تعادل. تگوک ایل جانگ معمولا حوالی گئوپ ۸ قرار می گیرد، اما رنگ کمربند، زمان آزمون و جزئیات سرفصل در همه باشگاه ها و فدراسیون ها یکسان نیست. سرفصل مربی را بگیرید، هر هفته یک خطای مشخص را اصلاح کنید و برای دیدن جزئیات فن ها از <a href="/techniques/poomsae/taegeuk-il-jang">صفحه تگوک ایل جانگ در تک یار</a> و <a href="/techniques/chagi/ap-chagi">صفحه آپ چاگی</a> شروع کنید.</p>
 <p>منابع بررسی این مقاله: کتاب آموزشی کوکی وان (Kukkiwon Textbook)، مقررات و راهنمای پومسه ورلد تکواندو (World Taekwondo) و اصول عمومی رده بندی گئوپ در آموزش کوکی وان. جزئیات آزمون رده های رنگی تابع باشگاه و فدراسیون برگزار کننده است.</p>`,
     readTimeMinutes: 8,
+    coverImage: "space:3",
+    coverImageAlt: "تکواندوکار در حال اجرای پومسه با دوبوک سفید و کمربند مشکی",
     categories: [
       {
         name: "آموزش تکواندو",
@@ -149,6 +153,8 @@ export const SEED_ARTICLES: SeedArticle[] = [
 <p>آپ چاگی خوب از زانو شروع می شود، با سطح برخورد روشن به هدف می رسد و با جمع شدن پا تمام می شود. سطح برخورد در پومسه پنجه پا است؛ روی پا یا پاشنه فقط در کاربردهای مشخص و با نظر مربی معنا دارد. یک اشتباه را انتخاب کنید، یک هفته روی همان کار کنید و نتیجه را با ویدیو بسنجید.</p>
 <p>منابع بررسی این مقاله: کتاب آموزشی کوکی وان (Kukkiwon Textbook)، راهنمای داوری پومسه ورلد تکواندو (World Taekwondo) و قوانین مسابقه کیوروگی ورلد تکواندو برای تفاوت اجرای فرم و مبارزه.</p>`,
     readTimeMinutes: 7,
+    coverImage: "space:5",
+    coverImageAlt: "ضربه پای بلند در مسابقه تکواندو",
     categories: [
       {
         name: "تکنیک ها",
@@ -226,6 +232,8 @@ export const SEED_ARTICLES: SeedArticle[] = [
 <p>آمادگی آزمون یعنی سرفصل روشن، تمرین متمرکز، شبیه سازی و آرامش در اجرا. چون برنامه باشگاه ها و مقررات فدراسیون ها یکسان نیست، هیچ فهرست عمومی نمی تواند جای دستور مربی شما را بگیرد. برای مرور فن های پایه از <a href="/techniques/poomsae/taegeuk-il-jang">تگوک ایل جانگ</a>، <a href="/techniques/chagi/ap-chagi">آپ چاگی</a> و <a href="/techniques/maki/arae-maki">آرائه ماکی</a> در تک یار شروع کنید.</p>
 <p>منابع بررسی این مقاله: کتاب آموزشی کوکی وان (Kukkiwon Textbook)، راهنمای داوری پومسه ورلد تکواندو (World Taekwondo) و قوانین مسابقه کیوروگی ورلد تکواندو برای بخش های مبارزه. شرایط ثبت و قبولی آزمون تابع باشگاه و فدراسیون برگزار کننده است.</p>`,
     readTimeMinutes: 8,
+    coverImage: "space:6",
+    coverImageAlt: "اجرای فن تکواندو در تمرین",
     categories: [
       {
         name: "آموزش تکواندو",
@@ -305,6 +313,8 @@ export const SEED_ARTICLES: SeedArticle[] = [
 <p>کیوروگی برای مبتدی از گارد، فاصله، قدم کوتاه و برگشت سریع شروع می شود. امتیاز جدید را به خاطر بسپارید: مشت تنه ۱، پا تنه ۲، پا سر ۳، چرخشی تنه ۴ و چرخشی سر ۶. اما امتیاز فقط وقتی ساخته می شود که فن مجاز، دقیق و در لحظه درست اجرا شود. برای ادامه مسیر <a href="/techniques/chagi/dollyo-chagi">دولیو چاگی</a>، <a href="/techniques/chagi/bandal-chagi">باندال چاگی</a> و <a href="/techniques/chagi/miro-chagi">میرو چاگی</a> را در تک یار مرور کنید.</p>
 <p>منابع بررسی این مقاله: قوانین مسابقه و تفسیر کیوروگی ورلد تکواندو (World Taekwondo) و کتاب آموزشی کوکی وان (Kukkiwon Textbook). آیین نامه هر رویداد و رده سنی می تواند جزئیات اجرایی متفاوتی داشته باشد.</p>`,
     readTimeMinutes: 8,
+    coverImage: "space:4",
+    coverImageAlt: "مبارزه کیوروگی و ضربه پا به هوگوی حریف",
     categories: [
       {
         name: "کیوروگی",

@@ -4,9 +4,10 @@ import { Button } from "@/components/ui/button";
 
 interface NotFoundContentProps {
   hint?: string;
+  variant?: "public" | "dashboard";
 }
 
-export function NotFoundContent({ hint = "ممکن است نشانی تغییر کرده یا صفحه حذف شده باشد." }: NotFoundContentProps) {
+export function NotFoundContent({ hint = "ممکن است نشانی تغییر کرده یا صفحه حذف شده باشد.", variant = "public" }: NotFoundContentProps) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col items-center rounded-[22px] border border-border bg-card px-6 py-14 text-center sm:py-16">
       <p
@@ -20,19 +21,19 @@ export function NotFoundContent({ hint = "ممکن است نشانی تغییر 
         <span className="flex-1 bg-[var(--blue,#0047a0)]" />
       </span>
       <h1 className="mt-6 text-balance text-2xl font-black leading-[1.5] sm:text-3xl [.space-ref_&]:text-[1.8rem]">
-        صفحه ای که دنبالش بودی پیدا نشد
+        {variant === "dashboard" ? "این بخش در پیشخوان پیدا نشد" : "صفحه ای که دنبالش بودی پیدا نشد"}
       </h1>
       <p className="mt-3 max-w-sm text-pretty text-sm leading-7 text-muted-foreground">{hint}</p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Button asChild className="h-12 rounded-[14px] px-7 text-sm font-extrabold">
-          <Link href="/">صفحه اصلی</Link>
+          <Link href={variant === "dashboard" ? "/dashboard" : "/"}>{variant === "dashboard" ? "بازگشت به پیشخوان" : "صفحه اصلی"}</Link>
         </Button>
         <Button
           asChild
           variant="outline"
           className="h-12 rounded-[14px] bg-card px-7 text-sm font-extrabold"
         >
-          <Link href="/techniques">فن ها و پومسه</Link>
+          <Link href={variant === "dashboard" ? "/dashboard/techniques" : "/techniques"}>{variant === "dashboard" ? "مدیریت فن ها" : "فن ها و پومسه"}</Link>
         </Button>
       </div>
     </div>

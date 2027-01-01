@@ -52,6 +52,12 @@ export function useCommentSubmission({ postSlug, parentId, onSuccess }: UseComme
           title: COMMENT_TOAST_MESSAGES.captchaExpiredTitle,
           description: COMMENT_TOAST_MESSAGES.captchaExpiredDescription,
         });
+      } else {
+        toast({
+          tone: "error",
+          title: COMMENT_TOAST_MESSAGES.errorTitle,
+          description: COMMENT_TOAST_MESSAGES.errorDescription,
+        });
       }
       void refresh();
     },

@@ -4,12 +4,12 @@ import { ArrowLeft, CalendarDays, Clock, Newspaper } from "lucide-react";
 
 import { BLOG_FEATURED, BLOG_INDEX_LABELS } from "@/data/blog/index-page";
 import type { BlogPost } from "@/lib/blog";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 import { categoryHref, postHref } from "@/lib/routes";
 import { formatFaDate, toFaDigits } from "@/lib/utils";
 
 export function FeaturedPost({ post }: { post: BlogPost }) {
-  const cover = post.coverImage ?? post.categoryImage;
+  const cover = resolveCoverImage(post.coverImage ?? post.categoryImage);
   const date = post.date ?? post.createdAt;
 
   return (
@@ -18,7 +18,7 @@ export function FeaturedPost({ post }: { post: BlogPost }) {
         <div className="ref-featured-media">
           {cover ? (
             <Image
-              src={r2PublicUrl(cover)}
+              src={cover}
               alt={post.coverImageAlt || post.title}
               width={960}
               height={640}

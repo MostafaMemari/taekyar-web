@@ -37,6 +37,7 @@ interface TechniqueFormProps {
   currentId?: number;
   families: TechniqueFamilyOption[];
   initial: TechniqueInput;
+  initialCoverUrl?: string | null;
 }
 
 function lines(value: string): string[] {
@@ -50,7 +51,7 @@ function parts(line: string): string[] {
   return line.split("|").map((part) => part.trim());
 }
 
-export function TechniqueForm({ mode, currentId, families, initial }: TechniqueFormProps) {
+export function TechniqueForm({ mode, currentId, families, initial, initialCoverUrl }: TechniqueFormProps) {
   const [fields, setFields] = useState({
     name: initial.name,
     korean: initial.korean,
@@ -90,7 +91,7 @@ export function TechniqueForm({ mode, currentId, families, initial }: TechniqueF
   const [status, setStatus] = useState<TechniquePublishStatus>(initial.status);
   const [coverImage, setCoverImage] = useState<CoverImageValue>({
     key: initial.image ?? null,
-    url: initial.image ?? null,
+    url: initialCoverUrl ?? null,
     alt: initial.imageAlt ?? "",
   });
   const [fieldErrors, setFieldErrors] = useState<TechniqueFieldErrors>({});
@@ -102,7 +103,7 @@ export function TechniqueForm({ mode, currentId, families, initial }: TechniqueF
 
   function handleCoverChange(value: CoverImageValue) {
     setCoverImage(value);
-    setField("imageUrl", value.url ?? "");
+    setField("imageUrl", value.key ?? value.url ?? "");
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -165,10 +166,18 @@ export function TechniqueForm({ mode, currentId, families, initial }: TechniqueF
         input,
       );
       if (result.status === "error") {
-        setFieldErrors(result.fieldErrors ?? {});
-        if (result.message) {
-          toast({ tone: "error", title: TECHNIQUE_LABELS.saveError, description: result.message });
-        }
+        const errors = result.fieldErrors ?? {};
+        setFieldErrors(errors);
+        toast({
+          tone: "error",
+          title: TECHNIQUE_LABELS.saveError,
+          description: result.message ?? Object.values(errors).find(Boolean) ?? "فیلدهای مشخص شده را بررسی کنید.",
+        });
+        requestAnimationFrame(() => {
+          const invalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+          invalid?.scrollIntoView({ block: "center", behavior: "smooth" });
+          invalid?.focus({ preventScroll: true });
+        });
       }
     });
   }
@@ -308,7 +317,7 @@ export function TechniqueForm({ mode, currentId, families, initial }: TechniqueF
           />
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-bold">{TECHNIQUE_LABELS.sections.media}</CardTitle>
+              <CardTitle className="text-sm font-bold">نشانی عکس و ویدیو</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {textField("imageUrl", TECHNIQUE_LABELS.fields.imageUrl, {

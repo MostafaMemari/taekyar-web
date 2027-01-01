@@ -7,6 +7,7 @@ import { TECHNIQUE_LABELS } from "@/data/dashboard/ui";
 import type { TechniqueInput } from "@/lib/admin/types";
 import { prisma } from "@/lib/prisma";
 import { getTechniqueFamilyOptions } from "@/lib/techniques/families";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 
 export const dynamic = "force-dynamic";
 
@@ -101,6 +102,7 @@ getTechniqueFamilyOptions(),
           currentId={techniqueId}
           families={families}
           initial={initial}
+          initialCoverUrl={resolveCoverImage(initial.image)}
         />
       )}
     </div>

@@ -6,7 +6,7 @@ import { TAXONOMY_LABELS } from "@/data/dashboard/ui";
 import type { TaxonomyInput } from "@/lib/admin/types";
 import { buildCategoryTree, flattenCategoryTree } from "@/lib/blog/categories";
 import { prisma } from "@/lib/prisma";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 
 interface EditCategoryPageProps {
   params: Promise<{ id: string }>;
@@ -14,7 +14,8 @@ interface EditCategoryPageProps {
 
 export async function generateMetadata({ params }: EditCategoryPageProps) {
   const { id } = await params;
-  const category = await prisma.category.findUnique({ where: { id: Number(id) }, include: { seo: true } });
+  const numericId = Number(id);
+  const category = Number.isInteger(numericId) && numericId > 0 ? await prisma.category.findUnique({ where: { id: numericId }, include: { seo: true } }) : null;
   return {
     title: category
       ? `${TAXONOMY_LABELS.kinds.category.editTitle} — ${category.name}`
@@ -24,7 +25,9 @@ export async function generateMetadata({ params }: EditCategoryPageProps) {
 
 export default async function EditCategoryPage({ params }: EditCategoryPageProps) {
   const { id } = await params;
-  const category = await prisma.category.findUnique({ where: { id: Number(id) }, include: { seo: true } });
+  const numericId = Number(id);
+  if (!Number.isInteger(numericId) || numericId <= 0) notFound();
+  const category = await prisma.category.findUnique({ where: { id: numericId }, include: { seo: true } });
   if (!category) notFound();
 
   const categories = await prisma.category.findMany({
@@ -65,7 +68,7 @@ export default async function EditCategoryPage({ params }: EditCategoryPageProps
           kind="category"
           mode="edit"
           initial={initial}
-          initialImageUrl={category.image ? r2PublicUrl(category.image) : null}
+          initialImageUrl={category.image ? resolveCoverImage(category.image) : null}
           currentId={category.id}
           parentOptions={parentOptions}
         />

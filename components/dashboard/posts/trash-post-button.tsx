@@ -22,6 +22,7 @@ export function TrashPostButton({ slug }: { slug: string }) {
         } else {
           toast({ tone: "error", title: POSTS_TABLE_LABELS.deleteError });
         }
+        return result.ok;
       }}
       trigger={
         <RowActionButton

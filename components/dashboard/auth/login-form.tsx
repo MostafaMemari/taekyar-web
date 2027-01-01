@@ -9,9 +9,9 @@ import { CommentCaptcha } from "@/components/blog/comments/comment-captcha";
 import { useCommentCaptcha } from "@/components/blog/comments/hooks/use-comment-captcha";
 import { LOGIN_LABELS } from "@/data/dashboard/ui";
 import { login } from "@/lib/admin-actions";
-import { toast } from "@/hooks/use-toast";
+import Link from "next/link";
 
-export function LoginForm() {
+export function LoginForm({ nextPath }: { nextPath?: string }) {
   const [state, formAction, isPending] = useActionState(login, {});
   const captcha = useCommentCaptcha();
 
@@ -28,15 +28,16 @@ export function LoginForm() {
     if (state.error) refreshCaptcha();
   }, [state, refreshCaptcha]);
 
-  const loginFailed = Boolean(state.error) && !captchaError;
-  useEffect(() => {
-    if (loginFailed) {
-      toast({ tone: "error", title: "ورود ناموفق", description: LOGIN_LABELS.invalid });
-    }
-  }, [loginFailed]);
+  const loginFailed = state.error === "invalid";
 
   return (
     <form action={formAction} noValidate className="mt-6 space-y-4">
+      {nextPath ? <input type="hidden" name="next" value={nextPath} /> : null}
+      {loginFailed ? (
+        <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-[13px] font-bold leading-6 text-destructive">
+          {LOGIN_LABELS.invalid}
+        </p>
+      ) : null}
       <div className="space-y-1.5">
         <Label htmlFor="login-username" className="font-sans text-[13px] font-bold text-card-foreground">
           {LOGIN_LABELS.username}
@@ -49,7 +50,7 @@ export function LoginForm() {
           autoComplete="username"
           required
           placeholder={LOGIN_LABELS.usernamePlaceholder}
-          className="h-11 rounded-xl bg-card font-sans text-sm text-card-foreground placeholder:text-muted-foreground"
+          className="h-11 rounded-xl bg-card font-sans text-base text-card-foreground placeholder:text-muted-foreground"
           aria-invalid={state.error === "invalid"}
         />
       </div>
@@ -93,7 +94,11 @@ export function LoginForm() {
       </Button>
 
       <p className="text-center font-sans text-[11px] leading-5 text-muted-foreground">
-        دسترسی فقط برای مدیران تک یار — در صورت فراموشی گذرواژه با پشتیبانی تماس بگیرید.
+        دسترسی فقط برای مدیران تک یار است. در صورت فراموشی گذرواژه از{" "}
+        <Link href="/contact" className="font-bold text-primary underline-offset-4 hover:underline">
+          صفحه تماس
+        </Link>{" "}
+        کمک بگیرید.
       </p>
     </form>
   );

@@ -11,9 +11,9 @@ export interface MenuLinkTargets {
 export async function getMenuItemTargets(): Promise<MenuLinkTargets> {
   try {
     const [pages, posts, categories, tags] = await Promise.all([
-      prisma.page.findMany({ orderBy: { title: "asc" }, select: { id: true, title: true, status: true } }),
+      prisma.page.findMany({ where: { status: "PUBLISHED" }, orderBy: { title: "asc" }, select: { id: true, title: true, status: true } }),
       prisma.post.findMany({
-        where: { deletedAt: null },
+        where: { deletedAt: null, status: "PUBLISHED" },
         orderBy: { title: "asc" },
         select: { id: true, title: true, status: true },
       }),

@@ -1,6 +1,6 @@
 export const LOGIN_LABELS = {
   title: "ورود به پیشخوان",
-  description: "برای مدیریت وبلاگ و دیدگاه‌ها وارد حساب مدیریت شوید.",
+  description: "برای مدیریت فن ها، مجله، دیدگاه ها، رسانه و تنظیمات تک یار وارد حساب مدیریت شوید.",
   username: "نام کاربری",
   usernamePlaceholder: "نام کاربری مدیر",
   password: "گذرواژه",

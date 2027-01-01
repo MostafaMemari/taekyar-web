@@ -2,7 +2,7 @@ import type { PrismaClient } from "@prisma/client";
 
 import { SEED_ARTICLES, type SeedArticle } from "./seed-data/articles.ts";
 
-const ARTICLE_SEED_VERSION = 1;
+const ARTICLE_SEED_VERSION = 2;
 const VERSION_PATTERN = /(?:^|,)taekyar-article-seed-v(\d+)(?=,|$)/;
 
 const ARTICLE_SLUG = "dollyo-chagi-complete-guide";
@@ -48,9 +48,11 @@ const LEGACY_ARTICLE = {
   excerpt: "دولیو چاگی را اصولی یاد بگیرید: اجرای گام به گام، چرخش لگن، چهار اشتباه رایج، تمرین اصلاحی و برنامه چهار هفته ای برای سرعت و دقت بیشتر.",
   content: ARTICLE_CONTENT,
   readTimeMinutes: 6,
+  coverImage: "space:1",
+  coverImageAlt: "دو تکواندوکار در مسابقه و اجرای ضربه پا به حریف",
   categories: [
-    { name: "تکنیک‌ها", slug: "techniques", path: "techniques", description: "آموزش گام به گام فن‌های تکواندو، اشتباه‌های رایج و تمرین‌های اصلاحی." },
-    { name: "چاگی", slug: "chagi", path: "techniques/chagi", parentName: "تکنیک‌ها", description: "آموزش ضربات پا در تکواندو؛ از اجرای فنی تا ترکیب‌های کاربردی." },
+    { name: "تکنیک ها", slug: "techniques", path: "techniques", description: "آموزش گام به گام فن های تکواندو، اشتباه های رایج و تمرین های اصلاحی." },
+    { name: "چاگی", slug: "chagi", path: "techniques/chagi", parentName: "تکنیک ها", description: "آموزش ضربات پا در تکواندو؛ از اجرای فنی تا ترکیب‌های کاربردی." },
   ],
   tags: ["دولیو چاگی", "آموزش تکواندو"],
   seoTitle: "آموزش دولیو چاگی | اجرای درست و برنامه تمرین تک یار",
@@ -123,18 +125,26 @@ async function ensureTags(prisma: PrismaClient, article: SeedArticle) {
 async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
   const existing = await prisma.post.findUnique({
     where: { slug: article.slug },
-    select: { id: true, slug: true, title: true, excerpt: true, content: true, seo: { select: { robotsTags: true } } },
+    select: { id: true, slug: true, title: true, excerpt: true, content: true, coverImage: true, coverImageAlt: true, seo: { select: { robotsTags: true } } },
   });
   if (existing) {
     const version = seededVersion(existing.seo?.robotsTags);
     if (version === null || version >= ARTICLE_SEED_VERSION) {
+      const data: { title?: string; excerpt?: string | null; content?: string; coverImage?: string; coverImageAlt?: string } = {};
       if (typeof existing.content === "string") {
         const title = cleanText(existing.title);
         const excerpt = existing.excerpt ? cleanText(existing.excerpt) : null;
         const content = cleanText(existing.content);
-        if (title !== existing.title || excerpt !== existing.excerpt || content !== existing.content) {
-          await prisma.post.update({ where: { id: existing.id }, data: { title, excerpt, content } });
-        }
+        if (title !== existing.title) data.title = title;
+        if (excerpt !== existing.excerpt) data.excerpt = excerpt;
+        if (content !== existing.content) data.content = content;
+      }
+      if (!existing.coverImage) {
+        data.coverImage = article.coverImage;
+        if (!existing.coverImageAlt) data.coverImageAlt = article.coverImageAlt;
+      }
+      if (Object.keys(data).length > 0) {
+        await prisma.post.update({ where: { id: existing.id }, data });
       }
       return { id: existing.id, slug: existing.slug };
     }
@@ -147,6 +157,8 @@ async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
     excerpt: cleanText(article.excerpt),
     content: cleanText(article.content),
     readTimeMinutes: article.readTimeMinutes,
+    coverImage: existing?.coverImage ?? article.coverImage,
+    coverImageAlt: existing?.coverImageAlt ?? article.coverImageAlt,
     status: "PUBLISHED" as const,
     deletedAt: null,
   };
@@ -181,7 +193,40 @@ async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
   return post;
 }
 
+async function mergeTechniqueCategories(prisma: PrismaClient) {
+  const variants = await prisma.category.findMany({
+    where: { OR: [{ slug: "techniques" }, { path: "techniques" }, { name: { in: ["تکنیک ها", "تکنیکها", "تکنیک‌ها"] } }] },
+    include: { posts: { select: { id: true } }, children: { select: { id: true } }, seo: { select: { id: true } }, menuItems: { select: { id: true } } },
+    orderBy: { id: "asc" },
+  });
+  if (variants.length === 0) return;
+  const canonical = variants.find((category) => category.slug === "techniques" && category.path === "techniques") ?? variants[0];
+  for (const duplicate of variants) {
+    if (duplicate.id === canonical.id) continue;
+    for (const post of duplicate.posts) {
+      await prisma.post.update({ where: { id: post.id }, data: { categories: { connect: { id: canonical.id }, disconnect: { id: duplicate.id } } } });
+    }
+    if (duplicate.children.length > 0) {
+      await prisma.category.updateMany({ where: { parentId: duplicate.id }, data: { parentId: canonical.id } });
+    }
+    if (duplicate.menuItems.length > 0) {
+      await prisma.menuItem.updateMany({ where: { categoryId: duplicate.id }, data: { categoryId: canonical.id } });
+    }
+    if (duplicate.seo && !canonical.seo) {
+      await prisma.seoMetadata.update({ where: { id: duplicate.seo.id }, data: { categoryId: canonical.id } });
+    } else if (duplicate.seo) {
+      await prisma.seoMetadata.delete({ where: { id: duplicate.seo.id } });
+    }
+    await prisma.category.delete({ where: { id: duplicate.id } });
+  }
+  await prisma.category.update({
+    where: { id: canonical.id },
+    data: { name: "تکنیک ها", slug: "techniques", path: "techniques", parentId: null },
+  });
+}
+
 export async function seedReferenceArticles(prisma: PrismaClient) {
+  await mergeTechniqueCategories(prisma);
   const seeded = [];
   for (const article of [LEGACY_ARTICLE, ...SEED_ARTICLES]) {
     seeded.push(await seedArticle(prisma, article));

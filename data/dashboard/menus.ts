@@ -6,7 +6,7 @@ export const MENUS_LABELS = {
     HEADER_DESKTOP: "سربرگ — دسکتاپ",
     HEADER_MOBILE: "سربرگ — موبایل",
     FOOTER_QUICK: "پاورقی — دسترسی سریع",
-    FOOTER_BLOG: "پاورقی — موضوعات وبلاگ",
+    FOOTER_BLOG: "پاورقی — موضوعات مجله",
   },
   addItem: "افزودن آیتم",
   editItem: "ویرایش آیتم منو",
@@ -40,6 +40,8 @@ export const MENUS_LABELS = {
   targetRequired: "مقصد پیوند را انتخاب کنید یا نشانی را وارد کنید.",
   maxDepth: "حداکثر دو سطح مجاز است.",
   maxDepthHint: "زیرمجموعه فقط برای آیتم‌های سطح اول ساخته می‌شود.",
-  moveUpError: "امکان جابه‌جایی نیست.",
+  moveUpError: "امکان انتقال به بالا نیست.",
+  moveDownError: "امکان انتقال به پایین نیست.",
+  targetEmpty: "برای این نوع پیوند هنوز مقصدی وجود ندارد؛ اول برگه، مقاله، دسته یا برچسب بسازید یا پیوند دلخواه انتخاب کنید.",
   loadError: "بارگذاری مقاصد انجام نشد.",
 } as const;

@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <SpaceShell appDownloadUrl="https://taekyar-web.vercel.app">
+    <SpaceShell appDownloadUrl="">
       <main>
         <Section>
           <NotFoundContent />

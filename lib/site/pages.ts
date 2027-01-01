@@ -49,8 +49,8 @@ export const getPublishedPageBySlug = cache(async (slug: string): Promise<PageWi
     });
     if (!page || page.status !== "PUBLISHED") return null;
     return { ...toPageData(page), content: parsePostHtml(page.content) };
-  } catch {
-    return null;
+  } catch (error) {
+    throw error;
   }
 });
 

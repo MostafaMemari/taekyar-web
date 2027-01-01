@@ -78,7 +78,7 @@ export function EditorToolbar({ editor, imagePicker }: ToolbarProps) {
   }
 
   return (
-    <div className="sticky top-0 z-20 flex flex-wrap items-center gap-0.5 rounded-t-2xl border-b border-border/60 bg-muted/60 p-1.5 backdrop-blur">
+    <div className="sticky top-[60px] z-20 flex flex-wrap items-center gap-0.5 rounded-t-2xl border-b border-border/60 bg-muted/60 p-1.5 backdrop-blur">
       <ToolbarButton label={POST_FORM_LABELS.bold} active={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()}>
         <Bold className="size-4" aria-hidden="true" />
       </ToolbarButton>
@@ -133,14 +133,14 @@ export function EditorToolbar({ editor, imagePicker }: ToolbarProps) {
           <Link2 className="size-4" aria-hidden="true" />
         </ToolbarButton>
         {linkOpen ? (
-          <div className="absolute top-9 start-0 z-30 flex items-center gap-1.5 rounded-xl border border-border/70 bg-card p-2 shadow-xl">
+          <div className="absolute top-9 start-0 z-30 flex max-w-[calc(100vw-3rem)] flex-wrap items-center gap-1.5 rounded-xl border border-border/70 bg-card p-2 shadow-xl">
             <input
               ref={linkInputRef}
               dir="ltr"
               autoFocus
               placeholder="https://…"
               defaultValue={(editor.getAttributes("link").href as string | undefined) ?? ""}
-              className="h-8 w-44 rounded-lg border border-border bg-background px-2 text-xs outline-none focus:ring-2 focus:ring-ring/40"
+              className="h-9 w-44 max-w-full rounded-lg border border-border bg-background px-2 text-xs outline-none focus:ring-2 focus:ring-ring/40"
               onKeyDown={(event) => {
                 if (event.key === "Enter") {
                   event.preventDefault();

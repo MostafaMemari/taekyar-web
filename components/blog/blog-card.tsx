@@ -4,7 +4,7 @@ import { ArrowLeft, Newspaper } from "lucide-react";
 
 import { BLOG_INDEX_LABELS } from "@/data/blog/index-page";
 import type { BlogPost } from "@/lib/blog";
-import { r2PublicUrl } from "@/lib/media/r2-url";
+import { resolveCoverImage } from "@/lib/media/cover-image";
 import { categoryHref, postHref } from "@/lib/routes";
 import { formatFaDate, toFaDigits } from "@/lib/utils";
 
@@ -14,14 +14,14 @@ interface BlogCardProps {
 }
 
 export function BlogCard({ post, titleAs: Title = "h3" }: BlogCardProps) {
-  const cover = post.coverImage ?? post.categoryImage;
+  const cover = resolveCoverImage(post.coverImage ?? post.categoryImage);
   const date = post.date ?? post.createdAt;
 
   return (
     <article className="article ref-article-card ref-card-hover relative h-full">
       {cover ? (
         <Image
-          src={r2PublicUrl(cover)}
+          src={cover}
           alt={post.coverImageAlt || post.title}
           width={800}
           height={475}

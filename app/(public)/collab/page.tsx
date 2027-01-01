@@ -104,7 +104,7 @@ export default function CollabPage() {
           title="پیشنهادت را برای ما بفرست"
           description="در پیامت مشخص کن مربی، باشگاه یا برند هستی و همکاری مورد نظرت چیست تا پیشنهاد درست تر بررسی شود."
           actionLabel="ارسال پیشنهاد همکاری"
-          actionHref="/contact"
+          actionHref="/contact?subject=همکاری"
         />
       </div>
     </>

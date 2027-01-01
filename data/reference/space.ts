@@ -2,26 +2,26 @@ export const SPACE_TECHNIQUES = [
   { name: "دولیو چاگی", kr: "돌려차기", fam: "چاگی", href: "/techniques/chagi/dollyo-chagi" },
   { name: "آپ چاگی", kr: "앞차기", fam: "چاگی", href: "/techniques/chagi/ap-chagi" },
   { name: "یوپ چاگی", kr: "옆차기", fam: "چاگی", href: "/techniques/chagi/yeop-chagi" },
-  { name: "تیو دولیو چاگی", kr: "뛰어 돌려차기", fam: "چاگی", href: "/techniques/chagi/twit-dollyo-chagi" },
+  { name: "تویتو دولیو چاگی", kr: "뛰어 돌려차기", fam: "چاگی", href: "/techniques/chagi/twit-dollyo-chagi" },
   { name: "باندال چاگی", kr: "반달차기", fam: "چاگی", href: "/techniques/chagi/bandal-chagi" },
-  { name: "آره ماکی", kr: "아래막기", fam: "ماکی", href: "/techniques/maki/arae-maki" },
+  { name: "آرائه ماکی", kr: "아래막기", fam: "ماکی", href: "/techniques/maki/arae-maki" },
   { name: "مومتونگ ماکی", kr: "몸통막기", fam: "ماکی", href: null },
-  { name: "اولگول ماکی", kr: "얼굴막기", fam: "ماکی", href: "/techniques/maki/eolgul-maki" },
+  { name: "آپ گولوی ماکی", kr: "얼굴막기", fam: "ماکی", href: "/techniques/maki/eolgul-maki" },
   { name: "مومتونگ جیروگی", kr: "몸통지르기", fam: "جیروگی", href: null },
-  { name: "آپ کوبی", kr: "앞굽이", fam: "ایستادن", href: "/techniques/seogi/ap-kubi-seogi" },
-  { name: "دویت کوبی", kr: "뒷굽이", fam: "ایستادن", href: "/techniques/seogi/dwit-kubi-seogi" },
+  { name: "آپ کوبی سوگی", kr: "앞굽이", fam: "ایستادن", href: "/techniques/seogi/ap-kubi-seogi" },
+  { name: "تویت کوبی سوگی", kr: "뒷굽이", fam: "ایستادن", href: "/techniques/seogi/dwit-kubi-seogi" },
   { name: "پومسه تگوک ۱", kr: "태극 1장", fam: "پومسه", href: "/techniques/poomsae/taegeuk-il-jang" },
   { name: "پومسه تگوک ۵", kr: "태극 5장", fam: "پومسه", href: "/techniques/poomsae/taegeuk-oh-jang" },
   { name: "پومسه کوریو", kr: "고려", fam: "پومسه", href: "/techniques/poomsae/koryo" },
 ] as const;
 
 export const SPACE_BELTS = [
-  { name: "سفید", color: "#ffffff", poomsae: "بدون پومسه", desc: "شروع راه؛ ایستادن های پایه، آپ چاگی، دفاع پایین و آداب دوجانگ. هدف این مرحله تعادل و نظم است.", tags: ["آپ چاگی", "آره ماکی", "آپ سوگی"] },
-  { name: "زرد", color: "#f5c518", poomsae: "تگوک ۱ و ۲", desc: "اولین پومسه ها و دولیو چاگی وارد برنامه می شود؛ ضربه ها شکل می گیرند و کیوروگی سبک شروع می شود.", tags: ["دولیو چاگی", "تگوک ۱", "مومتونگ جیروگی"] },
-  { name: "سبز", color: "#1d9e57", poomsae: "تگوک ۳ و ۴", desc: "ترکیب های دوضربه ای، یوپ چاگی و دفاع های میانی؛ سرعت و دقت هم زمان مهم می شوند.", tags: ["یوپ چاگی", "تگوک ۳", "ترکیب چاگی"] },
-  { name: "آبی", color: "#1565d8", poomsae: "تگوک ۵ و ۶", desc: "ضربه های پرشی و چرخشی، ضدحمله و تاکتیک کیوروگی؛ بدن برای مسابقه ساخته می شود.", tags: ["تیو دولیو چاگی", "تگوک ۵", "ضدحمله"] },
-  { name: "قرمز", color: "#cd2e3a", poomsae: "تگوک ۷ و ۸", desc: "آمادگی دان؛ فرم های پیچیده، شکستن تخته و مبارزه کامل. کنترل و شخصیت ورزشی در این مرحله ساخته می شود.", tags: ["تگوک ۸", "کیوکپا", "کیوروگی کامل"] },
-  { name: "مشکی", color: "#101114", poomsae: "کوریو و بالاتر", desc: "آغاز واقعی یادگیری؛ پومسه های دان، داوری، مربیگری و عمق تکنیک. دان یک تازه اول راه است.", tags: ["کوریو", "کومگانگ", "مربیگری"] },
+  { name: "سفید", color: "#ffffff", poomsae: "بدون پومسه", desc: "شروع راه؛ ایستادن های پایه، مشت مستقیم و آداب دوجانگ. هدف این مرحله تعادل و نظم است.", tags: ["آپ جموکی", "موآ سوگی", "نارانهی سوگی"] },
+  { name: "زرد", color: "#f5c518", poomsae: "تگوک ۱", desc: "اولین پومسه وارد برنامه می شود؛ آپ چاگی و دفاع پایین شکل می گیرند و کیوروگی سبک شروع می شود.", tags: ["آپ چاگی", "آرائه ماکی", "تگوک ۱"] },
+  { name: "سبز", color: "#1d9e57", poomsae: "تگوک ۲", desc: "دولیو چاگی و ترکیب های دوضربه ای؛ سرعت و دقت هم زمان مهم می شوند.", tags: ["دولیو چاگی", "تگوک ۲", "تویت کوبی سوگی"] },
+  { name: "آبی", color: "#1565d8", poomsae: "تگوک ۳", desc: "یوپ چاگی، ضربات لبه دست و ضدحمله؛ بدن برای مسابقه ساخته می شود.", tags: ["یوپ چاگی", "تگوک ۳", "هانسونال ماکی"] },
+  { name: "قرمز", color: "#cd2e3a", poomsae: "تگوک ۴ و ۵", desc: "آمادگی دان؛ فرم های پیچیده تر، کنترل فاصله و مبارزه کامل. شخصیت ورزشی در این مرحله ساخته می شود.", tags: ["تگوک ۴", "تگوک ۵", "کیوروگی کامل"] },
+  { name: "مشکی", color: "#101114", poomsae: "تگوک ۶ تا ۸ و کوریو", desc: "آغاز واقعی یادگیری؛ پایان تگوک ها، پومسه های دان، داوری و مربیگری. دان یک تازه اول راه است.", tags: ["تگوک ۸", "کوریو", "کومگانگ"] },
 ] as const;
 
 export const SPACE_PHASES = [
