@@ -2320,4 +2320,1229 @@ export const POOMSAE_TAEGEUK_CONTENT: Record<string, TechniqueContentEntry> = {
       "movementsSource": "بانده یعنی تکنیک دست موافق پای جلو و بارو یعنی تکنیک دست مخالف پای جلو. معنای نماد فرم بر پایه توضیح رسمی کوکی وون درباره پومسه های تگوک نوشته شده و دقت حرکت های پایه و ارائه اجرا با معیارهای قوانین مسابقات پومسه ورلد تکواندو سنجیده می شود. در این فرم هان سون نال الگول پیتورو ماکی، الگول دولیو چاگی، اولگول پاکات ماکی، آره هچو ماکی، ناران هی سوگی و باتانگ سون مومتونگ آن ماکی فن های تازه هستند."
     }
   },
+  "taegeuk-chil-jang": {
+  "item": {
+    "name": "تگوک چیل جانگ",
+    "korean": "태극 7장",
+    "latin": "Taegeuk Chil Jang",
+    "belt": "قرمز",
+    "level": "پیشرفته",
+    "uses": [
+      "پومسه",
+      "آزمون پوم یک و دان یک"
+    ],
+    "hint": "فرم هفت کمربند قرمز با نماد GAN یعنی کوه؛ بوم سوگی، کاوی ماکی و موروپ چیگی در آن تازه است."
+  },
+  "detail": {
+    "summary": "آموزش تگوک چیل جانگ، فرم هفت تکواندو و پومسه کمربند قرمز، با ۲۵ حرکت اجرا می شود. نماد این فرم GAN و معنای آن کوه است؛ کوه ثابت و استوار می ماند و اجرا نیز باید در ایستادن های کوتاه و پایان فرم محکم و بدون تردید باشد. بوم سوگی، بوجوموک، کاوی ماکی، پاکات پال موک مومتونگ هیچو ماکی، موروپ چیگی، دو جوموک مومتونگ جچو جیروگی، اوتگورو آره ماکی، پیوجوک چاگی و جوجوم سوگی از فن های تازه این فرم هستند. جدول حرکت های تگوک چیل جانگ در ادامه به ترتیب آمده و نام هر فن به صفحه آموزش همان فن وصل است.",
+    "phases": [
+      {
+        "title": "۱. آماده سازی",
+        "subtitle": "نگاه و جای بدن",
+        "description": "پیش از اجرای تگوک چیل جانگ نگاه را روی جهت فن نگه دار و بدن را بدون تاب اضافه آماده کن."
+      },
+      {
+        "title": "۲. مسیر فن",
+        "subtitle": "حرکت کوتاه و روشن",
+        "description": "تگوک چیل جانگ را در مسیر درست و با چرخش کوتاه کمر اجرا کن تا دست و پا همزمان به پایان برسند."
+      },
+      {
+        "title": "۳. پایان ثابت",
+        "subtitle": "تعادل و کنترل",
+        "description": "پایان فن را ثابت نگه دار، شانه ها را پایین بیاور و دست مخالف را در جای درست جمع کن."
+      },
+      {
+        "title": "۴. وصل به فرم",
+        "subtitle": "تگوک پال جانگ",
+        "description": "بخش مربوط در تگوک پال جانگ را تمرین کن و بعد یک اجرای کامل فرم بزن."
+      }
+    ],
+    "steps": [
+      {
+        "title": "ایستادن را بساز",
+        "description": "ایستادن خواسته شده در فرم را بساز و نگاه را روی جهت فن نگه دار."
+      },
+      {
+        "title": "مسیر را آهسته برو",
+        "description": "تگوک چیل جانگ را اول بدون قدرت و با مسیر کامل اجرا کن تا جای دست و پا روشن شود."
+      },
+      {
+        "title": "دست و پا را همزمان تمام کن",
+        "description": "فرود پا و رسیدن دست به جای نهایی باید همزمان باشد."
+      },
+      {
+        "title": "دو سمت را برابر کن",
+        "description": "همان حرکت را در سمت مخالف با همان طول قدم و ارتفاع دست اجرا کن."
+      },
+      {
+        "title": "به فرم وصل کن",
+        "description": "بخش مربوط در تگوک پال جانگ را کامل تمرین کن و بعد یک اجرای کامل فرم بزن."
+      }
+    ],
+    "coachPoints": [
+      "نگاه پیش از چرخش بدن به جهت تازه برسد.",
+      "پایان فن تمیز و ثابت باشد و بدن بعد از آن تاب نخورد.",
+      "دست مخالف به کنار کمر جمع شود و آویزان نماند.",
+      "طول قدم و ارتفاع دست در دو سمت برابر باشد.",
+      "قدرت از نشستن درست در ایستادن و چرخش کوتاه کمر بیاید."
+    ],
+    "mistakes": [
+      {
+        "title": "عجله در مسیر فن",
+        "description": "فن پیش از کامل شدن مسیر تمام می شود و پایان آن خوانا نیست.",
+        "fix": "مسیر را آهسته و با شمارش تمرین کن و بعد سرعت را بالا ببر."
+      },
+      {
+        "title": "تاب خوردن بدن",
+        "description": "بعد از پایان فن بدن تاب می خورد و تعادل ایستادن از دست می رود.",
+        "fix": "پایان فن را دو ثانیه ثابت نگه دار و نگاه را روی هدف بگذار."
+      },
+      {
+        "title": "دست مخالف رها",
+        "description": "دست مخالف آویزان می ماند و قدرت چرخش کمر کم می شود.",
+        "fix": "دست مخالف را همزمان با فن به کنار کمر جمع کن."
+      },
+      {
+        "title": "دو سمت نابرابر",
+        "description": "طول قدم یا ارتفاع دست در دو سمت یکی نیست.",
+        "fix": "هر دو سمت را رو به روی آینه با شمارش برابر تمرین کن."
+      }
+    ],
+    "dose": [
+      {
+        "level": "یادگیری",
+        "prescription": "۳ ست ۸ تکرار آهسته برای هر سمت، با استراحت ۶۰ ثانیه"
+      },
+      {
+        "level": "تثبیت",
+        "prescription": "۴ ست ۱۰ تکرار با ریتم فرم، با استراحت ۴۵ تا ۶۰ ثانیه"
+      },
+      {
+        "level": "آمادگی آزمون",
+        "prescription": "۵ اجرای بخش مربوط در فرم با شروع و پایان رسمی"
+      }
+    ],
+    "doseMetrics": [
+      {
+        "value": "۲۵ حرکت",
+        "label": "حرکت های فرم"
+      },
+      {
+        "value": "۵ اجرا",
+        "label": "اجرای کامل در نوبت تثبیت"
+      },
+      {
+        "value": "۹ ماه",
+        "label": "زمان آبی تا پوم و دان یک"
+      }
+    ],
+    "doseNote": "برای رفتن از کمربند قرمز به پوم یک یا دان یک باید نه ماه کامل از گرفتن کمربند آبی گذشته باشد. هنرجو زیر پانزده سال پوم یک می گیرد و بالای پانزده سال با شرکت در آزمون فدراسیون دان یک می گیرد.",
+    "combinations": [
+      [
+        "تگوک چیل جانگ",
+        "تگوک پال جانگ"
+      ],
+      [
+        "تگوک پال جانگ",
+        "تگوک چیل جانگ"
+      ]
+    ],
+    "combinationsNote": "فن را جدا تمرین کن و بعد در همان بخش فرم با ریتم کامل اجرا کن.",
+    "mastery": [
+      "جای تگوک چیل جانگ در تگوک پال جانگ را بدون مکث پیدا می کنم.",
+      "پایان فن در هر دو سمت ثابت و هم ارتفاع است.",
+      "دست و پا همزمان به پایان می رسند.",
+      "در اجرای کامل فرم تعادل ایستادن حفظ می شود."
+    ],
+    "related": [
+      {
+        "name": "تگوک پال جانگ",
+        "korean": "태극 8장",
+        "subtitle": "فرم کمربند قرمز",
+        "href": "/techniques/poomsae/taegeuk-pal-jang"
+      }
+    ],
+    "movements": [
+      {
+        "count": "۱",
+        "title": "حالت دست: اورن باتانگ سون مومتونگ آن ماکی",
+        "stance": "حالت پا: ون بوم سوگی",
+        "links": [
+          {
+            "label": "باتانگ سون مومتونگ آن ماکی",
+            "href": "/techniques/maki/batangson-momtong-maki"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/seogi/beom-seogi"
+        ]
+      },
+      {
+        "count": "۲",
+        "title": "حالت دست: ون مومتونگ آن ماکی",
+        "stance": "حالت پا: اورن آپ چاگی و ون بوم سوگی",
+        "links": [
+          {
+            "label": "مومتونگ آن ماکی",
+            "href": "/techniques/maki/momtong-an-maki"
+          },
+          {
+            "label": "آپ چاگی",
+            "href": "/techniques/chagi/ap-chagi"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۳",
+        "title": "حالت دست: ون باتانگ سون مومتونگ آن ماکی",
+        "stance": "حالت پا: اورن بوم سوگی",
+        "links": [
+          {
+            "label": "باتانگ سون مومتونگ آن ماکی",
+            "href": "/techniques/maki/batangson-momtong-maki"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۴",
+        "title": "حالت دست: اورن مومتونگ آن ماکی",
+        "stance": "حالت پا: ون آپ چاگی و اورن بوم سوگی",
+        "links": [
+          {
+            "label": "مومتونگ آن ماکی",
+            "href": "/techniques/maki/momtong-an-maki"
+          },
+          {
+            "label": "آپ چاگی",
+            "href": "/techniques/chagi/ap-chagi"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۵",
+        "title": "حالت دست: ون سون نال آره ماکی",
+        "stance": "حالت پا: ون دیت کوبی سوگی",
+        "links": [
+          {
+            "label": "سون نال آره ماکی",
+            "href": "/techniques/maki/sonnal-arae-maki"
+          },
+          {
+            "label": "دیت کوبی سوگی",
+            "href": "/techniques/seogi/dwit-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/sonnal-arae-maki"
+        ]
+      },
+      {
+        "count": "۶",
+        "title": "حالت دست: اورن سون نال آره ماکی",
+        "stance": "حالت پا: اورن دیت کوبی سوگی",
+        "links": [
+          {
+            "label": "سون نال آره ماکی",
+            "href": "/techniques/maki/sonnal-arae-maki"
+          },
+          {
+            "label": "دیت کوبی سوگی",
+            "href": "/techniques/seogi/dwit-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۷",
+        "title": "حالت دست: اورن گودورو باتانگ سون ماکی",
+        "stance": "حالت پا: ون بوم سوگی",
+        "links": [
+          {
+            "label": "گودورو باتانگ سون ماکی",
+            "href": "/techniques/maki/geodeureo-batangson-maki"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/geodeureo-batangson-maki"
+        ]
+      },
+      {
+        "count": "۸",
+        "title": "حالت دست: اورن دونگ جوموک آپ چیگی",
+        "stance": "حالت پا: ون بوم سوگی",
+        "links": [
+          {
+            "label": "دونگ جوموک آپ چیگی",
+            "href": "/techniques/jirugi/deungjumeok-ap-chigi"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۹",
+        "title": "حالت دست: ون گودورو باتانگ سون ماکی",
+        "stance": "حالت پا: اورن بوم سوگی",
+        "links": [
+          {
+            "label": "گودورو باتانگ سون ماکی",
+            "href": "/techniques/maki/geodeureo-batangson-maki"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۰",
+        "title": "حالت دست: ون دونگ جوموک آپ چیگی",
+        "stance": "حالت پا: اورن بوم سوگی",
+        "links": [
+          {
+            "label": "دونگ جوموک آپ چیگی",
+            "href": "/techniques/jirugi/deungjumeok-ap-chigi"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۱",
+        "title": "حالت دست: بوجوموک",
+        "stance": "حالت پا: موا سوگی",
+        "links": [
+          {
+            "label": "بوجوموک",
+            "href": "/techniques/jirugi/bojumeok"
+          },
+          {
+            "label": "موا سوگی",
+            "href": "/techniques/seogi/moa-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/jirugi/bojumeok",
+          "/techniques/seogi/moa-seogi"
+        ]
+      },
+      {
+        "count": "۱۲",
+        "title": "حالت دست: ون کاوی ماکی",
+        "stance": "حالت پا: ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "کاوی ماکی",
+            "href": "/techniques/maki/gawi-maki"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/gawi-maki"
+        ]
+      },
+      {
+        "count": "۱۳",
+        "title": "حالت دست: اورن کاوی ماکی",
+        "stance": "حالت پا: اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "کاوی ماکی",
+            "href": "/techniques/maki/gawi-maki"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۴",
+        "title": "حالت دست: ون پاکات پال موک مومتونگ هیچو ماکی",
+        "stance": "حالت پا: ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "پاکات پال موک مومتونگ هیچو ماکی",
+            "href": "/techniques/maki/momtong-hecheo-maki"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/momtong-hecheo-maki"
+        ]
+      },
+      {
+        "count": "۱۵",
+        "title": "حالت دست: دو جوموک مومتونگ جچو جیروگی",
+        "stance": "حالت پا: اورن موروپ چیگی و دیت کوآ سوگی",
+        "links": [
+          {
+            "label": "دو جوموک مومتونگ جچو جیروگی",
+            "href": "/techniques/jirugi/dujumeok-jeochyeo-jirugi"
+          },
+          {
+            "label": "موروپ چیگی",
+            "href": "/techniques/jirugi/mureup-chigi"
+          },
+          {
+            "label": "دیت کوآ سوگی",
+            "href": "/techniques/seogi/dwikkoa-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/jirugi/mureup-chigi",
+          "/techniques/jirugi/dujumeok-jeochyeo-jirugi"
+        ]
+      },
+      {
+        "count": "۱۶",
+        "title": "حالت دست: اورن اوتگورو آره ماکی",
+        "stance": "حالت پا: اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "اوتگورو آره ماکی",
+            "href": "/techniques/maki/arae-otgeoreo-maki"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/arae-otgeoreo-maki"
+        ]
+      },
+      {
+        "count": "۱۷",
+        "title": "حالت دست: اورن پاکات پال موک مومتونگ هیچو ماکی",
+        "stance": "حالت پا: اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "پاکات پال موک مومتونگ هیچو ماکی",
+            "href": "/techniques/maki/momtong-hecheo-maki"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۸",
+        "title": "حالت دست: دو جوموک مومتونگ جچو جیروگی",
+        "stance": "حالت پا: ون موروپ چیگی و دیت کوآ سوگی",
+        "links": [
+          {
+            "label": "دو جوموک مومتونگ جچو جیروگی",
+            "href": "/techniques/jirugi/dujumeok-jeochyeo-jirugi"
+          },
+          {
+            "label": "موروپ چیگی",
+            "href": "/techniques/jirugi/mureup-chigi"
+          },
+          {
+            "label": "دیت کوآ سوگی",
+            "href": "/techniques/seogi/dwikkoa-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۹",
+        "title": "حالت دست: ون اوتگورو آره ماکی",
+        "stance": "حالت پا: ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "اوتگورو آره ماکی",
+            "href": "/techniques/maki/arae-otgeoreo-maki"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۰",
+        "title": "حالت دست: ون دونگ جوموک پاکات چیگی",
+        "stance": "حالت پا: ون آپ سوگی",
+        "links": [
+          {
+            "label": "دونگ جوموک پاکات چیگی",
+            "href": "/techniques/jirugi/deungjumeok-bakkat-chigi"
+          },
+          {
+            "label": "آپ سوگی",
+            "href": "/techniques/seogi/ap-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/jirugi/deungjumeok-bakkat-chigi"
+        ]
+      },
+      {
+        "count": "۲۱",
+        "title": "حالت دست: اورن پالکوپ پیوجوک چیگی",
+        "stance": "حالت پا: اورن پیوجوک چاگی و جوجوم سوگی",
+        "links": [
+          {
+            "label": "پالکوپ پیوجوک چیگی",
+            "href": "/techniques/jirugi/palgup-pyojeok-chigi"
+          },
+          {
+            "label": "پیوجوک چاگی",
+            "href": "/techniques/chagi/pyojeok-chagi"
+          },
+          {
+            "label": "جوجوم سوگی",
+            "href": "/techniques/seogi/juchum-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/chagi/pyojeok-chagi",
+          "/techniques/seogi/juchum-seogi"
+        ]
+      },
+      {
+        "count": "۲۲",
+        "title": "حالت دست: اورن دونگ جوموک پاکات چیگی",
+        "stance": "حالت پا: اورن آپ سوگی",
+        "links": [
+          {
+            "label": "دونگ جوموک پاکات چیگی",
+            "href": "/techniques/jirugi/deungjumeok-bakkat-chigi"
+          },
+          {
+            "label": "آپ سوگی",
+            "href": "/techniques/seogi/ap-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۳",
+        "title": "حالت دست: ون پالکوپ پیوجوک چیگی",
+        "stance": "حالت پا: ون پیوجوک چاگی و جوجوم سوگی",
+        "links": [
+          {
+            "label": "پالکوپ پیوجوک چیگی",
+            "href": "/techniques/jirugi/palgup-pyojeok-chigi"
+          },
+          {
+            "label": "پیوجوک چاگی",
+            "href": "/techniques/chagi/pyojeok-chagi"
+          },
+          {
+            "label": "جوجوم سوگی",
+            "href": "/techniques/seogi/juchum-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۴",
+        "title": "حالت دست: ون هان سون نال مومتونگ یوپ ماکی",
+        "stance": "حالت پا: جوجوم سوگی",
+        "links": [
+          {
+            "label": "هان سون نال مومتونگ یوپ ماکی",
+            "href": "/techniques/maki/hansonnal-momtong-yeop-maki"
+          },
+          {
+            "label": "جوجوم سوگی",
+            "href": "/techniques/seogi/juchum-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/hansonnal-momtong-yeop-maki"
+        ]
+      },
+      {
+        "count": "۲۵",
+        "title": "حالت دست: اورن مومتونگ یوپ جیروگی و کی هاپ",
+        "stance": "حالت پا: جوجوم سوگی",
+        "links": [
+          {
+            "label": "مومتونگ یوپ جیروگی",
+            "href": "/techniques/jirugi/momtong-yeop-jirugi"
+          },
+          {
+            "label": "جوجوم سوگی",
+            "href": "/techniques/seogi/juchum-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/jirugi/momtong-yeop-jirugi"
+        ]
+      }
+    ],
+    "movementsSource": "بانده یعنی تکنیک دست موافق پای جلو و بارو یعنی تکنیک دست مخالف پای جلو. معنای نماد فرم بر پایه توضیح رسمی کوکی وون درباره پومسه های تگوک نوشته شده و دقت حرکت های پایه و ارائه اجرا با معیارهای قوانین مسابقات پومسه ورلد تکواندو سنجیده می شود. در این فرم بوم سوگی، سون نال آره ماکی، گودورو باتانگ سون ماکی، بوجوموک، موا سوگی، کاوی ماکی، پاکات پال موک مومتونگ هیچو ماکی، موروپ چیگی، دو جوموک مومتونگ جچو جیروگی، اوتگورو آره ماکی، دونگ جوموک پاکات چیگی، پیوجوک چاگی، جوجوم سوگی، هان سون نال مومتونگ یوپ ماکی و مومتونگ یوپ جیروگی فن های تازه هستند."
+  }
+},
+  "taegeuk-pal-jang": {
+  "item": {
+    "name": "تگوک پال جانگ",
+    "korean": "태극 8장",
+    "latin": "Taegeuk Pal Jang",
+    "belt": "قرمز",
+    "level": "پیشرفته",
+    "uses": [
+      "پومسه",
+      "آزمون پوم یک و دان یک"
+    ],
+    "hint": "فرم هشت کمربند قرمز با نماد GON یعنی زمین؛ دوبال دانگسانگ آپ چاگی و و سانتول ماکی در آن تازه است."
+  },
+  "detail": {
+    "summary": "آموزش تگوک پال جانگ، فرم هشت تکواندو و پومسه کمربند قرمز، با ۲۷ حرکت اجرا می شود. نماد این فرم GON و معنای آن زمین است؛ زمین پایه همه چیز است و این فرم نیز پایه ورود به پوم یک و دان یک به شمار می رود. دوبال دانگسانگ آپ چاگی، و سانتول ماکی، جوموک دانگیو توک جیروگی، آپ کوآ سوگی و تیو آپ چاگی از فن های تازه این فرم هستند. جدول حرکت های تگوک پال جانگ در ادامه به ترتیب آمده و نام هر فن به صفحه آموزش همان فن وصل است.",
+    "phases": [
+      {
+        "title": "۱. آماده سازی",
+        "subtitle": "نگاه و جای بدن",
+        "description": "پیش از اجرای تگوک پال جانگ نگاه را روی جهت فن نگه دار و بدن را بدون تاب اضافه آماده کن."
+      },
+      {
+        "title": "۲. مسیر فن",
+        "subtitle": "حرکت کوتاه و روشن",
+        "description": "تگوک پال جانگ را در مسیر درست و با چرخش کوتاه کمر اجرا کن تا دست و پا همزمان به پایان برسند."
+      },
+      {
+        "title": "۳. پایان ثابت",
+        "subtitle": "تعادل و کنترل",
+        "description": "پایان فن را ثابت نگه دار، شانه ها را پایین بیاور و دست مخالف را در جای درست جمع کن."
+      },
+      {
+        "title": "۴. وصل به فرم",
+        "subtitle": "تگوک چیل جانگ",
+        "description": "بخش مربوط در تگوک چیل جانگ را تمرین کن و بعد یک اجرای کامل فرم بزن."
+      }
+    ],
+    "steps": [
+      {
+        "title": "ایستادن را بساز",
+        "description": "ایستادن خواسته شده در فرم را بساز و نگاه را روی جهت فن نگه دار."
+      },
+      {
+        "title": "مسیر را آهسته برو",
+        "description": "تگوک پال جانگ را اول بدون قدرت و با مسیر کامل اجرا کن تا جای دست و پا روشن شود."
+      },
+      {
+        "title": "دست و پا را همزمان تمام کن",
+        "description": "فرود پا و رسیدن دست به جای نهایی باید همزمان باشد."
+      },
+      {
+        "title": "دو سمت را برابر کن",
+        "description": "همان حرکت را در سمت مخالف با همان طول قدم و ارتفاع دست اجرا کن."
+      },
+      {
+        "title": "به فرم وصل کن",
+        "description": "بخش مربوط در تگوک چیل جانگ را کامل تمرین کن و بعد یک اجرای کامل فرم بزن."
+      }
+    ],
+    "coachPoints": [
+      "نگاه پیش از چرخش بدن به جهت تازه برسد.",
+      "پایان فن تمیز و ثابت باشد و بدن بعد از آن تاب نخورد.",
+      "دست مخالف به کنار کمر جمع شود و آویزان نماند.",
+      "طول قدم و ارتفاع دست در دو سمت برابر باشد.",
+      "قدرت از نشستن درست در ایستادن و چرخش کوتاه کمر بیاید."
+    ],
+    "mistakes": [
+      {
+        "title": "عجله در مسیر فن",
+        "description": "فن پیش از کامل شدن مسیر تمام می شود و پایان آن خوانا نیست.",
+        "fix": "مسیر را آهسته و با شمارش تمرین کن و بعد سرعت را بالا ببر."
+      },
+      {
+        "title": "تاب خوردن بدن",
+        "description": "بعد از پایان فن بدن تاب می خورد و تعادل ایستادن از دست می رود.",
+        "fix": "پایان فن را دو ثانیه ثابت نگه دار و نگاه را روی هدف بگذار."
+      },
+      {
+        "title": "دست مخالف رها",
+        "description": "دست مخالف آویزان می ماند و قدرت چرخش کمر کم می شود.",
+        "fix": "دست مخالف را همزمان با فن به کنار کمر جمع کن."
+      },
+      {
+        "title": "دو سمت نابرابر",
+        "description": "طول قدم یا ارتفاع دست در دو سمت یکی نیست.",
+        "fix": "هر دو سمت را رو به روی آینه با شمارش برابر تمرین کن."
+      }
+    ],
+    "dose": [
+      {
+        "level": "یادگیری",
+        "prescription": "۳ ست ۸ تکرار آهسته برای هر سمت، با استراحت ۶۰ ثانیه"
+      },
+      {
+        "level": "تثبیت",
+        "prescription": "۴ ست ۱۰ تکرار با ریتم فرم، با استراحت ۴۵ تا ۶۰ ثانیه"
+      },
+      {
+        "level": "آمادگی آزمون",
+        "prescription": "۵ اجرای بخش مربوط در فرم با شروع و پایان رسمی"
+      }
+    ],
+    "doseMetrics": [
+      {
+        "value": "۲۷ حرکت",
+        "label": "حرکت های فرم"
+      },
+      {
+        "value": "۵ اجرا",
+        "label": "اجرای کامل در نوبت تثبیت"
+      },
+      {
+        "value": "۹ ماه",
+        "label": "زمان آبی تا پوم و دان یک"
+      }
+    ],
+    "doseNote": "برای رفتن از کمربند قرمز به پوم یک یا دان یک باید نه ماه کامل از گرفتن کمربند آبی گذشته باشد. هنرجو زیر پانزده سال پوم یک می گیرد و بالای پانزده سال با شرکت در آزمون فدراسیون دان یک می گیرد.",
+    "combinations": [
+      [
+        "تگوک پال جانگ",
+        "تگوک چیل جانگ"
+      ],
+      [
+        "تگوک چیل جانگ",
+        "تگوک پال جانگ"
+      ]
+    ],
+    "combinationsNote": "فن را جدا تمرین کن و بعد در همان بخش فرم با ریتم کامل اجرا کن.",
+    "mastery": [
+      "جای تگوک پال جانگ در تگوک چیل جانگ را بدون مکث پیدا می کنم.",
+      "پایان فن در هر دو سمت ثابت و هم ارتفاع است.",
+      "دست و پا همزمان به پایان می رسند.",
+      "در اجرای کامل فرم تعادل ایستادن حفظ می شود."
+    ],
+    "related": [
+      {
+        "name": "تگوک چیل جانگ",
+        "korean": "태극 7장",
+        "subtitle": "فرم کمربند قرمز",
+        "href": "/techniques/poomsae/taegeuk-chil-jang"
+      }
+    ],
+    "movements": [
+      {
+        "count": "۱",
+        "title": "حالت دست: ون گودورو پاکات ماکی",
+        "stance": "حالت پا: ون دیت کوبی سوگی",
+        "links": [
+          {
+            "label": "گودورو پاکات ماکی",
+            "href": "/techniques/maki/geodeureo-bakkat-maki"
+          },
+          {
+            "label": "دیت کوبی سوگی",
+            "href": "/techniques/seogi/dwit-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/geodeureo-bakkat-maki"
+        ]
+      },
+      {
+        "count": "۲",
+        "title": "حالت دست: اورن مومتونگ بارو جیروگی",
+        "stance": "حالت پا: ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "مومتونگ جیروگی",
+            "href": "/techniques/jirugi/ap-jumeok-jirugi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۳",
+        "title": "حالت دست: ون مومتونگ آن ماکی و مومتونگ دوبون جیروگی و کی هاپ",
+        "stance": "حالت پا: دوبال دانگسانگ آپ چاگی و ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "مومتونگ آن ماکی",
+            "href": "/techniques/maki/momtong-an-maki"
+          },
+          {
+            "label": "مومتونگ دوبون جیروگی",
+            "href": "/techniques/jirugi/momtong-dubon-jirugi"
+          },
+          {
+            "label": "دوبال دانگسانگ آپ چاگی",
+            "href": "/techniques/chagi/dubal-dangseong-ap-chagi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/chagi/dubal-dangseong-ap-chagi"
+        ]
+      },
+      {
+        "count": "۴",
+        "title": "حالت دست: اورن مومتونگ بانده جیروگی",
+        "stance": "حالت پا: اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "مومتونگ جیروگی",
+            "href": "/techniques/jirugi/ap-jumeok-jirugi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۵",
+        "title": "حالت دست: ون آره ماکی و اورن و سانتول ماکی",
+        "stance": "حالت پا: اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "آره ماکی",
+            "href": "/techniques/maki/arae-maki"
+          },
+          {
+            "label": "و سانتول ماکی",
+            "href": "/techniques/maki/oesanteul-maki"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/oesanteul-maki"
+        ]
+      },
+      {
+        "count": "۶",
+        "title": "حالت دست: اورن جوموک دانگیو توک جیروگی",
+        "stance": "حالت پا: ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "جوموک دانگیو توک جیروگی",
+            "href": "/techniques/jirugi/danggyeo-teok-jirugi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/jirugi/danggyeo-teok-jirugi"
+        ]
+      },
+      {
+        "count": "۷",
+        "title": "حالت دست: اورن آره ماکی و ون و سانتول ماکی",
+        "stance": "حالت پا: آپ کوآ سوگی و ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "آره ماکی",
+            "href": "/techniques/maki/arae-maki"
+          },
+          {
+            "label": "و سانتول ماکی",
+            "href": "/techniques/maki/oesanteul-maki"
+          },
+          {
+            "label": "آپ کوآ سوگی",
+            "href": "/techniques/seogi/ap-kkoa-seogi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/seogi/ap-kkoa-seogi"
+        ]
+      },
+      {
+        "count": "۸",
+        "title": "حالت دست: ون جوموک دانگیو توک جیروگی",
+        "stance": "حالت پا: اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "جوموک دانگیو توک جیروگی",
+            "href": "/techniques/jirugi/danggyeo-teok-jirugi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۹",
+        "title": "حالت دست: ون سون نال ماکی",
+        "stance": "حالت پا: ون دیت کوبی سوگی",
+        "links": [
+          {
+            "label": "سون نال ماکی",
+            "href": "/techniques/maki/sonnal-maki"
+          },
+          {
+            "label": "دیت کوبی سوگی",
+            "href": "/techniques/seogi/dwit-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/sonnal-maki"
+        ]
+      },
+      {
+        "count": "۱۰",
+        "title": "حالت دست: اورن مومتونگ بارو جیروگی",
+        "stance": "حالت پا: ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "مومتونگ جیروگی",
+            "href": "/techniques/jirugi/ap-jumeok-jirugi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۱",
+        "title": "حالت دست: اورن باتانگ سون مومتونگ آن ماکی",
+        "stance": "حالت پا: اورن آپ چاگی و ون بوم سوگی",
+        "links": [
+          {
+            "label": "باتانگ سون مومتونگ آن ماکی",
+            "href": "/techniques/maki/batangson-momtong-maki"
+          },
+          {
+            "label": "آپ چاگی",
+            "href": "/techniques/chagi/ap-chagi"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۲",
+        "title": "حالت دست: ون سون نال ماکی",
+        "stance": "حالت پا: ون بوم سوگی",
+        "links": [
+          {
+            "label": "سون نال ماکی",
+            "href": "/techniques/maki/sonnal-maki"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۳",
+        "title": "حالت دست: اورن مومتونگ بارو جیروگی",
+        "stance": "حالت پا: ون آپ چاگی و ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "مومتونگ جیروگی",
+            "href": "/techniques/jirugi/ap-jumeok-jirugi"
+          },
+          {
+            "label": "آپ چاگی",
+            "href": "/techniques/chagi/ap-chagi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۴",
+        "title": "حالت دست: ون باتانگ سون مومتونگ آن ماکی",
+        "stance": "حالت پا: ون بوم سوگی",
+        "links": [
+          {
+            "label": "باتانگ سون مومتونگ آن ماکی",
+            "href": "/techniques/maki/batangson-momtong-maki"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۵",
+        "title": "حالت دست: اورن سون نال ماکی",
+        "stance": "حالت پا: اورن بوم سوگی",
+        "links": [
+          {
+            "label": "سون نال ماکی",
+            "href": "/techniques/maki/sonnal-maki"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۶",
+        "title": "حالت دست: ون مومتونگ بارو جیروگی",
+        "stance": "حالت پا: اورن آپ چاگی و اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "مومتونگ جیروگی",
+            "href": "/techniques/jirugi/ap-jumeok-jirugi"
+          },
+          {
+            "label": "آپ چاگی",
+            "href": "/techniques/chagi/ap-chagi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۷",
+        "title": "حالت دست: اورن باتانگ سون مومتونگ آن ماکی",
+        "stance": "حالت پا: اورن بوم سوگی",
+        "links": [
+          {
+            "label": "باتانگ سون مومتونگ آن ماکی",
+            "href": "/techniques/maki/batangson-momtong-maki"
+          },
+          {
+            "label": "بوم سوگی",
+            "href": "/techniques/seogi/beom-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۱۸",
+        "title": "حالت دست: اورن گودورو آره ماکی",
+        "stance": "حالت پا: اورن دیت کوبی سوگی",
+        "links": [
+          {
+            "label": "گودورو آره ماکی",
+            "href": "/techniques/maki/geodeureo-arae-maki"
+          },
+          {
+            "label": "دیت کوبی سوگی",
+            "href": "/techniques/seogi/dwit-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/maki/geodeureo-arae-maki"
+        ]
+      },
+      {
+        "count": "۱۹",
+        "title": "حالت دست: اورن مومتونگ آن ماکی و مومتونگ دوبون جیروگی و کی هاپ",
+        "stance": "حالت پا: ون آپ چاگی و تیو آپ چاگی و اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "مومتونگ آن ماکی",
+            "href": "/techniques/maki/momtong-an-maki"
+          },
+          {
+            "label": "مومتونگ دوبون جیروگی",
+            "href": "/techniques/jirugi/momtong-dubon-jirugi"
+          },
+          {
+            "label": "آپ چاگی",
+            "href": "/techniques/chagi/ap-chagi"
+          },
+          {
+            "label": "تیو آپ چاگی",
+            "href": "/techniques/chagi/ttwieo-ap-chagi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ],
+        "isNew": true,
+        "newLinks": [
+          "/techniques/chagi/ttwieo-ap-chagi"
+        ]
+      },
+      {
+        "count": "۲۰",
+        "title": "حالت دست: ون سون نال ماکی",
+        "stance": "حالت پا: ون دیت کوبی سوگی",
+        "links": [
+          {
+            "label": "سون نال ماکی",
+            "href": "/techniques/maki/sonnal-maki"
+          },
+          {
+            "label": "دیت کوبی سوگی",
+            "href": "/techniques/seogi/dwit-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۱",
+        "title": "حالت دست: اورن پالکوپ دولیو چاگی",
+        "stance": "حالت پا: ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "پالکوپ دولیو چاگی",
+            "href": "/techniques/jirugi/palgup-dollyeo-chigi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۲",
+        "title": "حالت دست: اورن دونگ جوموک آپ چیگی",
+        "stance": "حالت پا: ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "دونگ جوموک آپ چیگی",
+            "href": "/techniques/jirugi/deungjumeok-ap-chigi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۳",
+        "title": "حالت دست: ون مومتونگ بارو جیروگی",
+        "stance": "حالت پا: ون آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "مومتونگ جیروگی",
+            "href": "/techniques/jirugi/ap-jumeok-jirugi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۴",
+        "title": "حالت دست: اورن سون نال ماکی",
+        "stance": "حالت پا: اورن دیت کوبی سوگی",
+        "links": [
+          {
+            "label": "سون نال ماکی",
+            "href": "/techniques/maki/sonnal-maki"
+          },
+          {
+            "label": "دیت کوبی سوگی",
+            "href": "/techniques/seogi/dwit-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۵",
+        "title": "حالت دست: ون پالکوپ دولیو چاگی",
+        "stance": "حالت پا: اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "پالکوپ دولیو چاگی",
+            "href": "/techniques/jirugi/palgup-dollyeo-chigi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۶",
+        "title": "حالت دست: ون دونگ جوموک آپ چیگی",
+        "stance": "حالت پا: اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "دونگ جوموک آپ چیگی",
+            "href": "/techniques/jirugi/deungjumeok-ap-chigi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      },
+      {
+        "count": "۲۷",
+        "title": "حالت دست: اورن مومتونگ بارو جیروگی",
+        "stance": "حالت پا: اورن آپ کوبی سوگی",
+        "links": [
+          {
+            "label": "مومتونگ جیروگی",
+            "href": "/techniques/jirugi/ap-jumeok-jirugi"
+          },
+          {
+            "label": "آپ کوبی سوگی",
+            "href": "/techniques/seogi/ap-kubi-seogi"
+          }
+        ]
+      }
+    ],
+    "movementsSource": "بانده یعنی تکنیک دست موافق پای جلو و بارو یعنی تکنیک دست مخالف پای جلو. معنای نماد فرم بر پایه توضیح رسمی کوکی وون درباره پومسه های تگوک نوشته شده و دقت حرکت های پایه و ارائه اجرا با معیارهای قوانین مسابقات پومسه ورلد تکواندو سنجیده می شود. در این فرم گودورو پاکات ماکی، دوبال دانگسانگ آپ چاگی، و سانتول ماکی، جوموک دانگیو توک جیروگی، آپ کوآ سوگی، سون نال ماکی، گودورو آره ماکی و تیو آپ چاگی فن های تازه هستند."
+  }
+},
 };

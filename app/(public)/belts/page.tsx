@@ -22,6 +22,8 @@ const BELT_TAG_HREFS: Record<string, string> = {
   "تگوک سا جانگ": "/techniques/poomsae/taegeuk-sa-jang",
   "تگوک او جانگ": "/techniques/poomsae/taegeuk-oh-jang",
   "تگوک یوک جانگ": "/techniques/poomsae/taegeuk-yuk-jang",
+  "تگوک چیل جانگ": "/techniques/poomsae/taegeuk-chil-jang",
+  "تگوک پال جانگ": "/techniques/poomsae/taegeuk-pal-jang",
 };
 
 const BELT_POOMSAE_HREFS: Record<string, string> = {

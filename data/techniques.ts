@@ -87,6 +87,9 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
       { slug: "ap-chagi", name: "آپ چاگی", korean: "앞차기", latin: "Ap Chagi", belt: "سفید", level: "مبتدی", uses: ["پومسه", "کیوروگی", "آزمون کمربند"], hint: "ضربه مستقیم از جلو؛ زانو اول بالا می آید، ضربه با پنجه پا و برگشت کامل به جای اول." },
       { slug: "dollyeo-chagi", name: "دولیو چاگی", korean: "돌려차기", latin: "Dollyeo Chagi", belt: "آبی", level: "متوسط", uses: ["پومسه", "تگوک یوک جانگ", "کیوروگی"], hint: "ضربه چرخشی پا با روی پا؛ در فرم شش با نام الگول دولیو چاگی در حرکت های شش و دوازده اجرا می شود." },
       { slug: "yeop-chagi", name: "یوپ چاگی", korean: "옆차기", latin: "Yeop Chagi", belt: "سبز", level: "متوسط", uses: ["پومسه", "تگوک سا جانگ", "کیوروگی"], hint: "ضربه پا از پهلو با لبه بیرونی پا؛ در حرکت های هفت و هشت فرم چهار دو بار پیاپی اجرا می شود." },
+      { slug: "ttwieo-ap-chagi", name: "تیو آپ چاگی", korean: "뛰어앞차기", latin: "Ttwieo Ap Chagi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک پال جانگ"], hint: "آپ چاگی پرشی پس از آپ چاگی زمینی؛ در حرکت نوزده فرم هشت اجرا می شود." },
+      { slug: "dubal-dangseong-ap-chagi", name: "دوبال دانگسانگ آپ چاگی", korean: "두발당성앞차기", latin: "Dubal Dangseong Ap Chagi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک پال جانگ"], hint: "دو آپ چاگی پیاپی در یک پرش؛ در حرکت سه فرم هشت با کی هاپ اجرا می شود." },
+      { slug: "pyojeok-chagi", name: "پیوجوک چاگی", korean: "표적차기", latin: "Pyojeok Chagi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "ضربه پا به کف دست هدف؛ در حرکت های بیست و یک و بیست و سه فرم هفت اجرا می شود." },
     ],
   },
   {
@@ -107,6 +110,16 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
       { slug: "arae-hecheo-maki", name: "آره هچو ماکی", korean: "아래헤쳐막기", latin: "Arae Hecheo Makki", belt: "آبی", level: "متوسط", uses: ["پومسه", "تگوک یوک جانگ"], hint: "دفاع پایین دو دست با باز شدن آرام دست ها؛ در حرکت ده فرم شش اجرا می شود." },
       { slug: "batangson-momtong-maki", name: "باتانگ سون مومتونگ آن ماکی", korean: "바탕손몸통막기", latin: "Batangson Momtong Makki", belt: "آبی", level: "متوسط", uses: ["پومسه", "تگوک یوک جانگ"], hint: "دفاع کف دست در سطح تنه؛ در حرکت های هجده و نوزده فرم شش اجرا می شود." },
       { slug: "momtong-bakkat-maki", name: "مومتونگ پاکات ماکی", korean: "몸통바깥막기", latin: "Momtong Bakkat Makki", belt: "سبز", level: "مبتدی", uses: ["پومسه", "تگوک سا جانگ"], hint: "دفاع ساعد در سطح تنه رو به بیرون؛ در حرکت های نه و یازده فرم چهار در دیت کوبی سوگی اجرا می شود." },
+      { slug: "geodeureo-arae-maki", name: "گودورو آره ماکی", korean: "거들어아래막기", latin: "Geodeureo Arae Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک پال جانگ"], hint: "دفاع پایین با پشتیبانی مشت دیگر؛ در حرکت هجده فرم هشت اجرا می شود." },
+      { slug: "sonnal-maki", name: "سون نال ماکی", korean: "손날막기", latin: "Sonnal Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک پال جانگ"], hint: "دفاع دو لبه دست در سطح تنه؛ در فرم هشت اجرا می شود." },
+      { slug: "oesanteul-maki", name: "و سانتول ماکی", korean: "외산틀막기", latin: "Oesanteul Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک پال جانگ"], hint: "دفاع کوه یک طرفه همراه دفاع پایین دست دیگر؛ در فرم هشت اجرا می شود." },
+      { slug: "geodeureo-bakkat-maki", name: "گودورو پاکات ماکی", korean: "거들어바깥막기", latin: "Geodeureo Bakkat Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک پال جانگ"], hint: "دفاع میانی رو به بیرون با پشتیبانی مشت دیگر؛ حرکت یک فرم هشت است." },
+      { slug: "hansonnal-momtong-yeop-maki", name: "هان سون نال مومتونگ یوپ ماکی", korean: "한손날몸통옆막기", latin: "Han Sonnal Momtong Yeop Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "دفاع لبه یک دست به پهلو در سطح تنه؛ در حرکت بیست و چهار فرم هفت اجرا می شود." },
+      { slug: "arae-otgeoreo-maki", name: "اوتگورو آره ماکی", korean: "아래엇걸어막기", latin: "Arae Otgeoreo Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "دفاع پایین ضربدری با مچ های روی هم؛ در فرم هفت اجرا می شود." },
+      { slug: "momtong-hecheo-maki", name: "پاکات پال موک مومتونگ هیچو ماکی", korean: "몸통헤쳐막기", latin: "Momtong Hecheo Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "دفاع میانی دو دست با باز شدن ساعدها رو به بیرون؛ در فرم هفت اجرا می شود." },
+      { slug: "gawi-maki", name: "کاوی ماکی", korean: "가위막기", latin: "Gawi Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "دفاع قیچی با دو دست در سطح پایین و میانی؛ در حرکت های دوازده و سیزده فرم هفت اجرا می شود." },
+      { slug: "geodeureo-batangson-maki", name: "گودورو باتانگ سون ماکی", korean: "거들어바탕손막기", latin: "Geodeureo Batangson Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "دفاع کف دست با پشتیبانی مشت زیر آرنج؛ در حرکت های هفت و نه فرم هفت اجرا می شود." },
+      { slug: "sonnal-arae-maki", name: "سون نال آره ماکی", korean: "손날아래막기", latin: "Sonnal Arae Makki", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "دفاع پایین دو لبه دست؛ در حرکت های پنج و شش فرم هفت اجرا می شود." },
     ],
   },
   {
@@ -128,6 +141,12 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
       { slug: "palgup-dollyeo-chigi", name: "پالکوپ دولیو چاگی", korean: "팔굽돌려치기", latin: "Palgup Dollyeo Chigi", belt: "آبی", level: "متوسط", uses: ["پومسه", "تگوک او جانگ"], hint: "ضربه چرخشی آرنج با کمک کف دست دیگر؛ در حرکت های ده و دوازده فرم پنج اجرا می شود." },
       { slug: "palgup-pyojeok-chigi", name: "پالکوپ پیوجوک چیگی", korean: "팔굽표적치기", latin: "Palgup Pyojeok Chigi", belt: "آبی", level: "متوسط", uses: ["پومسه", "تگوک او جانگ"], hint: "ضربه آرنج به کف دست باز؛ در حرکت های شانزده و هجده فرم پنج پس از یوپ چاگی اجرا می شود." },
       { slug: "deungjumeok-ap-chigi", name: "دونگ جوموک آپ چیگی", korean: "등주먹앞치기", latin: "Deungjumeok Ap Chigi", belt: "سبز", level: "متوسط", uses: ["پومسه", "تگوک سا جانگ"], hint: "ضربه پشت مشت رو به جلو در سطح صورت؛ در حرکت چهارده فرم چهار پس از آپ چاگی اجرا می شود." },
+      { slug: "danggyeo-teok-jirugi", name: "جوموک دانگیو توک جیروگی", korean: "당겨턱지르기", latin: "Danggyeo Teok Jirugi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک پال جانگ"], hint: "مشت رو به بالا به چانه همراه کشیدن دست دیگر؛ در فرم هشت آهسته اجرا می شود." },
+      { slug: "momtong-yeop-jirugi", name: "مومتونگ یوپ جیروگی", korean: "몸통옆지르기", latin: "Momtong Yeop Jirugi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "مشت میانی به پهلو در جوجوم سوگی؛ حرکت پایانی فرم هفت با کی هاپ است." },
+      { slug: "deungjumeok-bakkat-chigi", name: "دونگ جوموک پاکات چیگی", korean: "등주먹바깥치기", latin: "Deungjumeok Bakkat Chigi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "ضربه پشت مشت رو به بیرون؛ در حرکت های بیست و بیست و دو فرم هفت اجرا می شود." },
+      { slug: "dujumeok-jeochyeo-jirugi", name: "دو جوموک مومتونگ جچو جیروگی", korean: "두주먹젖혀지르기", latin: "Dujumeok Jeochyeo Jirugi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "دو مشت رو به بالا همزمان پس از پرش کوتاه؛ در فرم هفت اجرا می شود." },
+      { slug: "mureup-chigi", name: "موروپ چیگی", korean: "무릎치기", latin: "Mureup Chigi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "ضربه زانو همراه کشیدن دست ها رو به پایین؛ در فرم هفت اجرا می شود." },
+      { slug: "bojumeok", name: "بوجوموک", korean: "보주먹", latin: "Bojumeok", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "مشت پوشیده با دست روی مشت دیگر و حرکت آهسته رو به بالا؛ در حرکت یازده فرم هفت اجرا می شود." },
     ],
   },
   {
@@ -136,7 +155,7 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
     korean: "품새",
     group: "فرم ها",
     description:
-      "فرم های تگوک با مسیر اجرا و حرکت های هر فرم؛ فرم یک تا فرم شش کامل ثبت شده اند.",
+      "فرم های تگوک با مسیر اجرا و حرکت های هر فرم؛ فرم یک تا فرم هشت کامل ثبت شده اند.",
     items: [
       { slug: "taegeuk-il-jang", name: "تگوک ایل جانگ", korean: "태극 1장", latin: "Taegeuk Il Jang", belt: "سفید", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "فرم یک کمربند سفید؛ نشانه آن KEON یعنی آسمان و نور است و ۱۸ حرکت دارد." },
       { slug: "taegeuk-ee-jang", name: "تگوک ایی جانگ", korean: "태극 2장", latin: "Taegeuk Ee Jang", belt: "زرد", level: "مبتدی", uses: ["پومسه", "آزمون کمربند"], hint: "فرم دو کمربند زرد؛ نشانه آن TAE یعنی شادی و نشاط است و ۱۸ حرکت دارد." },
@@ -144,6 +163,8 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
       { slug: "taegeuk-sa-jang", name: "تگوک سا جانگ", korean: "태극 4장", latin: "Taegeuk Sa Jang", belt: "سبز", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "فرم چهار کمربند سبز؛ نشانه آن JIN یعنی رعد است و ۲۰ حرکت دارد." },
       { slug: "taegeuk-oh-jang", name: "تگوک او جانگ", korean: "태극 5장", latin: "Taegeuk Oh Jang", belt: "آبی", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "فرم پنج کمربند آبی؛ نشانه آن SEON یعنی باد است و ۲۰ حرکت دارد." },
       { slug: "taegeuk-yuk-jang", name: "تگوک یوک جانگ", korean: "태극 6장", latin: "Taegeuk Yuk Jang", belt: "آبی", level: "متوسط", uses: ["پومسه", "آزمون کمربند"], hint: "فرم شش کمربند آبی؛ نشانه آن GAM یعنی آب است و ۱۹ حرکت دارد." },
+      { slug: "taegeuk-chil-jang", name: "تگوک چیل جانگ", korean: "태극 7장", latin: "Taegeuk Chil Jang", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "آزمون کمربند"], hint: "فرم هفت کمربند قرمز؛ نشانه آن GAN یعنی کوه است و ۲۵ حرکت دارد." },
+      { slug: "taegeuk-pal-jang", name: "تگوک پال جانگ", korean: "태극 8장", latin: "Taegeuk Pal Jang", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "آزمون کمربند"], hint: "فرم هشت کمربند قرمز؛ نشانه آن GON یعنی زمین است و ۲۷ حرکت دارد." },
     ],
   },
   {
@@ -161,6 +182,10 @@ export const TECHNIQUE_FAMILIES: TechniqueFamilyData[] = [
       { slug: "dwikkoa-seogi", name: "دیت کوآ سوگی", korean: "뒤꼬아서기", latin: "Dwikkoa Seogi", belt: "آبی", level: "متوسط", uses: ["پومسه", "تگوک او جانگ"], hint: "ایستادن ضربدری عقب؛ در حرکت بیست فرم پنج با کی هاپ اجرا می شود." },
       { slug: "naranhi-seogi", name: "ناران هی سوگی", korean: "나란히서기", latin: "Naranhi Seogi", belt: "آبی", level: "مبتدی", uses: ["پومسه", "تگوک یوک جانگ"], hint: "ایستادن موازی با پاهای هم عرض شانه؛ در حرکت ده فرم شش اجرا می شود." },
       { slug: "dwit-kubi-seogi", name: "دیت کوبی سوگی", korean: "뒷굽이서기", latin: "Dwit Kubi Seogi", belt: "سبز", level: "مبتدی", uses: ["پومسه", "تگوک سام جانگ", "تگوک سا جانگ"], hint: "ایستادن عقب با وزن بیشتر روی پای عقب؛ نخستین بار در حرکت های هفت و نه فرم سه دیده می شود." },
+      { slug: "ap-kkoa-seogi", name: "آپ کوآ سوگی", korean: "앞꼬아서기", latin: "Ap Kkoa Seogi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک پال جانگ"], hint: "ایستادن ضربدری جلو؛ در گذر فرم هشت به سمت مخالف اجرا می شود." },
+      { slug: "juchum-seogi", name: "جوجوم سوگی", korean: "주춤서기", latin: "Juchum Seogi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "ایستادن اسب سواری با پاهای باز و زانوهای خم؛ در پایان فرم هفت اجرا می شود." },
+      { slug: "moa-seogi", name: "موا سوگی", korean: "모아서기", latin: "Moa Seogi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "ایستادن بسته با پاهای کنار هم؛ در حرکت یازده فرم هفت اجرا می شود." },
+      { slug: "beom-seogi", name: "بوم سوگی", korean: "범서기", latin: "Beom Seogi", belt: "قرمز", level: "پیشرفته", uses: ["پومسه", "تگوک چیل جانگ"], hint: "ایستادن ببر با وزن بیشتر روی پای عقب و پاشنه پای جلو بلند؛ در فرم هفت اجرا می شود." },
     ],
   }
 ];
