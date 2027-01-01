@@ -148,25 +148,25 @@ export const getTagSitemapEntries = cachedPublicData(
   { tags: [CACHE_TAGS.sitemap, CACHE_TAGS.tags], fallback: [] },
 );
 
-export const SITEMAP_PAGES = [
-  { path: "/", changeFrequency: "weekly", priority: 1 },
-  { path: "/techniques", changeFrequency: "weekly", priority: 0.9 },
+export const SITEMAP_PAGES: readonly SitemapPageEntry[] = [
+  { path: "/", changeFrequency: "weekly" as const, priority: 1 },
+  { path: "/techniques", changeFrequency: "weekly" as const, priority: 0.9 },
   ...TECHNIQUE_FAMILIES.flatMap((family) => [
-    { path: `/techniques/${family.slug}`, changeFrequency: "weekly", priority: 0.8 },
+    { path: `/techniques/${family.slug}`, changeFrequency: "weekly" as const, priority: 0.8 },
     ...family.items.map((item) => ({
       path: `/techniques/${family.slug}/${item.slug}`,
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
   ]),
-  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/belts", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/app", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/about", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/collab", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/faq", changeFrequency: "weekly", priority: 0.8 },
-] as const;
+  { path: "/blog", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/belts", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/app", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
+  { path: "/contact", changeFrequency: "monthly" as const, priority: 0.8 },
+  { path: "/collab", changeFrequency: "monthly" as const, priority: 0.7 },
+  { path: "/faq", changeFrequency: "weekly" as const, priority: 0.8 },
+];
 
 export interface SitemapPageEntry {
   path: string;
