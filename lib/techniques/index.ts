@@ -1,14 +1,13 @@
 import { cache } from "react";
 
 import {
-  TECHNIQUE_DETAILS,
   TECHNIQUE_FAMILIES,
   type TechniqueDetail,
   type TechniqueFamilyData,
   type TechniqueItem,
 } from "@/data/techniques";
+import { TECHNIQUE_CONTENT } from "@/data/technique-details/index.ts";
 import { prisma } from "@/lib/prisma";
-import { DOLLYO_SPACE_DETAIL } from "@/data/reference/space";
 
 export interface TechniqueRecord {
   id?: number;
@@ -25,69 +24,22 @@ export interface TechniqueSearchItem {
   href: string | null;
 }
 
-function genericDetail(family: TechniqueFamilyData, item: TechniqueItem): TechniqueDetail {
-  return {
-    summary: `${item.name} از خانواده ${family.name} است. ${item.hint} این صفحه راهنمای پایه اجرای فن است و با تمرین زیر نظر مربی کامل می‌شود.`,
-    phases: [
-      { title: "آماده‌سازی", description: "در وضعیت شروع بایست، نگاه روی هدف و بدن آماده حرکت بعدی باشد." },
-      { title: "اجرا", description: item.hint },
-      { title: "پایان و بازگشت", description: "حرکت را کنترل‌شده تمام کن و بدون به‌هم خوردن تعادل به وضعیت آماده برگرد." },
-    ],
-    steps: [
-      { description: "وضعیت شروع و جهت بدن را درست کن." },
-      { description: item.hint },
-      { description: "در نقطه پایان یک لحظه مکث کن تا مسیر حرکت را حس کنی." },
-      { description: "آهسته و کنترل‌شده به وضعیت آماده برگرد." },
-      { description: "همین اجرا را با سمت دیگر بدن هم تکرار کن." },
-    ],
-    coachPoints: [
-      "اول دقت مسیر را درست کن، بعد سرعت را بالا ببر.",
-      "تنفس را در لحظه اجرا کوتاه و کنترل‌شده بیرون بده.",
-      "اگر تعادل به‌هم خورد، دامنه حرکت را کمتر و اجرا را آهسته‌تر کن.",
-    ],
-    mistakes: [
-      {
-        title: "عجله در اجرا",
-        fix: "حرکت را به بخش‌های کوچک تقسیم کن و هر بخش را جدا تمرین کن.",
-        drill: "سه ست شش‌تایی آهسته با مکث در نقطه پایان.",
-      },
-      {
-        title: "از دست رفتن تعادل در پایان",
-        fix: "نگاه را روی یک نقطه ثابت نگه دار و بازگشت را بخشی از فن بدان.",
-        drill: "اجرا و مکث دوثانیه‌ای در وضعیت آماده، چهار ست هر سمت.",
-      },
-    ],
-    dose: [
-      { level: "مبتدی", prescription: "۳ ست × ۶ تکرار هر سمت، استراحت ۶۰ ثانیه" },
-      { level: "متوسط", prescription: "۴ ست × ۱۰ تکرار هر سمت، استراحت ۴۵ ثانیه" },
-      { level: "پیشرفته", prescription: "۵ ست × ۱۲ تکرار با سرعت کنترل‌شده، استراحت ۴۰ ثانیه" },
-    ],
-    combinations: [`${item.name} + بازگشت به گارد`, `${item.name} در ترکیب با فن خانواده ${family.name}`],
-    mastery: [
-      "مسیر حرکت را بدون مکث اضافه اجرا می‌کنم.",
-      "در پایان حرکت تعادلم حفظ می‌شود.",
-      "هر دو سمت بدن را با کیفیت نزدیک به هم اجرا می‌کنم.",
-      "بدون درد مفصلی و با تنفس کنترل‌شده تمرین می‌کنم.",
-    ],
-  };
-}
+export const FALLBACK_FAMILIES: TechniqueFamilyData[] = TECHNIQUE_FAMILIES.map((family) => ({
+  ...family,
+  items: family.items.map((item) => ({
+    ...item,
+    ...TECHNIQUE_CONTENT[`${family.slug}/${item.slug}`]?.item,
+    slug: item.slug,
+  })),
+}));
 
-export const FALLBACK_FAMILIES: TechniqueFamilyData[] = TECHNIQUE_FAMILIES;
-
-export const TECHNIQUE_RECORDS: TechniqueRecord[] = TECHNIQUE_FAMILIES.flatMap((family) =>
-  family.items.map((item) => {
-    const isDollyo = family.slug === "chagi" && item.slug === "dollyo-chagi";
-    return {
-      family,
-      item: isDollyo
-        ? { ...item, belt: "زرد به بالا", level: "مبتدی تا پیشرفته", uses: ["کیوروگی", "پومسه", "آزمون"] }
-        : item,
-      detail: isDollyo
-        ? DOLLYO_SPACE_DETAIL
-        : (TECHNIQUE_DETAILS[`${family.slug}/${item.slug}`] ?? genericDetail(family, item)),
-      href: `/techniques/${family.slug}/${item.slug}`,
-    };
-  }),
+export const TECHNIQUE_RECORDS: TechniqueRecord[] = FALLBACK_FAMILIES.flatMap((family) =>
+  family.items.map((item) => ({
+    family,
+    item,
+    detail: TECHNIQUE_CONTENT[`${family.slug}/${item.slug}`].detail,
+    href: `/techniques/${family.slug}/${item.slug}`,
+  })),
 );
 
 function asArray<T>(value: unknown): T[] {
@@ -144,7 +96,7 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
     imageAlt: row.imageAlt,
     videoUrl: row.videoUrl,
   };
-  const fallback = genericDetail(family, item);
+  const fallback = TECHNIQUE_CONTENT[`${family.slug}/${item.slug}`]?.detail;
   const extras =
     row.extras && typeof row.extras === "object" && !Array.isArray(row.extras)
       ? (row.extras as Record<string, unknown>)
@@ -165,19 +117,19 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
     item,
     href: `/techniques/${family.slug}/${item.slug}`,
     detail: {
-      summary: row.summary?.trim() ? row.summary : fallback.summary,
-      phases: phases.length > 0 ? phases : fallback.phases,
-      steps: steps.length > 0 ? steps : fallback.steps,
-      coachPoints: coachPoints.length > 0 ? coachPoints : fallback.coachPoints,
-      mistakes: mistakes.length > 0 ? mistakes : fallback.mistakes,
-      dose: dose.length > 0 ? dose : fallback.dose,
-      doseMetrics: doseMetrics.length > 0 ? doseMetrics : undefined,
-      doseNote: typeof extras.doseNote === "string" ? extras.doseNote : undefined,
-      combinations: combinations.length > 0 ? combinations : fallback.combinations,
+      summary: row.summary?.trim() ? row.summary : (fallback?.summary ?? item.hint),
+      phases: phases.length > 0 ? phases : (fallback?.phases ?? []),
+      steps: steps.length > 0 ? steps : (fallback?.steps ?? []),
+      coachPoints: coachPoints.length > 0 ? coachPoints : (fallback?.coachPoints ?? []),
+      mistakes: mistakes.length > 0 ? mistakes : (fallback?.mistakes ?? []),
+      dose: dose.length > 0 ? dose : (fallback?.dose ?? []),
+      doseMetrics: doseMetrics.length > 0 ? doseMetrics : fallback?.doseMetrics,
+      doseNote: typeof extras.doseNote === "string" ? extras.doseNote : fallback?.doseNote,
+      combinations: combinations.length > 0 ? combinations : (fallback?.combinations ?? []),
       combinationsNote:
-        typeof extras.combinationsNote === "string" ? extras.combinationsNote : undefined,
-      mastery: mastery.length > 0 ? mastery : fallback.mastery,
-      related: related.length > 0 ? related : undefined,
+        typeof extras.combinationsNote === "string" ? extras.combinationsNote : fallback?.combinationsNote,
+      mastery: mastery.length > 0 ? mastery : (fallback?.mastery ?? []),
+      related: related.length > 0 ? related : fallback?.related,
     },
   };
 }
@@ -250,9 +202,8 @@ export async function relatedTechniques(record: TechniqueRecord, count = 3) {
     .slice(0, count);
 }
 
-export async function getTechniqueSearchItems(): Promise<TechniqueSearchItem[] | null> {
-  const records = await loadDbRecords();
-  if (!records) return null;
+export async function getTechniqueSearchItems(): Promise<TechniqueSearchItem[]> {
+  const records = (await loadDbRecords()) ?? TECHNIQUE_RECORDS;
   return records.map((record) => ({
     name: record.item.name,
     kr: record.item.korean,

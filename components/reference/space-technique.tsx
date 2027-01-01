@@ -34,9 +34,9 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
     </div>
     <div className="tech-head">
       <div>
-        <span className="eyebrow">خانواده {family.name} · ضربه چرخشی پا</span>
+        <span className="eyebrow">خانواده {family.name} · {family.group}</span>
         <h1>{item.name}</h1>
-        <div className="names"><span className="kr">{item.korean}</span> · {item.latin} · Roundhouse Kick</div>
+        <div className="names"><span className="kr">{item.korean}</span> · {item.latin}</div>
       </div>
       <div className="meta-chips">
         <span>کمربند: <b>{item.belt}</b></span>
@@ -44,10 +44,11 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
         <span>کاربرد: <b>{item.uses.join(" · ")}</b></span>
       </div>
     </div>
+    <p className="tech-summary">{detail.summary}</p>
 
     <button className="media-panel" id="videoPanel" onClick={() => { if (item.videoUrl) window.open(item.videoUrl, "_blank", "noopener"); else toast(`در نسخه نهایی، اینجا ویدیوی آموزش چندزاویه ${item.name} پخش می‌شود.`); }} style={{border: "0", padding: "0", width: "100%", cursor: "pointer"}} aria-label={`جای ویدیوی آموزش ${item.name}`}>
-      <Image src={item.image ?? SPACE_IMAGE_6} alt={item.imageAlt ?? "اجرای ضربه چرخشی پا در مسابقه تکواندو"} width={960} height={640} unoptimized={Boolean(item.image)} />
-      <span className="play"><i>▶</i><b>ویدیوی آموزش چندزاویه</b><span>نمای روبه‌رو و کنار · اجرای آهسته · روی میت و در کیوروگی</span></span>
+      <Image src={item.image ?? SPACE_IMAGE_6} alt={item.imageAlt ?? `اجرای ${item.name} در تکواندو`} width={960} height={640} unoptimized={Boolean(item.image)} />
+      <span className="play"><i>▶</i><b>ویدیوی آموزش چندزاویه</b><span>نمای روبه رو و کنار · اجرای آهسته · نمای نزدیک مسیر حرکت</span></span>
     </button>
 
     <div className="phases" id="phaseTabs">

@@ -448,10 +448,16 @@ export function normalizeTechniqueInput(input: TechniqueInput): TechniqueValidat
         )
         .slice(0, 20),
       mastery: cleanStringList(input.mastery),
-      extras:
-        input.extras && typeof input.extras === "object" && !Array.isArray(input.extras)
+      extras: {
+        ...(input.extras && typeof input.extras === "object" && !Array.isArray(input.extras)
           ? input.extras
-          : {},
+          : {}),
+        manualContent: true,
+        contentVersion: Math.max(
+          typeof input.extras?.contentVersion === "number" ? input.extras.contentVersion : 0,
+          2,
+        ),
+      },
       sortOrder: Number.isInteger(sortOrderRaw) ? sortOrderRaw : 0,
       status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
     },
