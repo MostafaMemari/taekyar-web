@@ -23,10 +23,10 @@ async function normalizeRows<T extends { id: number }>(
 }
 
 export async function normalizeDatabaseText(prisma: PrismaClient) {
-  const [posts, pages, categories, tags, faqs, menus, comments, seoRows, settings, families, techniques] =
+  const [posts, pages, categories, tags, faqs, menus, comments, seoRows, settings, families, techniques, belts] =
     await Promise.all([
       prisma.post.findMany({
-        select: { id: true, title: true, excerpt: true, content: true, coverImageAlt: true },
+        select: { id: true, title: true, excerpt: true, content: true, coverImageAlt: true, quickSummary: true, coachTip: true, keyPoints: true, safetyNote: true, practicePlan: true },
       }),
       prisma.page.findMany({
         select: { id: true, title: true, content: true, coverImageAlt: true },
@@ -81,9 +81,22 @@ export async function normalizeDatabaseText(prisma: PrismaClient) {
           extras: true,
         },
       }),
+      prisma.belt.findMany({
+        select: {
+          id: true,
+          name: true,
+          poomsae: true,
+          goal: true,
+          tags: true,
+          conditions: true,
+          learningPathTitle: true,
+          learningPathDescription: true,
+          faq: true,
+        },
+      }),
     ]);
 
-  await normalizeRows(posts, ["title", "excerpt", "content", "coverImageAlt"], (id, data) =>
+  await normalizeRows(posts, ["title", "excerpt", "content", "coverImageAlt", "quickSummary", "coachTip", "keyPoints", "safetyNote", "practicePlan"], (id, data) =>
     prisma.post.update({ where: { id }, data }),
   );
   await normalizeRows(pages, ["title", "content", "coverImageAlt"], (id, data) =>
@@ -92,6 +105,11 @@ export async function normalizeDatabaseText(prisma: PrismaClient) {
   const categoryNames = new Set(categories.map((category) => category.name));
   for (const category of categories) {
     const data = changedData(category, ["name", "imageAlt", "description"]);
+    if (category.name === "پومسه") {
+      data.name = "فرم ها و پومسه";
+      data.description =
+        "فرم های تگوک یک تا هشت و پومسه های دان از کوریو و ستون ارتقای کمربند؛ آموزش حرکت به حرکت هر فرم و پومسه با نکات ریتم، تعادل، نگاه و تنفس.";
+    }
     if (typeof data.name === "string" && data.name !== category.name && categoryNames.has(data.name)) {
       delete data.name;
     }
@@ -103,6 +121,11 @@ export async function normalizeDatabaseText(prisma: PrismaClient) {
   const tagNames = new Set(tags.map((tag) => tag.name));
   for (const tag of tags) {
     const data = changedData(tag, ["name", "imageAlt", "description"]);
+    if (tag.name === "پومسه") {
+      data.name = "فرم و پومسه";
+      data.description =
+        "فرم های تگوک یک تا هشت و پومسه های دان از کوریو ستون ارتقای کمربند به شمار می روند. مقالات این برچسب هر فرم و پومسه را گام به گام با نکات ریتم، تعادل و نگاه مربیان آموزش می دهند تا اجرای شما دقیق و بی نقص شود.";
+    }
     if (typeof data.name === "string" && data.name !== tag.name && tagNames.has(data.name)) {
       delete data.name;
     }
@@ -140,9 +163,16 @@ export async function normalizeDatabaseText(prisma: PrismaClient) {
     ],
     (id, data) => prisma.siteSettings.update({ where: { id }, data }),
   );
-  await normalizeRows(families, ["name", "group", "description"], (id, data) =>
-    prisma.techniqueFamily.update({ where: { id }, data }),
-  );
+  for (const family of families) {
+    const data = changedData(family, ["name", "group", "description"]);
+    if (family.name === "پومسه") {
+      data.name = "فرم ها و پومسه";
+      data.group = "فرم و پومسه";
+    }
+    if (Object.keys(data).length > 0) {
+      await prisma.techniqueFamily.update({ where: { id: family.id }, data });
+    }
+  }
   await normalizeRows(
     techniques,
     [
@@ -163,5 +193,23 @@ export async function normalizeDatabaseText(prisma: PrismaClient) {
       "extras",
     ],
     (id, data) => prisma.technique.update({ where: { id }, data }),
+  );
+  for (const technique of techniques) {
+    const uses = Array.isArray(technique.uses) ? technique.uses : [];
+    if (
+      technique.belt !== "مشکی" &&
+      uses.includes("پومسه") &&
+      !uses.includes("پومسه کوریو")
+    ) {
+      await prisma.technique.update({
+        where: { id: technique.id },
+        data: { uses: uses.map((use) => (use === "پومسه" ? "فرم" : use)) },
+      });
+    }
+  }
+  await normalizeRows(
+    belts,
+    ["name", "poomsae", "goal", "tags", "conditions", "learningPathTitle", "learningPathDescription", "faq"],
+    (id, data) => prisma.belt.update({ where: { id }, data }),
   );
 }

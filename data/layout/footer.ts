@@ -13,7 +13,7 @@ export const FOOTER_SUGGESTED_PHRASES: FooterSuggestedPhrase[] = [
   { label: "دانشنامه فن ها", href: "/techniques" },
   { label: "ضربات پایه", href: "/techniques/chagi" },
   { label: "دفاع ها", href: "/techniques/maki" },
-  { label: "پومسه و آزمون کمربند", href: "/techniques/poomsae" },
+  { label: "فرم ها و آزمون کمربند", href: "/techniques/poomsae" },
   { label: "سوالات متداول", href: "/faq" },
   { label: "همکاری با ما", href: "/collab" },
   { label: "تماس با ما", href: "/contact" },

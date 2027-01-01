@@ -13,7 +13,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
       latin: "Arae Makki (Naeryeo Makki)",
       belt: "سفید",
       level: "مبتدی",
-      uses: ["پومسه", "آزمون کمربند", "آموزش پایه"],
+      uses: ["فرم", "آزمون کمربند", "آموزش پایه"],
       hint: "دفاع سطح پایین با ساعد بیرونی؛ دست از کنار شانه مخالف پایین می آید و حمله پایین تنه را از خط بدن دور می کند.",
     },
     detail: {
@@ -71,7 +71,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
       related: [
         { name: "اولگول ماکی", korean: "얼굴막기", subtitle: "دفاع سطح بالا و جفت آموزشی آره ماکی", href: "/techniques/maki/eolgul-maki" },
         { name: "آپ کوبی سوگی", korean: "앞굽이서기", subtitle: "ایستادن بلند رایج در اجرای این دفاع", href: "/techniques/seogi/ap-kubi-seogi" },
-        { name: "تگوک ایل جانگ", korean: "태극 1장", subtitle: "نخستین پومسه ای که این دفاع در آن دیده می شود", href: "/techniques/poomsae/taegeuk-il-jang" },
+        { name: "تگوک ایل جانگ", korean: "태극 1장", subtitle: "نخستین فرمی که این دفاع در آن دیده می شود", href: "/techniques/poomsae/taegeuk-il-jang" },
       ],
     },
   },
@@ -82,7 +82,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
       latin: "Eolgul Makki (Ollyeo Makki)",
       belt: "سفید",
       level: "مبتدی",
-      uses: ["پومسه", "آزمون کمربند", "آموزش پایه"],
+      uses: ["فرم", "آزمون کمربند", "آموزش پایه"],
       hint: "دفاع سطح صورت با ساعد بیرونی که از پایین به بالا می آید و بالای پیشانی می ایستد، نه دفاع از داخل به بیرون.",
     },
     detail: {
@@ -140,8 +140,8 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
       related: [
         { name: "آره ماکی", korean: "아래막기", subtitle: "دفاع سطح پایین و مکمل این فن", href: "/techniques/maki/arae-maki" },
         { name: "آپ چاگی", korean: "앞차기", subtitle: "ضربه ای که در تگوک یک بعد از این دفاع می آید", href: "/techniques/chagi/ap-chagi" },
-        { name: "آپ کوبی سوگی", korean: "앞굽이서기", subtitle: "ایستادن رایج این دفاع در پومسه", href: "/techniques/seogi/ap-kubi-seogi" },
-        { name: "تگوک ایل جانگ", korean: "태극 1장", subtitle: "پومسه آغازین دارای این دفاع", href: "/techniques/poomsae/taegeuk-il-jang" },
+        { name: "آپ کوبی سوگی", korean: "앞굽이서기", subtitle: "ایستادن رایج این دفاع در فرم", href: "/techniques/seogi/ap-kubi-seogi" },
+        { name: "تگوک ایل جانگ", korean: "태극 1장", subtitle: "فرم آغازین دارای این دفاع", href: "/techniques/poomsae/taegeuk-il-jang" },
       ],
     },
   },
@@ -152,7 +152,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
       latin: "Momtong An Makki",
       belt: "سفید",
       level: "مبتدی",
-      uses: ["پومسه", "تگوک ایل جانگ", "آموزش پایه"],
+      uses: ["فرم", "تگوک ایل جانگ", "آموزش پایه"],
       hint: "دفاع سطح میانی با ساعد که از بیرون به سمت داخل بدن می آید و در حرکت های هفت و نه تگوک ایل جانگ دیده می شود.",
     },
     detail: {
@@ -221,7 +221,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "سبز",
     "level": "متوسط",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک سام جانگ",
       "آزمون کمربند"
     ],
@@ -380,7 +380,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "سبز",
     "level": "متوسط",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک سا جانگ",
       "آزمون کمربند"
     ],
@@ -539,7 +539,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "سبز",
     "level": "مبتدی",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک سا جانگ",
       "آزمون کمربند"
     ],
@@ -698,7 +698,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
       "belt": "آبی",
       "level": "متوسط",
       "uses": [
-        "پومسه",
+        "فرم",
         "تگوک یوک جانگ"
       ],
       "hint": "دفاع چرخشی لبه یک دست در سطح صورت؛ در حرکت های پنج و یازده فرم شش با دست مخالف پای جلو اجرا می شود."
@@ -856,7 +856,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
       "belt": "آبی",
       "level": "متوسط",
       "uses": [
-        "پومسه",
+        "فرم",
         "تگوک یوک جانگ"
       ],
       "hint": "دفاع سطح صورت رو به بیرون؛ در حرکت های شش و هشت فرم شش پس از دولیو چاگی و چرخش اجرا می شود."
@@ -1014,7 +1014,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
       "belt": "آبی",
       "level": "متوسط",
       "uses": [
-        "پومسه",
+        "فرم",
         "تگوک یوک جانگ"
       ],
       "hint": "دفاع پایین دو دست با باز شدن آرام دست ها؛ در حرکت ده فرم شش در ناران هی سوگی و آهسته اجرا می شود."
@@ -1167,7 +1167,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
       "belt": "آبی",
       "level": "متوسط",
       "uses": [
-        "پومسه",
+        "فرم",
         "تگوک یوک جانگ"
       ],
       "hint": "دفاع کف دست در سطح تنه؛ در حرکت های هجده و نوزده فرم شش هنگام قدم برداشتن به عقب اجرا می شود."
@@ -1320,7 +1320,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک چیل جانگ"
     ],
     "hint": "دفاع پایین دو لبه دست؛ در حرکت های پنج و شش فرم هفت اجرا می شود."
@@ -1464,7 +1464,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک چیل جانگ"
     ],
     "hint": "دفاع کف دست با پشتیبانی مشت زیر آرنج؛ در حرکت های هفت و نه فرم هفت اجرا می شود."
@@ -1608,7 +1608,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک چیل جانگ"
     ],
     "hint": "دفاع قیچی با دو دست در سطح پایین و میانی؛ در حرکت های دوازده و سیزده فرم هفت اجرا می شود."
@@ -1752,7 +1752,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک چیل جانگ"
     ],
     "hint": "دفاع میانی دو دست با باز شدن ساعدها رو به بیرون؛ در فرم هفت اجرا می شود."
@@ -1896,7 +1896,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک چیل جانگ"
     ],
     "hint": "دفاع پایین ضربدری با مچ های روی هم؛ در فرم هفت اجرا می شود."
@@ -2040,7 +2040,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک چیل جانگ"
     ],
     "hint": "دفاع لبه یک دست به پهلو در سطح تنه؛ در حرکت بیست و چهار فرم هفت اجرا می شود."
@@ -2184,7 +2184,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک پال جانگ"
     ],
     "hint": "دفاع میانی رو به بیرون با پشتیبانی مشت دیگر؛ حرکت یک فرم هشت است."
@@ -2328,7 +2328,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک پال جانگ"
     ],
     "hint": "دفاع کوه یک طرفه همراه دفاع پایین دست دیگر؛ در فرم هشت اجرا می شود."
@@ -2472,7 +2472,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک پال جانگ"
     ],
     "hint": "دفاع دو لبه دست در سطح تنه؛ در فرم هشت اجرا می شود."
@@ -2616,7 +2616,7 @@ export const MAKI_CONTENT: Record<string, TechniqueContentEntry> = {
     "belt": "قرمز",
     "level": "پیشرفته",
     "uses": [
-      "پومسه",
+      "فرم",
       "تگوک پال جانگ"
     ],
     "hint": "دفاع پایین با پشتیبانی مشت دیگر؛ در حرکت هجده فرم هشت اجرا می شود."

@@ -48,7 +48,7 @@ export function BeltPath() {
         <CardHeader className="gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <CardTitle className="text-xl text-slate-900">کمربند {belt.name}</CardTitle>
-            <Badge className="bg-[#0047A0] text-white hover:bg-[#0047A0]">پومسه: {belt.poomsae}</Badge>
+            <Badge className="bg-[#0047A0] text-white hover:bg-[#0047A0]">{belt.slug === "black" ? "فرم و پومسه" : "فرم"}: {belt.poomsae}</Badge>
           </div>
           <p className="text-sm leading-8 text-slate-600">{belt.focus}</p>
         </CardHeader>

@@ -77,7 +77,7 @@ function buildMenuTree(rows: MenuItemRow[]): MenuItemNode[] {
 }
 
 export const getMenuTree = cachedPublicData(
-  "site-menu-tree-v1",
+  "site-menu-tree-v2",
   async (location: MenuLocation): Promise<MenuItemNode[]> => {
     const rows = await prisma.menuItem.findMany({
       where: { location },

@@ -10,7 +10,7 @@ export const ARTICLE_COVERS: Record<string, ArticleCover> = {
   },
   "white-to-yellow-belt-path": {
     coverImage: "uploads/2027/01/article-white-yellow-belt.webp",
-    coverImageAlt: "هنرجوی کمربند سفید و زرد در تمرین پومسه تکواندو",
+    coverImageAlt: "هنرجوی کمربند سفید و زرد در تمرین فرم تکواندو",
   },
   "ap-chagi-common-mistakes": {
     coverImage: "uploads/2027/01/article-ap-chagi.webp",
@@ -60,18 +60,31 @@ export function isGenericArticleCover(
   );
 }
 
+function isUsableArticleCover(value: string): boolean {
+  return (
+    /^uploads\/\d{4}\/\d{2}\/[^/]+\.(?:webp|jpe?g|png)(?:\?.*)?$/i.test(value) ||
+    /^https?:\/\//i.test(value) ||
+    value.startsWith("data:") ||
+    value.startsWith("/")
+  );
+}
+
 export function resolveArticleCover(
   slug: string,
   coverImage: string | null | undefined,
   coverImageAlt: string | null | undefined,
-): ArticleCover | { coverImage: null; coverImageAlt: string | null } {
-  if (!isGenericArticleCover(coverImage)) {
+): { coverImage: string | null; coverImageAlt: string | null } {
+  const known = ARTICLE_COVERS[slug];
+  if (
+    coverImage &&
+    !isGenericArticleCover(coverImage) &&
+    isUsableArticleCover(coverImage.trim())
+  ) {
     return {
-      coverImage: coverImage as string,
+      coverImage: coverImage.trim(),
       coverImageAlt: coverImageAlt ?? null,
     };
   }
-  const known = ARTICLE_COVERS[slug];
   if (known) return known;
   return { coverImage: null, coverImageAlt: coverImageAlt ?? null };
 }

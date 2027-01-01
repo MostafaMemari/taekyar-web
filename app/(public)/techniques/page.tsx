@@ -25,7 +25,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     title: TECHNIQUES_PAGE.title,
     description: TECHNIQUES_PAGE.description,
     path: "/techniques",
-    keywords: "فن های تکواندو, آموزش فن تکواندو, پومسه, چاگی, ماکی, جیروگی, سوگی",
+    keywords: "فن های تکواندو, آموزش فن تکواندو, فرم تکواندو, پومسه کوریو, چاگی, ماکی, جیروگی, سوگی",
     ...(q || belt ? { robots: { index: false, follow: true } } : {}),
   });
 }

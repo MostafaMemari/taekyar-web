@@ -55,7 +55,7 @@ function toBeltPageData(entry: BeltRow): BeltPageData {
 }
 
 export const getBeltPages = cachedPublicData(
-  "belt-pages-v1",
+  "belt-pages-v2",
   async (): Promise<BeltPageData[]> => {
     const rows = await prisma.belt.findMany({
       orderBy: [{ sortOrder: "asc" }, { id: "asc" }],

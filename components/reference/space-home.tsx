@@ -73,7 +73,7 @@ export function SpaceHome({
       <div>
         <span className="eyebrow">مرجع فارسی تکواندو</span>
         <h1 className="hero-title"><span className="hero-title-kicker">هر فن <strong>تکواندو</strong>،</span><span className="hero-title-main">یک <span className="hl">صفحه کامل</span></span><span className="hero-title-sub">و <span className="hb">یک مسیر روشن</span></span></h1>
-        <p className="lead">از اولین چاگی تا آزمون دان؛ فن ها، پومسه، کمربندها و برنامه تمرین را قدم به قدم یاد بگیر و تمرین روزانه ات را با اپ تک یار ادامه بده.</p>
+        <p className="lead">از اولین چاگی تا آزمون دان؛ فن ها، فرم ها و پومسه، کمربندها و برنامه تمرین را قدم به قدم یاد بگیر و تمرین روزانه ات را با اپ تک یار ادامه بده.</p>
         <form id="technique-search" className="searchbox scroll-mt-24" onSubmit={(e) => { e.preventDefault(); submitSearch(); }} onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }}>
           <div className="field">
             <input id="searchInput" type="search" placeholder="دنبال کدام فن یا مقاله ای؟ مثلا آپ چاگی…" autoComplete="off" aria-label="جستجوی فن" value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} />
@@ -89,7 +89,7 @@ export function SpaceHome({
           <span>پرجستجو:</span>
           <Link className="chip" href="/techniques/chagi/ap-chagi">آپ چاگی</Link>
           <Link className="chip" href="/techniques/maki/arae-maki">آره ماکی</Link>
-          <Link className="chip" href="/techniques/poomsae/taegeuk-il-jang">پومسه تگوک ۱</Link>
+          <Link className="chip" href="/techniques/poomsae/taegeuk-il-jang">فرم تگوک ۱</Link>
         </div>
         <div className="stats">
           <div><b>{toFaDigits(techniques.length)}</b><span>فن و فرم در نقشه مرجع</span></div>
@@ -110,7 +110,7 @@ export function SpaceHome({
   <section id="belts">
     <div className="wrap">
       <div className="sec-head">
-        <div><h2>مسیر کمربند تو از کجا می گذرد؟</h2><p>هر کمربند فن ها و پومسه خودش را دارد؛ کمربندت را انتخاب کن و تمرکزت را بشناس.</p></div>
+        <div><h2>مسیر کمربند تو از کجا می گذرد؟</h2><p>هر کمربند فن ها و فرم ها خودش را دارد؛ کمربندت را انتخاب کن و تمرکزت را بشناس.</p></div>
         <Link className="more" href="/techniques">همه فن ها <ArrowLeft aria-hidden="true" className="size-4" /></Link>
       </div>
       <div className="belts" id="beltGrid">
@@ -128,14 +128,14 @@ export function SpaceHome({
   <section id="families">
     <div className="wrap">
       <div className="sec-head">
-        <div><h2>خانواده های فن</h2><p>تکواندو را مثل زبان یاد بگیر: اول خانواده ها، بعد جمله سازی در پومسه و کیوروگی.</p></div>
+        <div><h2>خانواده های فن</h2><p>تکواندو را مثل زبان یاد بگیر: اول خانواده ها، بعد جمله سازی در فرم و کیوروگی.</p></div>
       </div>
       <div className="families">
         <Link className="family" href="/techniques/chagi"><span className="family-name"><b title="چاگی (ضربه های پا)">چاگی (ضربه های پا)</b></span><p title="ضربه های پا از آپ چاگی تا پرشی و چرخشی، با تعادل و بازگشت به گارد.">ضربه های پا از آپ چاگی تا پرشی و چرخشی، با تعادل و بازگشت به گارد.</p><span className="ex">آپ چاگی در فرم یک</span></Link>
-        <Link className="family" href="/techniques/maki"><span className="family-name"><b title="ماکی (دفاع ها)">ماکی (دفاع ها)</b></span><p title="دفاع پایین، میانی و بالا با ساعد و لبه دست در پومسه و آزمون.">دفاع پایین، میانی و بالا با ساعد و لبه دست در پومسه و آزمون.</p><span className="ex">آره ماکی · مومتونگ آن ماکی · اولگول ماکی</span></Link>
+        <Link className="family" href="/techniques/maki"><span className="family-name"><b title="ماکی (دفاع ها)">ماکی (دفاع ها)</b></span><p title="دفاع پایین، میانی و بالا با ساعد و لبه دست در فرم و آزمون.">دفاع پایین، میانی و بالا با ساعد و لبه دست در فرم و آزمون.</p><span className="ex">آره ماکی · مومتونگ آن ماکی · اولگول ماکی</span></Link>
         <Link className="family" href="/techniques/jirugi"><span className="family-name"><b title="جیروگی (ضربه های دست)">جیروگی (ضربه های دست)</b></span><p title="مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.">مشت، لبه دست و آرنج با قدرت کمر در فرم و مبارزه نزدیک.</p><span className="ex">مومتونگ جیروگی در فرم یک</span></Link>
         <Link className="family" href="/techniques/seogi"><span className="family-name"><b title="سوگی (نشست ها)">سوگی (نشست ها)</b></span><p title="طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل همه فن ها.">طول قدم، جهت پنجه و مرکز ثقل درست، پایه تعادل همه فن ها.</p><span className="ex">آپ سوگی · آپ کوبی سوگی</span></Link>
-        <Link className="family" href="/techniques/poomsae"><span className="family-name"><b title="پومسه (فرم های تکواندو)">پومسه (فرم های تکواندو)</b></span><p title="فرم های تگوک با مسیر اجرا و حرکت های هر فرم؛ فرم یک تا فرم هشت کامل ثبت شده اند.">فرم های تگوک با مسیر اجرا و حرکت های هر فرم؛ فرم یک تا فرم هشت کامل ثبت شده اند.</p><span className="ex">تگوک ایل جانگ تا تگوک پال جانگ کامل ثبت شده اند</span></Link>
+        <Link className="family" href="/techniques/poomsae"><span className="family-name"><b title="فرم ها و پومسه (تگوک و کوریو)">فرم ها و پومسه (تگوک و کوریو)</b></span><p title="فرم های تگوک یک تا هشت و پومسه کوریو با مسیر اجرا و حرکت های هر کدام؛ همه کامل ثبت شده اند.">فرم های تگوک یک تا هشت و پومسه کوریو با مسیر اجرا و حرکت های هر کدام؛ همه کامل ثبت شده اند.</p><span className="ex">تگوک ایل جانگ تا تگوک پال جانگ و پومسه کوریو</span></Link>
       </div>
 
       <div style={{height: "26px"}}></div>
@@ -144,7 +144,7 @@ export function SpaceHome({
           <span className="eyebrow">صفحه فن نمونه</span>
           <h2>تگوک ایل جانگ را حرکت به حرکت ببین</h2>
           <p>توضیح نشانه KEON، جدول کامل ۱۸ حرکت با حالت پا و حالت دست و تعریف بانده و بارو در یک صفحه آمده است.</p>
-          <div className="meta"><span>خانواده: پومسه</span><span>کمربند: سفید</span><span>۱۸ حرکت</span></div>
+          <div className="meta"><span>خانواده: فرم ها و پومسه</span><span>کمربند: سفید</span><span>۱۸ حرکت</span></div>
           <Link className="btn btn-red" href="/techniques/poomsae/taegeuk-il-jang">باز کردن صفحه تگوک ایل جانگ <ArrowLeft aria-hidden="true" className="size-4" /></Link>
         </div>
         <Image src={SPACE_IMAGE_2} alt="دو تکواندوکار زن با دوبوک قرمز و آبی در مسابقه المپیک" width={960} height={640} />

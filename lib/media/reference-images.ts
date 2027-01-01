@@ -13,6 +13,6 @@ export const FAMILY_IMAGES: Record<string, { src: string; alt: string }> = {
   chagi: { src: r2PublicUrl("uploads/2027/01/family-chagi.webp"), alt: "تکواندوکار در حال اجرای ضربه پا در مسابقه" },
   maki: { src: r2PublicUrl("uploads/2027/01/family-maki.webp"), alt: "تکواندوکار در حال اجرای دفاع ماکی با ساعد" },
   jirugi: { src: r2PublicUrl("uploads/2027/01/family-jirugi.webp"), alt: "تکواندوکار در حال اجرای ضربه دست جیروگی" },
-  poomsae: { src: r2PublicUrl("uploads/2027/01/family-poomsae.webp"), alt: "تکواندوکار در حال اجرای پومسه" },
+  poomsae: { src: r2PublicUrl("uploads/2027/01/family-poomsae.webp"), alt: "تکواندوکار در حال اجرای فرم" },
   seogi: { src: r2PublicUrl("uploads/2027/01/family-seogi.webp"), alt: "تکواندوکار در نشست سوگی روی تشک" },
 };

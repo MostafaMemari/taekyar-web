@@ -54,7 +54,7 @@ function normalizeSiteName(value: string | null): string | null {
 }
 
 export const getSiteSettings = cachedPublicData(
-  "site-settings-v1",
+  "site-settings-v2",
   async (): Promise<SiteSettings> => {
   const fallback: SiteSettings = {
     ...FALLBACK_SITE_SETTINGS,

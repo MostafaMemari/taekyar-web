@@ -18,14 +18,14 @@ import { toFaDigits } from "@/lib/utils";
 
 const SOCIAL_ICONS = { instagram: InstagramIcon, telegram: Send, youtube: YoutubeIcon, x: XIcon } as const;
 const NAV_ITEMS = [
-  { href: "/techniques", label: "فن ها و پومسه" },
+  { href: "/techniques", label: "فن ها و فرم ها" },
   { href: "/belts", label: "کمربندها" },
   { href: "/blog", label: "مجله" },
   { href: "/app", label: "اپ تک یار" },
 ] as const;
 
 const FOOTER_QUICK = [
-  { href: "/techniques", label: "فن ها و پومسه" },
+  { href: "/techniques", label: "فن ها و فرم ها" },
   { href: "/belts", label: "کمربندها" },
   { href: "/blog", label: "مجله تک یار" },
   { href: "/faq", label: "پرسش های متداول" },
@@ -186,7 +186,7 @@ export function SpaceShell({
                   )}
                   <span className="logo-name">{siteName}</span>
                 </Link>
-                <p>{siteDescription ?? "مرجع فارسی فن ها، پومسه و کمربندهای تکواندو برای هنرجو و مربی؛ برای یادگیری روشن و تمرین روزانه."}</p>
+                <p>{siteDescription ?? "مرجع فارسی فن ها، فرم ها، پومسه و کمربندهای تکواندو برای هنرجو و مربی؛ برای یادگیری روشن و تمرین روزانه."}</p>
                 {socials.length > 0 ? (
                   <div className="foot-socials" aria-label="شبکه های اجتماعی تک یار">
                     {socials.map(({ label, href, iconName }) => {

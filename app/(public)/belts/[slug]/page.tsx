@@ -72,6 +72,10 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
     .filter((record) => record !== undefined)
     .map(toEntry);
   const entries = [...poomsaeEntries, ...techniqueEntries];
+  const hasTaegeukForm = poomsaeEntries.some((entry) => entry.item.slug.startsWith("taegeuk-"));
+  const hasDanPoomsae = poomsaeEntries.some((entry) => !entry.item.slug.startsWith("taegeuk-"));
+  const formSectionTitle = hasTaegeukForm && hasDanPoomsae ? BELT_DETAIL_TEXT.formAndPoomsaeTitle : hasDanPoomsae ? BELT_DETAIL_TEXT.poomsaeTitle : BELT_DETAIL_TEXT.formTitle;
+  const formUnit = hasTaegeukForm && hasDanPoomsae ? BELT_DETAIL_TEXT.formAndPoomsaeUnit : hasDanPoomsae ? BELT_DETAIL_TEXT.poomsaeUnit : BELT_DETAIL_TEXT.formUnit;
   const isChigi = (entry: (typeof techniqueEntries)[number]) =>
     entry.familySlug === "jirugi" && (entry.item.slug.includes("chigi") || entry.item.name.includes("چیگی"));
   const techniqueGroups = [
@@ -106,7 +110,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
         stats={[
           { value: toFaDigits(beltIndex + 1), label: "مرحله کمربند" },
           { value: toFaDigits(techniqueEntries.length), label: BELT_DETAIL_TEXT.techniqueUnit },
-          { value: toFaDigits(poomsaeEntries.length), label: BELT_DETAIL_TEXT.poomsaeUnit },
+          { value: toFaDigits(poomsaeEntries.length), label: formUnit },
         ]}
         image={FAMILY_IMAGES.poomsae}
       />
@@ -130,8 +134,8 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
         <h2>{belt.learningPathTitle}</h2>
         <p>{belt.learningPathDescription}</p>
       </section>
-      <section aria-label={BELT_DETAIL_TEXT.poomsaeTitle} className="ref-section">
-        <ReferenceSectionHead eyebrow={BELT_DETAIL_TEXT.eyebrow} title={BELT_DETAIL_TEXT.poomsaeTitle} />
+      <section aria-label={formSectionTitle} className="ref-section">
+        <ReferenceSectionHead eyebrow={BELT_DETAIL_TEXT.eyebrow} title={formSectionTitle} />
         {poomsaeEntries.length > 0 ? (
           <ul className="ref-grid m-0 list-none p-0">
             {poomsaeEntries.map((entry) => (
@@ -141,7 +145,7 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
             ))}
           </ul>
         ) : (
-          <p>{BELT_DETAIL_TEXT.poomsaeEmpty}</p>
+          <p>{BELT_DETAIL_TEXT.formEmpty}</p>
         )}
       </section>
       <section aria-label={BELT_DETAIL_TEXT.techniquesTitle} className="ref-section">

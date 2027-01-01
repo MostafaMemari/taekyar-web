@@ -41,7 +41,7 @@ export function NotFoundContent({ hint = "ممکن است نشانی تغییر 
           variant="outline"
           className="h-12 rounded-[14px] bg-card px-7 text-sm font-extrabold"
         >
-          <Link href={variant === "dashboard" ? "/dashboard/techniques" : "/techniques"}>{variant === "dashboard" ? "مدیریت فن ها" : "فن ها و پومسه"}</Link>
+          <Link href={variant === "dashboard" ? "/dashboard/techniques" : "/techniques"}>{variant === "dashboard" ? "مدیریت فن ها" : "فن ها و فرم ها"}</Link>
         </Button>
       </div>
       {variant === "public" ? (

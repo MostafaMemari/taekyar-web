@@ -7,7 +7,7 @@ import { normalizePersianText, normalizePersianValue } from "@/lib/text/normaliz
 export type CategoryWithSeo = Prisma.CategoryGetPayload<{ include: { seo: true } }>;
 
 export const getCategories = cachedPublicData(
-  "blog-categories-v1",
+  "blog-categories-v2",
   async () =>
     normalizePersianValue(
       await prisma.category.findMany({
@@ -29,7 +29,7 @@ export interface PublicCategoryNode {
 }
 
 export const getCategoryTree = cachedPublicData(
-  "blog-category-tree-v1",
+  "blog-category-tree-v2",
   async (): Promise<PublicCategoryNode[]> => {
     const [rows, publishedPosts] = await Promise.all([
       prisma.category.findMany({ orderBy: { name: "asc" } }),
@@ -204,7 +204,7 @@ export function toCategorySelectOptions(
 }
 
 export const getCategoryAncestorsByPath = cachedPublicData(
-  "blog-category-ancestors-v1",
+  "blog-category-ancestors-v2",
   async (path: string): Promise<Category[]> => {
     const segments = path.split("/");
     if (segments.length < 2) return [];
@@ -227,7 +227,7 @@ export type ResolvedCategoryPath =
   | { status: "missing" };
 
 export const resolveCategoryPath = cachedPublicData(
-  "blog-category-path-v1",
+  "blog-category-path-v2",
   async (segments: string[]): Promise<ResolvedCategoryPath> => {
   const path = segments.filter(Boolean).join("/");
   if (!path) return { status: "missing" };

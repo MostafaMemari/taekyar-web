@@ -44,7 +44,7 @@ export async function buildLlmsTxt(): Promise<string> {
   lines.push("");
   lines.push(linkEntry("Homepage", absolute("/"), "محصول، امکانات و داستان تک یار."));
   lines.push(linkEntry("App download", appUrl, "دریافت اپلیکیشن موبایل تک یار."));
-  lines.push(linkEntry("Techniques", absolute("/techniques"), "مرجع فن های تکواندو و پومسه ها."));
+  lines.push(linkEntry("Techniques", absolute("/techniques"), "مرجع فن های تکواندو، فرم ها و پومسه ها."));
   lines.push(linkEntry("Belts", absolute("/belts"), "مسیر کمربندها، فرم ها و شرط های آزمون."));
   lines.push(linkEntry("FAQ", absolute("/faq"), "پرسش های متداول تکواندو و تک یار."));
   lines.push(linkEntry("Collaboration", absolute("/collab"), "همکاری مربی، باشگاه و تولیدکننده با تک یار."));
@@ -58,7 +58,7 @@ export async function buildLlmsTxt(): Promise<string> {
     linkEntry(
       "وبلاگ تک یار",
       absolute("/blog"),
-      "مقالات و آموزش های تکواندو؛ تحلیل فن ها، پومسه، اخبار مسابقات و نکته های تغذیه و تناسب.",
+      "مقالات و آموزش های تکواندو؛ تحلیل فن ها، فرم ها و پومسه، اخبار مسابقات و نکته های تغذیه و تناسب.",
     ),
   );
   lines.push("");

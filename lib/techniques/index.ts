@@ -159,7 +159,7 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
 }
 
 const loadDbRecords = cachedPublicData(
-  "technique-records-v1",
+  "technique-records-v2",
   async (): Promise<TechniqueRecord[] | null> => {
   if (!process.env.DATABASE_URL) return null;
   const rows = await prisma.technique.findMany({
@@ -217,7 +217,7 @@ interface DbTechniqueFamilyRow {
 }
 
 const loadDbFamilies = cachedPublicData(
-  "technique-families-v1",
+  "technique-families-v2",
   async (): Promise<TechniqueFamilyData[] | null> => {
   if (!process.env.DATABASE_URL) return null;
   const rows = await prisma.techniqueFamily.findMany({

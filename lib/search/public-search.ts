@@ -110,7 +110,7 @@ export const searchPublicContent = cachedPublicData<
   [string, PublicSearchKind, number],
   { query: string; results: PublicSearchResult[] }
 >(
-  "public-search-v2",
+  "public-search-v3",
   async (
     rawQuery: string,
     kind: PublicSearchKind,

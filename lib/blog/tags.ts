@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { normalizePersianValue } from "@/lib/text/normalize";
 
 export const getTags = cachedPublicData(
-  "blog-tags-v1",
+  "blog-tags-v2",
   async () =>
     normalizePersianValue(
       await prisma.tag.findMany({
@@ -19,7 +19,7 @@ export const getTags = cachedPublicData(
 );
 
 export const getTagBySlug = cachedPublicData(
-  "blog-tag-by-slug-v1",
+  "blog-tag-by-slug-v2",
   async (slug: string) => {
     const tag = await prisma.tag.findUnique({ where: { slug }, include: { seo: true } });
     return tag ? normalizePersianValue(tag) : null;

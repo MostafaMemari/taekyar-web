@@ -10,7 +10,7 @@ export interface PublicFaq {
 }
 
 export const getHomepageFaqs = cachedPublicData(
-  "homepage-faqs-v1",
+  "homepage-faqs-v2",
   async (): Promise<PublicFaq[]> => {
     const faqs = await prisma.faq.findMany({
       where: { location: "HOMEPAGE", isActive: true },
@@ -23,7 +23,7 @@ export const getHomepageFaqs = cachedPublicData(
 );
 
 export const getPostFaqs = cachedPublicData(
-  "post-faqs-v1",
+  "post-faqs-v2",
   async (postId: number): Promise<PublicFaq[]> => {
     const faqs = await prisma.faq.findMany({
       where: { postId, isActive: true },

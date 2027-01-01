@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "تک یار | مرجع تکواندو",
     short_name: "تک یار",
-    description: "مرجع فارسی تکواندو؛ آموزش فن ها و پومسه، مسیر کمربندها و مقاله های آموزشی.",
+    description: "مرجع فارسی تکواندو؛ آموزش فن ها، فرم ها و پومسه، مسیر کمربندها و مقاله های آموزشی.",
     start_url: "/",
     display: "standalone",
     lang: "fa",

@@ -76,7 +76,7 @@ export function TodayPractice() {
             </p>
             <Button asChild size="lg" className="mt-2 h-12 rounded-xl px-6 text-base font-extrabold">
               <Link href="/techniques">
-                دیدن فن ها و پومسه
+                دیدن فن ها و فرم ها
                 <ArrowLeft aria-hidden="true" className="size-5" />
               </Link>
             </Button>

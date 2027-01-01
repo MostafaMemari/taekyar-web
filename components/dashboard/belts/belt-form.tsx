@@ -123,7 +123,7 @@ export function BeltForm({ id, initial }: { id: number | null; initial: BeltInpu
             <Input id={`belt-${formKey}-sort`} type="number" value={fields.sortOrder} className="h-10 rounded-xl" onChange={(event) => setField("sortOrder", event.target.value)} />
           </div>
           <div className="space-y-1.5 sm:col-span-2">
-            <Label htmlFor={`belt-${formKey}-poomsae`} className="text-[13px] font-bold">فرم های این مرحله</Label>
+            <Label htmlFor={`belt-${formKey}-poomsae`} className="text-[13px] font-bold">فرم یا پومسه این مرحله</Label>
             <Input id={`belt-${formKey}-poomsae`} value={fields.poomsae} aria-invalid={Boolean(fieldErrors.poomsae)} className="h-10 rounded-xl" onChange={(event) => setField("poomsae", event.target.value)} />
             <FieldError errorId={`belt-${formKey}-poomsae-error`} message={fieldErrors.poomsae} />
           </div>
@@ -133,7 +133,7 @@ export function BeltForm({ id, initial }: { id: number | null; initial: BeltInpu
             <FieldError errorId={`belt-${formKey}-goal-error`} message={fieldErrors.goal} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor={`belt-${formKey}-tags`} className="text-[13px] font-bold">برچسب فرم ها</Label>
+            <Label htmlFor={`belt-${formKey}-tags`} className="text-[13px] font-bold">برچسب فرم یا پومسه</Label>
             <Textarea id={`belt-${formKey}-tags`} value={fields.tags} rows={3} className="rounded-xl leading-7" onChange={(event) => setField("tags", event.target.value)} />
             <p className="text-xs leading-5 text-muted-foreground">هر برچسب در یک خط؛ مثلا تگوک ایل جانگ.</p>
           </div>

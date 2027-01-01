@@ -87,8 +87,8 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
       : "/blog";
   return buildPageMetadata({
     title,
-    description: "مقاله های آموزشی تکواندو در مجله تک یار؛ فن، پومسه، آمادگی جسمانی و مسابقه.",
-    keywords: "مجله تکواندو, مقاله تکواندو, آموزش تکواندو, پومسه, کیوروگی",
+    description: "مقاله های آموزشی تکواندو در مجله تک یار؛ فن، فرم، پومسه، آمادگی جسمانی و مسابقه.",
+    keywords: "مجله تکواندو, مقاله تکواندو, آموزش تکواندو, فرم تکواندو, پومسه کوریو, کیوروگی",
     canonical: canonicalPath,
     robots: query || activeCategory ? { index: false, follow: true } : null,
     path: canonicalPath,

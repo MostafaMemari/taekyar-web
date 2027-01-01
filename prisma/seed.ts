@@ -26,7 +26,7 @@ const SEED_CATEGORIES: SeedCategory[] = [
   {
     name: "تکنیک ها",
     description:
-      "آموزش گام به گام فن های تکواندو؛ از ضربات پایه چاگی و دفاع های ماکی تا پومسه های هر کمربند. هر مقاله با نکات مربیان، اشتباهات رایج و تمرین های اصلاحی نوشته شده تا اجرای شما دقیق تر و ایمن تر شود.",
+      "آموزش گام به گام فن های تکواندو؛ از ضربات پایه چاگی و دفاع های ماکی تا فرم هر کمربند. هر مقاله با نکات مربیان، اشتباهات رایج و تمرین های اصلاحی نوشته شده تا اجرای شما دقیق تر و ایمن تر شود.",
     children: [
       {
         name: "چاگی",
@@ -34,9 +34,9 @@ const SEED_CATEGORIES: SeedCategory[] = [
           "ضربات پا، امضای تکواندو هستند. در این بخش اجرای فنی هر چاگی را از نقطه اتکا و چرخش لگن تا فرود و برگشت به گارد بررسی می کنیم.",
       },
       {
-        name: "پومسه",
+        name: "فرم ها و پومسه",
         description:
-          "فرم های استاندارد تکواندو و ستون ارتقای کمربند؛ آموزش حرکت به حرکت هر پومسه با نکات ریتم، تعادل، نگاه و تنفس.",
+          "فرم های تگوک یک تا هشت و پومسه های دان از کوریو و ستون ارتقای کمربند؛ آموزش حرکت به حرکت هر فرم و پومسه با نکات ریتم، تعادل، نگاه و تنفس.",
       },
     ],
   },
@@ -63,7 +63,7 @@ const POST_DATES: Record<string, Date> = {
 
 const POST_CATEGORIES: Record<string, string[]> = {
   "dollyo-chagki-common-mistakes": ["چاگی", "تکنیک ها"],
-  "poomsae-taeguk-one-guide": ["پومسه", "تکنیک ها"],
+  "poomsae-taeguk-one-guide": ["فرم ها و پومسه", "تکنیک ها"],
   "olympic-rules-2026-changes": ["اخبار و مسابقات"],
   "competition-mindset-stress-control": ["اخبار و مسابقات"],
   "belt-test-week-nutrition-plan": ["تغذیه و تناسب اندام"],
@@ -173,15 +173,15 @@ const MENU_SEED: Array<{
   categoryName?: string;
   pageSlug?: string;
 }> = [
-  { location: "HEADER_DESKTOP", title: "فن ها و پومسه", type: "CUSTOM", customUrl: "/techniques" },
+  { location: "HEADER_DESKTOP", title: "فن ها و فرم ها", type: "CUSTOM", customUrl: "/techniques" },
   { location: "HEADER_DESKTOP", title: "کمربندها", type: "CUSTOM", customUrl: "/belts" },
   { location: "HEADER_DESKTOP", title: "مجله", type: "CUSTOM", customUrl: "/blog" },
   { location: "HEADER_DESKTOP", title: "اپ تک یار", type: "CUSTOM", customUrl: "/app" },
-  { location: "HEADER_MOBILE", title: "فن ها و پومسه", type: "CUSTOM", customUrl: "/techniques" },
+  { location: "HEADER_MOBILE", title: "فن ها و فرم ها", type: "CUSTOM", customUrl: "/techniques" },
   { location: "HEADER_MOBILE", title: "کمربندها", type: "CUSTOM", customUrl: "/belts" },
   { location: "HEADER_MOBILE", title: "مجله", type: "CUSTOM", customUrl: "/blog" },
   { location: "HEADER_MOBILE", title: "اپ تک یار", type: "CUSTOM", customUrl: "/app" },
-  { location: "FOOTER_QUICK", title: "فن ها و پومسه", type: "CUSTOM", customUrl: "/techniques" },
+  { location: "FOOTER_QUICK", title: "فن ها و فرم ها", type: "CUSTOM", customUrl: "/techniques" },
   { location: "FOOTER_QUICK", title: "کمربندها", type: "CUSTOM", customUrl: "/belts" },
   { location: "FOOTER_QUICK", title: "مجله تک یار", type: "CUSTOM", customUrl: "/blog" },
   { location: "FOOTER_QUICK", title: "پرسش های متداول", type: "CUSTOM", customUrl: "/faq" },

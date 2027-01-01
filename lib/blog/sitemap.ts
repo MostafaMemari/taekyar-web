@@ -50,7 +50,7 @@ export function buildSitemapSectionIds(counts: SitemapSectionCounts): string[] {
 }
 
 export const getSitemapSectionCounts = cachedPublicData(
-  "sitemap-section-counts-v1",
+  "sitemap-section-counts-v2",
   async (): Promise<SitemapSectionCounts> => {
     const [blog, categories, tags, pages] = await Promise.all([
       prisma.post.count({ where: PUBLIC_POST_WHERE }),
@@ -67,7 +67,7 @@ export const getSitemapSectionCounts = cachedPublicData(
 );
 
 export const getSitemapIndexEntries = cachedPublicData(
-  "sitemap-index-entries-v1",
+  "sitemap-index-entries-v2",
   async (): Promise<SitemapIndexEntry[]> => {
     const [counts, blog, categories, tags, pages, techniques, families, belts] = await Promise.all([
       getSitemapSectionCounts(),
@@ -101,7 +101,7 @@ export interface SitemapSlugEntry {
 }
 
 export const getBlogSitemapEntries = cachedPublicData(
-  "blog-sitemap-entries-v2",
+  "blog-sitemap-entries-v3",
   async (chunk: number): Promise<SitemapSlugEntry[]> => {
     const posts = await prisma.post.findMany({
       where: PUBLIC_POST_WHERE,
@@ -125,7 +125,7 @@ export interface SitemapPathEntry {
 }
 
 export const getCategorySitemapEntries = cachedPublicData(
-  "category-sitemap-entries-v1",
+  "category-sitemap-entries-v2",
   async (chunk: number): Promise<SitemapPathEntry[]> => {
     const categories = await prisma.category.findMany({
       orderBy: { id: "asc" },
@@ -139,7 +139,7 @@ export const getCategorySitemapEntries = cachedPublicData(
 );
 
 export const getTagSitemapEntries = cachedPublicData(
-  "tag-sitemap-entries-v1",
+  "tag-sitemap-entries-v2",
   async (chunk: number): Promise<SitemapSlugEntry[]> => {
     const tags = await prisma.tag.findMany({
       orderBy: { id: "asc" },
