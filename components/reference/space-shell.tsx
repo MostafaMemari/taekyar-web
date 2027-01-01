@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Moon, Send, Sun } from "lucide-react";
+import { Mail, Menu, Moon, Send, Sun, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { createContext, useCallback, useContext, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import "./space.css";
 import "./reference-pages.css";
 import { InstagramIcon, XIcon, YoutubeIcon } from "@/components/shared/icons";
@@ -33,12 +33,17 @@ const FOOTER_BLOG = [
   { href: "/collab", label: "همکاری با ما" },
 ] as const;
 
+const LEGACY_NAV_LABELS = new Set(["خانه", "وبلاگ", "دانشنامه فن ها", "درباره ما", "تماس با ما"]);
+
 function flattenMenu(items: MenuItemNode[] | undefined, fallback: readonly { href: string; label: string }[]) {
   if (!items || items.length === 0) return [...fallback];
-  return items.flatMap((item) => [
+  const flat = items.flatMap((item) => [
     { href: item.href, label: item.title },
     ...item.children.map((child) => ({ href: child.href, label: child.title })),
   ]);
+  const legacyCount = flat.filter((item) => LEGACY_NAV_LABELS.has(item.label)).length;
+  if (legacyCount >= 3) return [...fallback];
+  return flat;
 }
 
 const ToastContext = createContext<(message: string) => void>(() => {});
@@ -93,6 +98,14 @@ export function SpaceShell({
     document.documentElement.dataset.taekyarTheme = nextTheme;
     window.dispatchEvent(new Event("taekyar-theme-change"));
   }, [theme]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = previousOverflow; };
+  }, [menuOpen]);
   const [toast, setToast] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -113,14 +126,13 @@ export function SpaceShell({
               ) : (
                 <span className="mark"><i></i><i></i><i></i></span>
               )}
-              <span>{siteName}<small>مرجع تکواندو</small></span>
+              <span className="logo-name">{siteName}</span>
             </Link>
-            <button className="burger" aria-label="باز کردن منو" aria-expanded={menuOpen} aria-controls="mainNav" onClick={() => setMenuOpen((v) => !v)} onKeyDown={(e) => { if (e.key === "Escape") setMenuOpen(false); }}>☰</button>
-            <nav className={`main${menuOpen ? " open" : ""}`} id="mainNav" aria-label="منوی اصلی">
-              {(menuOpen ? mobileNav : desktopNav).map((item) => {
+            <nav className="main" aria-label="منوی اصلی">
+              {desktopNav.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
-                  <Link key={`${item.href}-${item.label}`} href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+                  <Link key={`${item.href}-${item.label}`} href={item.href} aria-current={active ? "page" : undefined}>
                     {item.label}
                   </Link>
                 );
@@ -128,10 +140,29 @@ export function SpaceShell({
             </nav>
             <div className="header-actions">
               <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
-              {appDownloadUrl ? <a className="btn btn-red" href={appDownloadUrl} target="_blank" rel="noopener noreferrer">دانلود اپ</a> : <Link className="btn btn-red" href="/contact">تماس با ما</Link>}
+              {appDownloadUrl ? <a className="btn btn-red header-cta" href={appDownloadUrl} target="_blank" rel="noopener noreferrer">دانلود تک یار</a> : <Link className="btn btn-red header-cta" href="/app">دانلود تک یار</Link>}
+              <button className="burger" type="button" aria-label={menuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={menuOpen} aria-controls="mainNav" onClick={() => setMenuOpen((v) => !v)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
             </div>
           </div>
         </header>
+        <div className={`mobile-nav-backdrop${menuOpen ? " open" : ""}`} onClick={() => setMenuOpen(false)} aria-hidden="true" />
+        <nav className={`mobile-nav${menuOpen ? " open" : ""}`} id="mainNav" aria-label="منوی اصلی موبایل" aria-hidden={!menuOpen}>
+          <div className="mobile-nav-head">
+            <span className="logo"><span className="mark"><i></i><i></i><i></i></span><span className="logo-name">{siteName}</span></span>
+            <button className="mobile-nav-close" type="button" aria-label="بستن منو" onClick={() => setMenuOpen(false)}><X size={22} /></button>
+          </div>
+          <div className="mobile-nav-links">
+            {mobileNav.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link key={`${item.href}-${item.label}`} href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? undefined : -1}>
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+          {appDownloadUrl ? <a className="btn btn-red mobile-nav-cta" href={appDownloadUrl} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? undefined : -1}>دانلود تک یار</a> : <Link className="btn btn-red mobile-nav-cta" href="/app" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? undefined : -1}>دانلود تک یار</Link>}
+        </nav>
         {children}
         <footer className="site-footer">
           <div className="wrap">
@@ -143,7 +174,7 @@ export function SpaceShell({
                   ) : (
                     <span className="mark"><i></i><i></i><i></i></span>
                   )}
-                  <span>{siteName}<small>مرجع تکواندو</small></span>
+                  <span className="logo-name">{siteName}</span>
                 </Link>
                 <p>{siteDescription ?? "مرجع فارسی فن ها، پومسه و کمربندهای تکواندو برای هنرجو و مربی؛ برای یادگیری روشن و تمرین روزانه."}</p>
                 {socials.length > 0 ? (
@@ -166,7 +197,7 @@ export function SpaceShell({
               <nav className="foot-col" aria-label="درباره تک یار">
                 <h2>تک یار</h2>
                 {footerBlog.map((item) => <Link key={`${item.href}-${item.label}`} href={item.href}>{item.label}</Link>)}
-                {appDownloadUrl ? <a href={appDownloadUrl} target="_blank" rel="noopener noreferrer">دانلود اپ</a> : <Link href="/techniques">شروع یادگیری</Link>}
+                {appDownloadUrl ? <a href={appDownloadUrl} target="_blank" rel="noopener noreferrer">دانلود تک یار</a> : <Link href="/app">دانلود تک یار</Link>}
               </nav>
               <div className="foot-col">
                 <h2>تماس و پشتیبانی</h2>
