@@ -54,7 +54,7 @@ export async function generateMetadata({ params, searchParams }: CategoryPagePro
   const [{ path }, { page }] = await Promise.all([params, searchParams]);
   const resolved = await resolveCategoryPath(decodeSegments(path));
 
-  if (resolved.status !== "found") return { title: "دسته‌بندی یافت نشد" };
+  if (resolved.status !== "found") return { title: "دسته بندی یافت نشد" };
   const { category } = resolved;
   const requestedPage = resolvePage(page);
   const basePath = categoryHref(category.path);
@@ -70,7 +70,7 @@ export async function generateMetadata({ params, searchParams }: CategoryPagePro
   const seo = resolveSeo(category.seo, {
     title: currentPage > 1 ? `${category.name} · صفحه ${toFaDigits(currentPage)}` : category.name,
     description: plainDescription,
-    defaultDescription: `مقالات دسته‌بندی «${category.name}» در وبلاگ تک یار.`,
+    defaultDescription: `مقاله‌های دسته بندی «${category.name}» در مجله تک یار.`,
     canonicalPath: basePath,
   });
 
@@ -112,7 +112,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         );
   const totalCount = firstFetch.totalCount;
   const breadcrumbs = [
-    { name: "وبلاگ", path: "/blog" },
+    { name: "مجله تک یار", path: "/blog" },
     ...ancestors.map((ancestor) => ({ name: ancestor.name, path: categoryHref(ancestor.path) })),
     { name: category.name, path: basePath },
   ];
@@ -138,6 +138,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         })}
       />
       <TaxonomyArchive
+        eyebrow={CATEGORY_PAGE_LABELS.eyebrow}
         title={category.name}
         titlePrefix={CATEGORY_PAGE_LABELS.headingPrefix}
         description={category.description}
@@ -145,6 +146,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         imageAlt={category.imageAlt}
         placeholderIcon={Folder}
         posts={visiblePosts}
+        totalCount={totalCount}
         breadcrumbs={breadcrumbs}
         pagination={{
           currentPage,
@@ -152,6 +154,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
           hrefFor: (targetPage) => pageHref(basePath, targetPage),
         }}
         chips={chips}
+        chipsLabel={CATEGORY_PAGE_LABELS.chipsNav}
         chipActivePath={basePath}
         allChip={{ name: CATEGORY_PAGE_LABELS.allPostsChip, path: "/blog" }}
       />

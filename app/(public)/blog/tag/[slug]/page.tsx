@@ -59,7 +59,7 @@ export async function generateMetadata({ params, searchParams }: TagPageProps): 
   const seo = resolveSeo(tag.seo, {
     title: currentPage > 1 ? `${tag.name} · صفحه ${toFaDigits(currentPage)}` : tag.name,
     description: plainDescription,
-    defaultDescription: `مقالات و آموزش‌های مرتبط با «${tag.name}» در وبلاگ ${SITE_NAME}.`,
+    defaultDescription: `مقاله‌های مرتبط با «${tag.name}» در مجله ${SITE_NAME}.`,
     canonicalPath: basePath,
   });
 
@@ -98,13 +98,13 @@ export default async function TagPage({ params, searchParams }: TagPageProps) {
         );
   const totalCount = firstFetch.totalCount;
   const breadcrumbs = [
-    { name: "وبلاگ", path: "/blog" },
+    { name: "مجله تک یار", path: "/blog" },
     { name: tag.name, path: basePath },
   ];
   const tags = await getTags();
   const chips = tags
-    .filter((t) => t._count.posts > 0)
-    .map((t) => ({
+    .filter((t: (typeof tags)[number]) => t._count.posts > 0)
+    .map((t: (typeof tags)[number]) => ({
       name: t.name,
       path: tagHref(t.slug),
     }));
@@ -124,12 +124,14 @@ export default async function TagPage({ params, searchParams }: TagPageProps) {
         })}
       />
       <TaxonomyArchive
+        eyebrow={TAG_PAGE_LABELS.eyebrow}
         title={tag.name}
         description={tag.description}
         imageUrl={tag.image}
         imageAlt={tag.imageAlt}
         placeholderIcon={Tag}
         posts={visiblePosts}
+        totalCount={totalCount}
         breadcrumbs={breadcrumbs}
         pagination={{
           currentPage,
@@ -137,6 +139,7 @@ export default async function TagPage({ params, searchParams }: TagPageProps) {
           hrefFor: (targetPage) => pageHref(basePath, targetPage),
         }}
         chips={chips}
+        chipsLabel={TAG_PAGE_LABELS.chipsNav}
         chipActivePath={basePath}
         allChip={{ name: TAG_PAGE_LABELS.allPostsChip, path: "/blog" }}
       />

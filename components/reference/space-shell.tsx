@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
 import { createContext, useCallback, useContext, useRef, useState, useSyncExternalStore } from "react";
 import "./space.css";
+import "./reference-pages.css";
 
 const ToastContext = createContext<(message: string) => void>(() => {});
 
@@ -52,10 +53,10 @@ export function SpaceShell({
             </Link>
             <button className="burger" aria-label="باز کردن منو" onClick={() => setMenuOpen((v) => !v)}>☰</button>
             <nav className={`main${menuOpen ? " open" : ""}`} id="mainNav">
-              <Link href="/#families" onClick={() => setMenuOpen(false)}>فن‌ها و پومسه</Link>
+              <Link href="/techniques" onClick={() => setMenuOpen(false)}>فن‌ها و پومسه</Link>
               <Link href="/#belts" onClick={() => setMenuOpen(false)}>کمربندها</Link>
               <Link href="/#tools" onClick={() => setMenuOpen(false)}>تمرین و ابزار</Link>
-              <Link href="/#articles" onClick={() => setMenuOpen(false)}>مجله</Link>
+              <Link href="/blog" onClick={() => setMenuOpen(false)}>مجله</Link>
               <Link href="/#app" onClick={() => setMenuOpen(false)}>اپ تک یار</Link>
             </nav>
             <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "حالت روشن" : "حالت تاریک"} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
@@ -73,10 +74,10 @@ export function SpaceShell({
               <p>مرجع فارسی فن‌ها، پومسه و کمربندهای تکواندو؛ برای هنرجو، مربی و عاشقان این ورزش.</p>
             </div>
             <div className="foot-links">
-              <Link href="/#families">فن‌ها و پومسه</Link>
+              <Link href="/techniques">فن‌ها و پومسه</Link>
               <Link href="/#belts">کمربندها</Link>
               <Link href="/#tools">ابزارها</Link>
-              <Link href="/#articles">مجله</Link>
+              <Link href="/blog">مجله</Link>
               <a href={appDownloadUrl} target="_blank" rel="noopener">اپ تک یار</a>
             </div>
           </div>

@@ -9,10 +9,10 @@ export interface PostComment {
 }
 
 export const COMMENTS_LABELS = {
-  eyebrow: "گفت‌وگو با جامعه تک یار",
+  eyebrow: "گفتگو با خواننده‌های مجله",
   title: "دیدگاه‌ها",
   countSuffix: "دیدگاه",
-  formTitle: "دیدگاه‌ات را بنویس",
+  formTitle: "دیدگاهت را بنویس",
   addCommentButton: "ثبت دیدگاه",
 } as const;
 
@@ -24,7 +24,7 @@ export const COMMENT_REPLY_LABELS = {
   submitting: "در حال ارسال…",
   cancel: "انصراف",
   messageLabel: "متن پاسخ",
-  messagePlaceholder: "پاسخ‌ات را بنویس…",
+  messagePlaceholder: "پاسخت را بنویس…",
 } as const;
 
 export const COMMENT_FORM_LABELS = {
@@ -45,7 +45,7 @@ export const COMMENT_FORM_LABELS = {
 export const COMMENT_TOAST_MESSAGES = {
   successTitle: "پیامت ثبت شد!",
   successDescription:
-    "ممنون که با ما هم‌فکری می‌کنی؛ پس از بررسی، پیامت در همین بخش منتشر می‌شود.",
+    "ممنون از دیدگاهت؛ پس از بررسی، در همین بخش منتشر می‌شود.",
   errorTitle: "ثبت انجام نشد",
   errorDescription:
     "یک خطای غیرمنتظره رخ داد؛ چند لحظه بعد دوباره تلاش کن.",
@@ -62,15 +62,8 @@ export const COMMENT_TOAST_MESSAGES = {
 } as const;
 
 export const COMMENT_FORM_ERRORS = {
-  name: "نام‌ات را بنویس تا در گفت‌وگو شناخته شوی.",
+  name: "نامت را بنویس تا در گفتگو شناخته شوی.",
   messageShort: "متن خیلی کوتاه است؛ کمی بیشتر بنویس (حداقل ۱۰ حرف).",
   messageLong: "متن دیدگاه بیش از حد طولانی است.",
   captchaRequired: "کد امنیتی را وارد کنید.",
 } as const;
-
-export const COMMENT_AVATAR_TINTS = [
-  "bg-primary/15 text-primary",
-  "bg-belt-green/15 text-belt-green",
-  "bg-belt-blue/15 text-belt-blue",
-  "bg-belt-yellow/20 text-belt-yellow-fg",
-] as const;

@@ -1,9 +1,6 @@
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 
-import { ImagePlaceholder } from "@/components/shared/image-placeholder";
-import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import { parsePostHtml, sanitizePostHtml } from "@/lib/blog/post-content";
 import { r2PublicUrl } from "@/lib/media/r2-url";
 
@@ -15,47 +12,42 @@ interface TaxonomySeoContentProps {
   placeholderIcon?: LucideIcon;
 }
 
-export function TaxonomySeoContent({ title, content, imageUrl, imageAlt, placeholderIcon }: TaxonomySeoContentProps) {
-  const hasMedia = Boolean(imageUrl || placeholderIcon);
-
+export function TaxonomySeoContent({
+  title,
+  content,
+  imageUrl,
+  imageAlt,
+  placeholderIcon: PlaceholderIcon,
+}: TaxonomySeoContentProps) {
   return (
-    <Card asChild aria-labelledby="taxonomy-seo-heading">
-      <section className="p-5 sm:p-7 lg:p-8">
+    <section aria-labelledby="taxonomy-seo-heading" className="ref-note mt-10">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
         {imageUrl ? (
-          <div className="relative mx-auto aspect-square w-full max-w-[180px] overflow-hidden rounded-2xl bg-muted/40 shadow-md shadow-black/[0.07] ring-1 ring-border/60">
-            <Image
-              src={r2PublicUrl(imageUrl)}
-              alt={imageAlt || title}
-              fill
-              unoptimized
-              className="object-contain p-2"
-            />
-          </div>
-        ) : placeholderIcon ? (
-          <div className="relative mx-auto aspect-square w-full max-w-[180px] overflow-hidden rounded-2xl shadow-md shadow-black/[0.07] ring-1 ring-border/60">
-            <ImagePlaceholder
-              icon={placeholderIcon}
-              label={imageAlt || title}
-              className="rounded-2xl"
-              iconClassName="size-11"
-            />
-          </div>
+          <Image
+            src={r2PublicUrl(imageUrl)}
+            alt={imageAlt || title}
+            width={320}
+            height={320}
+            unoptimized
+            className="aspect-square w-full max-w-40 shrink-0 rounded-2xl bg-[var(--surface)] object-contain p-2"
+          />
+        ) : PlaceholderIcon ? (
+          <span
+            aria-hidden="true"
+            className="flex aspect-square w-full max-w-40 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface)] text-[var(--muted)]"
+          >
+            <PlaceholderIcon className="size-11" />
+          </span>
         ) : null}
 
-        <h2
-          id="taxonomy-seo-heading"
-          className={cn(
-            "text-balance font-heading text-xl leading-[1.5] sm:text-2xl sm:leading-[1.45]",
-            hasMedia && "mt-5 text-center sm:mt-6"
-          )}
-        >
-          {title}
-        </h2>
-        <div
-          className="article-content mt-3 max-w-4xl text-start"
-          dangerouslySetInnerHTML={{ __html: sanitizePostHtml(parsePostHtml(content)) }}
-        />
-      </section>
-    </Card>
+        <div className="min-w-0">
+          <h2 id="taxonomy-seo-heading">{title}</h2>
+          <div
+            className="ref-prose mt-2"
+            dangerouslySetInnerHTML={{ __html: sanitizePostHtml(parsePostHtml(content)) }}
+          />
+        </div>
+      </div>
+    </section>
   );
 }

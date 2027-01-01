@@ -1,29 +1,21 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { SpaceShell } from "@/components/reference/space-shell";
 
 export function PublicShell({
-  header,
-  footer,
-  readingProgress,
+  appDownloadUrl,
   children,
 }: {
-  header: React.ReactNode;
-  footer: React.ReactNode;
-  readingProgress: React.ReactNode;
+  appDownloadUrl: string;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const spacePage = pathname === "/" || pathname === "/techniques/chagi/dollyo-chagi";
-  if (spacePage) return <>{children}</>;
+  const ownShell = pathname === "/" || /^\/techniques\/[^/]+\/[^/]+$/.test(pathname);
+  if (ownShell) return <>{children}</>;
   return (
-    <>
-      {readingProgress}
-      <div className="flex min-h-full flex-1 flex-col">
-        {header}
-        <main className="theme-light flex-1 text-foreground">{children}</main>
-      </div>
-      {footer}
-    </>
+    <SpaceShell appDownloadUrl={appDownloadUrl}>
+      <main>{children}</main>
+    </SpaceShell>
   );
 }

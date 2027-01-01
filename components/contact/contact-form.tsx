@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { FORM_LABELS, SUBJECT_OPTIONS, type ContactMessageDraft } from "@/data/contact";
 import { FieldError, FieldLabel, getAriaProps } from "@/components/shared/form-controls";
 import { SubmissionSuccess } from "./submission-success";
@@ -128,39 +127,33 @@ export function ContactForm() {
   }
 
   return (
-    <Card className="h-full p-0">
-      <CardContent className="h-full p-5 sm:p-7">
+    <div className="ref-card h-full">
       {sent ? (
         <SubmissionSuccess onReset={handleReset} />
       ) : (
         <>
-          <h2 className="font-heading text-xl leading-snug sm:text-2xl">{FORM_LABELS.legend}</h2>
-
-          <form noValidate onSubmit={handleSubmit} className="mt-6 space-y-5">
+          <h2>{FORM_LABELS.legend}</h2>
+          <form noValidate onSubmit={handleSubmit} className="mt-4 space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <NameField draft={draft} errors={errors} onFieldChange={handleFieldChange} />
               <EmailField draft={draft} errors={errors} onFieldChange={handleFieldChange} />
             </div>
-
             <SubjectField draft={draft} onFieldChange={handleFieldChange} />
-
             <MessageField draft={draft} errors={errors} onFieldChange={handleFieldChange} />
-
             <div>
               <Button
                 type="submit"
                 size="lg"
-                className="h-12 w-full gap-2 rounded-xl text-[15px] font-bold shadow-lg shadow-primary/25 hover:bg-primary/90 sm:w-auto sm:px-10"
+                className="h-12 w-full gap-2 rounded-[14px] text-[15px] font-extrabold sm:w-auto sm:px-10"
               >
-                <Send className="!size-4" />
+                <Send className="size-4" aria-hidden="true" />
                 {FORM_LABELS.submit}
               </Button>
-              <p className="mt-3 text-xs leading-6 text-muted-foreground">{FORM_LABELS.formHint}</p>
+              <p className="mt-3 text-xs leading-6 text-[var(--muted)]">{FORM_LABELS.formHint}</p>
             </div>
           </form>
         </>
       )}
-      </CardContent>
-    </Card>
+    </div>
   );
 }

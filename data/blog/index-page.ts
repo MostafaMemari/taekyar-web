@@ -1,46 +1,31 @@
-import { Compass, Newspaper, Salad, Target } from "lucide-react";
-
-import type { BlogCategoryName } from "@/data/blog/categories";
-
-export interface CategoryStyle {
-  color: string;
-  Icon: typeof Target;
-}
-
-export const CATEGORY_STYLES: Record<BlogCategoryName, CategoryStyle> = {
-  "تکنیک‌ها": { color: "#1f5fa8", Icon: Target },
-  "اخبار و مسابقات": { color: "#c21807", Icon: Newspaper },
-  "تغذیه و تناسب اندام": { color: "#2e8b57", Icon: Salad },
-};
-
-const DEFAULT_CATEGORY_STYLE: CategoryStyle = { color: "#1f5fa8", Icon: Compass };
-
-export function getCategoryStyle(category: string | null): CategoryStyle {
-  return (category ? CATEGORY_STYLES[category as BlogCategoryName] : undefined) ?? DEFAULT_CATEGORY_STYLE;
-}
-
 export const BLOG_INDEX_INTRO = {
-  eyebrow: "وبلاگ تک یار",
-  title: "مقالات و آموزش‌های تکواندو",
+  eyebrow: "مرجع تکواندو",
+  title: "مجله تک یار",
   description:
-    "تحلیل فن‌ها، اخبار دنیای تکواندو و نکته‌های تغذیه و تناسب؛ هر هفته مطالبی که مستقیم از تشک تمرین به کارت می‌آید.",
+    "مقاله‌های آموزشی تکواندو؛ از فن و پومسه تا آمادگی جسمانی و مسابقه، برای خواندن و به کار بستن در تمرین.",
 };
 
 export const BLOG_INDEX_LABELS = {
-  filterNav: "فیلتر دسته‌بندی مقالات",
-  allCategories: "همه",
-  readMore: "ادامه مطلب",
+  filterNav: "دسته بندی مقاله‌ها",
+  allCategories: "همه مقاله‌ها",
+  latestTitle: "جدیدترین مقاله‌ها",
+  articlesStat: "مقاله منتشرشده",
+  categoriesStat: "دسته بندی",
   readTimeSuffix: "دقیقه مطالعه",
-  emptyState:
-    "هنوز مقاله‌ای در این دسته‌بندی منتشر نشده؛ به‌زودی مطالب جدید اضافه می‌شود.",
+  emptyTitle: "هنوز مقاله‌ای منتشر نشده",
+  emptyState: "در این بخش هنوز مقاله‌ای نیست؛ مقاله‌های دیگر مجله را ببین.",
   resultsSuffix: "مقاله",
+  pageLabel: "صفحه",
+  pageOfLabel: "از",
+  clearFilter: "نمایش همه مقاله‌ها",
+  browseAction: "خواندن مقاله‌ها",
+  techniquesAction: "مرجع فن‌ها",
 };
 
 export const BLOG_PAGINATION = {
   postsPerPage: 6,
-  navLabel: "ناوبری صفحات وبلاگ",
+  navLabel: "ناوبری صفحه‌های مجله",
   prev: "صفحه قبل",
   next: "صفحه بعد",
   goTo: "رفتن به صفحه",
 } as const;
-

@@ -1,66 +1,20 @@
-import Link from "next/link";
-
-import { TagPills } from "@/components/blog/article-content";
-import { CardCover } from "@/components/blog/blog-card";
+import { BlogCard } from "@/components/blog/blog-card";
+import { ReferenceSectionHead } from "@/components/reference/reference-ui";
 import { POST_LABELS } from "@/data/blog/post-config";
-import { Eyebrow } from "@/components/shared/section-header";
-import { Card, CardContent } from "@/components/ui/card";
 import type { BlogPost } from "@/lib/blog";
-import { postHref } from "@/lib/routes";
 
-interface RelatedPostsProps {
-  posts: BlogPost[];
-}
-
-function RelatedPostCard({ post }: { post: BlogPost }) {
-  const href = postHref(post.slug);
-
-  return (
-    <Card
-      asChild
-      className="relative h-full p-0 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/[0.06] gap-0"
-    >
-      <article>
-        <CardCover post={post} />
-
-        <CardContent className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-          <h3 className="text-[15px] font-bold leading-6 sm:text-[16px] sm:leading-7">
-            <Link
-              href={href}
-              className="block truncate rounded-sm transition-colors before:absolute before:inset-0 hover:text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              {post.title}
-            </Link>
-          </h3>
-
-          {post.excerpt ? (
-            <p className="mt-2.5 line-clamp-2 text-pretty text-[13px] leading-6 text-muted-foreground sm:text-sm sm:leading-7">
-              {post.excerpt}
-            </p>
-          ) : null}
-
-          {post.tags.length > 0 ? <TagPills tags={post.tags} className="mt-auto pt-3 sm:pt-4" /> : null}
-        </CardContent>
-      </article>
-    </Card>
-  );
-}
-
-export function RelatedPosts({ posts }: RelatedPostsProps) {
+export function RelatedPosts({ posts }: { posts: BlogPost[] }) {
   if (posts.length === 0) return null;
 
   return (
-    <section aria-labelledby="related-posts-title">
-      <div className="border-b border-border/60 pb-4 sm:pb-5">
-        <Eyebrow>{POST_LABELS.relatedEyebrow}</Eyebrow>
-        <h2 id="related-posts-title" className="mt-3 font-heading text-[1.25rem] leading-snug sm:text-2xl">
-          {POST_LABELS.relatedTitle}
-        </h2>
-      </div>
-
-      <div className="mt-5 grid grid-cols-1 gap-4 sm:mt-6 sm:grid-cols-2 lg:gap-5 xl:grid-cols-3">
+    <section aria-label={POST_LABELS.relatedTitle} className="ref-section">
+      <ReferenceSectionHead
+        eyebrow={POST_LABELS.relatedEyebrow}
+        title={POST_LABELS.relatedTitle}
+      />
+      <div className="ref-grid">
         {posts.map((post) => (
-          <RelatedPostCard key={post.id} post={post} />
+          <BlogCard key={post.id} post={post} />
         ))}
       </div>
     </section>
