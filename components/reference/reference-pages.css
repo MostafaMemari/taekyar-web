@@ -500,13 +500,13 @@ html[data-taekyar-theme="dark"] .space-ref,.space-ref[data-theme="dark"]{--muted
 
 .space-ref .belt-conditions{margin-top:20px}
 .space-ref .belt-conditions h2{margin:0 0 12px;font-weight:900}
-.space-ref .belt-conditions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.space-ref .belt-condition-card{background:var(--surface);border:1px solid var(--border);border-top:5px solid;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:132px}
-.space-ref .belt-condition-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-.space-ref .belt-condition-card b{font-size:1.15rem;font-weight:900;line-height:1.5}
+.space-ref .belt-conditions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.space-ref .belt-condition-card{background:var(--surface);border:1px solid var(--border);border-top:5px solid;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:132px}
+.space-ref .belt-condition-icon{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;color:#fff;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.space-ref .belt-condition-card b{font-size:clamp(.86rem,1.25vw,1.05rem);font-weight:900;line-height:1.45;white-space:nowrap}
 .space-ref .belt-condition-card>span:last-child{color:var(--muted-text);line-height:1.7}
-@media(max-width:640px){.space-ref .belt-conditions-grid{grid-template-columns:1fr 1fr}.space-ref .belt-condition-card{min-height:122px;padding:13px}.space-ref .belt-condition-card b{font-size:1rem}}
-.space-ref .belt-condition-head{display:flex;align-items:center;gap:10px;min-width:0}
+@media(max-width:640px){.space-ref .belt-conditions-grid{grid-template-columns:1fr 1fr}.space-ref .belt-condition-card{min-height:122px;padding:12px}.space-ref .belt-condition-card b{font-size:.8rem}}
+.space-ref .belt-condition-head{display:flex;align-items:center;gap:8px;min-width:0}
 .space-ref .belt-condition-head b{min-width:0}
 .space-ref .belt-condition-card{min-height:112px}
 .space-ref .technique-card{position:relative;overflow:hidden}
@@ -516,7 +516,8 @@ html[data-taekyar-theme="dark"] .space-ref,.space-ref[data-theme="dark"]{--muted
 .space-ref .belt-technique-group h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:1.2rem;font-weight:900}
 .space-ref .belt-technique-group h3::after{content:"";height:1px;background:var(--line);flex:1}
 .space-ref .belt-technique-group h3 span{color:var(--muted-text);font-size:.88rem;font-weight:800;white-space:nowrap}
-@media(max-width:640px){.space-ref .belt-condition-card{min-height:104px}.space-ref .belt-condition-head{gap:8px}.space-ref .belt-condition-icon{width:34px;height:34px;border-radius:10px;flex:none}}
+@media(max-width:640px){.space-ref .belt-condition-card{min-height:104px}.space-ref .belt-condition-head{gap:7px}.space-ref .belt-condition-icon{width:30px;height:30px;border-radius:9px}}
+@media(max-width:420px){.space-ref .belt-conditions-grid{grid-template-columns:1fr}.space-ref .belt-condition-card{min-height:96px}.space-ref .belt-condition-card b{font-size:1rem}.space-ref .belt-condition-icon{width:34px;height:34px;border-radius:10px}}
 .space-ref .technique-card{padding:16px 18px;gap:6px}
 .space-ref .technique-card .ref-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .space-ref .technique-card p{-webkit-line-clamp:2;min-height:calc(1.85em * 2)}
