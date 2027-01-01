@@ -72,7 +72,7 @@ export function SpaceHome({
     <div className="hero-grid">
       <div>
         <span className="eyebrow">مرجع فارسی تکواندو</span>
-        <h1>هر فن تکواندو،<br /><span className="hl">یک صفحه کامل</span> و <span className="hb">یک مسیر روشن</span></h1>
+        <h1 className="hero-title"><span className="hero-title-kicker">هر فن <strong>تکواندو</strong>،</span><span className="hero-title-main"><span className="hl">یک صفحه کامل</span></span><span className="hero-title-sub">و <span className="hb">یک مسیر روشن</span></span></h1>
         <p className="lead">از اولین چاگی تا آزمون دان؛ فن ها، پومسه، کمربندها و برنامه تمرین را قدم به قدم یاد بگیر و تمرین روزانه ات را با اپ تک یار ادامه بده.</p>
         <form id="technique-search" className="searchbox scroll-mt-24" onSubmit={(e) => { e.preventDefault(); submitSearch(); }} onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }}>
           <div className="field">

@@ -186,9 +186,10 @@ export function HomeSkeleton() {
         <div className="hero-grid">
           <div>
             <Skeleton className="h-4 w-40" />
-            <div className="mt-[14px] grid gap-3">
-              <Skeleton className="h-[52px] w-full max-w-[560px] max-[920px]:max-w-none" />
-              <Skeleton className="h-[52px] w-4/5 max-w-[460px] max-[920px]:w-full max-[920px]:max-w-none" />
+            <div className="mt-[18px] grid gap-2.5">
+              <Skeleton className="h-9 w-3/5 max-w-[330px]" />
+              <Skeleton className="h-16 w-full max-w-[520px] max-[560px]:h-14" />
+              <Skeleton className="h-12 w-4/5 max-w-[430px] max-[560px]:h-11" />
             </div>
             <div className="mt-4 grid w-full max-w-[560px] gap-2.5 max-[920px]:max-w-none">
               <Lines widths={["w-full", "w-5/6"]} />
