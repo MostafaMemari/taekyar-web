@@ -1,7 +1,11 @@
 import { cache } from "react";
 
+import type { Prisma } from "@prisma/client";
+
 import { BELT_PAGES, type BeltPageData } from "@/data/reference/belts";
 import { prisma } from "@/lib/prisma";
+
+type BeltRow = Prisma.BeltGetPayload<{ include: { seo: true } }>;
 
 function stringList(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
@@ -27,6 +31,28 @@ function faq(value: unknown): BeltPageData["faq"] {
   });
 }
 
+function toBeltPageData(entry: BeltRow): BeltPageData {
+  const fallback = BELT_PAGES.find((belt) => belt.slug === entry.slug);
+  return {
+    slug: entry.slug,
+    name: entry.name,
+    color: entry.color,
+    poomsae: entry.poomsae,
+    goal: entry.goal,
+    seoTitle: entry.seo?.seoTitle ?? fallback?.seoTitle ?? `کمربند ${entry.name} تکواندو`,
+    seoDescription: entry.seo?.seoDescription ?? fallback?.seoDescription ?? entry.goal,
+    keywords: entry.seo?.keywords ?? fallback?.keywords ?? "",
+    canonical: entry.seo?.canonical ?? null,
+    robotsTags: entry.seo?.robotsTags ?? null,
+    learningPathTitle: entry.learningPathTitle,
+    learningPathDescription: entry.learningPathDescription,
+    faq: faq(entry.faq),
+    tags: stringList(entry.tags),
+    beltValues: stringList(entry.beltValues),
+    conditions: conditions(entry.conditions),
+  };
+}
+
 export const getBeltPages = cache(async (): Promise<BeltPageData[]> => {
   try {
     const rows = await prisma.belt.findMany({
@@ -35,35 +61,16 @@ export const getBeltPages = cache(async (): Promise<BeltPageData[]> => {
     });
     if (rows.length === 0) return BELT_PAGES;
     const bySlug = new Map(rows.map((row) => [row.slug, row]));
-    const ordered = [
-      ...BELT_PAGES.flatMap((fallback) => {
+    const ordered: BeltPageData[] = [
+      ...BELT_PAGES.map((fallback) => {
         const row = bySlug.get(fallback.slug);
-        return row ? [row] : [fallback];
+        return row ? toBeltPageData(row) : fallback;
       }),
-      ...rows.filter((row) => !BELT_PAGES.some((fallback) => fallback.slug === row.slug)),
+      ...rows
+        .filter((row) => !BELT_PAGES.some((fallback) => fallback.slug === row.slug))
+        .map(toBeltPageData),
     ];
-    return ordered.map((entry) => {
-      if (!("id" in entry)) return entry;
-      const fallback = BELT_PAGES.find((belt) => belt.slug === entry.slug);
-      return {
-        slug: entry.slug,
-        name: entry.name,
-        color: entry.color,
-        poomsae: entry.poomsae,
-        goal: entry.goal,
-        seoTitle: entry.seo?.seoTitle ?? fallback?.seoTitle ?? `کمربند ${entry.name} تکواندو`,
-        seoDescription: entry.seo?.seoDescription ?? fallback?.seoDescription ?? entry.goal,
-        keywords: entry.seo?.keywords ?? fallback?.keywords ?? "",
-        canonical: entry.seo?.canonical ?? null,
-        robotsTags: entry.seo?.robotsTags ?? null,
-        learningPathTitle: entry.learningPathTitle,
-        learningPathDescription: entry.learningPathDescription,
-        faq: faq(entry.faq),
-        tags: stringList(entry.tags),
-        beltValues: stringList(entry.beltValues),
-        conditions: conditions(entry.conditions),
-      };
-    });
+    return ordered;
   } catch (error) {
     console.error("Failed to load belts", error);
     return BELT_PAGES;
