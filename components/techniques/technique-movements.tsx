@@ -45,6 +45,27 @@ function movementValue(text: string, label: string): string {
   return text.startsWith(`${label}:`) ? text.slice(label.length + 1).trim() : text;
 }
 
+const NEW_TECHNIQUE_GROUPS = [
+  { slug: "chagi", title: "ضربه های پا" },
+  { slug: "maki", title: "دفاع ها" },
+  { slug: "jirugi", title: "ضربه های دست" },
+  { slug: "seogi", title: "نشست ها" },
+] as const;
+
+function newTechniqueGroups(movements: TechniqueMovement[]) {
+  const byHref = new Map<string, MovementLink>();
+  for (const movement of movements) {
+    if (!movement.isNew) continue;
+    for (const link of movement.links ?? []) {
+      if (!byHref.has(link.href)) byHref.set(link.href, link);
+    }
+  }
+  return NEW_TECHNIQUE_GROUPS.map((group) => ({
+    ...group,
+    links: [...byHref.values()].filter((link) => link.href.split("/")[2] === group.slug),
+  })).filter((group) => group.links.length > 0);
+}
+
 export function TechniqueMovements({
   movements,
   source,
@@ -53,6 +74,7 @@ export function TechniqueMovements({
   source?: string;
 }) {
   if (movements.length === 0) return null;
+  const newGroups = newTechniqueGroups(movements);
   return (
     <div className="card">
       <h3>حرکت های فرم به ترتیب</h3>
@@ -72,7 +94,6 @@ export function TechniqueMovements({
                 <td>{linkify(movementValue(movement.stance, "حالت پا"), movement.links ?? [])}</td>
                 <td>
                   {linkify(movementValue(movement.title, "حالت دست"), movement.links ?? [])}
-                  {movement.isNew ? <span className="movement-new-tag">جدید</span> : null}
                   {movement.description ? <span className="movement-description">{movement.description}</span> : null}
                 </td>
               </tr>
@@ -80,6 +101,23 @@ export function TechniqueMovements({
           </tbody>
         </table>
       </div>
+      {newGroups.length > 0 ? (
+        <div className="movement-new-techniques">
+          <h4>فن های تازه این فرم</h4>
+          {newGroups.map((group) => (
+            <div key={group.slug} className="movement-new-group">
+              <span className="movement-new-group-title">{group.title}</span>
+              <span className="movement-new-links">
+                {group.links.map((link) => (
+                  <Link key={link.href} href={link.href} className="movement-new-link">
+                    {link.label}
+                  </Link>
+                ))}
+              </span>
+            </div>
+          ))}
+        </div>
+      ) : null}
       {source ? <p className="tech-note">{source}</p> : null}
     </div>
   );
