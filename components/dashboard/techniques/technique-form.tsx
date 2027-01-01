@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { LoaderCircle, Save } from "lucide-react";
 
 import { CoverImageField, type CoverImageValue } from "@/components/dashboard/shared/cover-image-field";
+import { SeoFieldsGroup } from "@/components/dashboard/shared/seo-fields-group";
 import { FieldError } from "@/components/shared/form-controls";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -84,6 +85,15 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
       )
       .join("\n"),
     mastery: initial.mastery.join("\n"),
+    seoTitle: initial.seoTitle ?? "",
+    seoDescription: initial.seoDescription ?? "",
+    keywords: initial.keywords ?? "",
+    canonical: initial.canonical ?? "",
+    robotsTags: initial.robotsTags ?? "",
+    doseMetrics: Array.isArray(initial.extras.doseMetrics) ? initial.extras.doseMetrics.map((item) => { const metric = item as { value?: unknown; label?: unknown }; return `${String(metric.value ?? "")} | ${String(metric.label ?? "")}`; }).join("\n") : "",
+    doseNote: typeof initial.extras.doseNote === "string" ? initial.extras.doseNote : "",
+    combinationsNote: typeof initial.extras.combinationsNote === "string" ? initial.extras.combinationsNote : "",
+    related: Array.isArray(initial.extras.related) ? initial.extras.related.map((item) => { const rel = item as { name?: unknown; korean?: unknown; subtitle?: unknown; href?: unknown }; return [rel.name, rel.korean, rel.subtitle, rel.href].map((value) => String(value ?? "")).join(" | "); }).join("\n") : "",
   });
   const [familyId, setFamilyId] = useState(
     initial.familyId > 0 ? String(initial.familyId) : families[0] ? String(families[0].id) : "",
@@ -153,7 +163,18 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
         line.includes("←") ? line.split("←").map((part) => part.trim()).filter(Boolean) : line,
       ),
       mastery: lines(fields.mastery),
-      extras: initial.extras,
+      seoTitle: fields.seoTitle.trim() || null,
+      seoDescription: fields.seoDescription.trim() || null,
+      keywords: fields.keywords.trim() || null,
+      canonical: fields.canonical.trim() || null,
+      robotsTags: fields.robotsTags.trim() || null,
+      extras: {
+        ...initial.extras,
+        doseMetrics: lines(fields.doseMetrics).map((line) => { const [value = "", ...rest] = parts(line); return { value, label: rest.join(" | ") }; }).filter((item) => item.value || item.label),
+        doseNote: fields.doseNote.trim() || null,
+        combinationsNote: fields.combinationsNote.trim() || null,
+        related: lines(fields.related).map((line) => { const [name = "", korean = "", subtitle = "", href = ""] = parts(line); return { name, korean, subtitle, href }; }).filter((item) => item.name && item.href),
+      },
       sortOrder: Number(fields.sortOrder) || 0,
       status,
     };
@@ -302,8 +323,17 @@ export function TechniqueForm({ mode, currentId, families, initial, initialCover
                 4,
               )}
               {areaField("mastery", TECHNIQUE_LABELS.fields.mastery, undefined, 5)}
+              {areaField("doseMetrics", "شاخص های دوز تمرین", "هر خط: مقدار | برچسب", 4)}
+              {areaField("doseNote", "یادداشت دوز تمرین", undefined, 3)}
+              {areaField("combinationsNote", "یادداشت ترکیب ها", undefined, 3)}
+              {areaField("related", "فن های مرتبط", "هر خط: نام | نام کره ای | توضیح کوتاه | نشانی صفحه", 5)}
             </CardContent>
           </Card>
+          <SeoFieldsGroup
+            idPrefix="technique"
+            values={fields}
+            onChange={(key, value) => setField(key === "title" ? "seoTitle" : key === "description" ? "seoDescription" : key, value)}
+          />
         </div>
 
         <div className="min-w-0 space-y-5">

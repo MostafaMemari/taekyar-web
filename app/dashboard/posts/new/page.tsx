@@ -28,6 +28,11 @@ export default async function NewPostPage() {
     keywords: null,
     canonical: null,
     robotsTags: null,
+    quickSummary: null,
+    coachTip: null,
+    keyPoints: [],
+    safetyNote: null,
+    practicePlan: null,
     status: "DRAFT",
     faqs: [],
   };

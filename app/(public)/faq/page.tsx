@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildStaticMetadata } from "@/lib/seo/seo";
 
 import { JsonLd } from "@/components/shared/json-ld";
 import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
@@ -11,11 +12,9 @@ import {
 import { getHomepageFaqs } from "@/lib/site/faq";
 import { FAQ_INTRO, CONTACT_CARD, FAQS } from "@/data/home/faq";
 
-export const metadata: Metadata = {
-  title: FAQ_INTRO.title,
-  description: FAQ_INTRO.description,
-  alternates: { canonical: "/faq" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildStaticMetadata({ title: FAQ_INTRO.title, description: FAQ_INTRO.description, path: "/faq", keywords: "پرسش های متداول تکواندو, سوال تکواندو" });
+}
 
 export default async function FaqPage() {
   const dbFaqs = await getHomepageFaqs();

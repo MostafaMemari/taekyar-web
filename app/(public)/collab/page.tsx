@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildStaticMetadata } from "@/lib/seo/seo";
 import { Handshake, PenLine, Store } from "lucide-react";
 
 import { JsonLd } from "@/components/shared/json-ld";
@@ -10,12 +11,9 @@ import {
 import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { toFaDigits } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "همکاری با تک یار",
-  description:
-    "مربی هستی، باشگاه داری یا محصولی مرتبط با تکواندو عرضه می کنی؟ پیشنهاد همکاری ات را برای تک یار بفرست تا بررسی شود.",
-  alternates: { canonical: "/collab" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildStaticMetadata({ title: "همکاری با تک یار", description: "مربی هستی، باشگاه داری یا محصولی مرتبط با تکواندو عرضه می کنی؟ پیشنهاد همکاری ات را برای تک یار بفرست تا بررسی شود.", path: "/collab", keywords: "همکاری با تک یار, مربی تکواندو, باشگاه تکواندو" });
+}
 
 const COOP_PATHS = [
   {

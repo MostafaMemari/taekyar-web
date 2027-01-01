@@ -1,0 +1,11 @@
+ALTER TABLE "Post" ADD COLUMN "quickSummary" TEXT;
+ALTER TABLE "Post" ADD COLUMN "coachTip" TEXT;
+ALTER TABLE "Post" ADD COLUMN "keyPoints" JSONB NOT NULL DEFAULT '[]';
+ALTER TABLE "Post" ADD COLUMN "safetyNote" TEXT;
+ALTER TABLE "Post" ADD COLUMN "practicePlan" TEXT;
+ALTER TABLE "SeoMetadata" ADD COLUMN "techniqueId" INTEGER;
+ALTER TABLE "SeoMetadata" ADD COLUMN "techniqueFamilyId" INTEGER;
+CREATE UNIQUE INDEX "SeoMetadata_techniqueId_key" ON "SeoMetadata"("techniqueId");
+CREATE UNIQUE INDEX "SeoMetadata_techniqueFamilyId_key" ON "SeoMetadata"("techniqueFamilyId");
+ALTER TABLE "SeoMetadata" ADD CONSTRAINT "SeoMetadata_techniqueId_fkey" FOREIGN KEY ("techniqueId") REFERENCES "Technique"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "SeoMetadata" ADD CONSTRAINT "SeoMetadata_techniqueFamilyId_fkey" FOREIGN KEY ("techniqueFamilyId") REFERENCES "TechniqueFamily"("id") ON DELETE CASCADE ON UPDATE CASCADE;

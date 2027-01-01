@@ -16,7 +16,15 @@ export interface FaqRef {
   order: number;
 }
 
-export interface BlogPost {
+export interface ArticleExtras {
+  quickSummary: string | null;
+  coachTip: string | null;
+  keyPoints: string[];
+  safetyNote: string | null;
+  practicePlan: string | null;
+}
+
+export interface BlogPost extends ArticleExtras {
   id: number;
   slug: string;
   title: string;
@@ -50,6 +58,11 @@ export interface BlogPostRow {
   content?: unknown;
   coverImage: string | null;
   coverImageAlt: string | null;
+  quickSummary?: string | null;
+  coachTip?: string | null;
+  keyPoints?: unknown;
+  safetyNote?: string | null;
+  practicePlan?: string | null;
   seo: SeoOverrides | null;
   createdAt: Date;
   updatedAt: Date;
@@ -76,6 +89,11 @@ export function toBlogPost(post: BlogPostRow): BlogPost {
     readTimeMinutes: post.readTimeMinutes,
     coverImage: post.coverImage,
     coverImageAlt: post.coverImageAlt,
+    quickSummary: post.quickSummary ?? null,
+    coachTip: post.coachTip ?? null,
+    keyPoints: Array.isArray(post.keyPoints) ? post.keyPoints.filter((item): item is string => typeof item === "string") : [],
+    safetyNote: post.safetyNote ?? null,
+    practicePlan: post.practicePlan ?? null,
     seo: post.seo,
     createdAt: post.createdAt,
     updatedAt: post.updatedAt,

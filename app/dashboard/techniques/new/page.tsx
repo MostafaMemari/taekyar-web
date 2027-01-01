@@ -43,6 +43,11 @@ export default async function NewTechniquePage() {
     extras: {},
     sortOrder: 0,
     status: "PUBLISHED",
+    seoTitle: null,
+    seoDescription: null,
+    keywords: null,
+    canonical: null,
+    robotsTags: null,
   };
 
   return (

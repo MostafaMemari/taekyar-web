@@ -4,9 +4,9 @@ import { Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 
 import { TECHNIQUE_LABELS } from "@/data/dashboard/ui";
-import type { TechniqueFormState, TechniqueInput } from "@/lib/admin/types";
+import type { TechniqueFamilyFormState, TechniqueFamilyInput, TechniqueFormState, TechniqueInput } from "@/lib/admin/types";
 import { prisma } from "@/lib/prisma";
-import { normalizeTechniqueInput, requireSession, revalidateTechniquePaths } from "./shared";
+import { hasSeoData, normalizeSeoInput, normalizeTechniqueFamilyInput, normalizeTechniqueInput, requireSession, revalidateTechniqueFamilyPaths, revalidateTechniquePaths } from "./shared";
 
 export async function saveTechnique(
   id: number | null,
@@ -28,17 +28,23 @@ export async function saveTechnique(
     };
   }
 
-  let previous: { slug: string; family: { slug: string } } | null = null;
-  try {
-    if (id === null) {
-      await prisma.technique.create({ data: result.data });
-    } else {
-      previous = await prisma.technique.findUnique({
+  const previous: { slug: string; family: { slug: string } } | null = id === null
+    ? null
+    : await prisma.technique.findUnique({
         where: { id },
         select: { slug: true, family: { select: { slug: true } } },
-      });
-      if (!previous) return { status: "error", message: TECHNIQUE_LABELS.saveError };
-      await prisma.technique.update({ where: { id }, data: result.data });
+      }).catch(() => null);
+  if (id !== null && !previous) return { status: "error", message: TECHNIQUE_LABELS.saveError };
+  const { seoTitle, seoDescription, keywords, canonical, robotsTags, ...techniqueData } = result.data;
+  const seo = normalizeSeoInput({ seoTitle, seoDescription, keywords, canonical, robotsTags });
+  try {
+    const technique = id === null
+      ? await prisma.technique.create({ data: techniqueData, select: { id: true } })
+      : await prisma.technique.update({ where: { id }, data: techniqueData, select: { id: true } });
+    if (hasSeoData(seo)) {
+      await prisma.seoMetadata.upsert({ where: { techniqueId: technique.id }, create: { techniqueId: technique.id, ...seo }, update: { ...seo } });
+    } else {
+      await prisma.seoMetadata.deleteMany({ where: { techniqueId: technique.id } });
     }
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
@@ -70,4 +76,32 @@ export async function deleteTechnique(id: number): Promise<{ ok: boolean }> {
   }
 
   return { ok: true };
+}
+
+
+export async function saveTechniqueFamily(
+  id: number,
+  _previousState: TechniqueFamilyFormState,
+  input: TechniqueFamilyInput,
+): Promise<TechniqueFamilyFormState> {
+  await requireSession();
+  const result = normalizeTechniqueFamilyInput(input);
+  if (!result.ok) return { status: "error", fieldErrors: result.fieldErrors };
+  const existing = await prisma.techniqueFamily.findUnique({ where: { id }, select: { slug: true } }).catch(() => null);
+  if (!existing) return { status: "error", message: "خانواده فن پیدا نشد." };
+  const { seo, seoTitle, seoDescription, keywords, canonical, robotsTags, ...familyData } = result.data;
+  void seoTitle; void seoDescription; void keywords; void canonical; void robotsTags;
+  try {
+    await prisma.techniqueFamily.update({ where: { id }, data: familyData });
+    if (hasSeoData(seo)) {
+      await prisma.seoMetadata.upsert({ where: { techniqueFamilyId: id }, create: { techniqueFamilyId: id, ...seo }, update: { ...seo } });
+    } else {
+      await prisma.seoMetadata.deleteMany({ where: { techniqueFamilyId: id } });
+    }
+  } catch (error) {
+    console.error("saveTechniqueFamily failed:", error);
+    return { status: "error", message: "ذخیره خانواده فن انجام نشد." };
+  }
+  revalidateTechniqueFamilyPaths(existing.slug);
+  redirect("/dashboard/techniques/families");
 }

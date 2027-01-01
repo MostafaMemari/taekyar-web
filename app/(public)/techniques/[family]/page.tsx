@@ -12,9 +12,11 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { TechniqueExplorer } from "@/components/techniques/technique-explorer";
 import { TECHNIQUE_FAMILIES, TECHNIQUE_FAMILY_PAGE } from "@/data/techniques";
 import { getCategoryTree } from "@/lib/blog";
-import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
+import { breadcrumbJsonLd, techniqueFamilyJsonLd } from "@/lib/blog/structured-data";
+import { buildPageMetadata } from "@/lib/seo/seo";
+import { resolveSeo } from "@/lib/seo/seo-resolve";
 import { categoryHref } from "@/lib/routes";
-import { getTechniqueFamilies } from "@/lib/techniques";
+import { getTechniqueFamilies, getTechniqueRecords } from "@/lib/techniques";
 import { toFaDigits } from "@/lib/utils";
 
 interface TechniqueFamilyPageProps {
@@ -30,13 +32,17 @@ export async function generateMetadata({ params }: TechniqueFamilyPageProps): Pr
   const families = await getTechniqueFamilies();
   const family = families.find((item) => item.slug === slug);
 
-  if (!family) return { title: "خانواده فن یافت نشد" };
-
-  return {
+  if (!family) return { title: "خانواده فن یافت نشد", robots: { index: false, follow: false } };
+  const seo = resolveSeo(family.seo, {
     title: `${TECHNIQUE_FAMILY_PAGE.listHead.titlePrefix} ${family.name}`,
     description: family.description || TECHNIQUE_FAMILY_PAGE.descriptionFallback,
-    alternates: { canonical: `/techniques/${family.slug}` },
-  };
+    canonicalPath: `/techniques/${family.slug}`,
+  });
+  return buildPageMetadata({
+    ...seo,
+    keywords: seo.keywords ?? `${family.name}, فن های ${family.name}, آموزش تکواندو, ${family.group}`,
+    path: `/techniques/${family.slug}`,
+  });
 }
 
 export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPageProps) {
@@ -47,7 +53,8 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
 
   if (!family) notFound();
 
-  const categoryTree = await getCategoryTree();
+  const [categoryTree, allRecords] = await Promise.all([getCategoryTree(), getTechniqueRecords()]);
+  const familyRecords = allRecords.filter((record) => record.family.slug === family.slug);
   const techniqueCategoryPath = categoryTree.find((node) => node.slug === "techniques" || node.path === "techniques")?.path ?? null;
   const magazineHref = techniqueCategoryPath ? categoryHref(techniqueCategoryPath) : "/blog";
 
@@ -70,6 +77,7 @@ export default async function TechniqueFamilyPage({ params }: TechniqueFamilyPag
 
   return (
     <>
+      <JsonLd data={techniqueFamilyJsonLd(family, familyRecords)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "خانه", path: "/" },

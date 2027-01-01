@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { buildStaticMetadata } from "@/lib/seo/seo";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 
@@ -7,15 +10,14 @@ import { SPACE_BELTS } from "@/data/reference/space";
 import { BELTS_PAGE } from "@/data/reference/pages";
 import { toFaDigits } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "کمربندهای تکواندو",
-  description: BELTS_PAGE.description,
-  alternates: { canonical: "/belts" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildStaticMetadata({ title: "کمربندهای تکواندو", description: BELTS_PAGE.description, path: "/belts", keywords: "کمربند تکواندو, کمربندهای تکواندو, آزمون کمربند" });
+}
 
 export default function BeltsPage() {
   return (
     <div className="wrap ref-page">
+      <JsonLd data={breadcrumbJsonLd([{ name: "خانه", path: "/" }, { name: "کمربندها", path: "/belts" }])} />
       <ReferenceHero
         eyebrow={BELTS_PAGE.eyebrow}
         title={BELTS_PAGE.title}

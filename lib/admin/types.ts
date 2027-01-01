@@ -21,7 +21,15 @@ export interface TaxonomyInput extends SeoOverrideInput {
   description: string | null;
 }
 
-export interface PostInput extends SeoOverrideInput {
+export interface ArticleExtrasInput {
+  quickSummary: string | null;
+  coachTip: string | null;
+  keyPoints: string[];
+  safetyNote: string | null;
+  practicePlan: string | null;
+}
+
+export interface PostInput extends SeoOverrideInput, ArticleExtrasInput {
   title: string;
   slug: string;
   excerpt: string | null;
@@ -203,7 +211,7 @@ export interface FaqFormState {
 
 export type TechniquePublishStatus = "DRAFT" | "PUBLISHED";
 
-export interface TechniqueInput {
+export interface TechniqueInput extends SeoOverrideInput {
   familyId: number;
   name: string;
   korean: string;
@@ -232,6 +240,22 @@ export interface TechniqueInput {
 export type TechniqueFieldKey = "name" | "slug" | "familyId";
 
 export type TechniqueFieldErrors = Partial<Record<TechniqueFieldKey, string>>;
+
+export interface TechniqueFamilyInput extends SeoOverrideInput {
+  name: string;
+  korean: string;
+  group: string;
+  description: string;
+  sortOrder: number;
+}
+
+export type TechniqueFamilyFieldKey = "name" | "description";
+export type TechniqueFamilyFieldErrors = Partial<Record<TechniqueFamilyFieldKey, string>>;
+export interface TechniqueFamilyFormState {
+  status: "idle" | "error";
+  message?: string;
+  fieldErrors?: TechniqueFamilyFieldErrors;
+}
 
 export interface TechniqueFormState {
   status: "idle" | "error";

@@ -15,6 +15,7 @@ import { MainInfoFields } from "./post-form/form-fields";
 import { PostFaqEditor } from "./post-form/post-faq-editor";
 import { PostSidebarFields } from "./post-form/post-sidebar-fields";
 import { SeoFields } from "./post-form/seo-fields";
+import { ArticleExtrasFields } from "./post-form/article-extras-fields";
 import type { FieldDraft } from "./post-form/types";
 
 interface PostFormProps {
@@ -37,6 +38,11 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
     keywords: initial.keywords ?? "",
     canonical: initial.canonical ?? "",
     robotsTags: initial.robotsTags ?? "",
+    quickSummary: initial.quickSummary ?? "",
+    coachTip: initial.coachTip ?? "",
+    keyPoints: initial.keyPoints.join("\n"),
+    safetyNote: initial.safetyNote ?? "",
+    practicePlan: initial.practicePlan ?? "",
   });
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>(initial.categoryIds);
   const [selectedTagIds, setSelectedTagIds] = useState<number[]>(initial.tagIds);
@@ -87,6 +93,11 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
       keywords: fields.keywords.trim() || null,
       canonical: fields.canonical.trim() || null,
       robotsTags: fields.robotsTags.trim() || null,
+      quickSummary: fields.quickSummary.trim() || null,
+      coachTip: fields.coachTip.trim() || null,
+      keyPoints: fields.keyPoints.split("\n").map((item) => item.trim()).filter(Boolean),
+      safetyNote: fields.safetyNote.trim() || null,
+      practicePlan: fields.practicePlan.trim() || null,
       status,
       faqs: mode === "create" ? faqs : undefined,
     };
@@ -120,6 +131,7 @@ export function PostForm({ mode, initial, initialCoverUrl, currentSlug, categori
         <div className="order-1 min-w-0 space-y-5 lg:col-span-2">
           <MainInfoFields fields={fields} onFieldChange={setField} fieldErrors={fieldErrors} />
           <RichContentEditor initialContent={content} onChange={setContent} error={fieldErrors.content} />
+          <ArticleExtrasFields fields={fields} onFieldChange={setField} />
           {mode === "create" ? (
             <PostFaqEditor mode="create" value={faqs} onChange={setFaqs} />
           ) : (

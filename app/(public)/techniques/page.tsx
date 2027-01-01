@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildStaticMetadata } from "@/lib/seo/seo";
 
 import {
   ReferenceChip,
@@ -14,11 +15,16 @@ import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { getTechniqueFamilies } from "@/lib/techniques";
 import { toFaDigits } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: TECHNIQUES_PAGE.title,
-  description: TECHNIQUES_PAGE.description,
-  alternates: { canonical: "/techniques" },
-};
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string; belt?: string }> }): Promise<Metadata> {
+  const { q = "", belt = "" } = await searchParams;
+  return buildStaticMetadata({
+    title: TECHNIQUES_PAGE.title,
+    description: TECHNIQUES_PAGE.description,
+    path: "/techniques",
+    keywords: "فن های تکواندو, آموزش فن تکواندو, پومسه, چاگی, ماکی, جیروگی, سوگی",
+    ...(q || belt ? { robots: { index: false, follow: true } } : {}),
+  });
+}
 
 export default async function TechniquesPage({ searchParams }: { searchParams: Promise<{ q?: string; belt?: string }> }) {
   const { q = "", belt = "" } = await searchParams;

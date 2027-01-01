@@ -8,6 +8,7 @@ import { LOGIN_LABELS } from "@/data/dashboard/ui";
 
 export const metadata: Metadata = {
   title: "ورود به پیشخوان",
+  robots: { index: false, follow: false },
 };
 
 export default async function LoginPage({

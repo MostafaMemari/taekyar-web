@@ -42,7 +42,7 @@ export default async function EditTechniquePage({ params }: EditTechniquePagePro
   try {
     [families, technique] = await Promise.all([
 getTechniqueFamilyOptions(),
-      prisma.technique.findUnique({ where: { id: techniqueId } }),
+      prisma.technique.findUnique({ where: { id: techniqueId }, include: { seo: true } }),
     ]);
   } catch (error) {
     console.error("Failed to load technique editor", error);
@@ -81,6 +81,11 @@ getTechniqueFamilyOptions(),
             : {},
         sortOrder: technique.sortOrder,
         status: technique.status,
+        seoTitle: technique.seo?.seoTitle ?? null,
+        seoDescription: technique.seo?.seoDescription ?? null,
+        keywords: technique.seo?.keywords ?? null,
+        canonical: technique.seo?.canonical ?? null,
+        robotsTags: technique.seo?.robotsTags ?? null,
       }
     : null;
 

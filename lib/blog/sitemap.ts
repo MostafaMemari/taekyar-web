@@ -3,9 +3,19 @@ import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_POST_WHERE } from "./posts";
 import { TECHNIQUE_FAMILIES } from "@/data/techniques";
-import { getTechniqueFamilies } from "@/lib/techniques";
+import { getTechniqueFamilies, getTechniqueRecords } from "@/lib/techniques";
+import { parseRobotsTags } from "@/lib/seo/seo";
+import { SITE_URL } from "@/lib/site/site";
 
 export const SITEMAP_URLS_PER_FILE = 50_000;
+
+function isIndexable(seo: { canonical?: string | null; robotsTags?: string | null } | null | undefined, ownPath: string): boolean {
+  if (parseRobotsTags(seo?.robotsTags)?.index === false) return false;
+  const canonical = seo?.canonical?.trim();
+  if (!canonical) return true;
+  const canonicalPath = canonical.startsWith(SITE_URL) ? canonical.slice(SITE_URL.length) || "/" : canonical;
+  return canonicalPath === ownPath;
+}
 
 export interface SitemapSectionCounts {
   blog: number;
@@ -81,11 +91,11 @@ export const getBlogSitemapEntries = cache(async (chunk: number): Promise<Sitema
     const posts = await prisma.post.findMany({
       where: PUBLIC_POST_WHERE,
       orderBy: { id: "asc" },
-      select: { slug: true, updatedAt: true },
+      select: { slug: true, updatedAt: true, seo: { select: { canonical: true, robotsTags: true } } },
       skip: (chunk - 1) * SITEMAP_URLS_PER_FILE,
       take: SITEMAP_URLS_PER_FILE,
     });
-    return posts.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+    return posts.filter((post) => isIndexable(post.seo, `/blog/${post.slug}`)).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
   } catch {
     return [];
   }
@@ -100,11 +110,11 @@ export const getCategorySitemapEntries = cache(async (chunk: number): Promise<Si
   try {
     const categories = await prisma.category.findMany({
       orderBy: { id: "asc" },
-      select: { path: true, updatedAt: true },
+      select: { path: true, updatedAt: true, seo: { select: { canonical: true, robotsTags: true } } },
       skip: (chunk - 1) * SITEMAP_URLS_PER_FILE,
       take: SITEMAP_URLS_PER_FILE,
     });
-    return categories.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+    return categories.filter((category) => isIndexable(category.seo, `/blog/category/${category.path}`)).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
   } catch {
     return [];
   }
@@ -114,11 +124,11 @@ export const getTagSitemapEntries = cache(async (chunk: number): Promise<Sitemap
   try {
     const tags = await prisma.tag.findMany({
       orderBy: { id: "asc" },
-      select: { slug: true, updatedAt: true },
+      select: { slug: true, updatedAt: true, seo: { select: { canonical: true, robotsTags: true } } },
       skip: (chunk - 1) * SITEMAP_URLS_PER_FILE,
       take: SITEMAP_URLS_PER_FILE,
     });
-    return tags.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+    return tags.filter((tag) => isIndexable(tag.seo, `/blog/tag/${tag.slug}`)).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
   } catch {
     return [];
   }
@@ -145,17 +155,23 @@ export const SITEMAP_PAGES = [
 ] as const;
 
 export const getSitemapPages = cache(async () => {
-  const families = await getTechniqueFamilies().catch(() => TECHNIQUE_FAMILIES);
+  const [families, records] = await Promise.all([
+    getTechniqueFamilies().catch(() => TECHNIQUE_FAMILIES),
+    getTechniqueRecords().catch(() => []),
+  ]);
+  const recordByHref = new Map(records.map((record) => [record.href, record]));
   return [
     { path: "/", changeFrequency: "weekly" as const, priority: 1 },
     { path: "/techniques", changeFrequency: "weekly" as const, priority: 0.9 },
     ...families.flatMap((family) => [
-      { path: `/techniques/${family.slug}`, changeFrequency: "weekly" as const, priority: 0.8 },
-      ...family.items.map((item) => ({
-        path: `/techniques/${family.slug}/${item.slug}`,
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-      })),
+      ...(isIndexable(family.seo, `/techniques/${family.slug}`) ? [{ path: `/techniques/${family.slug}`, changeFrequency: "weekly" as const, priority: 0.8 }] : []),
+      ...family.items
+        .filter((item) => isIndexable(recordByHref.get(`/techniques/${family.slug}/${item.slug}`)?.seo, `/techniques/${family.slug}/${item.slug}`))
+        .map((item) => ({
+          path: `/techniques/${family.slug}/${item.slug}`,
+          changeFrequency: "monthly" as const,
+          priority: 0.7,
+        })),
     ]),
     { path: "/blog", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/belts", changeFrequency: "weekly" as const, priority: 0.8 },

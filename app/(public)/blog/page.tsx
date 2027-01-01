@@ -37,6 +37,9 @@ import {
 import type { PublicCategoryNode } from "@/lib/blog/categories";
 import { categoryHref } from "@/lib/routes";
 import { getSiteSettings } from "@/lib/site/site-settings";
+import { buildPageMetadata } from "@/lib/seo/seo";
+import { JsonLd } from "@/components/shared/json-ld";
+import { archiveJsonLd, breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import { toFaDigits } from "@/lib/utils";
 
 export const revalidate = 60;
@@ -77,16 +80,19 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
       ? `${baseTitle} · ${BLOG_INDEX_LABELS.pageLabel} ${toFaDigits(requestedPage)}`
       : baseTitle;
 
-  return {
-    title: { absolute: title.endsWith("تک یار") ? title : `${title} | تک یار` },
-    description:
-      "مقاله های آموزشی تکواندو در مجله تک یار؛ فن، پومسه، آمادگی جسمانی و مسابقه.",
-    alternates: {
-      canonical:
-        !query && activeCategory ? categoryHref(activeCategory.path) : "/blog",
-    },
-    ...(query ? { robots: { index: false, follow: true } } : {}),
-  };
+  const canonicalPath = !query && activeCategory
+    ? categoryHref(activeCategory.path)
+    : requestedPage > 1 && !query
+      ? `/blog?page=${requestedPage}`
+      : "/blog";
+  return buildPageMetadata({
+    title,
+    description: "مقاله های آموزشی تکواندو در مجله تک یار؛ فن، پومسه، آمادگی جسمانی و مسابقه.",
+    keywords: "مجله تکواندو, مقاله تکواندو, آموزش تکواندو, پومسه, کیوروگی",
+    canonical: canonicalPath,
+    robots: query || activeCategory ? { index: false, follow: true } : null,
+    path: canonicalPath,
+  });
 }
 
 export default function BlogPage({ searchParams }: BlogPageProps) {
@@ -167,6 +173,8 @@ async function BlogIndex({ searchParams }: BlogPageProps) {
 
   return (
     <div id="archive-top" className="wrap ref-page scroll-mt-24">
+      <JsonLd data={breadcrumbJsonLd([{ name: "خانه", path: "/" }, { name: BLOG_INDEX_INTRO.title, path: "/blog" }])} />
+      <JsonLd data={archiveJsonLd({ name: BLOG_INDEX_INTRO.title, path: "/blog", description: BLOG_INDEX_INTRO.description, posts: visiblePosts, totalCount: displayCount })} />
       <PaginationScrollTop targetId="archive-top" />
 
       <ReferenceHero

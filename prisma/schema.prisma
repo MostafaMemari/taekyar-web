@@ -98,6 +98,11 @@ model Post {
   content         Json?
   coverImage      String?
   coverImageAlt   String?
+  quickSummary    String?
+  coachTip        String?
+  keyPoints       Json        @default("[]")
+  safetyNote      String?
+  practicePlan    String?
   status          PostStatus  @default(PUBLISHED)
   deletedAt       DateTime?
   createdAt       DateTime    @default(now())
@@ -167,6 +172,10 @@ model SeoMetadata {
   tag            Tag?      @relation(fields: [tagId], references: [id], onDelete: Cascade)
   pageId         Int?      @unique
   page           Page?     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  techniqueId    Int?      @unique
+  technique      Technique? @relation(fields: [techniqueId], references: [id], onDelete: Cascade)
+  techniqueFamilyId Int?   @unique
+  techniqueFamily TechniqueFamily? @relation(fields: [techniqueFamilyId], references: [id], onDelete: Cascade)
   seoTitle       String?
   seoDescription String?
   keywords       String?
@@ -249,6 +258,7 @@ model TechniqueFamily {
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @default(now()) @updatedAt
   techniques  Technique[]
+  seo         SeoMetadata?
 
   @@index([sortOrder])
 }
@@ -279,6 +289,7 @@ model Technique {
   extras       Json            @default("{}")
   sortOrder    Int             @default(0)
   status       TechniqueStatus @default(PUBLISHED)
+  seo          SeoMetadata?
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @default(now()) @updatedAt
 

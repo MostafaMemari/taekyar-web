@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import type { PostPublishStatus } from "@/lib/admin/types";
 import { parsePostHtml } from "@/lib/blog/post-content";
 import { normalizePersianValue } from "@/lib/text/normalize";
+import { parseRobotsTags } from "@/lib/seo/seo";
+import { SITE_URL } from "@/lib/site/site";
 
 export type PageWithSeo = Prisma.PageGetPayload<{ include: { seo: true } }>;
 
@@ -90,11 +92,19 @@ export const getPageSitemapEntries = cache(
       const pages = await prisma.page.findMany({
         where: PUBLIC_PAGE_WHERE,
         orderBy: { id: "asc" },
-        select: { slug: true, updatedAt: true },
+        select: { slug: true, updatedAt: true, seo: { select: { canonical: true, robotsTags: true } } },
         skip,
         take,
       });
-      return pages.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+      return pages
+        .filter((page) => {
+          if (parseRobotsTags(page.seo?.robotsTags)?.index === false) return false;
+          const canonical = page.seo?.canonical?.trim();
+          if (!canonical) return true;
+          const canonicalPath = canonical.startsWith(SITE_URL) ? canonical.slice(SITE_URL.length) || "/" : canonical;
+          return canonicalPath === `/${page.slug}`;
+        })
+        .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
     } catch {
       return [];
     }

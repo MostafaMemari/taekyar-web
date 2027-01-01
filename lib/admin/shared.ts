@@ -12,6 +12,8 @@ import type {
   PostPublishStatus,
   TaxonomyFieldErrors,
   TaxonomyInput,
+  TechniqueFamilyFieldErrors,
+  TechniqueFamilyInput,
   TechniqueFieldErrors,
   TechniqueInput,
 } from "@/lib/admin/types";
@@ -25,7 +27,17 @@ export async function requireSession() {
   return session;
 }
 
+export function revalidateSitemapPaths() {
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/sitemap/pages.xml");
+  revalidatePath("/sitemap/blog.xml");
+  revalidatePath("/sitemap/categories.xml");
+  revalidatePath("/sitemap/tags.xml");
+  revalidatePath("/robots.txt");
+}
+
 export function revalidatePostPaths(slug: string) {
+  revalidateSitemapPaths();
   revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath(`/blog/${slug}`);
@@ -46,6 +58,7 @@ export function revalidateCommentTargets(slug: string) {
 }
 
 export function revalidateTaxonomy(kind: "categories" | "tags") {
+  revalidateSitemapPaths();
   revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath(`/dashboard/${kind}`);
@@ -60,7 +73,9 @@ export function revalidateMedia() {
 }
 
 export function revalidatePagePaths(slug: string) {
+  revalidateSitemapPaths();
   revalidatePath("/");
+  revalidatePath(`/${slug}`);
   revalidatePath(`/dashboard/pages`);
   revalidateTag("pages", "max");
   revalidateTag(`page-${slug}`, "max");
@@ -68,6 +83,7 @@ export function revalidatePagePaths(slug: string) {
 
 export function revalidateFaqPaths(slug?: string) {
   revalidatePath("/");
+  revalidatePath("/faq");
   revalidatePath("/dashboard/faqs");
   revalidatePath("/dashboard");
   revalidateTag("faqs", "max");
@@ -193,6 +209,11 @@ export interface NormalizedPost {
   content: string | null;
   coverImage: string | null;
   coverImageAlt: string | null;
+  quickSummary: string | null;
+  coachTip: string | null;
+  keyPoints: string[];
+  safetyNote: string | null;
+  practicePlan: string | null;
   seo: NormalizedSeo;
   status: PostPublishStatus;
   faqs?: FaqInput[];
@@ -255,6 +276,11 @@ export type PostValidationResult =
       content: rawContent.length > 0 ? sanitizePostHtml(rawContent) : null,
       coverImage: normalizeOptionalRaw(input.coverImage),
       coverImageAlt: normalizeOptionalText(input.coverImageAlt),
+      quickSummary: normalizeOptionalText(input.quickSummary),
+      coachTip: normalizeOptionalText(input.coachTip),
+      keyPoints: Array.isArray(input.keyPoints) ? input.keyPoints.map((item) => normalizePersianText(String(item)).trim()).filter(Boolean).slice(0, 12) : [],
+      safetyNote: normalizeOptionalText(input.safetyNote),
+      practicePlan: normalizeOptionalText(input.practicePlan),
       seo: normalizeSeoInput(input),
       status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
       faqs: input.faqs === undefined ? undefined : normalizePostFaqs(input.faqs),
@@ -351,6 +377,7 @@ export function normalizePostFaqs(value: unknown): FaqInput[] {
 
 
 export function revalidateTechniquePaths(familySlug?: string, slug?: string) {
+  revalidateSitemapPaths();
   revalidatePath("/");
   revalidatePath("/techniques");
   if (familySlug) revalidatePath(`/techniques/${familySlug}`);
@@ -398,6 +425,7 @@ export function normalizeTechniqueInput(input: TechniqueInput): TechniqueValidat
   return {
     ok: true,
     data: {
+      ...normalizeSeoInput(input),
       familyId,
       name,
       korean: cleanText(input.korean, 200),
@@ -468,4 +496,41 @@ export function normalizeTechniqueInput(input: TechniqueInput): TechniqueValidat
       status: input.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
     },
   };
+}
+
+
+export type TechniqueFamilyValidationResult =
+  | { ok: true; data: TechniqueFamilyInput & { seo: NormalizedSeo } }
+  | { ok: false; fieldErrors: TechniqueFamilyFieldErrors };
+
+export function normalizeTechniqueFamilyInput(input: TechniqueFamilyInput): TechniqueFamilyValidationResult {
+  const fieldErrors: TechniqueFamilyFieldErrors = {};
+  const name = cleanText(input.name, 200);
+  const description = cleanText(input.description, 4000);
+  if (!name) fieldErrors.name = "نام خانواده فن را بنویسید.";
+  if (!description) fieldErrors.description = "توضیح خانواده فن را بنویسید.";
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+  const sortOrder = Number(input.sortOrder);
+  return {
+    ok: true,
+    data: {
+      ...normalizeSeoInput(input),
+      seo: normalizeSeoInput(input),
+      name,
+      korean: cleanText(input.korean, 200),
+      group: cleanText(input.group, 200),
+      description,
+      sortOrder: Number.isInteger(sortOrder) ? sortOrder : 0,
+    },
+  };
+}
+
+export function revalidateTechniqueFamilyPaths(slug?: string) {
+  revalidateSitemapPaths();
+  revalidatePath("/");
+  revalidatePath("/techniques");
+  if (slug) revalidatePath(`/techniques/${slug}`);
+  revalidatePath("/dashboard/techniques");
+  revalidatePath("/dashboard/techniques/families");
+  revalidatePath("/dashboard");
 }

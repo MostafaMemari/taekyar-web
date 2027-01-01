@@ -14,12 +14,6 @@ function toAbsoluteUrl(value: string): string {
   return `${SITE_URL}${value.startsWith("/") ? value : `/${value}`}`;
 }
 
-/**
- * Resolves SEO data with a three-tier fallback:
- * 1. explicit override entered by the admin (never persisted when empty)
- * 2. the entity's own data
- * 3. a safe generated/default value
- */
 export function resolveSeo(
   overrides: SeoOverrides | null | undefined,
   { title, description, defaultDescription, canonicalPath }: SeoFallbacks,

@@ -12,6 +12,8 @@ import { normalizePersianValue } from "@/lib/text/normalize";
 
 export interface TechniqueRecord {
   id?: number;
+  seo?: import("@/lib/seo/seo").SeoOverrides | null;
+  updatedAt?: Date;
   family: TechniqueFamilyData;
   item: TechniqueItem;
   detail: TechniqueDetail;
@@ -73,12 +75,15 @@ interface DbTechniqueRow {
   combinations: unknown;
   mastery: unknown;
   extras: unknown;
+  updatedAt: Date;
+  seo: import("@/lib/seo/seo").SeoOverrides | null;
   family: {
     slug: string;
     name: string;
     korean: string;
     group: string;
     description: string;
+    seo: import("@/lib/seo/seo").SeoOverrides | null;
   };
 }
 
@@ -114,6 +119,8 @@ function mapRow(row: DbTechniqueRow, familyItems: TechniqueItem[]): TechniqueRec
 
   return normalizePersianValue({
     id: row.id,
+    seo: row.seo,
+    updatedAt: row.updatedAt,
     family,
     item,
     href: `/techniques/${family.slug}/${item.slug}`,
@@ -141,7 +148,7 @@ const loadDbRecords = cache(async (): Promise<TechniqueRecord[] | null> => {
     const rows = await prisma.technique.findMany({
       where: { status: "PUBLISHED" },
       orderBy: [{ family: { sortOrder: "asc" } }, { sortOrder: "asc" }, { id: "asc" }],
-      include: { family: true },
+      include: { family: { include: { seo: true } }, seo: true },
     });
     if (rows.length === 0) return null;
     const itemsByFamily = new Map<string, TechniqueItem[]>();

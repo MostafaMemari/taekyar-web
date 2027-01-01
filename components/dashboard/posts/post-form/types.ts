@@ -8,4 +8,9 @@ export interface FieldDraft {
   keywords: string;
   canonical: string;
   robotsTags: string;
+  quickSummary: string;
+  coachTip: string;
+  keyPoints: string;
+  safetyNote: string;
+  practicePlan: string;
 }

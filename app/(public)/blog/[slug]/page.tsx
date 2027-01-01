@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ArticleContent } from "@/components/blog/article-content";
+import { ArticleExtrasSection, ArticleQuickSummary } from "@/components/blog/article-extras";
 import { CommentsSection } from "@/components/blog/comments/comments-section";
 import { PostCover } from "@/components/blog/post-cover";
 import { PostFaq } from "@/components/blog/post-faq";
@@ -50,11 +51,11 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const { slug } = await params;
   const post = await getPostBySlug(decodeParam(slug));
 
-  if (!post) return { title: "مقاله یافت نشد" };
+  if (!post) return { title: "مقاله یافت نشد", robots: { index: false, follow: false } };
 
   const seo = resolveSeo(post.seo, {
     title: post.title,
-    description: post.excerpt,
+    description: post.quickSummary ?? post.excerpt,
     canonicalPath: postHref(post.slug),
   });
 
@@ -64,6 +65,10 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     imageUrl: post.coverImage ?? post.categoryImage,
     imageAlt: post.coverImageAlt ?? post.title,
     publishedTime: post.date ?? post.createdAt,
+    modifiedTime: post.updatedAt,
+    authors: ["تک یار"],
+    section: post.category ?? undefined,
+    tags: post.tags.map((tag) => tag.name),
   });
 }
 
@@ -118,7 +123,9 @@ export default async function PostPage({ params }: PostPageProps) {
           <TocCollapse items={headings} />
 
           <article>
+            <ArticleQuickSummary post={post} />
             <ArticleContent post={post} content={post.content} />
+            <ArticleExtrasSection post={post} />
           </article>
 
           {relatedTechnique ? <RelatedTechnique record={relatedTechnique} /> : null}

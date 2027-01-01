@@ -4,8 +4,11 @@ import { notFound } from "next/navigation";
 import { SpaceShell } from "@/components/reference/space-shell";
 import { SpaceTechnique } from "@/components/reference/space-technique";
 import { JsonLd } from "@/components/shared/json-ld";
-import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
+import { breadcrumbJsonLd, techniqueJsonLd } from "@/lib/blog/structured-data";
+import { buildPageMetadata } from "@/lib/seo/seo";
+import { resolveSeo } from "@/lib/seo/seo-resolve";
 import { getSiteSettings } from "@/lib/site/site-settings";
+import { getMenuTree } from "@/lib/site/menu";
 import { getTechnique, TECHNIQUE_RECORDS } from "@/lib/techniques";
 
 interface TechniquePageProps {
@@ -19,22 +22,31 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: TechniquePageProps): Promise<Metadata> {
   const { family, slug } = await params;
   const record = await getTechnique(family, slug);
-  if (!record) return { title: "فن یافت نشد" };
-  return {
+  if (!record) return { title: "فن یافت نشد", robots: { index: false, follow: false } };
+  const seo = resolveSeo(record.seo, {
     title: `${record.item.name} | آموزش فن تکواندو`,
     description: record.detail.summary,
-    alternates: { canonical: record.href },
-  };
+    canonicalPath: record.href,
+  });
+  return buildPageMetadata({
+    ...seo,
+    keywords: seo.keywords ?? `${record.item.name}, آموزش ${record.item.name}, ${record.item.latin}, فن تکواندو, ${record.family.name}`,
+    path: record.href,
+    imageUrl: record.item.image,
+    imageAlt: record.item.imageAlt ?? record.item.name,
+    modifiedTime: record.updatedAt,
+  });
 }
 
 export default async function TechniquePage({ params }: TechniquePageProps) {
   const { family: familySlug, slug } = await params;
   const record = await getTechnique(familySlug, slug);
   if (!record) notFound();
-  const settings = await getSiteSettings();
+  const [settings, headerMenu, mobileMenu, footerQuickMenu, footerBlogMenu] = await Promise.all([getSiteSettings(), getMenuTree("HEADER_DESKTOP"), getMenuTree("HEADER_MOBILE"), getMenuTree("FOOTER_QUICK"), getMenuTree("FOOTER_BLOG")]);
 
   return (
     <>
+      <JsonLd data={techniqueJsonLd(record)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "خانه", path: "/" },
@@ -43,7 +55,7 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
           { name: record.item.name, path: record.href },
         ])}
       />
-      <SpaceShell appDownloadUrl={settings.appDownloadUrl ?? ""} siteName={settings.siteName} logoUrl={settings.logo.url} logoAlt={settings.logo.alt} socials={settings.socials}>
+      <SpaceShell appDownloadUrl={settings.appDownloadUrl ?? ""} siteName={settings.siteName} siteDescription={settings.siteDescription} logoUrl={settings.logo.url} logoAlt={settings.logo.alt} socials={settings.socials} headerMenu={headerMenu} mobileMenu={mobileMenu} footerQuickMenu={footerQuickMenu} footerBlogMenu={footerBlogMenu}>
         <SpaceTechnique record={record} />
       </SpaceShell>
     </>

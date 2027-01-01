@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { buildStaticMetadata } from "@/lib/seo/seo";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 
 import { ChannelCard } from "@/components/contact/channel-card";
 import { CONTACT_CHANNELS } from "@/data/contact";
@@ -7,12 +10,9 @@ import { ContactHeader } from "@/components/contact/contact-header";
 import { SupportInfo } from "@/components/contact/support-info";
 import { getSiteSettings } from "@/lib/site/site-settings";
 
-export const metadata: Metadata = {
-  title: "تماس با ما",
-  description:
-    "راه های ارتباط با تک یار؛ فرم پیام، ایمیل، تلفن و شبکه های اجتماعی برای سوال، پیشنهاد یا گزارش اشکال.",
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildStaticMetadata({ title: "تماس با ما", description: "راه های ارتباط با تک یار؛ فرم پیام، ایمیل، تلفن و شبکه های اجتماعی برای سوال، پیشنهاد یا گزارش اشکال.", path: "/contact", keywords: "تماس با تک یار" });
+}
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ subject?: string }> }) {
   const { subject } = await searchParams;
@@ -29,6 +29,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   });
   return (
     <div className="wrap ref-page">
+      <JsonLd data={breadcrumbJsonLd([{ name: "خانه", path: "/" }, { name: "تماس با ما", path: "/contact" }])} />
       <ContactHeader
         aside={
           <div className="ref-hero-aside contact-channels">

@@ -12,7 +12,7 @@ import { requireSession } from "./shared";
 import { normalizePersianText } from "@/lib/text/normalize";
 
 function revalidateMenus() {
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/blog");
   revalidatePath("/dashboard/menus");
   revalidateTag("menus", "max");

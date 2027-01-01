@@ -9,6 +9,7 @@ import "./space.css";
 import "./reference-pages.css";
 import { InstagramIcon, XIcon, YoutubeIcon } from "@/components/shared/icons";
 import type { SiteSocialLink } from "@/lib/site/site-settings";
+import type { MenuItemNode } from "@/lib/site/menu";
 import { toFaDigits } from "@/lib/utils";
 
 const SOCIAL_ICONS = { instagram: InstagramIcon, telegram: Send, youtube: YoutubeIcon, x: XIcon } as const;
@@ -19,6 +20,27 @@ const NAV_ITEMS = [
   { href: "/app", label: "اپ تک یار" },
 ] as const;
 
+const FOOTER_QUICK = [
+  { href: "/techniques", label: "فن ها و پومسه" },
+  { href: "/belts", label: "کمربندها" },
+  { href: "/blog", label: "مجله تک یار" },
+  { href: "/faq", label: "پرسش های متداول" },
+] as const;
+
+const FOOTER_BLOG = [
+  { href: "/app", label: "اپ تک یار" },
+  { href: "/about", label: "درباره تک یار" },
+  { href: "/collab", label: "همکاری با ما" },
+] as const;
+
+function flattenMenu(items: MenuItemNode[] | undefined, fallback: readonly { href: string; label: string }[]) {
+  if (!items || items.length === 0) return [...fallback];
+  return items.flatMap((item) => [
+    { href: item.href, label: item.title },
+    ...item.children.map((child) => ({ href: child.href, label: child.title })),
+  ]);
+}
+
 const ToastContext = createContext<(message: string) => void>(() => {});
 
 export function useSpaceToast() {
@@ -28,19 +50,33 @@ export function useSpaceToast() {
 export function SpaceShell({
   appDownloadUrl,
   siteName = "تک یار",
+  siteDescription,
   logoUrl,
   logoAlt,
   socials = [],
+  headerMenu,
+  mobileMenu,
+  footerQuickMenu,
+  footerBlogMenu,
   children,
 }: {
   appDownloadUrl: string;
   siteName?: string;
+  siteDescription?: string;
   logoUrl?: string | null;
   logoAlt?: string | null;
   socials?: SiteSocialLink[];
+  headerMenu?: MenuItemNode[];
+  mobileMenu?: MenuItemNode[];
+  footerQuickMenu?: MenuItemNode[];
+  footerBlogMenu?: MenuItemNode[];
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const desktopNav = flattenMenu(headerMenu, NAV_ITEMS);
+  const mobileNav = flattenMenu(mobileMenu, desktopNav);
+  const footerQuick = flattenMenu(footerQuickMenu, FOOTER_QUICK);
+  const footerBlog = flattenMenu(footerBlogMenu, FOOTER_BLOG);
   const [menuOpen, setMenuOpen] = useState(false);
   const theme = useSyncExternalStore(
     (onChange) => {
@@ -81,10 +117,10 @@ export function SpaceShell({
             </Link>
             <button className="burger" aria-label="باز کردن منو" aria-expanded={menuOpen} aria-controls="mainNav" onClick={() => setMenuOpen((v) => !v)} onKeyDown={(e) => { if (e.key === "Escape") setMenuOpen(false); }}>☰</button>
             <nav className={`main${menuOpen ? " open" : ""}`} id="mainNav" aria-label="منوی اصلی">
-              {NAV_ITEMS.map((item) => {
+              {(menuOpen ? mobileNav : desktopNav).map((item) => {
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
-                  <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+                  <Link key={`${item.href}-${item.label}`} href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}>
                     {item.label}
                   </Link>
                 );
@@ -109,7 +145,7 @@ export function SpaceShell({
                   )}
                   <span>{siteName}<small>مرجع تکواندو</small></span>
                 </Link>
-                <p>مرجع فارسی فن ها، پومسه و کمربندهای تکواندو برای هنرجو و مربی؛ برای یادگیری روشن و تمرین روزانه.</p>
+                <p>{siteDescription ?? "مرجع فارسی فن ها، پومسه و کمربندهای تکواندو برای هنرجو و مربی؛ برای یادگیری روشن و تمرین روزانه."}</p>
                 {socials.length > 0 ? (
                   <div className="foot-socials" aria-label="شبکه های اجتماعی تک یار">
                     {socials.map(({ label, href, iconName }) => {
@@ -125,16 +161,11 @@ export function SpaceShell({
               </div>
               <nav className="foot-col" aria-label="مرجع تکواندو">
                 <h2>مرجع تکواندو</h2>
-                <Link href="/techniques">فن ها و پومسه</Link>
-                <Link href="/belts">کمربندها</Link>
-                <Link href="/blog">مجله تک یار</Link>
-                <Link href="/faq">پرسش های متداول</Link>
+                {footerQuick.map((item) => <Link key={`${item.href}-${item.label}`} href={item.href}>{item.label}</Link>)}
               </nav>
               <nav className="foot-col" aria-label="درباره تک یار">
                 <h2>تک یار</h2>
-                <Link href="/app">اپ تک یار</Link>
-                <Link href="/about">درباره تک یار</Link>
-                <Link href="/collab">همکاری با ما</Link>
+                {footerBlog.map((item) => <Link key={`${item.href}-${item.label}`} href={item.href}>{item.label}</Link>)}
                 {appDownloadUrl ? <a href={appDownloadUrl} target="_blank" rel="noopener noreferrer">دانلود اپ</a> : <Link href="/techniques">شروع یادگیری</Link>}
               </nav>
               <div className="foot-col">

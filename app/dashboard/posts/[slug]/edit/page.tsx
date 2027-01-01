@@ -53,6 +53,11 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
     keywords: post.seo?.keywords ?? null,
     canonical: post.seo?.canonical ?? null,
     robotsTags: post.seo?.robotsTags ?? null,
+    quickSummary: post.quickSummary,
+    coachTip: post.coachTip,
+    keyPoints: post.keyPoints,
+    safetyNote: post.safetyNote,
+    practicePlan: post.practicePlan,
     status: post.status,
     faqs: post.faqs.map((faq) => ({ question: faq.question, answer: faq.answer })),
   };

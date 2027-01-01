@@ -41,6 +41,7 @@ export const DASHBOARD_NAV_SECTIONS: DashboardNavSection[] = [
     label: "محتوا",
     items: [
       { href: "/dashboard/techniques", label: "فن ها", Icon: Swords },
+      { href: "/dashboard/techniques/families", label: "خانواده های فن", Icon: FolderTree },
       { href: "/dashboard/posts", label: "مقالات", Icon: FileText },
       { href: "/dashboard/pages", label: "برگه ها", Icon: StickyNote },
       { href: "/dashboard/menus", label: "منوها", Icon: ListTree },

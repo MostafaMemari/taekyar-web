@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { buildStaticMetadata } from "@/lib/seo/seo";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbJsonLd } from "@/lib/blog/structured-data";
 import Link from "next/link";
 import { CalendarCheck, ChartNoAxesColumn, Route, Users } from "lucide-react";
 
@@ -9,17 +12,16 @@ import { toFaDigits } from "@/lib/utils";
 
 const FEATURE_ICONS = [CalendarCheck, Route, Users, ChartNoAxesColumn] as const;
 
-export const metadata: Metadata = {
-  title: "اپ تک یار",
-  description: APP_PAGE.description,
-  alternates: { canonical: "/app" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildStaticMetadata({ title: "اپ تک یار", description: APP_PAGE.description, path: "/app", keywords: "اپ تک یار, اپلیکیشن تکواندو, تمرین تکواندو" });
+}
 
 export default async function AppPage() {
   const settings = await getSiteSettings();
 
   return (
     <div className="wrap ref-page">
+      <JsonLd data={breadcrumbJsonLd([{ name: "خانه", path: "/" }, { name: "اپ تک یار", path: "/app" }])} />
       <ReferenceHero
         eyebrow={APP_PAGE.eyebrow}
         title={APP_PAGE.title}

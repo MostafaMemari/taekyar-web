@@ -74,7 +74,7 @@ export async function generateMetadata({
   const paginatedPath = buildArchiveHref(basePath, { page: currentPage });
 
   return {
-    ...buildPageMetadata({
+    ...(await buildPageMetadata({
       ...seo,
       ...(currentPage > 1 && !query && !tag.seo?.canonical?.trim()
         ? { canonical: paginatedPath }
@@ -82,7 +82,7 @@ export async function generateMetadata({
       path: paginatedPath,
       imageUrl: tag.image,
       imageAlt: tag.imageAlt ?? tag.name,
-    }),
+    })),
     ...(query ? { robots: { index: false, follow: true } } : {}),
   };
 }

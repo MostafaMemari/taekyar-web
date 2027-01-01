@@ -70,6 +70,10 @@ interface PageSeoInput extends ResolvedSeo {
   imageUrl?: string | null;
   imageAlt?: string | null;
   publishedTime?: Date;
+  modifiedTime?: Date;
+  authors?: string[];
+  section?: string;
+  tags?: string[];
 }
 
 export async function buildPageMetadata({
@@ -82,6 +86,10 @@ export async function buildPageMetadata({
   imageUrl,
   imageAlt,
   publishedTime,
+  modifiedTime,
+  authors,
+  section,
+  tags,
 }: PageSeoInput): Promise<Metadata> {
   const settings = await getSiteSettings();
   const resolvedImageKey = imageUrl ?? settings.ogImage.key;
@@ -111,13 +119,38 @@ export async function buildPageMetadata({
     alternates: { canonical: canonicalUrl },
     robots: robots ?? undefined,
     openGraph: publishedTime
-      ? { ...shared, type: "article", publishedTime: publishedTime.toISOString() }
+      ? {
+          ...shared,
+          type: "article",
+          publishedTime: publishedTime.toISOString(),
+          ...(modifiedTime ? { modifiedTime: modifiedTime.toISOString() } : {}),
+          ...(authors?.length ? { authors } : {}),
+          ...(section ? { section } : {}),
+          ...(tags?.length ? { tags } : {}),
+        }
       : { ...shared, type: "website" },
     twitter: {
       card: image ? "summary_large_image" : "summary",
-      title,
+      title: cleanTitle,
       description: description ?? undefined,
       images: image ? [image] : undefined,
     },
   };
+}
+
+export async function buildStaticMetadata(input: {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string;
+  robots?: RobotsDirectives;
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    title: input.title,
+    description: input.description,
+    keywords: input.keywords ?? null,
+    canonical: input.path,
+    robots: input.robots ?? null,
+    path: input.path,
+  });
 }

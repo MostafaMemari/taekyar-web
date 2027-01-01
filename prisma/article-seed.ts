@@ -1,8 +1,8 @@
 import type { PrismaClient } from "@prisma/client";
 
-import { SEED_ARTICLES, type SeedArticle } from "./seed-data/articles.ts";
+import { ARTICLE_EXTRAS, SEED_ARTICLES, type SeedArticle } from "./seed-data/articles.ts";
 
-const ARTICLE_SEED_VERSION = 3;
+const ARTICLE_SEED_VERSION = 4;
 const VERSION_PATTERN = /(?:^|,)taekyar-article-seed-v(\d+)(?=,|$)/;
 
 const ARTICLE_SLUG = "dollyo-chagi-complete-guide";
@@ -126,6 +126,27 @@ async function ensureTags(prisma: PrismaClient, article: SeedArticle) {
   return ids;
 }
 
+async function fillArticleExtras(prisma: PrismaClient, postId: number, article: SeedArticle) {
+  const extras = ARTICLE_EXTRAS[article.slug] ?? article;
+  const existing = await prisma.post.findUnique({
+    where: { id: postId },
+    select: { quickSummary: true, coachTip: true, keyPoints: true, safetyNote: true, practicePlan: true, faqs: { select: { id: true } } },
+  });
+  if (!existing) return;
+  const data: Record<string, unknown> = {};
+  if (!existing.quickSummary && extras.quickSummary) data.quickSummary = cleanText(extras.quickSummary);
+  if (!existing.coachTip && extras.coachTip) data.coachTip = cleanText(extras.coachTip);
+  if ((!Array.isArray(existing.keyPoints) || existing.keyPoints.length === 0) && extras.keyPoints?.length) data.keyPoints = extras.keyPoints.map(cleanText);
+  if (!existing.safetyNote && extras.safetyNote) data.safetyNote = cleanText(extras.safetyNote);
+  if (!existing.practicePlan && extras.practicePlan) data.practicePlan = cleanText(extras.practicePlan);
+  if (Object.keys(data).length > 0) await prisma.post.update({ where: { id: postId }, data });
+  if (existing.faqs.length === 0 && extras.faqs?.length) {
+    await prisma.faq.createMany({
+      data: extras.faqs.map((faq, index) => ({ question: cleanText(faq.question), answer: cleanText(faq.answer), location: "BLOG" as const, postId, order: index, isActive: true })),
+    });
+  }
+}
+
 async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
   const existing = await prisma.post.findUnique({
     where: { slug: article.slug },
@@ -150,6 +171,7 @@ async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
       if (Object.keys(data).length > 0) {
         await prisma.post.update({ where: { id: existing.id }, data });
       }
+      await fillArticleExtras(prisma, existing.id, article);
       return { id: existing.id, slug: existing.slug };
     }
   }
@@ -194,6 +216,7 @@ async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
       robotsTags: versionMarker(),
     },
   });
+  await fillArticleExtras(prisma, post.id, article);
   return post;
 }
 

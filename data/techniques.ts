@@ -51,6 +51,7 @@ export interface TechniqueDetail {
 }
 
 export interface TechniqueFamilyData {
+  seo?: import("@/lib/seo/seo").SeoOverrides | null;
   slug: string;
   name: string;
   korean: string;
