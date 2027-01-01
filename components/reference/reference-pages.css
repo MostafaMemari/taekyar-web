@@ -5,8 +5,8 @@
   --accent:var(--surface2);--accent-foreground:var(--ink);--border:var(--line);--input:var(--line);--ring:var(--blue);
   --surface-muted:var(--surface2);--radius:.875rem;
 }
-.space-ref .ref-page{padding:36px 0 56px}
-.space-ref .ref-page-tight{padding:34px 0 56px}
+.space-ref .ref-page{padding:24px 0 56px}
+.space-ref .ref-page-tight{padding:24px 0 56px}
 .space-ref .ref-hero{position:relative;overflow:hidden;background:var(--black-band);color:var(--on-black);border-radius:28px;padding:34px 38px;margin-bottom:24px}
 .space-ref .ref-hero-main{position:relative;z-index:1;min-width:0}
 .space-ref .ref-hero-split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:30px;align-items:stretch}
@@ -98,7 +98,7 @@
 @media(max-width:1020px){.space-ref .ref-grid-4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:920px){.space-ref .ref-grid{grid-template-columns:repeat(2,1fr)}.space-ref .ref-hero{padding:30px 26px}.space-ref .ref-hero-split,.space-ref .ref-hero:has(.contact-channels){grid-template-columns:minmax(0,1fr);gap:22px}.space-ref .ref-hero-aside-media{aspect-ratio:16/7}}
 @media(max-width:640px){
-  .space-ref .ref-page{padding:26px 0 48px}
+  .space-ref .ref-page{padding:20px 0 48px}
   .space-ref .ref-grid,.space-ref .ref-grid-2,.space-ref .ref-pager{grid-template-columns:1fr}
   .space-ref .ref-hero{border-radius:22px;padding:26px 20px}.space-ref .ref-cta{padding:26px 22px}
   .space-ref .ref-hero-kr{display:none}
@@ -171,7 +171,7 @@ html[data-taekyar-theme="dark"] .space-ref .ref-featured-meta,.space-ref[data-th
   .space-ref .ref-blog-search-hero{max-width:none}
   .space-ref .ref-blog-search-submit{padding:8px 14px}
 }
-.space-ref .ref-toc-card{padding:16px 14px;gap:6px}
+.space-ref .ref-toc-card{gap:6px;padding:10px 14px}
 .space-ref .ref-toc-scroll{max-height:min(52vh,430px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-inline-end:2px}
 .space-ref .ref-prose h2,.space-ref .ref-prose h3,.space-ref .ref-prose h4{scroll-margin-top:96px}
 .space-ref a.article{color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}

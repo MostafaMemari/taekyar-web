@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import { preload } from "react-dom";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/lib/site/site";
 import { getSiteSettings } from "@/lib/site/site-settings";
 import { AppBackground } from "@/components/shared/app-background";
+import { ScrollReset } from "@/components/layout/scroll-reset";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -52,7 +54,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fa"
       dir="rtl"
-      data-scroll-behavior="smooth"
       className={cn(
         "h-full antialiased font-sans",
         geistMono.variable,
@@ -65,6 +66,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "try{document.documentElement.dataset.taekyarTheme=localStorage.getItem('taekyar-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.taekyarTheme='light'}",
           }}
         />
+        <Suspense fallback={null}>
+          <ScrollReset />
+        </Suspense>
         <AppBackground>{children}</AppBackground>
       </body>
     </html>
