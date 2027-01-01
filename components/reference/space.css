@@ -1,4 +1,4 @@
-:root:has(.space-ref){scrollbar-gutter:auto}
+:root:has(.space-ref){scrollbar-gutter:stable}
 .space-ref{
   --bg:#fbfbfc; --surface:#ffffff; --surface2:#f1f2f5; --ink:#101114; --muted-text:#5b5f6a;
   --line:#e4e6ec; --red:#cd2e3a; --blue:#0047a0; --black-band:#101114; --on-black:#f5f6f8;
