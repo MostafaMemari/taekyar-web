@@ -61,6 +61,10 @@ const LEGACY_ARTICLE = {
 } satisfies SeedArticle;
 
 
+function isGenericCover(value: string | null | undefined): boolean {
+  return !value || value.startsWith("space:") || /(?:^|\/)space-\d+\.(?:webp|jpe?g|png)(?:\?.*)?$/i.test(value);
+}
+
 function cleanText(value: string): string {
   return value
     .replace(/&zwnj;/gi, " ")
@@ -164,7 +168,7 @@ async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
         if (excerpt !== existing.excerpt) data.excerpt = excerpt;
         if (content !== existing.content) data.content = content;
       }
-      if (!existing.coverImage || existing.coverImage.startsWith("space:")) {
+      if (isGenericCover(existing.coverImage)) {
         data.coverImage = article.coverImage;
         data.coverImageAlt = article.coverImageAlt;
       }
@@ -183,8 +187,8 @@ async function seedArticle(prisma: PrismaClient, article: SeedArticle) {
     excerpt: cleanText(article.excerpt),
     content: cleanText(article.content),
     readTimeMinutes: article.readTimeMinutes,
-    coverImage: existing?.coverImage && !existing.coverImage.startsWith("space:") ? existing.coverImage : article.coverImage,
-    coverImageAlt: existing?.coverImage && !existing.coverImage.startsWith("space:") ? existing.coverImageAlt : article.coverImageAlt,
+    coverImage: existing?.coverImage && !isGenericCover(existing.coverImage) ? existing.coverImage : article.coverImage,
+    coverImageAlt: existing?.coverImage && !isGenericCover(existing.coverImage) ? existing.coverImageAlt : article.coverImageAlt,
     status: "PUBLISHED" as const,
     deletedAt: null,
   };
@@ -273,6 +277,10 @@ const LEGACY_ARTICLE_COVERS: Record<string, { coverImage: string; coverImageAlt:
     coverImage: "uploads/2027/01/article-competition-mindset.webp",
     coverImageAlt: "تکواندوکار آرام و متمرکز پیش از مسابقه",
   },
+  "belt-test-week-nutrition-plan": {
+    coverImage: "uploads/2027/01/article-belt-test-nutrition.webp",
+    coverImageAlt: "تکواندوکار کنار میز غذای سالم پیش از آزمون کمربند",
+  },
 };
 
 async function fillLegacyArticleCovers(prisma: PrismaClient) {
@@ -281,7 +289,7 @@ async function fillLegacyArticleCovers(prisma: PrismaClient) {
       where: { slug },
       select: { id: true, coverImage: true, coverImageAlt: true },
     });
-    if (!existing || (existing.coverImage && !existing.coverImage.startsWith("space:"))) continue;
+    if (!existing || (existing.coverImage && !isGenericCover(existing.coverImage))) continue;
     await prisma.post.update({
       where: { id: existing.id },
       data: {

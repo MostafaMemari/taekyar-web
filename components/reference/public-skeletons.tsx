@@ -289,7 +289,7 @@ export function HomeSkeleton() {
           <div className="articles">
             {Array.from({ length: 3 }).map((_, index) => (
               <div key={index} className="article">
-                <Skeleton className="aspect-[16/9.5] w-full rounded-none max-[920px]:aspect-[16/8]" />
+                <Skeleton className="aspect-[3/2] w-full rounded-none" />
                 <div className="body">
                   <Skeleton className="h-3.5 w-20" />
                   <Skeleton className="h-6 w-11/12" />

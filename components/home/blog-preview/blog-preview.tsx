@@ -48,7 +48,7 @@ export async function BlogPreview() {
                   href={postHref(post.slug)}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-[0_14px_30px_-24px_rgba(15,23,42,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(15,23,42,0.35)]"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden">
                     {post.coverImage ? (
                       <Image
                         src={r2PublicUrl(post.coverImage)}
