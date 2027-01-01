@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { BadgeCheck, Cake, CalendarClock, ChevronLeft, ChevronRight, ScrollText } from "lucide-react";
 
 import { ReferenceHero, ReferenceSectionHead } from "@/components/reference/reference-ui";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -99,6 +99,20 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
         <div className="ref-chips" style={{ marginTop: "14px" }}>
           {belt.tags.map((tag) => (
             <span key={tag} className="ref-tag" style={{ borderColor: belt.color }}>{tag}</span>
+          ))}
+        </div>
+      </section>
+      <section aria-label={BELT_DETAIL_TEXT.conditionsTitle} className="belt-conditions">
+        <h2>{BELT_DETAIL_TEXT.conditionsTitle}</h2>
+        <div className="belt-conditions-grid">
+          {belt.conditions.map((condition) => (
+            <article key={`${condition.value}-${condition.label}`} className="belt-condition-card" style={{ borderColor: belt.color }}>
+              <span className="belt-condition-icon" style={{ background: belt.color }} aria-hidden="true">
+                {condition.icon === "time" ? <CalendarClock className="size-5" /> : condition.icon === "age" ? <Cake className="size-5" /> : condition.icon === "exam" ? <BadgeCheck className="size-5" /> : <ScrollText className="size-5" />}
+              </span>
+              <b>{condition.value}</b>
+              <span>{condition.label}</span>
+            </article>
           ))}
         </div>
       </section>

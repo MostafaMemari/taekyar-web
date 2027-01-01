@@ -24,6 +24,7 @@ const BELT_TAG_HREFS: Record<string, string> = {
   "تگوک یوک جانگ": "/techniques/poomsae/taegeuk-yuk-jang",
   "تگوک چیل جانگ": "/techniques/poomsae/taegeuk-chil-jang",
   "تگوک پال جانگ": "/techniques/poomsae/taegeuk-pal-jang",
+  "پومسه کوریو": "/techniques/poomsae/koryo",
 };
 
 const BELT_POOMSAE_HREFS: Record<string, string> = {
@@ -31,6 +32,8 @@ const BELT_POOMSAE_HREFS: Record<string, string> = {
   yellow: "/techniques/poomsae/taegeuk-ee-jang",
   green: "/techniques/poomsae/taegeuk-sam-jang",
   blue: "/techniques/poomsae/taegeuk-oh-jang",
+  red: "/techniques/poomsae/taegeuk-chil-jang",
+  black: "/techniques/poomsae/koryo",
 };
 
 export default function BeltsPage() {
@@ -45,8 +48,8 @@ export default function BeltsPage() {
         crumbs={[{ name: "خانه", path: "/" }, { name: "کمربندها" }]}
         stats={[
           { value: toFaDigits(BELT_PAGES.length), label: "مرحله کمربند" },
-          { value: "۸", label: "فرم تگوک" },
-          { value: "۸", label: "فن فرم یک" },
+          { value: "۹", label: "فرم تا کوریو" },
+          { value: "۳۰", label: "حرکت پومسه کوریو" },
         ]}
         image={FAMILY_IMAGES.poomsae}
       />
