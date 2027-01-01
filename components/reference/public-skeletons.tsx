@@ -574,8 +574,7 @@ export function BeltsSkeleton() {
               <Lines widths={["w-full", "w-full", "w-2/3"]} />
             </div>
             <div className="ref-chips">
-              <Skeleton className="h-8 w-20 rounded-full" />
-              <Skeleton className="h-8 w-24 rounded-full" />
+              <Skeleton className="h-11 w-32 rounded-full" />
             </div>
             <Skeleton className="belt-page-action h-5 w-36" />
           </div>

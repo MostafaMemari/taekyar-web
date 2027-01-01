@@ -96,7 +96,7 @@ export function TodayPractice() {
                         <CalendarCheck aria-hidden="true" className="size-5" />
                       </span>
                       <div className="min-w-0 flex-1 basis-40">
-                        <h2 className="truncate text-lg leading-8 font-black">{item.name}</h2>
+                        <h2 className="text-lg leading-8 font-black break-words">{item.name}</h2>
                         {item.familyName ? (
                           <p className="text-sm leading-7 text-muted-foreground">خانواده {item.familyName}</p>
                         ) : null}

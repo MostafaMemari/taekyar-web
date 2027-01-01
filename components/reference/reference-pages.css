@@ -442,3 +442,44 @@ html[data-taekyar-theme="dark"] .space-ref,.space-ref[data-theme="dark"]{--muted
 @media(max-width:560px){.space-ref .belts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.space-ref .ref-grid-4{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.space-ref .families{grid-template-columns:minmax(0,1fr)}}
+.space-ref :where(p,li,h1,h2,h3,h4,span,b,td,th){word-break:normal;overflow-wrap:break-word}
+.space-ref .ref-card,.space-ref .tech-summary,.space-ref .phase b,.space-ref .phase span,.space-ref .phase-note,.space-ref .card p,.space-ref .card li,.space-ref .dose span,.space-ref .combo span,.space-ref .sticky-cta b,.space-ref .contact-channel-value,.space-ref .contact-channel-hint,.space-ref .ref-prose{overflow-wrap:break-word}
+.space-ref .ref-prose a,.space-ref .ref-prose code{overflow-wrap:anywhere}
+.space-ref .belt-page-card .ref-chips{min-height:44px;align-items:center}
+.space-ref .movement-table th:first-child{width:56px;min-width:56px;padding-inline:4px}
+.space-ref .movement-table thead th{font-size:.9rem;line-height:1.6}
+.space-ref .movement-table td{min-width:0}
+.space-ref .movement-technique-link{overflow-wrap:break-word}
+.space-ref .sticky-cta-text{min-width:0}
+.space-ref .sticky-cta b{text-wrap:balance}
+@media(max-width:760px){
+  .space-ref .ref-family-title,.space-ref .family b{white-space:normal;overflow:visible;text-overflow:clip;min-height:calc(1.5em * 2)}
+  .space-ref .ref-family-examples,.space-ref .family .ex{white-space:normal;overflow:visible;text-overflow:clip;min-height:calc(1.65em * 2);line-height:1.65}
+  .space-ref .ref-hero-split{grid-template-columns:minmax(0,1fr)}
+  .space-ref .ref-hero-aside{min-width:0}
+}
+@media(max-width:640px){
+  .space-ref .movement-table th:first-child{width:48px;min-width:48px;padding-inline:2px}
+  .space-ref .movement-table thead th{font-size:.8rem}
+  .space-ref .sticky-cta{margin-bottom:28px}
+  .space-ref .sticky-cta-text{flex:1 1 auto}
+  .space-ref .belt-page-head{align-items:flex-start}
+  .space-ref .belt-page-head h2{min-width:0}
+  .space-ref .ref-cat-card{min-height:150px}
+  .space-ref .article h3{min-height:calc(1.65em * 2)}
+  .space-ref .article .body p,.space-ref .technique-card p{min-height:calc(1.85em * 3)}
+}
+@media(max-width:420px){
+  .space-ref .hbar{gap:6px}
+  .space-ref .header-actions{gap:6px}
+  .space-ref .logo{gap:6px}
+  .space-ref .logo .mark{width:24px}
+  .space-ref .ref-stats span,.space-ref .stats span{font-size:.66rem}
+  .space-ref .ref-hero{padding-inline:16px}
+  .space-ref .ref-card{padding:18px 16px}
+  .space-ref .belt-detail{padding:20px 16px}
+  .space-ref .sticky-cta{padding:9px 10px;gap:8px}
+  .space-ref .sticky-cta .btn{min-height:42px;padding-inline:9px}
+}
+.space-ref .results .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.space-ref .results .kr{flex:none;white-space:nowrap}

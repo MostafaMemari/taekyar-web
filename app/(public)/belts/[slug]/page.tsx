@@ -97,9 +97,8 @@ export default async function BeltDetailPage({ params }: BeltPageProps) {
         <h2>{BELT_DETAIL_TEXT.goalTitle}</h2>
         <p>{belt.goal}</p>
         <div className="ref-chips" style={{ marginTop: "14px" }}>
-          <span className="ref-tag" style={{ borderColor: belt.color }}>{belt.poomsae}</span>
           {belt.tags.map((tag) => (
-            <span key={tag} className="ref-tag">{tag}</span>
+            <span key={tag} className="ref-tag" style={{ borderColor: belt.color }}>{tag}</span>
           ))}
         </div>
       </section>

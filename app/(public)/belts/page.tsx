@@ -18,10 +18,6 @@ export async function generateMetadata(): Promise<Metadata> {
 const BELT_TAG_HREFS: Record<string, string> = {
   "تگوک ایل جانگ": "/techniques/poomsae/taegeuk-il-jang",
   "تگوک ایی جانگ": "/techniques/poomsae/taegeuk-ee-jang",
-  "آپ سوگی": "/techniques/seogi/ap-seogi",
-  "آره ماکی": "/techniques/maki/arae-maki",
-  "اولگول جیروگی": "/techniques/jirugi/eolgul-jirugi",
-  "مرور فرم یک": "/techniques/poomsae/taegeuk-il-jang",
 };
 
 const BELT_POOMSAE_HREFS: Record<string, string> = {
