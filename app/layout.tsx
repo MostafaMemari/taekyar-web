@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site/site";
 import { getSiteSettings } from "@/lib/site/site-settings";
 import { AppBackground } from "@/components/shared/app-background";
 import { ScrollReset } from "@/components/layout/scroll-reset";
+import { AppProviders } from "@/components/providers/app-providers";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -69,7 +70,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <ScrollReset />
         </Suspense>
-        <AppBackground>{children}</AppBackground>
+        <AppProviders>
+          <AppBackground>{children}</AppBackground>
+        </AppProviders>
       </body>
     </html>
   );

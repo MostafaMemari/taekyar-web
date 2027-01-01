@@ -1,65 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, useSyncExternalStore } from "react";
+import { useId, useMemo, useState } from "react";
 import { ArrowLeft, ChevronLeft, Play, Trash2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { useTodayPractice } from "@/hooks/use-today-practice";
 import { toast } from "@/hooks/use-toast";
 import type { TechniqueRecord } from "@/lib/techniques";
-import {
-  isInTodayPractice,
-  readTodayPractice,
-  writeTodayPractice,
-} from "@/lib/techniques/today-practice";
+import { useMasteryStore } from "@/lib/stores/mastery-store";
+import { useTodayPracticeStore } from "@/lib/stores/today-practice-store";
+import { isInTodayPractice } from "@/lib/techniques/today-practice";
 import { toFaDigits } from "@/lib/utils";
 import { TechniqueMovements } from "@/components/techniques/technique-movements";
-
-function parseStoredList(raw: string | null): unknown[] {
-  if (!raw) return [];
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed;
-    if (parsed && typeof parsed === "object") {
-      const record = parsed as Record<string, unknown>;
-      if (Array.isArray(record.checked)) return record.checked;
-      if (Array.isArray(record.items)) return record.items;
-    }
-  } catch {
-    return [];
-  }
-  return [];
-}
-
-function masteryKey(techniqueId: string): string {
-  return `taekyar-mastery:${techniqueId}`;
-}
-
-function legacyMasteryKey(techniqueName: string): string {
-  return `taekyar-mastery:${techniqueName}`;
-}
-
-function readMasteryChecked(techniqueId: string, techniqueName: string): string[] {
-  try {
-    const entries = [
-      ...parseStoredList(window.localStorage.getItem(masteryKey(techniqueId))),
-      ...parseStoredList(window.localStorage.getItem(legacyMasteryKey(techniqueName))),
-    ];
-    return Array.from(new Set(entries.filter((entry): entry is string => typeof entry === "string")));
-  } catch {
-    return [];
-  }
-}
-
-function subscribeToMastery(onChange: () => void): () => void {
-  window.addEventListener("taekyar-mastery-change", onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener("taekyar-mastery-change", onChange);
-    window.removeEventListener("storage", onChange);
-  };
-}
 
 export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
   const { family, item, detail } = record;
@@ -67,23 +20,32 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
   const [phase, setPhase] = useState(0);
   const masteryIdPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const todayItems = useTodayPractice();
+  const addTodayItem = useTodayPracticeStore((state) => state.addItem);
+  const removeTodayItem = useTodayPracticeStore((state) => state.removeItem);
+  const checkedByTechnique = useMasteryStore((state) => state.checkedByTechnique);
+  const toggleMasteryItem = useMasteryStore((state) => state.toggle);
   const added = todayItems !== null && isInTodayPractice(todayItems, techniqueId, item.name);
-  const masterySnapshot = useSyncExternalStore(
-    subscribeToMastery,
-    () => JSON.stringify(detail.mastery.filter((entry) => readMasteryChecked(techniqueId, item.name).includes(entry))),
-    () => "[]",
+  const checkedMastery = useMemo(
+    () =>
+      new Set(
+        detail.mastery.filter(
+          (entry) =>
+            (checkedByTechnique[techniqueId] ?? []).includes(entry) ||
+            (checkedByTechnique[item.name] ?? []).includes(entry),
+        ),
+      ),
+    [checkedByTechnique, detail.mastery, item.name, techniqueId],
   );
-  const checkedMastery = new Set<string>(parseStoredList(masterySnapshot).filter((entry): entry is string => typeof entry === "string"));
   const phases = detail.phases;
   const activePhase = phases[Math.min(phase, phases.length - 1)];
 
   function toggleToday() {
     try {
-      const entries = readTodayPractice().filter((entry) => entry.id !== techniqueId && entry.name !== item.name);
-      const next = added
-        ? entries
-        : [...entries, { id: techniqueId, familySlug: family.slug, slug: item.slug, name: item.name, familyName: family.name }];
-      writeTodayPractice(next);
+      if (added) {
+        removeTodayItem({ id: techniqueId, name: item.name });
+      } else {
+        addTodayItem({ id: techniqueId, familySlug: family.slug, slug: item.slug, name: item.name, familyName: family.name });
+      }
       toast(
         added
           ? {
@@ -108,16 +70,13 @@ export function SpaceTechnique({ record }: { record: TechniqueRecord }) {
 
   function toggleMastery(entry: string, checked: boolean) {
     try {
-      const current = new Set(readMasteryChecked(techniqueId, item.name));
-      if (checked) {
-        current.add(entry);
-      } else {
-        current.delete(entry);
-      }
-      const next = detail.mastery.filter((masteryEntry) => current.has(masteryEntry));
-      window.localStorage.setItem(masteryKey(techniqueId), JSON.stringify(next));
-      window.localStorage.removeItem(legacyMasteryKey(item.name));
-      window.dispatchEvent(new Event("taekyar-mastery-change"));
+      toggleMasteryItem({
+        techniqueId,
+        techniqueName: item.name,
+        entry,
+        checked,
+        orderedEntries: detail.mastery,
+      });
     } catch {
       toast({
         tone: "error",

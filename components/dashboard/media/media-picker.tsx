@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import useSWR, { useSWRConfig } from "swr";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Inbox, LoaderCircle, Search, Upload } from "lucide-react";
 
 import { useMediaUpload } from "./hooks/use-media-upload";
 import { MediaGrid } from "./media-grid";
 import { listMediaAction } from "@/lib/admin-actions";
+import { swrKeys } from "@/lib/client-cache/swr-keys";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -23,7 +25,6 @@ import { Label } from "@/components/ui/label";
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MEDIA_LABELS, POST_FORM_LABELS } from "@/data/dashboard/ui";
-import type { MediaPage } from "@/lib/media/media-list";
 import { cn, getPageItems, toPersianDigits } from "@/lib/utils";
 
 export interface MediaPickerSelection {
@@ -50,58 +51,65 @@ export function MediaPicker({
 }: MediaPickerProps) {
   const showAlt = fields?.alt ?? true;
   const showCaption = fields?.caption ?? true;
-  const [mediaPage, setMediaPage] = useState<MediaPage | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
+  const [open, setOpen] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [submittedQuery, setSubmittedQuery] = useState("");
+  const [page, setPage] = useState(1);
   const [alt, setAlt] = useState("");
   const [caption, setCaption] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { isPending: isUploading, upload } = useMediaUpload({ onUploaded: handleUploaded });
+  const {
+    data: mediaPage,
+    error: loadError,
+    isLoading,
+    mutate: revalidateMedia,
+  } = useSWR(
+    open ? swrKeys.dashboardMedia(submittedQuery, page) : null,
+    ([, currentQuery, currentPage]) => listMediaAction({ query: currentQuery, page: currentPage }),
+  );
+  const loadFailed = Boolean(loadError);
+  const { mutate: mutateMediaCache } = useSWRConfig();
 
   const selected = mediaPage?.items.find((item) => item.key === selectedKey) ?? null;
 
-  const load = useCallback(async (nextQuery: string, nextPage = 1) => {
-    setLoadFailed(false);
-    try {
-      const result = await listMediaAction({ query: nextQuery, page: nextPage });
-      setMediaPage(result);
-    } catch {
-      setMediaPage(null);
-      setLoadFailed(true);
-    }
-  }, []);
-
   function reset() {
-    setMediaPage(null);
     setSelectedKey(null);
     setQuery("");
+    setSubmittedQuery("");
+    setPage(1);
     setAlt("");
     setCaption("");
   }
 
   function handleOpenChange(nextOpen: boolean) {
     reset();
-    if (nextOpen) void load("");
+    setOpen(nextOpen);
   }
 
   function handleUploaded(keys: string[]) {
     setQuery("");
+    setSubmittedQuery("");
+    setPage(1);
     setSelectedKey(keys[0] ?? null);
-    void load("", 1);
+    void mutateMediaCache(
+      (key) => Array.isArray(key) && key[0] === "dashboard-media",
+      undefined,
+      { revalidate: true },
+    );
   }
 
   function handleSearch(event: React.FormEvent) {
     event.preventDefault();
     setSelectedKey(null);
-    setMediaPage(null);
-    void load(query, 1);
+    setSubmittedQuery(query);
+    setPage(1);
   }
 
   function handleSelectPage(targetPage: number) {
     setSelectedKey(null);
-    setMediaPage(null);
-    void load(query, targetPage);
+    setPage(targetPage);
   }
 
   function handleInsert() {
@@ -111,7 +119,7 @@ export function MediaPicker({
   }
 
   return (
-    <Dialog onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="theme-admin max-w-3xl">
         <DialogHeader>
@@ -242,11 +250,11 @@ export function MediaPicker({
               {loadFailed ? (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
                   <p className="text-[13px] font-bold text-destructive">{MEDIA_LABELS.pickerLoadError}</p>
-                  <Button type="button" variant="outline" className="mt-3 h-9 rounded-lg px-4 text-[12px] font-bold" onClick={() => void load(query, 1)}>
+                  <Button type="button" variant="outline" className="mt-3 h-9 rounded-lg px-4 text-[12px] font-bold" onClick={() => void revalidateMedia()}>
                     تلاش دوباره
                   </Button>
                 </div>
-              ) : !mediaPage ? (
+              ) : isLoading || !mediaPage ? (
                 <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
                   {Array.from({ length: 8 }).map((_, index) => (
                     <li key={index}>

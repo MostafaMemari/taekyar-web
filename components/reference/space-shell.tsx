@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, Mail, Menu, Moon, Send, Sun, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import "./space.css";
 import "./reference-pages.css";
 import { InstagramIcon, XIcon, YoutubeIcon } from "@/components/shared/icons";
@@ -12,6 +12,7 @@ import type { SiteSocialLink } from "@/lib/site/site-settings";
 import type { MenuItemNode } from "@/lib/site/menu";
 import { Badge } from "@/components/ui/badge";
 import { useTodayPractice } from "@/hooks/use-today-practice";
+import { useThemeStore } from "@/lib/stores/theme-store";
 import { toFaDigits } from "@/lib/utils";
 
 const SOCIAL_ICONS = { instagram: InstagramIcon, telegram: Send, youtube: YoutubeIcon, x: XIcon } as const;
@@ -87,21 +88,8 @@ export function SpaceShell({
   const [menuOpen, setMenuOpen] = useState(false);
   const todayItems = useTodayPractice();
   const todayCount = todayItems?.length ?? null;
-  const theme = useSyncExternalStore(
-    (onChange) => {
-      window.addEventListener("taekyar-theme-change", onChange);
-      return () => window.removeEventListener("taekyar-theme-change", onChange);
-    },
-    () => (window.localStorage.getItem("taekyar-theme") === "dark" ? "dark" : "light"),
-    () => "light",
-  );
-
-  const toggleTheme = useCallback(() => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    window.localStorage.setItem("taekyar-theme", nextTheme);
-    document.documentElement.dataset.taekyarTheme = nextTheme;
-    window.dispatchEvent(new Event("taekyar-theme-change"));
-  }, [theme]);
+  const theme = useThemeStore((state) => state.theme);
+  const toggleTheme = useThemeStore((state) => state.toggleTheme);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };

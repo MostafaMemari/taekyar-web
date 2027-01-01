@@ -8,21 +8,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTodayPractice } from "@/hooks/use-today-practice";
 import { toast } from "@/hooks/use-toast";
+import { useTodayPracticeStore } from "@/lib/stores/today-practice-store";
 import {
-  readTodayPractice,
   todayPracticeHref,
-  writeTodayPractice,
   type TodayPracticeItem,
 } from "@/lib/techniques/today-practice";
 import { toFaDigits } from "@/lib/utils";
 
 export function TodayPractice() {
   const items = useTodayPractice();
+  const removeTodayItem = useTodayPracticeStore((state) => state.removeItem);
 
   function removeItem(item: TodayPracticeItem) {
     try {
-      const next = readTodayPractice().filter((entry) => entry.id !== item.id && entry.name !== item.name);
-      writeTodayPractice(next);
+      removeTodayItem(item);
       toast({
         tone: "success",
         title: "از تمرین امروز حذف شد",

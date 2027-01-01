@@ -4,20 +4,14 @@ import { useState } from "react";
 import { CalendarPlus, Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useTodayPracticeStore } from "@/lib/stores/today-practice-store";
 
 export function AddToToday({ techniqueName }: { techniqueName: string }) {
   const [added, setAdded] = useState(false);
+  const addItem = useTodayPracticeStore((state) => state.addItem);
 
   function add() {
-    const key = "taekyar-today-techniques";
-    try {
-      const current = JSON.parse(window.localStorage.getItem(key) ?? "[]") as string[];
-      if (!current.includes(techniqueName)) {
-        window.localStorage.setItem(key, JSON.stringify([...current, techniqueName]));
-      }
-    } catch {
-      window.localStorage.setItem(key, JSON.stringify([techniqueName]));
-    }
+    addItem({ id: techniqueName, familySlug: "", slug: "", name: techniqueName });
     setAdded(true);
   }
 

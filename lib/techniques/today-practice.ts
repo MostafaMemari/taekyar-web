@@ -6,24 +6,10 @@ export interface TodayPracticeItem {
   familyName?: string;
 }
 
-const TODAY_KEY = "taekyar-today";
-const LEGACY_TODAY_KEY = "taekyar-today-techniques";
-export const TODAY_PRACTICE_EVENT = "taekyar-today-change";
+import { parseStoredList } from "@/lib/stores/persist-storage";
 
-function parseStoredList(raw: string | null): unknown[] {
-  if (!raw) return [];
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed;
-    if (parsed && typeof parsed === "object") {
-      const record = parsed as Record<string, unknown>;
-      if (Array.isArray(record.items)) return record.items;
-    }
-  } catch {
-    return [];
-  }
-  return [];
-}
+export const TODAY_KEY = "taekyar-today";
+export const LEGACY_TODAY_KEY = "taekyar-today-techniques";
 
 function normalizeEntry(entry: unknown): TodayPracticeItem | null {
   if (typeof entry === "string") {
@@ -47,33 +33,30 @@ function normalizeEntry(entry: unknown): TodayPracticeItem | null {
   return { id, familySlug, slug, name, familyName };
 }
 
+export function normalizeTodayPracticeItems(entries: unknown[]): TodayPracticeItem[] {
+  const seen = new Set<string>();
+  const items: TodayPracticeItem[] = [];
+  for (const entry of entries) {
+    const item = normalizeEntry(entry);
+    if (!item) continue;
+    const key = item.id || item.name;
+    if (seen.has(key) || seen.has(item.name)) continue;
+    seen.add(key);
+    seen.add(item.name);
+    items.push(item);
+  }
+  return items;
+}
+
 export function readTodayPractice(): TodayPracticeItem[] {
   try {
-    const entries = [
-      ...parseStoredList(window.localStorage.getItem(TODAY_KEY)),
-      ...parseStoredList(window.localStorage.getItem(LEGACY_TODAY_KEY)),
-    ];
-    const seen = new Set<string>();
-    const items: TodayPracticeItem[] = [];
-    for (const entry of entries) {
-      const item = normalizeEntry(entry);
-      if (!item) continue;
-      const key = item.id || item.name;
-      if (seen.has(key) || seen.has(item.name)) continue;
-      seen.add(key);
-      seen.add(item.name);
-      items.push(item);
-    }
-    return items;
+    return normalizeTodayPracticeItems([
+      ...parseStoredList(window.localStorage.getItem(TODAY_KEY), ["items"]),
+      ...parseStoredList(window.localStorage.getItem(LEGACY_TODAY_KEY), ["items"]),
+    ]);
   } catch {
     return [];
   }
-}
-
-export function writeTodayPractice(items: TodayPracticeItem[]): void {
-  window.localStorage.setItem(TODAY_KEY, JSON.stringify(items));
-  window.localStorage.removeItem(LEGACY_TODAY_KEY);
-  window.dispatchEvent(new Event(TODAY_PRACTICE_EVENT));
 }
 
 export function todayPracticeHref(item: TodayPracticeItem): string | null {
@@ -83,17 +66,4 @@ export function todayPracticeHref(item: TodayPracticeItem): string | null {
 
 export function isInTodayPractice(items: TodayPracticeItem[], techniqueId: string, techniqueName: string): boolean {
   return items.some((item) => item.id === techniqueId || item.name === techniqueName);
-}
-
-export function subscribeTodayPractice(onChange: () => void): () => void {
-  window.addEventListener(TODAY_PRACTICE_EVENT, onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener(TODAY_PRACTICE_EVENT, onChange);
-    window.removeEventListener("storage", onChange);
-  };
-}
-
-export function todayPracticeSnapshot(): string {
-  return JSON.stringify(readTodayPractice());
 }
