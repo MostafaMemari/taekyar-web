@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ArrowLeft } from "lucide-react";
 import { SPACE_BELTS, SPACE_TECHNIQUES } from "@/data/reference/space";
 import type { TechniqueSearchItem } from "@/lib/techniques";
 import { SPACE_IMAGE_1, SPACE_IMAGE_2 } from "@/data/reference/space-images";
@@ -84,7 +85,7 @@ export function SpaceHome({
         <Image src={SPACE_IMAGE_1} alt="دو تکواندوکار در مسابقه؛ بازیکن قرمز در حال اجرای ضربه پا به حریف آبی" width={960} height={640} />
         <div className="hero-card">
           <div><b>فن امروز: دولیو چاگی</b><span>ضربه چرخشی پا · خانواده چاگی</span></div>
-          <Link className="go" href="/techniques/chagi/dollyo-chagi" aria-label="باز کردن صفحه دولیو چاگی">←</Link>
+          <Link className="go" href="/techniques/chagi/dollyo-chagi" aria-label="باز کردن صفحه دولیو چاگی"><ArrowLeft aria-hidden="true" className="size-5" /></Link>
         </div>
       </div>
     </div>
@@ -94,7 +95,7 @@ export function SpaceHome({
     <div className="wrap">
       <div className="sec-head">
         <div><h2>مسیر کمربند تو از کجا می گذرد؟</h2><p>هر کمربند فن ها و پومسه خودش را دارد؛ کمربندت را انتخاب کن و تمرکزت را بشناس.</p></div>
-        <Link className="more" href="/techniques">همه فن ها ←</Link>
+        <Link className="more" href="/techniques">همه فن ها <ArrowLeft aria-hidden="true" className="size-4" /></Link>
       </div>
       <div className="belts" id="beltGrid">
         {SPACE_BELTS.map((b, i) => (
@@ -103,7 +104,7 @@ export function SpaceHome({
       </div>
       <div className="belt-detail" id="beltDetail">
         <div><h3>کمربند {SPACE_BELTS[belt].name} · {SPACE_BELTS[belt].poomsae}</h3><p>{SPACE_BELTS[belt].desc}</p><div className="tags">{SPACE_BELTS[belt].tags.map((t) => <span key={t}>{t}</span>)}</div></div>
-        <Link className="btn btn-red" href={`/techniques?belt=${encodeURIComponent(SPACE_BELTS[belt].name)}#technique-search`}>فن های این کمربند ←</Link>
+        <Link className="btn btn-red" href={`/techniques?belt=${encodeURIComponent(SPACE_BELTS[belt].name)}#technique-search`}>فن های این کمربند <ArrowLeft aria-hidden="true" className="size-4" /></Link>
       </div>
     </div>
   </section>
@@ -128,7 +129,7 @@ export function SpaceHome({
           <h2>دولیو چاگی را مثل مربی ببین</h2>
           <p>فازهای حرکت، گام های اجرا، اشتباه های رایج و تمرین اصلاحی، دوز تمرین و ترکیب های مسابقه ای؛ همه در یک صفحه که در چند دقیقه خوانده می شود و در باشگاه به کار می آید.</p>
           <div className="meta"><span>خانواده: چاگی</span><span>کمربند: زرد به بالا</span><span>کاربرد: کیوروگی و پومسه</span></div>
-          <Link className="btn btn-red" href="/techniques/chagi/dollyo-chagi">باز کردن صفحه دولیو چاگی ←</Link>
+          <Link className="btn btn-red" href="/techniques/chagi/dollyo-chagi">باز کردن صفحه دولیو چاگی <ArrowLeft aria-hidden="true" className="size-4" /></Link>
         </div>
         <Image src={SPACE_IMAGE_2} alt="دو تکواندوکار زن با دوبوک قرمز و آبی در مسابقه المپیک" width={960} height={640} />
       </div>
@@ -140,7 +141,7 @@ export function SpaceHome({
     <div className="wrap">
       <div className="sec-head">
         <div><h2>از مجله تک یار</h2><p>مقاله های تکنیک، آمادگی جسمانی و مسابقه برای تمرین واقعی و کاربردی.</p></div>
-        <Link className="more" href="/blog">همه مقاله ها ←</Link>
+        <Link className="more" href="/blog">همه مقاله ها <ArrowLeft aria-hidden="true" className="size-4" /></Link>
       </div>
       {homeArticles.length > 0 ? (
       <div className="articles">
@@ -155,7 +156,7 @@ export function SpaceHome({
                 {article.excerpt ? <p>{article.excerpt}</p> : null}
                 <div className="foot">
                   <span>{article.readTimeMinutes ? `${toFaDigits(article.readTimeMinutes)} دقیقه خواندن` : "خواندن مقاله"}</span>
-                  <span>باز کردن مقاله ←</span>
+                  <span className="inline-flex items-center gap-1.5">باز کردن مقاله <ArrowLeft aria-hidden="true" className="size-4" /></span>
                 </div>
               </div>
             </Link>
@@ -166,7 +167,7 @@ export function SpaceHome({
         <div className="ref-card" style={{textAlign: "center"}}>
           <h3>هنوز مقاله ای منتشر نشده است</h3>
           <p>به زودی مقاله های آموزشی تک یار در مجله منتشر می شوند.</p>
-          <Link className="btn btn-red" href="/blog">رفتن به مجله ←</Link>
+          <Link className="btn btn-red" href="/blog">رفتن به مجله <ArrowLeft aria-hidden="true" className="size-4" /></Link>
         </div>
       )}
     </div>
