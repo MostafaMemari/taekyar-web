@@ -9,6 +9,7 @@ import { parsePostHtml } from "@/lib/blog/post-content";
 import { normalizePersianValue } from "@/lib/text/normalize";
 import { parseRobotsTags } from "@/lib/seo/seo";
 import { SITE_URL } from "@/lib/site/site";
+import { r2PublicUrl } from "@/lib/media/r2-url";
 
 export type PageWithSeo = Prisma.PageGetPayload<{ include: { seo: true } }>;
 
@@ -86,6 +87,7 @@ export function pageMetaDescriptionFallback(content: string): string | null {
 export interface PageSitemapEntry {
   slug: string;
   updatedAt: Date;
+  image?: string;
 }
 
 export const getPageSitemapEntries = cachedPublicData(
@@ -94,7 +96,7 @@ export const getPageSitemapEntries = cachedPublicData(
     const pages = await prisma.page.findMany({
         where: PUBLIC_PAGE_WHERE,
         orderBy: { id: "asc" },
-        select: { slug: true, updatedAt: true, seo: { select: { canonical: true, robotsTags: true } } },
+        select: { slug: true, updatedAt: true, coverImage: true, seo: { select: { canonical: true, robotsTags: true } } },
         skip,
         take,
       });
@@ -106,6 +108,7 @@ export const getPageSitemapEntries = cachedPublicData(
           const canonicalPath = canonical.startsWith(SITE_URL) ? canonical.slice(SITE_URL.length) || "/" : canonical;
           return canonicalPath === `/${page.slug}`;
         })
+        .map((page) => ({ slug: page.slug, updatedAt: page.updatedAt, image: page.coverImage ? r2PublicUrl(page.coverImage) || undefined : undefined }))
       .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
   },
   { tags: [CACHE_TAGS.pages, CACHE_TAGS.sitemap], fallback: [] },

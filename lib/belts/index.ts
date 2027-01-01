@@ -42,6 +42,7 @@ function toBeltPageData(entry: BeltRow): BeltPageData {
     seoTitle: entry.seo?.seoTitle ?? fallback?.seoTitle ?? `کمربند ${entry.name} تکواندو`,
     seoDescription: entry.seo?.seoDescription ?? fallback?.seoDescription ?? entry.goal,
     keywords: entry.seo?.keywords ?? fallback?.keywords ?? "",
+    updatedAt: entry.updatedAt,
     canonical: entry.seo?.canonical ?? null,
     robotsTags: entry.seo?.robotsTags ?? null,
     learningPathTitle: entry.learningPathTitle,

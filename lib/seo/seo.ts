@@ -104,7 +104,7 @@ export async function buildPageMetadata({
     .replace(new RegExp(`\\s*[|\\-–—]\\s*${settings.siteName}\\s*$`), "")
     .trim() || title;
   const shared = {
-    url: path,
+    url: canonicalUrl,
     siteName: settings.siteName,
     locale: "fa_IR",
     title: cleanTitle,
@@ -117,7 +117,7 @@ export async function buildPageMetadata({
     description: description ?? undefined,
     keywords: keywords ?? undefined,
     alternates: { canonical: canonicalUrl },
-    robots: robots ?? undefined,
+    robots: robots ?? { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
     openGraph: publishedTime
       ? {
           ...shared,

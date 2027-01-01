@@ -16,7 +16,7 @@ function absoluteUrl(path: string): string {
 }
 
 export function breadcrumbJsonLd(entries: BreadcrumbEntry[]) {
-  const items = [{ name: SITE_NAME, path: "/" }, ...entries];
+  const items = entries[0]?.path === "/" ? entries : [{ name: SITE_NAME, path: "/" }, ...entries];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -46,6 +46,8 @@ export function archiveJsonLd({ name, path, description, imageUrl, posts, totalC
     "@type": "CollectionPage",
     name,
     url: absoluteUrl(path),
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
     ...(description ? { description } : {}),
     ...(image ? { image } : {}),
     mainEntity: {
@@ -74,8 +76,9 @@ export function articleJsonLd(post: BlogPost) {
     ...(image && r2PublicUrl(image) ? { image: r2PublicUrl(image) } : {}),
     datePublished: (post.date ?? post.createdAt).toISOString(),
     dateModified: post.updatedAt.toISOString(),
-    author: { "@type": "Organization", name: SITE_NAME },
-    publisher: { "@type": "Organization", name: SITE_NAME },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
     mainEntityOfPage: absoluteUrl(postHref(post.slug)),
     ...(post.category ? { articleSection: post.category } : {}),
     ...(keywords ? { keywords } : {}),
@@ -127,6 +130,7 @@ export function beltJsonLd(
     description: belt.seoDescription,
     url: absoluteUrl(`/belts/${belt.slug}`),
     inLanguage: "fa-IR",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@type": "Thing", name: `کمربند ${belt.name} تکواندو` },
     mainEntity: {
       "@type": "ItemList",
@@ -161,7 +165,11 @@ export function techniqueJsonLd(record: TechniqueRecord) {
     name: `آموزش ${record.item.name}`,
     description: record.detail.summary,
     url: absoluteUrl(record.href),
+    mainEntityOfPage: absoluteUrl(record.href),
     inLanguage: "fa-IR",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    about: { "@type": "Thing", name: `${record.item.name} تکواندو` },
     ...(record.item.videoUrl ? { video: { "@type": "VideoObject", name: record.item.name, contentUrl: record.item.videoUrl } } : {}),
     step: record.detail.steps.map((step, index) => ({
       "@type": "HowToStep",
@@ -182,6 +190,7 @@ export function techniqueFamilyJsonLd(family: TechniqueRecord["family"], records
     description: family.description,
     url: absoluteUrl(`/techniques/${family.slug}`),
     inLanguage: "fa-IR",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: records.length,

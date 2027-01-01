@@ -15,6 +15,7 @@ export interface BeltPageData {
   tags: readonly string[];
   beltValues: string[];
   conditions: readonly { icon: string; value: string; label: string }[];
+  updatedAt?: Date;
   canonical?: string | null;
   robotsTags?: string | null;
 }

@@ -44,7 +44,10 @@ export async function buildLlmsTxt(): Promise<string> {
   lines.push("");
   lines.push(linkEntry("Homepage", absolute("/"), "محصول، امکانات و داستان تک یار."));
   lines.push(linkEntry("App download", appUrl, "دریافت اپلیکیشن موبایل تک یار."));
-  lines.push(linkEntry("Features", absolute("/#features"), "امکانات کلیدی اپلیکیشن تمرینی."));
+  lines.push(linkEntry("Techniques", absolute("/techniques"), "مرجع فن های تکواندو و پومسه ها."));
+  lines.push(linkEntry("Belts", absolute("/belts"), "مسیر کمربندها، فرم ها و شرط های آزمون."));
+  lines.push(linkEntry("FAQ", absolute("/faq"), "پرسش های متداول تکواندو و تک یار."));
+  lines.push(linkEntry("Collaboration", absolute("/collab"), "همکاری مربی، باشگاه و تولیدکننده با تک یار."));
   lines.push(linkEntry("About", absolute("/about"), "درباره تیم تک یار."));
   lines.push(linkEntry("Contact", absolute("/contact"), "ارتباط با تیم پشتیبانی تک یار."));
   lines.push("");
@@ -94,7 +97,7 @@ export async function buildLlmsTxt(): Promise<string> {
 
   lines.push("## Machine-readable index");
   lines.push("");
-  lines.push(linkEntry("Sitemap index", absolute("/sitemap.xml"), "Full list of public URLs including all posts, categories, and tags."));
+  lines.push(linkEntry("Sitemap index", absolute("/sitemap.xml"), "Full list of public URLs including techniques, belts, posts, categories, tags, and pages."));
 
   return `${lines.join("\n")}\n`;
 }

@@ -204,6 +204,7 @@ export async function getTechniqueRecords(): Promise<TechniqueRecord[]> {
 }
 
 interface DbTechniqueFamilyRow {
+  updatedAt: Date;
   slug: string;
   name: string;
   korean: string;
@@ -233,6 +234,7 @@ const loadDbFamilies = cachedPublicData(
       image: row.image,
       imageAlt: row.imageAlt,
       videoUrl: row.videoUrl,
+      updatedAt: row.updatedAt,
       seo: row.seo,
       items: [],
     }));

@@ -72,6 +72,7 @@ export interface TechniqueFamilyData {
   image?: string | null;
   imageAlt?: string | null;
   videoUrl?: string | null;
+  updatedAt?: Date;
   items: TechniqueItem[];
 }
 

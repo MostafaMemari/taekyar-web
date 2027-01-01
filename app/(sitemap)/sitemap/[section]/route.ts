@@ -42,10 +42,12 @@ export async function GET(
     const [staticEntries, dbEntries] = await Promise.all([
       chunk === 1
         ? Promise.resolve(
-            sitemapPages.map(({ path, changeFrequency, priority }) => ({
-              loc: `${SITE_URL}${path}`,
-              changeFrequency,
-              priority,
+            sitemapPages.map((page) => ({
+              loc: `${SITE_URL}${page.path}`,
+              changeFrequency: page.changeFrequency,
+              priority: page.priority,
+              lastmod: page.lastmod ?? null,
+              images: page.image ? [page.image] : undefined,
             })),
           )
         : Promise.resolve([] as SitemapXmlUrl[]),
@@ -56,6 +58,7 @@ export async function GET(
       ...dbEntries.filter((page) => !sitemapPages.some((entry) => entry.path === pageHref(page.slug))).map((page) => ({
         loc: `${SITE_URL}${pageHref(page.slug)}`,
         lastmod: page.updatedAt,
+        images: page.image ? [page.image] : undefined,
         changeFrequency: "monthly" as const,
         priority: 0.6,
       })),
@@ -64,6 +67,7 @@ export async function GET(
     entries = (await getBlogSitemapEntries(chunk)).map((post) => ({
       loc: `${SITE_URL}${postHref(post.slug)}`,
       lastmod: post.updatedAt,
+      images: post.image ? [post.image] : undefined,
       changeFrequency: "monthly",
       priority: 0.7,
     }));
@@ -71,6 +75,7 @@ export async function GET(
     entries = (await getCategorySitemapEntries(chunk)).map((category) => ({
       loc: `${SITE_URL}${categoryHref(category.path)}`,
       lastmod: category.updatedAt,
+      images: category.image ? [category.image] : undefined,
       changeFrequency: "weekly",
       priority: 0.6,
     }));
@@ -78,6 +83,7 @@ export async function GET(
     entries = (await getTagSitemapEntries(chunk)).map((tag) => ({
       loc: `${SITE_URL}${tagHref(tag.slug)}`,
       lastmod: tag.updatedAt,
+      images: tag.image ? [tag.image] : undefined,
       changeFrequency: "weekly",
       priority: 0.4,
     }));
