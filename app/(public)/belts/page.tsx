@@ -18,11 +18,14 @@ export async function generateMetadata(): Promise<Metadata> {
 const BELT_TAG_HREFS: Record<string, string> = {
   "تگوک ایل جانگ": "/techniques/poomsae/taegeuk-il-jang",
   "تگوک ایی جانگ": "/techniques/poomsae/taegeuk-ee-jang",
+  "تگوک سام جانگ": "/techniques/poomsae/taegeuk-sam-jang",
+  "تگوک سا جانگ": "/techniques/poomsae/taegeuk-sa-jang",
 };
 
 const BELT_POOMSAE_HREFS: Record<string, string> = {
   white: "/techniques/poomsae/taegeuk-il-jang",
   yellow: "/techniques/poomsae/taegeuk-ee-jang",
+  green: "/techniques/poomsae/taegeuk-sam-jang",
 };
 
 export default function BeltsPage() {
